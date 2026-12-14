@@ -1,6 +1,6 @@
 // Données du site Studio Namma Templates.
 // SITE : adresse publique du site, sans slash final (sert aux balises canonical, Open Graph et au sitemap).
-export const SITE = 'https://gabschemoul.github.io/templates';
+export const SITE = 'https://namma-templates.vercel.app';
 // CONTACT_EMAIL : adresse qui reçoit les demandes du formulaire. Vide = le formulaire explique qu'il n'est pas relié.
 export const CONTACT_EMAIL = '';
 // FORM_ACTION : adresse d'un service de formulaire (Formspree, Web3Forms...). Prioritaire sur CONTACT_EMAIL.

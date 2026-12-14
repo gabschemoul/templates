@@ -474,7 +474,7 @@ ${cta(root)}`,
 <p>Ce site est édité par Studio Namma, studio de design et de développement web installé à Paris et à Barcelone.</p>
 <p>Raison sociale, adresse du siège, numéro d'immatriculation et directeur de la publication : à compléter.</p>
 <h2>Hébergement</h2>
-<p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+<p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
 <h2>Les démos</h2>
 <p>Les entreprises présentées dans les démos (noms, adresses, numéros de téléphone, SIRET, avis clients, chantiers) sont fictives. Toute ressemblance avec une entreprise existante serait fortuite.</p>
 <h2>Crédits</h2>

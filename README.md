@@ -2,6 +2,8 @@
 
 Site vitrine des templates de sites pour artisans de Studio Namma : accueil, catalogue avec une fiche par template et sa démo complète, blog, FAQ, contact et mentions légales.
 
+En ligne sur **https://namma-templates.vercel.app** (projet Vercel `namma-templates`, déployé à chaque envoi sur `main`).
+
 Site statique (HTML, CSS, JavaScript sans dépendance). Tous les liens sont relatifs : le site fonctionne à la racine d'un domaine comme dans un sous-dossier, par exemple `gabschemoul.github.io/templates/`.
 
 ## Contenu
@@ -55,11 +57,13 @@ node src/build.mjs
 
 1. **Formulaire de contact** : renseigner `CONTACT_EMAIL` (ouvre la messagerie du visiteur) ou `FORM_ACTION` (adresse d'un service comme Formspree ou Web3Forms) dans `src/data.mjs`. Sans l'un des deux, le formulaire prévient qu'il n'est pas relié.
 2. **Mentions légales** : compléter raison sociale, adresse du siège, numéro d'immatriculation et directeur de la publication.
-3. **Adresse du site** : si le site n'est pas publié sur `https://gabschemoul.github.io/templates`, changer `SITE` dans `src/data.mjs` (balises canonical, Open Graph, sitemap).
+3. **Adresse du site** : si le site change d'adresse (nom de domaine à vous, GitHub Pages), changer `SITE` dans `src/data.mjs` (balises canonical, Open Graph, sitemap).
 
-## Publication sur GitHub Pages
+## Publication
 
-Dans le dépôt : Settings, Pages, « Deploy from a branch », branche `main`, dossier `/ (root)`. Le site est alors en ligne sur `https://gabschemoul.github.io/templates/`.
+Vercel : le projet `namma-templates` est relié au dépôt, chaque envoi sur `main` met le site à jour.
+
+GitHub Pages (au choix, en plus) : dans le dépôt : Settings, Pages, « Deploy from a branch », branche `main`, dossier `/ (root)`. Le site est alors en ligne sur `https://gabschemoul.github.io/templates/`.
 
 ## Scores Lighthouse (mobile, avant publication)
 
