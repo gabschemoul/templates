@@ -1,0 +1,178 @@
+// Données du site Studio Namma Templates.
+// SITE : adresse publique du site, sans slash final (sert aux balises canonical, Open Graph et au sitemap).
+export const SITE = 'https://gabschemoul.github.io/templates';
+// CONTACT_EMAIL : adresse qui reçoit les demandes du formulaire. Vide = le formulaire explique qu'il n'est pas relié.
+export const CONTACT_EMAIL = '';
+// FORM_ACTION : adresse d'un service de formulaire (Formspree, Web3Forms...). Prioritaire sur CONTACT_EMAIL.
+export const FORM_ACTION = '';
+
+export const studio = {
+  name: 'Studio Namma',
+  cities: 'Paris et Barcelone',
+  about: "Studio Namma est un studio indépendant installé à Paris et à Barcelone. Nous faisons de l'identité visuelle, du design, du développement web, du contenu et du référencement.",
+};
+
+// series : 'mesure' (dessiné à la main) ou 'generateur' (produit par le générateur à deux fichiers)
+export const templates = [
+  {
+    slug: 'ferrand-renovation', src: 'ferrand-renovation', name: 'Ferrand Rénovation', job: 'Rénovation', jobSlug: 'renovation', city: 'Lyon', series: 'mesure',
+    look: 'Plâtre et chêne',
+    short: "Couleurs plâtre et chêne, titres condensés en capitales, grandes photos de chantier.",
+    lead: "Un site pour une entreprise de rénovation d'appartements anciens. Les photos de chantier occupent toute la largeur, les titres sont en capitales condensées et la palette reprend le plâtre et le chêne d'un intérieur lyonnais.",
+    strengths: [
+      ['Le suivi de chantier expliqué', "Une page montre comment se déroule un chantier semaine par semaine, avec le rôle de la conductrice de travaux et le compte rendu du vendredi."],
+      ['Avant, après', "Les comparaisons se font au curseur, pièce par pièce. Les réalisations se filtrent par type de travaux."],
+      ['Un devis en plusieurs étapes', "Quatre étapes : les travaux, le logement, le projet avec photos et plans, puis les coordonnées. Le client sait où il en est à chaque étape."],
+    ],
+  },
+  {
+    slug: 'le-goff-electricite', src: 'le-goff-electricite', name: 'Le Goff Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Rennes', series: 'mesure',
+    look: 'Anthracite et jaune',
+    short: "Anthracite et jaune d'appel, rail de tableau électrique, gros numéro de téléphone.",
+    lead: "Un site pour un électricien qui fait du dépannage et des travaux. Le numéro de téléphone est écrit en très grand dès l'arrivée, et une page urgence explique quoi faire en attendant l'intervention.",
+    strengths: [
+      ['Une page urgence', "Les horaires, le délai d'intervention et le forfait de dépannage sont sur une seule page, avec le bouton d'appel toujours visible."],
+      ['Des pages de métier', "Bornes de recharge, certifications, professionnels, recrutement : chaque sujet qu'un client cherche sur Google a sa page."],
+      ['Les prix affichés', "La page tarifs donne les prix de départ des interventions courantes et explique ce qui fait varier un devis."],
+    ],
+  },
+  {
+    slug: 'volta-elec', src: 'volta-elec', name: 'Volta Élec', job: 'Électricien', jobSlug: 'electricien', city: 'Bordeaux', series: 'generateur', design: 'Delta',
+    look: 'Fond sombre et orange',
+    short: "Un anneau chromé en 3D suit la souris, les communes sortent de terre sur la carte.",
+    lead: "Le design Delta pour un électricien. En haut de page, un anneau chromé en 3D porte le symbole du métier et suit la souris. Le visiteur peut couper les circuits d'un tableau électrique pour comprendre une panne.",
+    strengths: [
+      ['Le tableau électrique interactif', "Le visiteur coupe des circuits ou provoque une panne, et le site explique ce qui se passe. Un bouton plonge la page dans le noir, avec une lampe torche qui suit la souris."],
+      ['La carte en relief', "Les vraies limites des communes desservies sortent de terre. Un clic sélectionne la commune, un second ouvre sa page."],
+      ['Une page par commune', "Douze communes autour de Bordeaux ont chacune leur page, pour être trouvé quand quelqu'un cherche un électricien dans sa ville."],
+    ],
+  },
+  {
+    slug: 'ohm-services', src: 'ohm-services', name: 'Ohm Services', job: 'Électricien', jobSlug: 'electricien', city: 'Lille', series: 'generateur', design: 'Réseau',
+    look: 'Blanc et bleu électrique',
+    short: "Une console d'intervention avec temps d'arrivée en direct et oscilloscope.",
+    lead: "Le design Réseau pour un électricien. L'accueil ressemble à une console d'intervention : on choisit sa commune et le temps d'arrivée s'affiche. Les zones sont dessinées comme un réseau électrique.",
+    strengths: [
+      ['La console d\'intervention', "Le visiteur choisit sa commune, la console calcule la distance et le temps d'arrivée estimé, puis propose d'appeler."],
+      ['Le module compteur', "On ajoute ses appareils et on voit si l'abonnement suffit ou si le disjoncteur risque de sauter."],
+      ['Le réseau des zones', "Les communes sont reliées comme sur un plan de réseau, avec un tableau des départs."],
+    ],
+  },
+  {
+    slug: 'cle-sure', src: 'cle-sure', name: 'Clé Sûre', job: 'Serrurier', jobSlug: 'serrurier', city: 'Lyon', series: 'generateur', design: 'Delta',
+    look: 'Fond sombre et bleu',
+    short: "Objet 3D, carte en relief et test de résistance de la porte.",
+    lead: "Le design Delta pour un serrurier. Une clé chromée en 3D ouvre la page, puis un module demande au visiteur de décrire sa porte et lui dit combien de temps elle résiste à une effraction.",
+    strengths: [
+      ['Le test de la porte', "Type de porte, serrure, cylindre : le module donne une estimation du temps de résistance, en s'appuyant sur les classes de la certification A2P."],
+      ['Les prix de l\'ouverture', "La page tarifs affiche le prix d'une ouverture de porte claquée et ce qui le fait varier."],
+      ['Douze communes', "Une page par commune de la métropole lyonnaise, avec la distance et le délai."],
+    ],
+  },
+  {
+    slug: 'maison-verrou', src: 'maison-verrou', name: 'Maison Verrou', job: 'Serrurier', jobSlug: 'serrurier', city: 'Marseille', series: 'generateur', design: 'Nuit',
+    look: 'Nuit et laiton',
+    short: "Un cylindre de serrure s'ouvre en tête de page, les communes sur un radar de ronde.",
+    lead: "Le design Nuit pour un serrurier de garde. Un cylindre de serrure s'ouvre en haut de page, avec un compteur de temps. Les communes desservies apparaissent sur un radar de ronde de nuit.",
+    strengths: [
+      ['Le cylindre animé', "Les goupilles montent une à une pendant que le compteur tourne. Le message est simple : on ouvre sans casser."],
+      ['Le radar de ronde', "Les communes apparaissent sur un radar centré sur Marseille, avec la distance de chacune."],
+      ['Une typographie de presse', "Titres en serif, chiffres en italique, fond nuit : un serrurier qui ne ressemble pas aux autres."],
+    ],
+  },
+  {
+    slug: 'verde-jardins', src: 'verde-jardins', name: 'Verde Jardins', job: 'Paysagiste', jobSlug: 'paysagiste', city: 'Nantes', series: 'generateur', design: 'Delta',
+    look: 'Fond sombre et vert',
+    short: "Objet 3D, carte en relief et calcul du crédit d'impôt sur l'entretien.",
+    lead: "Le design Delta pour un paysagiste. Une feuille chromée en 3D ouvre la page. Le module principal calcule ce que coûte vraiment l'entretien du jardin après le crédit d'impôt de 50 %.",
+    strengths: [
+      ['Le calcul du crédit d\'impôt', "Le visiteur indique la surface et les travaux, le site affiche le prix avant et après le crédit d'impôt sur les services à la personne."],
+      ['Les prestations séparées', "Création, entretien, taille de haies, élagage, gazon, terrasses : chaque prestation a sa page et sa FAQ."],
+      ['Douze communes', "Une page par commune autour de Nantes, chacune avec sa distance et ses prestations."],
+    ],
+  },
+  {
+    slug: 'jardins-de-clara', src: 'jardins-de-clara', name: 'Les Jardins de Clara', job: 'Paysagiste', jobSlug: 'paysagiste', city: 'Angers', series: 'generateur', design: 'Saisons',
+    look: 'Crème, vert et brique',
+    short: "Un paysage qui change de saison, la carte donne le jour de passage par commune.",
+    lead: "Le design Saisons pour un paysagiste. En haut de page, un petit paysage passe du printemps à l'hiver, et la liste des travaux du moment change avec lui. La carte indique le jour de passage dans chaque commune.",
+    strengths: [
+      ['Le paysage des saisons', "Quatre boutons font changer le décor et la liste des travaux à prévoir : élagage en hiver, tonte au printemps."],
+      ['La tournée de la semaine', "Chaque commune a son jour de passage, réparti automatiquement par secteur."],
+      ['Un ton plus doux', "Titres en serif, fond crème : le design convient à une petite équipe."],
+    ],
+  },
+  {
+    slug: 'batisseurs', src: 'batisseurs', name: 'Bâtisseurs Exemple', job: 'Maçon', jobSlug: 'macon', city: 'Toulouse', series: 'generateur', design: 'Delta',
+    look: 'Fond sombre et jaune chantier',
+    short: "Objet 3D, carte en relief et estimateur de budget de travaux.",
+    lead: "Le design Delta pour une entreprise de maçonnerie. Un casque chromé en 3D ouvre la page, puis un estimateur donne un ordre de prix pour une extension, un mur porteur ou une dalle.",
+    strengths: [
+      ['L\'estimateur de budget', "On choisit les travaux et leurs dimensions, le module donne une fourchette de prix et invite à demander un devis précis."],
+      ['La garantie décennale en avant', "Elle est rappelée dès le haut de la page d'accueil, à côté du délai de devis."],
+      ['Douze communes', "Une page par commune autour de Toulouse, chacune avec sa distance et ses prestations."],
+    ],
+  },
+  {
+    slug: 'atelier-maconnerie', src: 'atelier-maconnerie', name: 'Atelier Maçonnerie Exemple', job: 'Maçon', jobSlug: 'macon', city: 'Rennes', series: 'generateur', design: 'Plan',
+    look: 'Bleu plan et jaune',
+    short: "Un plan d'architecte se dessine, la carte montre les chantiers par type.",
+    lead: "Le design Plan pour une entreprise de maçonnerie. Un plan d'architecte se dessine en haut de page, cote par cote. La carte des chantiers se filtre par type de travaux.",
+    strengths: [
+      ['Le plan qui se construit', "Fondations, élévation, hors d'eau, finitions : chaque étape du chantier s'ajoute au dessin."],
+      ['La carte des chantiers', "Les chantiers réalisés sont placés sur la carte, avec l'année et la durée, et se filtrent par type."],
+      ['Une écriture de chantier', "Capitales condensées et étiquettes de plan : le design parle le langage du bâtiment."],
+    ],
+  },
+];
+
+export const jobs = [
+  { slug: 'electricien', name: 'Électricien', plural: 'Électriciens' },
+  { slug: 'serrurier', name: 'Serrurier', plural: 'Serruriers' },
+  { slug: 'paysagiste', name: 'Paysagiste', plural: 'Paysagistes' },
+  { slug: 'macon', name: 'Maçon', plural: 'Maçons' },
+  { slug: 'renovation', name: 'Rénovation', plural: 'Rénovation' },
+];
+
+// Ce que contient chaque site
+export const contents = [
+  ['Accueil', "Ce que fait l'entreprise, où, depuis quand, le numéro de téléphone et le bouton de devis dès le premier écran."],
+  ['Services', "Une page par prestation, avec ses prix de départ et ses questions fréquentes."],
+  ['Communes', "Une page par commune desservie, pour être trouvé quand on cherche un artisan dans sa ville."],
+  ['Tarifs', "Les prix de départ et ce qui fait varier un devis, sans renvoyer à un appel."],
+  ['Avis', "Les avis clients, à remplacer par les vrais avis Google de l'entreprise."],
+  ['Devis et contact', "Un formulaire court, le téléphone, WhatsApp, les horaires et l'adresse."],
+  ['Pages légales', "Mentions légales, confidentialité et cookies, avec votre SIRET et votre assurance."],
+  ['Données pour Google', "Titres, descriptions, données structurées LocalBusiness et FAQ, plan du site."],
+];
+
+export const steps = [
+  ['Vous choisissez un template', "Parcourez les démos comme un client le ferait. Le métier n'est pas un frein : un design d'électricien peut servir à un plombier."],
+  ['Vous nous envoyez vos informations', "Nom, téléphone, adresse, communes desservies, prestations, prix, photos de chantier et avis Google."],
+  ['Nous adaptons le site', "Textes, couleurs, pages de communes, formulaire relié à votre adresse e-mail. Vous relisez et validez chaque page."],
+  ['Le site est mis en ligne', "Sur votre nom de domaine, avec la fiche Google et les données structurées vérifiées."],
+];
+
+export const faq = [
+  { theme: 'Les templates', items: [
+    ["C'est quoi, un template ?", "Un site complet déjà construit pour un métier, avec ses pages, sa mise en page et ses textes de départ. On l'adapte à votre entreprise au lieu de partir d'une page blanche."],
+    ["Les entreprises des démos existent ?", "Non. Les noms, adresses, numéros et avis des démos sont inventés pour montrer le rendu. Sur votre site, ils sont remplacés par les vôtres."],
+    ["Mon métier n'est pas dans la liste. C'est possible quand même ?", "Oui. Les textes changent, la structure reste : un plombier peut partir d'un template d'électricien, un couvreur d'un template de maçon. D'autres métiers sont en préparation : plombier, couvreur, menuisier et peintre."],
+    ["Combien de pages compte un site ?", "Environ 25. Le nombre dépend surtout des communes que vous desservez, puisque chacune a sa page."],
+  ]},
+  { theme: 'Google et visibilité', items: [
+    ["Le site est fait pour être trouvé sur Google ?", "Chaque page a son titre, sa description et ses données structurées (LocalBusiness, FAQ, fil d'Ariane). Les pages de communes répondent aux recherches du type « électricien à Pessac ». Le reste dépend aussi de votre fiche Google et de vos avis."],
+    ["Pourquoi une page par commune ?", "Quand quelqu'un cherche un artisan, il tape souvent le nom de sa commune. Une page qui parle de cette commune, avec la distance et le délai, a plus de chances de sortir qu'une simple liste de villes."],
+    ["Et ma fiche Google ?", "Le nom, l'adresse et le téléphone du site doivent être écrits exactement comme sur votre fiche Google. Nous vérifions ce point en préparant votre site."],
+  ]},
+  { theme: 'Contenu et modifications', items: [
+    ["Je dois fournir des photos ?", "Des photos de vos chantiers rendent le site crédible. Sans elles, les templates du générateur affichent un visuel aux couleurs du métier, et les autres peuvent utiliser des photos libres de droits en attendant."],
+    ["Je pourrai modifier le site moi-même ?", "Les templates sur mesure sont construits pour être repris dans Webflow, où l'on modifie textes et photos sans toucher au code. Ceux du générateur se mettent à jour en changeant deux fichiers de données."],
+    ["Les avis clients, je les mets comment ?", "Nous reprenons vos avis Google avec le nom affiché par le client et la date. Nous n'inventons jamais d'avis."],
+  ]},
+  { theme: 'Prix et mise en ligne', items: [
+    ["Combien ça coûte ?", "Le prix dépend du template et des adaptations : nombre de communes, pages en plus, photos à traiter. Écrivez-nous avec votre métier et votre ville, nous répondons avec un devis détaillé."],
+    ["Où est hébergé le site ?", "Les sites sont statiques : ils s'hébergent chez n'importe quel hébergeur, souvent gratuitement pour un site vitrine. Le nom de domaine reste à votre nom."],
+    ["Le formulaire de devis m'envoie les demandes ?", "Oui, une fois relié à votre adresse e-mail. Les demandes arrivent avec les photos jointes quand le template le permet."],
+  ]},
+];

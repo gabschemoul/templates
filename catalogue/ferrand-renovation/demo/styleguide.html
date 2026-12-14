@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide de styles | Ferrand Rénovation (interne)</title>
+<meta name="description" content="Page interne du template : couleurs, typographie, boutons, panneau de chantier, sommaire des services, planning, avant/après, formulaires et autres composants.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ferrand Rénovation">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Guide de styles | Ferrand Rénovation (interne)">
+<meta property="og:description" content="Page interne du template : couleurs, typographie, boutons, panneau de chantier, sommaire des services, planning, avant/après, formulaires et autres composants.">
+<meta property="og:url" content="https://artisan-02-renovation.vercel.app/styleguide">
+<meta property="og:image" content="https://artisan-02-renovation.vercel.app/img/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EEEEEC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofia-sans-extra-condensed-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/main.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Combien coûte la rénovation complète d'un appartement à Lyon ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Comptez de 950 à 1 450 € TTC le m² pour un appartement ancien entièrement repris : démolition, réseaux, plâtrerie, sols, salle de bain, cuisine hors meubles, peinture. Pour 70 m², cela fait de 66 500 à 101 500 € TTC. L'écart vient surtout de l'état des planchers, du nombre de cloisons déplacées et des finitions choisies. Le devis par lot dit où va chaque euro."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Faut-il l'accord de la copropriété pour mes travaux ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pas pour l'intérieur de vos parties privatives, sauf si les travaux touchent la structure ou les parties communes : un mur porteur, une gaine, une descente d'eau. Il faut alors une autorisation votée en assemblée générale. Prévenez toujours le syndic de la date du chantier : le règlement fixe souvent les horaires de travaux, et nous protégeons l'ascenseur et la cage d'escalier."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<!-- partial:header -->
+<header class="header">
+<div class="container header_inner">
+<a class="header_brand" href="index.html"><span class="header_mark">Ferrand</span><span class="header_sub">Rénovation</span></a>
+<nav class="nav" id="menu" aria-label="Navigation principale">
+<ul class="nav_list">
+<li><a class="nav_link" href="services.html" data-nav>Services</a></li>
+<li><a class="nav_link" href="realisations.html" data-nav>Réalisations</a></li>
+<li><a class="nav_link" href="avant-apres.html" data-nav>Avant / après</a></li>
+<li><a class="nav_link" href="suivi-de-chantier.html" data-nav>Suivi de chantier</a></li>
+<li><a class="nav_link" href="tarifs.html" data-nav>Tarifs</a></li>
+<li><a class="nav_link" href="a-propos.html" data-nav>L'entreprise</a></li>
+</ul>
+<div class="nav_extra">
+<a class="button is-chalk" href="devis.html">Demander une visite</a>
+<a class="button is-ghost" href="tel:+33465712340">Appeler le 04 65 71 23 40</a>
+</div>
+</nav>
+<a class="header_phone" href="tel:+33465712340"><span class="visually-hidden">Appeler le </span>04 65 71 23 40</a>
+<a class="button is-chalk header_cta" href="devis.html">Demander une visite</a>
+<button class="header_toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>Menu</button>
+</div>
+</header>
+<!-- /partial:header -->
+<main id="contenu">
+<header class="page-head">
+<div class="container">
+<h1 class="display-l page-head_title">Guide de styles</h1>
+<svg class="chalk page-head_chalk" viewBox="0 0 1000 14" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-reveal>
+<path class="chalk_dust" d="M2 7 L998 7"/>
+<g class="chalk_draw"><g class="chalk_vibe"><path class="chalk_line" d="M2 7 Q500 13 998 7"/></g></g>
+</svg>
+<div class="cols page-head_row">
+<div class="span-7 lead page-head_lead"><p>Les composants du template, à reconstruire dans Webflow avec les mêmes classes. <a href="index.html">Retour au site</a>.</p></div>
+
+</div>
+</div>
+</header>
+<section class="section is-paper"><div class="container stack is-loose">
+<h2 class="display-m">Couleurs&nbsp;: plâtre et chêne</h2>
+<ul class="swatches"><li class="swatch"><span class="swatch_chip" style="--c: var(--plaster)"></span><span>Plâtre, fond<br><code>--plaster</code></span></li><li class="swatch"><span class="swatch_chip" style="--c: var(--paper)"></span><span>Papier, sections claires<br><code>--paper</code></span></li><li class="swatch"><span class="swatch_chip" style="--c: var(--ochre)"></span><span>Chêne clair, bandes<br><code>--ochre</code></span></li><li class="swatch"><span class="swatch_chip" style="--c: var(--line)"></span><span>Filets<br><code>--line</code></span></li><li class="swatch"><span class="swatch_chip" style="--c: var(--ink-soft)"></span><span>Texte secondaire<br><code>--ink-soft</code></span></li><li class="swatch"><span class="swatch_chip" style="--c: var(--graphite)"></span><span>Graphite, texte<br><code>--graphite</code></span></li><li class="swatch"><span class="swatch_chip" style="--c: var(--chalk)"></span><span>Chêne, accent<br><code>--chalk</code></span></li></ul>
+<h2 class="display-m">Typographie</h2>
+<p class="display-xl">Display XL</p><p class="display-l">Display L</p><p class="display-m">Display M</p><p class="display-s">Display S</p><p class="lead">Chapeau en Newsreader.</p><p>Texte courant en Newsreader, 18 px.</p><p class="caption">Légende en italique.</p>
+<h2 class="display-m">Boutons</h2>
+<div class="button-row"><a class="button is-chalk" href="devis.html">Demander une visite</a><a class="button" href="devis.html">Graphite</a><a class="button is-ghost" href="devis.html">Contour</a></div>
+<h2 class="display-m">Panneau de chantier</h2>
+<div class="panel"><p class="panel_head"><span>Titre</span><span>Sous-titre</span></p><dl class="panel_rows"><div class="panel_row"><dt>Libellé</dt><dd><strong>12</strong> valeur</dd></div></dl></div>
+<h2 class="display-m">Sommaire</h2>
+<ul class="index"><li class="index_item"><a class="index_link" href="services/renovation-complete-appartement.html"><span class="index_name">Rénovation complète d'appartement</span><span class="index_text">Tout l'appartement repris, de la démolition à la peinture, un seul devis par lot et un seul interlocuteur.</span><span class="index_price">950 à 1&nbsp;450&nbsp;€ TTC le m²</span></a></li><li class="index_item"><a class="index_link" href="services.html#renovation-maison"><span class="index_name">Rénovation de maison</span><span class="index_text">Maisons des années 1930 à 1970 de la première couronne&nbsp;: réseaux, isolation, redistribution des pièces.</span><span class="index_price">850 à 1&nbsp;300&nbsp;€ TTC le m²</span></a></li></ul>
+<h2 class="display-m">Chantier</h2>
+<ul class="projects" data-cms="realisations">
+<li class="project" data-cms-item data-category="appartement">
+<a class="project_link" href="realisations/renovation-appartement-canut-croix-rousse.html">
+<span class="project_img"><picture>
+<img src="img/apres-02-720.webp" srcset="img/apres-02-480.webp 480w, img/apres-02-720.webp 720w, img/apres-02-960.webp 960w, img/apres-02-1280.webp 1280w" sizes="(min-width: 992px) 30vw, (min-width: 640px) 46vw, 92vw" width="1280" height="1600" alt="Salon rénové aux moulures blanches et parquet en point de Hongrie, porte ouverte sur une seconde pièce" loading="lazy" decoding="async">
+</picture></span>
+<span class="project_meta caption">Appartements, Lyon 4e, Croix-Rousse, mars 2026</span>
+<span class="project_title display-s">Appartement de canut, 82&nbsp;m²</span>
+<span class="project_text">Plafonds de 3,90&nbsp;m, poutres à renforcer, salle de bain déplacée côté cour.</span>
+<span class="project_facts">10&nbsp;semaines. 96&nbsp;400&nbsp;€ TTC.</span>
+</a>
+</li>
+</ul>
+<h2 class="display-m">Avant / après</h2>
+<div class="cols"><div class="span-5"><figure class="before-after is-static" data-before-after>
+<div class="before-after_frame">
+<div class="before-after_img is-after"><picture>
+<img src="img/apres-01-720.webp" srcset="img/apres-01-480.webp 480w, img/apres-01-720.webp 720w, img/apres-01-960.webp 960w, img/apres-01-1280.webp 1280w" sizes="(min-width: 992px) 520px, 92vw" width="1280" height="1600" alt="Mur à moulures restauré et parquet neuf" loading="lazy" decoding="async">
+</picture></div>
+<div class="before-after_img is-before"><picture>
+<img src="img/avant-01-720.webp" srcset="img/avant-01-480.webp 480w, img/avant-01-720.webp 720w, img/avant-01-960.webp 960w, img/avant-01-1280.webp 1280w" sizes="(min-width: 992px) 520px, 92vw" width="1280" height="1600" alt="Pièce dégarnie jusqu'aux solives" loading="lazy" decoding="async">
+</picture></div>
+<span class="before-after_tag is-before" aria-hidden="true">Avant</span>
+<span class="before-after_tag is-after" aria-hidden="true">Après</span>
+<input class="before-after_range" type="range" name="comparaison" min="0" max="100" value="55" aria-label="Comparer avant et après : faire glisser la séparation">
+<span class="before-after_handle" aria-hidden="true"><svg viewBox="0 0 16 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 0 Q10 500 8 1000" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></span>
+</div>
+
+</figure></div></div>
+<h2 class="display-m">Avis et FAQ</h2>
+<figure class="quote" data-cms-item>
+<blockquote class="quote_text is-small"><p>«&nbsp;Salle de bain de 4&nbsp;m² dans un immeuble des Gratte-Ciel. Douche à l'italienne et faïence grand format, en trois semaines comme annoncé. Le carreleur a refait une coupe qui ne lui plaisait pas, sans qu'on lui demande.&nbsp;»</p></blockquote>
+<figcaption class="quote_who">Mehdi A.<span>Villeurbanne, Gratte-Ciel, salle de bain, <time datetime="2025-10">octobre 2025</time>, 5 sur 5</span></figcaption>
+</figure>
+<div class="faq" data-faq data-cms="faq">
+<details class="faq_item" data-cms-item><summary class="faq_question">Combien coûte la rénovation complète d'un appartement à Lyon&nbsp;?</summary><div class="faq_answer"><p>Comptez de 950 à 1&nbsp;450&nbsp;€ TTC le m² pour un appartement ancien entièrement repris&nbsp;: démolition, réseaux, plâtrerie, sols, salle de bain, cuisine hors meubles, peinture. Pour 70&nbsp;m², cela fait de 66&nbsp;500 à 101&nbsp;500&nbsp;€ TTC. L'écart vient surtout de l'état des planchers, du nombre de cloisons déplacées et des finitions choisies. Le devis par lot dit où va chaque euro.</p></div></details>
+<details class="faq_item" data-cms-item><summary class="faq_question">Faut-il l'accord de la copropriété pour mes travaux&nbsp;?</summary><div class="faq_answer"><p>Pas pour l'intérieur de vos parties privatives, sauf si les travaux touchent la structure ou les parties communes&nbsp;: un mur porteur, une gaine, une descente d'eau. Il faut alors une autorisation votée en assemblée générale. Prévenez toujours le syndic de la date du chantier&nbsp;: le règlement fixe souvent les horaires de travaux, et nous protégeons l'ascenseur et la cage d'escalier.</p></div></details>
+</div>
+</div></section>
+</main>
+<!-- partial:footer -->
+<footer class="footer">
+<div class="container">
+<p>Une rénovation à préparer&nbsp;? Appelez Claire ou Julien.</p>
+<a class="footer_big" href="tel:+33465712340">04 65 71 23 40</a>
+<div class="footer_grid">
+<div>
+<p class="footer_title">Ferrand Rénovation</p>
+<address>38 rue de Marseille<br>69007 Lyon</address>
+<p class="mt-6"><a href="tel:+33465712340">04 65 71 23 40</a><br>Mobile&nbsp;: <a href="tel:+33639982340">06 39 98 23 40</a><br><a href="mailto:contact@ferrand-renovation.example">contact@ferrand-renovation.example</a></p>
+<p class="footer_hours" data-hours='{"tz":"Europe/Paris","week":[[1,5,"08:00","12:30"],[1,5,"13:30","18:00"]]}'>Bureau du lundi au vendredi, de 8&nbsp;h à 12&nbsp;h 30 et de 13&nbsp;h 30 à 18&nbsp;h. Visites de chantier le samedi matin sur rendez-vous.</p>
+<p class="mt-6"><a href="https://www.google.com/maps/search/?api=1&amp;query=38+rue+de+Marseille+69007+Lyon" rel="noopener" target="_blank">Ouvrir dans Google Maps</a></p>
+</div>
+<div><h2 class="footer_title">Services</h2><ul class="footer_list"><li><a href="services/renovation-complete-appartement.html">Rénovation d'appartement</a></li><li><a href="services.html#renovation-maison">Rénovation de maison</a></li><li><a href="services.html#salle-de-bain">Salle de bain</a></li><li><a href="services.html#cuisine">Cuisine</a></li><li><a href="services.html#renovation-energetique">Rénovation énergétique</a></li><li><a href="services.html#ouverture-mur-porteur">Mur porteur</a></li></ul></div>
+<div><h2 class="footer_title">Lyon et autour</h2><ul class="footer_list"><li><a href="zones.html#lyon">Lyon, les 9 arrondissements</a></li><li><a href="zones/villeurbanne.html">Villeurbanne</a></li><li><a href="zones.html#caluire-et-cuire">Caluire-et-Cuire</a></li><li><a href="zones.html#ecully">Écully</a></li><li><a href="zones.html#sainte-foy-les-lyon">Sainte-Foy-lès-Lyon</a></li><li><a href="zones.html">Toutes les communes</a></li></ul></div>
+<div><h2 class="footer_title">L'entreprise</h2><ul class="footer_list"><li><a href="a-propos.html">Qui sommes-nous</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="avant-apres.html">Avant / après</a></li><li><a href="suivi-de-chantier.html">Suivi de chantier</a></li><li><a href="garanties-et-assurances.html">Garanties et assurances</a></li><li><a href="aides-et-financement.html">Aides et financement</a></li><li><a href="avis.html">Avis clients</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="conseils.html">Conseils</a></li><li><a href="faq.html">Questions fréquentes</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+</div>
+<div class="footer_bottom">
+<span>© 2026 Ferrand Rénovation</span><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cookies.html">Cookies</a><button class="footer_linkbtn" type="button" data-cookie-open>Gérer mes préférences</button><a href="styleguide.html" aria-current="page">Guide de styles</a>
+</div>
+</div>
+</footer>
+<nav class="sticky-cta" aria-label="Contact rapide" data-sticky-cta>
+<a class="sticky-cta_link" href="tel:+33465712340">Appeler</a>
+<a class="sticky-cta_link is-main" href="devis.html">Demander une visite</a>
+</nav>
+<a class="whatsapp" href="https://wa.me/33639982340" rel="noopener" target="_blank" aria-label="Écrire sur WhatsApp au 06 39 98 23 40">WhatsApp</a>
+<div class="cookie-panel" role="dialog" aria-labelledby="cookie-title" hidden data-cookie-panel>
+<h2 id="cookie-title" class="display-s">Vos préférences</h2>
+<p>Ce site n'utilise que le strict nécessaire. Si un outil de mesure d'audience est ajouté plus tard, il restera désactivé tant que vous ne l'aurez pas accepté.</p>
+<label><input type="checkbox" name="audience" data-cookie-audience> Mesure d'audience (aucun outil installé aujourd'hui)</label>
+<div class="button-row"><button class="button is-ghost" type="button" data-cookie-choice="refuse">Tout refuser</button><button class="button" type="button" data-cookie-choice="save">Enregistrer</button></div>
+</div>
+<!-- /partial:footer -->
+</body>
+</html>

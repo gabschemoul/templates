@@ -1,0 +1,107 @@
+/* =========================================================
+   DESIGN « PLAN » : plan d'architecte, papier, jaune chantier
+   ========================================================= */
+.design-plan{--f-display:"Barlow Condensed","Archivo",sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,monospace;--r-sm:4px;--r-md:6px;--r-lg:8px;--r-xl:10px;--paper:#f4f0e6}
+.design-plan h1,.design-plan h2,.design-plan h3,.design-plan .h2{font-weight:700;text-transform:uppercase;letter-spacing:-.005em}
+.design-plan .h2{font-size:clamp(2.4rem,1.6rem + 3.2vw,4.4rem);line-height:.95}
+.design-plan h3{letter-spacing:.01em}
+.design-plan .btn{border-radius:4px;font-family:var(--f-display);text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem}
+.design-plan .eyebrow::before{border-radius:0;width:10px;height:10px;box-shadow:none;background:var(--accent)}
+.design-plan .card,.design-plan .tile,.design-plan .price-card,.design-plan .rev,.design-plan .form,.design-plan .info-card{border-radius:6px}
+.design-plan .topbar{background:var(--accent);color:#13110d}
+.design-plan .topbar b{color:#13110d}
+.design-plan .topbar .live{background:#13110d}
+.design-plan .nav,.design-plan .nav.light{background:color-mix(in srgb,var(--g-950) 94%,transparent);color:#fff;border-bottom-color:rgba(255,255,255,.08)}
+.design-plan .nav .btn-ghost{color:#fff;border-color:rgba(255,255,255,.25)}
+.design-plan .nav .burger{border-color:rgba(255,255,255,.2)}
+.design-plan .logo{font-family:var(--f-display);font-size:1.35rem;letter-spacing:.04em}
+.design-plan .logo-mark{border-radius:4px;background:var(--accent);color:#13110d;border-color:var(--accent)}
+.design-plan .marquee{background:var(--accent);color:#13110d;border-color:#13110d}
+.design-plan .marquee-track{font-family:var(--f-display);text-transform:uppercase}
+.design-plan .marquee-track span:nth-child(odd){-webkit-text-stroke-color:#13110d}
+.design-plan .marquee-track i{color:#13110d}
+.design-plan .section.dark,.design-plan .stats,.design-plan .brands{background-color:var(--g-900);background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px}
+.design-plan .stat b{font-family:var(--f-display);font-weight:700}
+.design-plan .card.featured{background:var(--g-900)}
+.design-plan .alt{background:var(--paper)}
+.design-plan .page-hero{background:var(--g-900);color:#fff;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px}
+.design-plan .page-hero .lead,.design-plan .page-hero .crumbs{color:var(--g-300)}
+.design-plan .page-hero .h1 .soft{color:var(--accent)}
+.design-plan .page-hero .mini-stats div{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:#fff}
+.design-plan .page-hero .mini-stats small{color:var(--g-400)}
+.design-plan .page-hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.25)}
+.design-plan .footer .giant{font-family:var(--f-display);text-transform:uppercase}
+
+/* ---------- Hero plan ---------- */
+.p-hero{position:relative;overflow:hidden;color:#fff;padding:clamp(44px,6vw,80px) 0 clamp(56px,7vw,96px);background-color:var(--g-900);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px}
+.p-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.p-tag{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px dashed rgba(245,180,0,.5);padding:6px 12px}
+.p-tag .live{background:var(--accent)}
+.p-h1{font-family:var(--f-display);font-weight:700;text-transform:uppercase;font-size:clamp(3.2rem,1.8rem + 6vw,7.4rem);line-height:.88;margin-top:22px}
+.p-h1 em{font-style:normal;color:var(--accent)}
+.p-sub{margin-top:24px;font-size:1.1rem;color:var(--g-300);max-width:44ch}
+.p-sub b{color:#fff}
+.p-hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.3)}
+.p-specs{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:34px;border:1px solid rgba(255,255,255,.18)}
+.p-specs div{padding:10px 18px;border-right:1px solid rgba(255,255,255,.18)}
+.p-specs div:last-child{border-right:0}
+.p-specs dt{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--g-400)}
+.p-specs dd{font-size:1.15rem;color:#fff;margin:2px 0 0}
+.p-board{background:rgba(6,23,47,.55);border:1px solid rgba(255,255,255,.18);padding:16px;position:relative}
+.p-board::before,.p-board::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--accent)}
+.p-board::before{left:-2px;top:-2px;border-right:0;border-bottom:0}.p-board::after{right:-2px;bottom:-2px;border-left:0;border-top:0}
+.p-house{width:100%;display:block}
+.p-house .ph-grid line{stroke:rgba(255,255,255,.05)}
+.p-house .draw{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.6,0,.2,1)}
+.p-house .fill{opacity:0;transition:opacity .9s .5s}
+.p-house .ph-2 .fill{fill:rgba(255,255,255,.08)}
+.p-house .ph-3 .fill{fill:rgba(245,180,0,.18)}
+.p-house .ph-4 .win{fill:rgba(140,190,255,.25)}.p-house .ph-4 .door{fill:rgba(245,180,0,.35)}
+.p-house .dims path{fill:none;stroke:var(--accent);stroke-width:1.2}
+.p-house text{font-family:"IBM Plex Mono",monospace;font-size:11px;fill:var(--accent);letter-spacing:1px}
+.p-house .notes text{fill:#fff;font-size:12px;letter-spacing:2px}.p-house .notes .sub{fill:var(--g-400);font-size:10px}
+[data-build].s1 .ph-1 .draw,[data-build].s2 .ph-1 .draw,[data-build].s2 .ph-2 .draw,[data-build].s3 .ph-1 .draw,[data-build].s3 .ph-2 .draw,[data-build].s3 .ph-3 .draw,[data-build].s4 .draw{stroke-dashoffset:0}
+[data-build].s1 .ph-1 .fill,[data-build].s2 .ph-1 .fill,[data-build].s2 .ph-2 .fill,[data-build].s3 .ph-1 .fill,[data-build].s3 .ph-2 .fill,[data-build].s3 .ph-3 .fill,[data-build].s4 .fill{opacity:1}
+.p-phases{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.p-phases button{text-align:left;padding:10px;border:1px solid rgba(255,255,255,.14);color:var(--g-300);transition:.25s}
+.p-phases i{display:block;font-family:var(--f-mono);font-style:normal;font-size:.68rem;color:var(--g-500)}
+.p-phases b{display:block;font-family:var(--f-display);text-transform:uppercase;font-size:1.05rem;color:#fff;letter-spacing:.03em}
+.p-phases small{font-size:.68rem;line-height:1.2;display:block;color:var(--g-400)}
+.p-phases button[aria-pressed="true"]{border-color:var(--accent);background:rgba(245,180,0,.1)}
+.p-phases button[aria-pressed="true"] i{color:var(--accent)}
+.p-progress{height:4px;background:rgba(255,255,255,.1);margin-top:12px}
+.p-progress span{display:block;height:100%;width:25%;background:var(--accent);transition:width .8s var(--ease)}
+.p-stamp{position:absolute;right:16px;top:16px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:4px 8px;transform:rotate(3deg)}
+@media (max-width:960px){.p-hero-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.p-phases{grid-template-columns:1fr 1fr}.p-specs{grid-template-columns:1fr 1fr 1fr}.p-specs div{padding:8px 10px}}
+
+/* ---------- Carte des chantiers ---------- */
+.p-sites{background:var(--paper)}
+.p-sites-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px}
+.p-list{background:#fff;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;max-height:640px}
+.p-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.p-filters button{padding:7px 12px;border:1px solid var(--line);font-family:var(--f-display);text-transform:uppercase;letter-spacing:.05em;font-size:.92rem;transition:.2s}
+.p-filters button[aria-pressed="true"]{background:var(--g-900);border-color:var(--g-900);color:#fff}
+.p-items{list-style:none;overflow:auto;flex:1;scrollbar-width:thin}
+.p-items a{display:flex;gap:12px;align-items:center;padding:11px 8px;border-top:1px dashed var(--line);transition:background .2s}
+.p-ico{width:38px;height:38px;flex:none;display:grid;place-items:center;background:var(--accent);color:#13110d}
+.p-ico svg{width:18px;height:18px}
+.p-items b{display:block;font-weight:600;font-size:.95rem}
+.p-items small{font-size:.68rem;color:var(--ink-3)}
+.p-items li.on a,.p-items a:hover{background:#fbf6e2}
+.p-items li.hide{display:none}
+.p-map{position:relative;overflow:hidden;min-height:640px;background:var(--g-900);border:1px solid var(--g-900)}
+.p-map-gl{position:absolute;inset:0}
+.p-map-gl.maplibregl-map{position:absolute}
+.p-mk{width:30px;height:30px;background:var(--accent);color:#13110d;display:grid;place-items:center;border:2px solid #13110d;cursor:pointer;transform:rotate(45deg);transition:transform .25s,box-shadow .25s;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.p-mk svg{width:15px;height:15px;transform:rotate(-45deg)}
+.p-mk:hover,.p-mk.on{transform:rotate(45deg) scale(1.25);box-shadow:0 0 0 6px rgba(245,180,0,.3)}
+.p-mk.hide{display:none}
+.p-card{position:absolute;left:16px;bottom:16px;z-index:3;background:var(--paper);border-left:6px solid var(--accent);padding:14px 16px;display:grid;gap:4px;min-width:260px;max-width:320px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);animation:zvIn .4s var(--ease)}
+.p-card[hidden]{display:none}
+.p-card small{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.p-card b{font-family:var(--f-display);text-transform:uppercase;font-size:1.6rem;line-height:1}
+.p-card span{font-size:.75rem;color:var(--ink-2);margin-bottom:8px}
+.p-legend{position:absolute;right:12px;top:12px;z-index:3;display:flex;gap:12px;background:rgba(6,23,47,.85);color:var(--g-300);padding:6px 10px;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
+.p-legend i{display:inline-block;width:10px;height:10px;background:var(--accent);transform:rotate(45deg);margin-right:6px}
+@media (max-width:960px){.p-sites-grid{grid-template-columns:1fr}.p-map{min-height:440px}.p-list{max-height:420px}}
