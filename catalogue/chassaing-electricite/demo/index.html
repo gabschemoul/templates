@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Électricien à Clermont-Ferrand, de la cave au grenier | Électricité Chassaing</title>
+<meta name="description" content="Tableaux, rénovation, éclairage, VMC, bornes de recharge à Clermont-Ferrand et autour. Lucie et Rémi Chassaing, électriciens depuis 2009. Devis gratuit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root {
+  --bg: #E3ECEE;
+  --ink: #1E2428;
+  --soft: #5B6469;
+  --stone: #4E4F55;
+  --stone-2: #3F4045;
+  --slate: #5D6872;
+  --lamp: #FFC83D;
+  --lit: #FFF0C4;
+  --line: #CDD3D2;
+  --font: "Anybody", "Trebuchet MS", Arial, sans-serif;
+  /* changent avec l'heure */
+  --sky: #D6E3E6;
+  --puy: #BFCBCE;
+  --off: #C9CFD1;
+  --ground: #77736C;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 var(--font); font-stretch: 100%; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 44px); }
+
+.top { position: sticky; top: 0; z-index: 20; background: var(--bg); }
+.top .wrap { display: flex; align-items: center; gap: 26px; min-height: 66px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+.logo svg { width: 34px; height: 34px; }
+.logo b { font-weight: 900; font-stretch: 80%; font-size: 24px; letter-spacing: .01em; line-height: 1; }
+.logo span { display: block; font-size: 13px; color: var(--soft); font-weight: 500; }
+.nav { display: flex; gap: 22px; font-size: 15.5px; font-weight: 600; white-space: nowrap; }
+.nav a { text-decoration: none; }
+.nav a:hover { text-decoration: underline; text-decoration-color: var(--lamp); text-decoration-thickness: 4px; text-underline-offset: 4px; }
+.tel { font-weight: 800; font-size: 19px; text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #fff; border: 2px solid var(--ink); font: 700 16px/1 var(--font); text-decoration: none; cursor: pointer; }
+.btn:hover { background: #000; }
+.btn.light { background: var(--lamp); border-color: var(--lamp); color: var(--ink); }
+.btn.light:hover { background: #ffd666; }
+
+.hero { padding-top: clamp(28px, 4vw, 52px); }
+.hero-text { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px 56px; align-items: end; margin-bottom: 26px; }
+h1 { font-weight: 900; font-stretch: 78%; font-size: clamp(40px, 6.2vw, 86px); line-height: .95; letter-spacing: -.01em; }
+.hero-text p { font-size: 18.5px; color: var(--soft); max-width: 42ch; }
+.hero-text .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 320px; background: var(--sky); border-radius: 30px; overflow: hidden; transition: background-color .4s; }
+.scene { position: relative; }
+#house { display: block; width: 100%; height: auto; }
+#house .sky { fill: var(--sky); transition: fill .4s; }
+#house .puy { fill: var(--puy); transition: fill .4s; }
+#house .ground { fill: var(--ground); transition: fill .4s; }
+#house .stone { fill: var(--stone); }
+#house .slab { fill: var(--stone-2); }
+#house .roof { fill: var(--slate); }
+#house .room { fill: var(--off); transition: fill .35s; cursor: pointer; }
+#house .room:hover { stroke: var(--ink); stroke-width: 3; }
+#house .room.on { fill: var(--lit); }
+#house .room:focus-visible { outline: none; stroke: var(--ink); stroke-width: 4; }
+#house .furn { fill: #8A9196; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; pointer-events: none; }
+#house .furn.wood { fill: #8C7562; }
+#house .furn.light { fill: #E3E6E6; }
+#house .cord { stroke: var(--ink); stroke-width: 2; }
+#house .shade { fill: var(--ink); }
+#house .bulb { fill: #9AA1A5; transition: fill .2s; }
+#house .cone { fill: var(--lamp); opacity: 0; transition: opacity .35s; pointer-events: none; }
+#house .lamp.on .bulb { fill: var(--lamp); }
+#house .lamp.on .cone { opacity: .38; }
+#house .joint { stroke: #66676D; stroke-width: 1.5; }
+#house .win { fill: var(--sky); stroke: var(--ink); stroke-width: 2; transition: fill .4s; }
+#house .obj { cursor: pointer; }
+#house .obj .ring { fill: none; stroke: var(--lamp); stroke-width: 5; opacity: 0; }
+#house .obj:hover .ring, #house .obj:focus-visible .ring { opacity: .7; }
+#house .obj.sel .ring { opacity: 1; stroke: var(--ink); stroke-dasharray: 6 5; }
+#house .obj:focus-visible { outline: none; }
+#house .tag { font: 700 15px var(--font); fill: var(--ink); pointer-events: none; }
+#house .stars circle { fill: #F3F1E6; opacity: 0; transition: opacity .4s; }
+.night #house .stars circle { opacity: .8; }
+
+.side { background: #fff; display: flex; flex-direction: column; }
+.clock { padding: 18px 20px 14px; border-bottom: 1px solid #E1E6E7; }
+.clock label { display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; }
+.clock output { font-weight: 900; font-stretch: 80%; font-size: 22px; font-variant-numeric: tabular-nums; }
+.clock input { width: 100%; margin: 8px 0 0; accent-color: var(--ink); height: 28px; }
+.switches { padding: 14px 20px; border-bottom: 1px solid #E1E6E7; }
+.switches p { font-size: 14px; color: var(--soft); margin-bottom: 8px; }
+.sw-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sw { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 8px; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; font: 600 13.5px var(--font); color: var(--ink); cursor: pointer; text-align: left; }
+.sw i { flex: none; width: 16px; height: 22px; border: 1.5px solid var(--ink); border-radius: 4px; position: relative; background: #fff; }
+.sw i::after { content: ""; position: absolute; left: 2px; right: 2px; top: 2px; height: 8px; background: var(--ink); border-radius: 2px; transition: transform .15s; }
+.sw[aria-pressed="true"] { background: var(--lit); }
+.sw[aria-pressed="true"] i::after { transform: translateY(8px); background: var(--lamp); outline: 1.5px solid var(--ink); }
+.info { padding: 16px 18px 18px; flex: 1; }
+.info h2 { font-weight: 900; font-stretch: 80%; font-size: 26px; line-height: 1.05; }
+.info p { font-size: 15.5px; margin-top: 8px; }
+.info .price { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-top: 12px; padding-top: 10px; border-top: 1.5px solid var(--ink); font-size: 14.5px; }
+.info .price b { font-size: 24px; font-weight: 900; font-stretch: 85%; }
+.info .count { margin-top: 12px; font-size: 14px; color: var(--soft); }
+.objs { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 0 0; }
+.objs button { font: 600 14px var(--font); min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+.objs button[aria-pressed="true"] { background: var(--lamp); }
+.objs-label { margin-top: 14px; font-weight: 700; font-size: 15px; }
+
+/* Sections */
+.block { padding-top: clamp(64px, 8vw, 110px); }
+h2.t { font-weight: 900; font-stretch: 80%; font-size: clamp(32px, 4.2vw, 54px); line-height: .98; max-width: 18ch; }
+.lede { color: var(--soft); max-width: 56ch; margin-top: 12px; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 56px; align-items: end; margin-bottom: 32px; }
+
+.floors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.floors > div { border-radius: 28px; padding: 26px 24px 18px; background: var(--fc); color: var(--ft, var(--ink)); }
+.floors > div:nth-child(1) { --fc: #CFE0E4; }
+.floors > div:nth-child(2) { --fc: var(--lit); }
+.floors > div:nth-child(3) { --fc: var(--stone); --ft: #fff; }
+.floors > div:nth-child(3) li span { color: #D3D6D9; }
+.floors h3 { font-weight: 900; font-stretch: 80%; font-size: 26px; padding: 0 0 6px; }
+.floors li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 13px 0; border-top: 1px solid rgba(30, 36, 40, .14); }
+.floors > div:nth-child(3) li { border-top-color: rgba(255,255,255,.2); }
+.floors li b { font-size: 17.5px; }
+.floors li span { grid-column: 1; color: var(--soft); font-size: 15px; }
+.floors li em { grid-row: 1; grid-column: 2; font-style: normal; font-weight: 900; font-stretch: 85%; font-size: 19px; white-space: nowrap; }
+
+.volvic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px 56px; align-items: center; }
+.volvic .pic { border-radius: 30px; overflow: hidden; background: #CFE0E4; }
+.volvic .pic svg { display: block; width: 100%; height: auto; }
+.volvic .pic .spark { animation: zap 2.4s ease-in-out infinite; }
+@keyframes zap { 0%, 70%, 100% { opacity: 0; } 75%, 85% { opacity: 1; } }
+.volvic ul { margin-top: 20px; }
+.volvic li { padding: 12px 0 12px 30px; border-top: 1px solid var(--line); position: relative; }
+.volvic li::before { content: ""; position: absolute; left: 0; top: 18px; width: 16px; height: 10px; background: var(--stone); border-radius: 2px; }
+
+.revs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.revs figure { background: var(--rc, #fff); color: var(--rt, var(--ink)); border-radius: 28px; padding: 26px 24px; }
+.revs figure:nth-child(2) { --rc: var(--lit); transform: translateY(26px); }
+.revs figure:nth-child(3) { --rc: var(--stone); --rt: #fff; }
+.revs figure:nth-child(3) figcaption, .revs figure:nth-child(3) figcaption b { color: #E2E4E6; }
+.revs blockquote { margin: 0; font-size: 18px; line-height: 1.5; }
+.revs figcaption { margin-top: 12px; font-size: 14.5px; color: var(--soft); }
+.revs figcaption b { color: var(--ink); }
+.rating { display: flex; align-items: baseline; gap: 12px; margin-top: 20px; }
+.rating b { font-weight: 900; font-stretch: 80%; font-size: 54px; line-height: 1; }
+
+.zone { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px 56px; }
+.towns { display: flex; flex-wrap: wrap; gap: 8px; }
+.towns li { border: 1.5px solid var(--ink); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 15.5px; background: #fff; }
+.towns li small { color: var(--soft); font-weight: 400; margin-left: 6px; }
+
+
+/* Questions en SMS */
+.chat { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 24px 40px; align-items: start; }
+.screen { background: #fff; border-radius: 30px; padding: 18px; min-height: 380px; display: flex; flex-direction: column; gap: 10px; }
+.screen .who { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #E1E6E7; font-weight: 700; }
+.screen .who i { width: 34px; height: 34px; border-radius: 50%; background: var(--lamp); display: grid; place-items: center; font-style: normal; font-weight: 900; }
+.screen .who small { display: block; font-weight: 400; color: var(--soft); font-size: 13px; }
+.msg { max-width: 82%; padding: 11px 15px; border-radius: 20px; font-size: 16px; line-height: 1.45; animation: pop .25s cubic-bezier(.34,1.56,.64,1); }
+.msg.me { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 6px; }
+.msg.her { align-self: flex-start; background: #EEF2F3; border-bottom-left-radius: 6px; }
+.msg.dots { display: flex; gap: 5px; padding: 15px; }
+.msg.dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--soft); animation: dot 1s infinite; }
+.msg.dots span:nth-child(2) { animation-delay: .15s; } .msg.dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 100% { transform: none; opacity: .4; } 50% { transform: translateY(-4px); opacity: 1; } }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } }
+.chips { display: flex; flex-direction: column; gap: 10px; }
+.chips p { font-weight: 700; }
+.chips button { text-align: left; font: 600 16px/1.35 var(--font); color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 18px; padding: 13px 16px; cursor: pointer; transition: transform .15s; }
+.chips button:hover { transform: translateX(6px); background: var(--lit); }
+.chips button:disabled { opacity: .4; cursor: default; transform: none; background: #fff; }
+
+.contact { background: var(--lit); border-radius: 34px; padding: clamp(22px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; }
+.contact .big { display: inline-block; margin: 12px 0 4px; font-weight: 900; font-stretch: 80%; font-size: clamp(36px, 5vw, 60px); text-decoration: none; font-variant-numeric: tabular-nums; }
+.contact dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin-top: 18px; font-size: 16px; }
+.contact dt { color: var(--soft); }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.f { display: grid; gap: 5px; grid-column: 1 / -1; }
+.f.h { grid-column: span 1; }
+.f label { font-weight: 700; font-size: 14.5px; }
+.f input, .f select, .f textarea { font: 16px/1.4 var(--font); color: var(--ink); min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--bg); width: 100%; }
+.f textarea { resize: vertical; }
+form .btn { justify-self: start; }
+.sent { grid-column: 1 / -1; background: var(--lit); border: 1.5px solid var(--ink); border-radius: 12px; padding: 12px 14px; font-weight: 700; }
+
+.foot { margin-top: clamp(64px, 8vw, 110px); background: var(--stone); color: #E9EAEA; padding: 36px 0 96px; font-size: 15px; }
+.foot .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px 40px; }
+.foot b { display: block; color: #fff; margin-bottom: 6px; }
+.foot p { color: #C9CBCD; }
+.foot a { text-decoration: none; }
+.foot a:hover { text-decoration: underline; text-decoration-color: var(--lamp); }
+.callbar { display: none; }
+
+@media (max-width: 1240px) { .nav { display: none; } }
+@media (max-width: 1080px) {
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .side { border-left: 0; border-top: 2px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; }
+  .clock { grid-column: 1 / -1; }
+  .switches { border-bottom: 0; border-right: 2px solid var(--ink); }
+}
+@media (max-width: 860px) {
+  .chat, .floors { grid-template-columns: minmax(0, 1fr); }
+  .revs figure:nth-child(2) { transform: none; }
+  .nav, .top .btn { display: none; }
+  .hero-text, .head, .volvic, .zone, .contact, .foot .wrap { grid-template-columns: minmax(0, 1fr); }
+  .floors, .revs { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .callbar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; border-top: 2px solid var(--ink); }
+  .callbar a { display: flex; align-items: center; justify-content: center; min-height: 56px; font-weight: 800; text-decoration: none; background: #fff; }
+  .callbar a + a { background: var(--lamp); }
+}
+@media (max-width: 640px) {
+  .logo span { display: none; }
+  .tel { font-size: 16px; }
+  .side { grid-template-columns: minmax(0, 1fr); }
+  .switches { border-right: 0; border-bottom: 2px solid var(--ink); }
+  .stage { border-radius: 12px; }
+  form { grid-template-columns: minmax(0, 1fr); }
+  .f.h { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+#house .smoke circle { fill: #E8ECEC; opacity: 0; animation: smoke 4.5s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+#house .smoke circle:nth-child(2) { animation-delay: 1.5s; } #house .smoke circle:nth-child(3) { animation-delay: 3s; }
+@keyframes smoke { 0% { opacity: 0; transform: translate(0, 0) scale(.5); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(26px, -90px) scale(1.8); } }
+#house .fan { transform-box: fill-box; transform-origin: center; }
+#house[data-sel="vmc"] .fan { animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#house .led { fill: #9AA1A5; }
+#house[data-sel="daaf"] .led { animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { fill: #E2463A; } }
+#house .car { transform: translateX(250px); transition: transform 1.6s cubic-bezier(.45,.05,.25,1); }
+#house[data-sel="borne"] .car { transform: none; }
+#house .carcable { opacity: 0; transition: opacity .3s 1.5s; }
+#house[data-sel="borne"] .carcable { opacity: 1; }
+#house .cat .open { display: none; } #house .cat.awake .open { display: inline; } #house .cat.awake .shut { display: none; }
+#house .lamp { transform-box: view-box; }
+@media (prefers-reduced-motion: reduce) { #house .smoke { display: none; } }
+
+/* Chantiers */
+.works { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; margin-top: 8px; }
+.work { background: #fff; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
+.work img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .8s cubic-bezier(.22,.8,.2,1); }
+.work:hover img { transform: scale(1.04); }
+.work figure { overflow: hidden; }
+.work div { padding: 18px 22px 22px; }
+.work h3 { font-weight: 900; font-stretch: 80%; font-size: 24px; line-height: 1.1; }
+.work p { color: var(--soft); font-size: 15.5px; margin-top: 6px; }
+.work .facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.work .facts span { background: var(--bg); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; font-weight: 600; }
+/* Avant / après */
+.ba { position: relative; border-radius: 30px; overflow: hidden; aspect-ratio: 3 / 2; max-height: 640px; width: 100%; user-select: none; touch-action: pan-y; }
+.ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ba .after { clip-path: inset(0 0 0 var(--x, 50%)); }
+.ba .handle { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 4px; margin-left: -2px; background: #fff; }
+.ba .handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: var(--lamp); box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+.ba .lab { position: absolute; top: 18px; padding: 6px 14px; border-radius: 999px; background: rgba(30,36,40,.75); color: #fff; font-weight: 700; font-size: 14px; }
+.ba .lab.l { left: 18px; } .ba .lab.r { right: 18px; }
+.ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.ba-cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; color: var(--soft); }
+/* Équipe */
+.duo-team { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 32px 56px; align-items: center; }
+.duo-team figure { border-radius: 30px; overflow: hidden; }
+.duo-team img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+.people div { background: #fff; border-radius: 22px; padding: 18px; }
+.people b { font-weight: 900; font-stretch: 80%; font-size: 26px; display: block; }
+.people span { color: var(--soft); font-size: 15px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.badges li { background: var(--lit); border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 14px; }
+/* Conseils */
+.tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.tip { border-radius: 28px; padding: 26px 24px; background: var(--tc, #fff); text-decoration: none; display: flex; flex-direction: column; min-height: 260px; transition: transform .3s cubic-bezier(.22,.8,.2,1); }
+.tip:hover { transform: translateY(-6px); }
+.tip svg { width: 64px; height: 64px; }
+.tip h3 { font-weight: 900; font-stretch: 80%; font-size: 26px; line-height: 1.08; margin-top: auto; padding-top: 22px; }
+.tip p { margin-top: 8px; font-size: 15px; color: var(--tt, var(--soft)); }
+.tip:nth-child(2) { --tc: #CFE0E4; } .tip:nth-child(3) { --tc: var(--stone); color: #fff; --tt: #D3D6D9; }
+@media (max-width: 860px) { .works, .tips, .duo-team { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 16 L17 5 L30 16 V30 H4 Z" fill="#4E4F55" stroke="#1E2428" stroke-width="2" stroke-linejoin="round"/><rect x="11" y="17" width="12" height="9" fill="#FFC83D" stroke="#1E2428" stroke-width="2"/></svg><div><b>Chassaing</b><span>Électricité, Clermont-Ferrand</span></div></a>
+    <nav class="nav" aria-label="Navigation principale"><a href="#travaux">Travaux et prix</a><a href="#chantiers">Chantiers</a><a href="#volvic">Maisons anciennes</a><a href="#avis">Avis</a><a href="#secteur">Secteur</a></nav>
+    <a class="tel" href="tel:+33465716318">04 65 71 63 18</a>
+    <a class="btn" href="#contact">Demander un devis</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="hero-text">
+      <h1>L'électricité de la cave au grenier, à Clermont-Ferrand</h1>
+      <div>
+        <p>Lucie et Rémi Chassaing posent des tableaux, refont des installations entières, installent l'éclairage, la ventilation et les bornes de recharge, depuis 2009.</p>
+        <div class="cta"><a class="btn" href="#contact">Demander un devis gratuit</a><a class="btn light" href="tel:+33465716318">Appeler</a></div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="scene">
+        <svg id="house" viewBox="0 0 1200 760" role="group" aria-label="Maison en pierre de Volvic vue en coupe. Les pièces s'allument, les objets électriques sont cliquables."></svg>
+      </div>
+      <aside class="side">
+        <div class="clock"><label for="hour">Faites tomber la nuit <output id="hour-out" for="hour">17 h</output></label><input type="range" id="hour" min="16" max="23" step="0.25" value="17"></div>
+        <div class="switches"><p>Les interrupteurs de la maison</p><div class="sw-list" id="sw"></div></div>
+        <div class="info" id="info" aria-live="polite">
+          <h2>Cliquez sur un objet</h2>
+          <p>Le tableau dans l'entrée, la borne du garage, la VMC sous le toit... Chaque objet ouvre ce que nous faisons et ce que ça coûte.</p>
+        </div>
+      </aside>
+    </div>
+    <div class="objs" id="objs" role="group" aria-label="Les objets de la maison"></div>
+  </section>
+
+  <section class="block wrap" id="travaux">
+    <div class="head"><h2 class="t">Les travaux, étage par étage</h2><p class="lede">Prix de départ TTC, pose comprise, TVA à 10 % pour un logement de plus de deux ans. Devis gratuit et détaillé après une visite.</p></div>
+    <div class="floors">
+      <div><h3>Sous le toit et à l'étage</h3><ul>
+        <li><b>VMC simple flux hygroréglable</b><span>Bouches dans les pièces d'eau, sortie en toiture</span><em>690 €</em></li>
+        <li><b>Spots de salle de bains</b><span>Étanches, posés hors des zones de projection</span><em>95 €</em></li>
+        <li><b>Détecteur de fumée</b><span>Un par étage, fourni et posé</span><em>45 €</em></li>
+        <li><b>Radiateur à inertie</b><span>Avec son circuit et son fil pilote</span><em>540 €</em></li>
+      </ul></div>
+      <div><h3>Au rez-de-chaussée</h3><ul>
+        <li><b>Tableau électrique neuf</b><span>Différentiels 30 mA, repérage circuit par circuit</span><em>1 190 €</em></li>
+        <li><b>Prises du plan de travail</b><span>Circuit dédié, 4 prises au-dessus du plan</span><em>420 €</em></li>
+        <li><b>Rénovation complète</b><span>Toute l'installation, saignées rebouchées</span><em>95 €/m²</em></li>
+        <li><b>Point lumineux</b><span>Plafonnier ou applique, avec interrupteur</span><em>70 €</em></li>
+      </ul></div>
+      <div><h3>Dehors et au garage</h3><ul>
+        <li><b>Borne de recharge 7 kW</b><span>Ligne dédiée depuis le tableau, installateurs IRVE</span><em>1 390 €</em></li>
+        <li><b>Visiophone</b><span>Platine au portail, écran dans l'entrée</span><em>390 €</em></li>
+        <li><b>Applique avec détecteur</b><span>Sur la façade ou l'allée</span><em>120 €</em></li>
+        <li><b>Prise extérieure étanche</b><span>Protégée par différentiel 30 mA</span><em>110 €</em></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="chantiers">
+    <div class="head"><h2 class="t">Les derniers chantiers</h2><p class="lede">Trois chantiers de l'automne 2026, avec ce qu'ils ont coûté.</p></div>
+    <div class="works">
+      <article class="work"><figure><img src="img/r-cuisine-1280.webp" srcset="img/r-cuisine-640.webp 640w, img/r-cuisine-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 520px" alt="Cuisine blanche refaite, éclairage encastré au plafond et prises au-dessus du plan de travail" width="1280" height="960" loading="lazy"></figure><div><h3>Cuisine refaite à Chamalières</h3><p>Circuits du four et des plaques séparés, 6 prises au-dessus du plan, spots encastrés.</p><p class="facts"><span>4 jours</span><span>2 850 €</span></p></div></article>
+      <article class="work"><figure><img src="img/r-borne-640.webp" alt="Voiture électrique en charge devant un garage" width="640" height="480" loading="lazy"></figure><div><h3>Borne à Cournon</h3><p>Ligne dédiée de 18 m depuis le tableau, borne 7 kW.</p><p class="facts"><span>1 matinée</span><span>1 390 €</span></p></div></article>
+      <article class="work"><figure><img src="img/r-tableau-640.webp" alt="Rangée de disjoncteurs neufs, fils repérés par couleur" width="640" height="480" loading="lazy"></figure><div><h3>Tableau à Montferrand</h3><p>Plombs en porcelaine remplacés, 11 circuits repérés.</p><p class="facts"><span>1 journée</span><span>1 240 €</span></p></div></article>
+    </div>
+  </section>
+
+  <section class="block wrap" id="volvic">
+    <div class="volvic">
+      <figure class="pic"><svg viewBox="0 0 560 420" role="img" aria-label="Mur en pierre de Volvic coupé : le câble passe dans la plinthe jusqu'à une prise, sans entailler la pierre">
+          <rect width="560" height="420" fill="#CFE0E4"/>
+          <g fill="#4E4F55" stroke="#3B3C41" stroke-width="3">
+            <rect x="20" y="30" width="150" height="70" rx="6"/><rect x="178" y="30" width="190" height="70" rx="6"/><rect x="376" y="30" width="164" height="70" rx="6"/>
+            <rect x="20" y="108" width="210" height="70" rx="6"/><rect x="238" y="108" width="140" height="70" rx="6"/><rect x="386" y="108" width="154" height="70" rx="6"/>
+            <rect x="20" y="186" width="120" height="70" rx="6"/><rect x="148" y="186" width="200" height="70" rx="6"/><rect x="356" y="186" width="184" height="70" rx="6"/>
+          </g>
+          <rect x="20" y="264" width="520" height="62" rx="8" fill="#F2EFE7" stroke="#1E2428" stroke-width="3"/>
+          <path d="M20 296 H330 Q350 296 350 276 V254" fill="none" stroke="#1A6FD6" stroke-width="7" stroke-linecap="round"/>
+          <path d="M20 304 H338 Q358 304 358 284 V254" fill="none" stroke="#8A5427" stroke-width="7" stroke-linecap="round"/>
+          <rect x="324" y="196" width="64" height="60" rx="12" fill="#fff" stroke="#1E2428" stroke-width="3"/>
+          <circle cx="345" cy="226" r="5" fill="#1E2428"/><circle cx="367" cy="226" r="5" fill="#1E2428"/>
+          <g class="spark" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"><path d="M404 196 L420 180"/><path d="M410 222 L432 222"/><path d="M404 248 L420 262"/></g>
+          <rect x="0" y="326" width="560" height="94" fill="#8C7562"/>
+          <text x="40" y="378" font-family="Anybody, Arial" font-weight="800" font-size="22" fill="#fff">Le câble passe dans la plinthe</text>
+        </svg></figure>
+      <div>
+        <h2 class="t">Les maisons en pierre de Volvic, on connaît</h2>
+        <p class="lede">La moitié de nos chantiers sont dans des maisons anciennes de Clermont, Montferrand, Chamalières ou Royat. Des murs épais, durs, et souvent une installation des années 1960.</p>
+        <ul>
+          <li>Nous passons les câbles dans les doublages, les plinthes et les combles plutôt que de rainurer la pierre.</li>
+          <li>Les anciennes installations à fil sous moulure sont déposées proprement, sans arracher les enduits.</li>
+          <li>Un plan de l'installation neuve vous est remis à la fin, avec le repérage du tableau.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="avant-apres">
+    <div class="head"><h2 class="t">Avant, après</h2><p class="lede">Une chambre de 1962 à Royat. Glissez pour comparer.</p></div>
+    <div class="ba" id="ba">
+      <img src="img/avant-1280.webp" srcset="img/avant-640.webp 640w, img/avant-1280.webp 1280w" sizes="92vw" alt="Avant : pièce encombrée, prises arrachées, cartons au sol" width="1280" height="853" loading="lazy">
+      <img class="after" src="img/apres-1280.webp" srcset="img/apres-640.webp 640w, img/apres-1280.webp 1280w" sizes="92vw" alt="Après : pièce refaite, murs blancs, prises neuves" width="1280" height="853" loading="lazy">
+      <span class="handle" aria-hidden="true"></span><span class="lab l">Avant</span><span class="lab r">Après</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+    </div>
+    <p class="ba-cap"><span>Saignées dans les doublages, aucune dans la pierre.</span><span>9 jours, 4 300 €</span></p>
+  </section>
+
+  <section class="block wrap" id="equipe">
+    <div class="duo-team">
+      <figure><img src="img/equipe-1280.webp" srcset="img/equipe-640.webp 640w, img/equipe-1280.webp 1280w" sizes="(max-width: 860px) 92vw, 640px" alt="Lucie et Rémi sur un chantier, gaine rouge à la main" width="1280" height="853" loading="lazy"></figure>
+      <div>
+        <h2 class="t">Lucie et Rémi</h2>
+        <p class="lede">Sœur et frère, électriciens depuis 2009. Lucie fait les devis et les rénovations, Rémi les tableaux et les bornes. C'est l'un des deux qui vient, toujours.</p>
+        <div class="people"><div><b>Lucie</b><span>rénovations, maisons anciennes</span></div><div><b>Rémi</b><span>tableaux, bornes, VMC</span></div></div>
+        <ul class="badges"><li>Qualifelec</li><li>IRVE</li><li>Assurance décennale</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="avis">
+    <div class="head"><div><h2 class="t">Ils nous ont fait venir</h2><div class="rating"><b>4,8</b><span>sur 5, 134 avis Google</span></div></div><p class="lede">Trois avis récents, choisis parce qu'ils parlent de chantiers différents.</p></div>
+    <div class="revs">
+      <figure><blockquote>Maison de 1925 à Montferrand avec encore des plombs en porcelaine. Lucie a tout repris sans toucher aux enduits de la cage d'escalier.</blockquote><figcaption><b>Sophie V.</b>, Clermont-Ferrand, rénovation, octobre 2026</figcaption></figure>
+      <figure><blockquote>Borne posée en une matinée, avec le dossier pour la prime. Rémi a vérifié que l'abonnement suffisait avant de commander.</blockquote><figcaption><b>Karim B.</b>, Cournon-d'Auvergne, borne de recharge, novembre 2026</figcaption></figure>
+      <figure><blockquote>La salle de bains sentait l'humidité. VMC posée dans les combles, plus de buée sur le miroir le matin.</blockquote><figcaption><b>Jeanne et Marc P.</b>, Chamalières, VMC, septembre 2026</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block wrap" id="conseils">
+    <div class="head"><h2 class="t">Nos conseils</h2><p class="lede">Ce qu'on explique le plus souvent au téléphone.</p></div>
+    <div class="tips">
+      <a class="tip" href="#questions"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="6" fill="#E3E6E6" stroke="#1E2428" stroke-width="3"/><path d="M20 22 H44 M20 32 H44 M20 42 H44" stroke="#1E2428" stroke-width="4"/></svg><h3>Lire son tableau en 5 minutes</h3><p>Différentiel, disjoncteur, repérage : ce qu'il faut regarder avant d'appeler.</p></a>
+      <a class="tip" href="#questions"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="28" r="14" fill="#FFC83D" stroke="#1E2428" stroke-width="3"/><path d="M26 44 H38 M27 50 H37" stroke="#1E2428" stroke-width="3" stroke-linecap="round"/></svg><h3>Éclairer une maison en pierre</h3><p>Murs épais, plafonds hauts : où mettre les points lumineux.</p></a>
+      <a class="tip" href="#questions"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="10" width="20" height="34" rx="5" fill="#E3E6E6" stroke="#fff" stroke-width="3"/><path d="M32 44 C32 56 20 54 18 48" fill="none" stroke="#fff" stroke-width="3"/></svg><h3>Borne ou prise renforcée ?</h3><p>Ce qui change selon vos trajets et votre abonnement.</p></a>
+    </div>
+  </section>
+
+  <section class="block wrap" id="secteur">
+    <div class="zone">
+      <div><h2 class="t">Clermont et 25 km autour</h2><p class="lede">L'atelier est rue Fontgiève. Pour une rénovation complète, nous allons jusqu'à Riom et Issoire.</p></div>
+      <ul class="towns">
+        <li>Clermont-Ferrand<small>0 km</small></li><li>Chamalières<small>3 km</small></li><li>Royat<small>5 km</small></li><li>Aubière<small>5 km</small></li><li>Beaumont<small>5 km</small></li><li>Ceyrat<small>7 km</small></li><li>Durtol<small>5 km</small></li><li>Gerzat<small>8 km</small></li><li>Lempdes<small>9 km</small></li><li>Cournon-d'Auvergne<small>11 km</small></li><li>Pont-du-Château<small>15 km</small></li><li>Riom<small>16 km</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block wrap" id="questions">
+    <div class="head"><h2 class="t">Posez-nous la question</h2><p class="lede">Les questions qu'on reçoit le plus souvent par SMS. Touchez-en une.</p></div>
+    <div class="chat">
+      <div class="screen" id="screen" aria-live="polite"><p class="who"><i>L</i><span>Lucie<small>Électricité Chassaing</small></span></p><p class="msg her">Bonjour, c'est Lucie. Une question sur votre installation ?</p></div>
+      <div class="chips" id="chips"><p>Vos questions</p></div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="contact">
+    <div class="contact">
+      <div>
+        <h2 class="t">Un devis, une question</h2>
+        <a class="big" href="tel:+33465716318">04 65 71 63 18</a>
+        <p class="lede" style="margin-top:0">Ou laissez un message ici, nous répondons le jour même.</p>
+        <dl><dt>Atelier</dt><dd>27 rue Fontgiève, 63000 Clermont-Ferrand</dd><dt>Horaires</dt><dd>Lundi au vendredi, 8 h à 18 h 30</dd><dt>Mobile</dt><dd><a href="tel:+33639986318">06 39 98 63 18</a></dd></dl>
+      </div>
+      <form id="form" novalidate>
+        <div class="f h"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required></div>
+        <div class="f h"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" required></div>
+        <div class="f h"><label for="ville">Commune</label><input id="ville" name="ville" autocomplete="address-level2"></div>
+        <div class="f h"><label for="sujet">Pour</label><select id="sujet" name="sujet"><option>Un tableau électrique</option><option>Une rénovation</option><option>De l'éclairage</option><option>Une VMC</option><option>Une borne de recharge</option><option>Un dépannage</option></select></div>
+        <div class="f"><label for="msg">Votre maison en quelques mots</label><textarea id="msg" name="msg" rows="4" placeholder="Année de construction, surface, ce que vous voulez faire"></textarea></div>
+        <button class="btn" type="submit">Envoyer</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><b>Électricité Chassaing</b><p>27 rue Fontgiève, 63000 Clermont-Ferrand. 04 65 71 63 18. Électriciens depuis 2009, qualification IRVE, assurance décennale.</p></div>
+    <div><b>Le site</b><ul><li><a href="#travaux">Travaux et prix</a></li><li><a href="#volvic">Maisons anciennes</a></li><li><a href="#avis">Avis</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><b>Secteur</b><p>Clermont-Ferrand, Chamalières, Royat, Aubière, Beaumont, Cournon-d'Auvergne, Riom.</p></div>
+  </div>
+</footer>
+<nav class="callbar" aria-label="Contact rapide"><a href="tel:+33465716318">Appeler</a><a href="#contact">Demander un devis</a></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+{
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('house');
+const el = (tag, a, p) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); (p || svg).appendChild(n); return n; };
+const g = (cls, p) => el('g', cls ? { class: cls } : {}, p);
+
+// Décor : ciel, étoiles, puy de Dôme, sol
+el('rect', { class: 'sky', x: 0, y: 0, width: 1200, height: 760 });
+const stars = g('stars');
+[[90,60],[240,110],[400,40],[700,70],[860,30],[1010,90],[1130,50],[1060,200],[320,170],[960,150]].forEach(([x, y]) => el('circle', { cx: x, cy: y, r: 2.2 }, stars));
+el('path', { class: 'puy', d: 'M0 560 C120 540 230 500 330 470 C380 455 410 400 450 350 C480 312 520 300 560 305 C600 310 630 330 660 380 C690 430 730 470 800 490 C900 520 1050 535 1200 545 V760 H0 Z' });
+el('rect', { class: 'ground', x: 0, y: 700, width: 1200, height: 60 });
+
+// Maison : murs de pierre, toit
+el('rect', { x: 736, y: 128, width: 44, height: 110, fill: '#4E4F55', stroke: '#1E2428', 'stroke-width': 3 });
+const smoke = g('smoke'); [0, 1, 2].forEach(() => el('circle', { cx: 758, cy: 118, r: 12 }, smoke));
+el('path', { class: 'roof', d: 'M120 312 L530 62 L940 312 Z', stroke: '#1E2428', 'stroke-width': 3, 'stroke-linejoin': 'round' });
+el('rect', { class: 'stone', x: 150, y: 300, width: 760, height: 400 });
+el('rect', { class: 'stone', x: 896, y: 526, width: 238, height: 174 });
+
+// Pièces : id, nom, rect, lampe [x, y plafond, longueur cordon]
+const ROOMS = [
+  { id: 'combles', name: 'Combles', poly: '186,296 530,86 874,296', lamp: [610, 150, 40], small: true },
+  { id: 'chambre', name: 'Chambre', r: [164, 314, 290, 180], lamp: [309, 314, 34] },
+  { id: 'sdb', name: 'Salle de bains', r: [468, 314, 166, 180], spots: true },
+  { id: 'bureau', name: 'Bureau', r: [648, 314, 248, 180], lamp: [772, 314, 34] },
+  { id: 'entree', name: 'Entrée', r: [164, 508, 154, 178], lamp: [241, 508, 30] },
+  { id: 'sejour', name: 'Séjour', r: [332, 508, 348, 178], lamp: [506, 508, 40] },
+  { id: 'cuisine', name: 'Cuisine', r: [694, 508, 202, 178], lamp: [795, 508, 30] },
+  { id: 'garage', name: 'Garage', r: [910, 540, 210, 146], lamp: [1015, 540, 20] },
+];
+const roomLayer = g(); const furn = g(); const lamps = g(); const objLayer = g();
+const state = {};
+for (const r of ROOMS) {
+  const shape = r.poly ? el('polygon', { class: 'room', points: r.poly }, roomLayer) : el('rect', { class: 'room', x: r.r[0], y: r.r[1], width: r.r[2], height: r.r[3] }, roomLayer);
+  shape.setAttribute('tabindex', 0); shape.setAttribute('role', 'button'); shape.setAttribute('aria-label', `Allumer ou éteindre : ${r.name}`);
+  shape.dataset.id = r.id;
+  const lampsOf = [];
+  const addLamp = (x, y, len, cone = 150, floor) => {
+    const L = g('lamp', lamps);
+    el('line', { class: 'cord', x1: x, y1: y, x2: x, y2: y + len }, L);
+    const by = y + len;
+    const fy = floor || (r.r ? r.r[1] + r.r[3] : 296);
+    el('polygon', { class: 'cone', points: `${x - 14},${by + 6} ${x + 14},${by + 6} ${x + cone / 2},${fy} ${x - cone / 2},${fy}` }, L);
+    el('path', { class: 'shade', d: `M${x - 18} ${by + 8} L${x - 8} ${by - 4} H${x + 8} L${x + 18} ${by + 8} Z` }, L);
+    el('circle', { class: 'bulb', cx: x, cy: by + 10, r: 5 }, L);
+    L.dataset.o = `${x} ${y}`;
+    lampsOf.push(L);
+  };
+  if (r.spots) [500, 551, 602].forEach((x) => { const L = g('lamp', lamps); el('polygon', { class: 'cone', points: `${x - 5},${318} ${x + 5},${318} ${x + 28},${494} ${x - 28},${494}` }, L); el('rect', { class: 'shade', x: x - 9, y: 314, width: 18, height: 5 }, L); el('circle', { class: 'bulb', cx: x, cy: 321, r: 4 }, L); lampsOf.push(L); });
+  else if (r.lamp) addLamp(r.lamp[0], r.lamp[1], r.lamp[2], r.small ? 120 : 170, r.id === 'combles' ? 296 : undefined);
+  state[r.id] = { on: false, shape, lamps: lampsOf };
+}
+// Dalles d'étage
+el('rect', { class: 'slab', x: 150, y: 296, width: 760, height: 18 }, furn);
+el('rect', { class: 'slab', x: 150, y: 494, width: 760, height: 14 }, furn);
+el('rect', { class: 'slab', x: 150, y: 686, width: 984, height: 14 }, furn);
+el('rect', { class: 'slab', x: 896, y: 526, width: 238, height: 14 }, furn);
+[[454, 314, 14, 180], [634, 314, 14, 180], [318, 508, 14, 178], [680, 508, 14, 178], [896, 540, 14, 146]].forEach(([x, y, w, h]) => el('rect', { class: 'slab', x, y, width: w, height: h }, furn));
+
+// Mobilier (formes simples)
+const F = (d, c = '') => el('path', { class: 'furn ' + c, d }, furn);
+F('M190 470 H420 V488 H190 Z', 'wood'); F('M190 436 H214 V470 H190 Z', 'wood'); F('M214 452 H420 V470 H214 Z', 'light'); F('M220 444 H262 V454 H220 Z', 'light');
+F('M486 456 H600 V488 H486 Z', 'light'); F('M600 400 H616 V430 H600 Z');
+F('M680 440 H800 V448 H680 Z', 'wood'); F('M690 448 H698 V488 H690 Z', 'wood'); F('M782 448 H790 V488 H782 Z', 'wood'); F('M700 412 H746 V440 H700 Z', 'light'); F('M820 380 H880 V488 H820 Z', 'wood');
+F('M196 560 H230 V616 H196 Z', 'light'); F('M196 640 H300 V686 H196 Z');
+F('M360 640 H520 V686 H360 Z'); F('M360 624 H380 V686 H360 Z'); F('M500 624 H520 V686 H500 Z'); F('M590 650 H660 V686 H590 Z', 'wood'); F('M600 600 H650 V640 H600 Z');
+F('M700 636 H890 V686 H700 Z', 'light'); F('M700 556 H890 V586 H700 Z', 'light'); F('M820 636 H850 V642 H820 Z');
+const car = el('g', { class: 'car' }, furn);
+el('path', { class: 'furn', d: 'M930 662 C930 640 950 630 980 628 L1010 606 H1070 L1095 628 C1108 630 1112 642 1112 662 V676 H930 Z', fill: '#E6A23C' }, car);
+el('path', { class: 'furn light', d: 'M1016 614 H1064 L1084 630 H1004 Z' }, car);
+[948, 1092].forEach((x) => { el('circle', { cx: x, cy: 676, r: 12, fill: '#1E2428' }, car); el('circle', { cx: x, cy: 676, r: 5, fill: '#C9CFD1' }, car); });
+el('path', { class: 'carcable', d: 'M1104 622 C1110 650 1112 640 1112 650', fill: 'none', stroke: '#1E2428', 'stroke-width': 3 }, furn);
+// le chat du séjour, qui ouvre les yeux quand on allume
+const cat = el('g', { class: 'cat' }, furn);
+el('ellipse', { cx: 452, cy: 628, rx: 24, ry: 13, fill: '#1E2428' }, cat);
+el('circle', { cx: 476, cy: 614, r: 12, fill: '#1E2428' }, cat);
+el('path', { d: 'M466 606 L468 592 L476 603 Z M478 603 L486 592 L487 607 Z', fill: '#1E2428' }, cat);
+el('path', { d: 'M428 630 C410 626 410 610 420 608', fill: 'none', stroke: '#1E2428', 'stroke-width': 5, 'stroke-linecap': 'round' }, cat);
+el('path', { class: 'shut', d: 'M470 614 h5 M479 614 h5', stroke: '#C9CFD1', 'stroke-width': 2 }, cat);
+const eyes = el('g', { class: 'open' }, cat); el('circle', { cx: 472, cy: 614, r: 2.6, fill: '#FFC83D' }, eyes); el('circle', { cx: 482, cy: 614, r: 2.6, fill: '#FFC83D' }, eyes);
+
+// Objets cliquables : id, nom, dessin, centre de l'anneau
+const OBJS = [
+  { id: 'tableau', name: 'Tableau électrique', x: 213, y: 588, r: 40, draw: (p) => { el('rect', { x: 196, y: 560, width: 34, height: 56, fill: '#E3E6E6', stroke: '#1E2428', 'stroke-width': 2 }, p); for (let i = 0; i < 3; i++) el('line', { x1: 200, y1: 572 + i * 15, x2: 226, y2: 572 + i * 15, stroke: '#1E2428', 'stroke-width': 3 }, p); },
+    text: "Remplacement des tableaux à fusibles ou sans différentiel 30 mA. Chaque circuit est repéré, et vous gardez un schéma.", price: ['1 190 €', 'à partir de, posé'] },
+  { id: 'prises', name: 'Prises de la cuisine', x: 795, y: 612, r: 34, draw: (p) => { [748, 778, 808, 838].forEach((x) => el('rect', { x, y: 604, width: 18, height: 14, rx: 3, fill: '#fff', stroke: '#1E2428', 'stroke-width': 2 }, p)); },
+    text: "Quatre prises au-dessus du plan de travail sur leur propre circuit, plus les lignes du four, des plaques et du lave-vaisselle.", price: ['420 €', 'circuit et 4 prises'] },
+  { id: 'spots', name: 'Spots de la salle de bains', x: 551, y: 326, r: 30, draw: () => {},
+    text: "Spots étanches posés hors des zones de projection autour de la douche, avec la liaison des parties métalliques.", price: ['95 €', 'par spot posé'] },
+  { id: 'vmc', name: 'VMC', x: 560, y: 250, r: 36, draw: (p) => { el('rect', { x: 534, y: 236, width: 52, height: 30, rx: 4, fill: '#E3E6E6', stroke: '#1E2428', 'stroke-width': 2 }, p); el('circle', { cx: 560, cy: 251, r: 9, fill: 'none', stroke: '#1E2428', 'stroke-width': 2 }, p); el('path', { class: 'fan', d: 'M560 244 V258 M553 251 H567', stroke: '#1E2428', 'stroke-width': 2.4 }, p); el('path', { d: 'M586 251 H640 V200', fill: 'none', stroke: '#1E2428', 'stroke-width': 4 }, p); },
+    text: "VMC simple flux hygroréglable dans les combles : elle extrait l'air humide de la salle de bains et de la cuisine, et règle son débit seule.", price: ['690 €', 'posée'] },
+  { id: 'daaf', name: 'Détecteur de fumée', x: 860, y: 324, r: 24, draw: (p) => { el('ellipse', { cx: 860, cy: 320, rx: 12, ry: 5, fill: '#fff', stroke: '#1E2428', 'stroke-width': 2 }, p); el('circle', { class: 'led', cx: 860, cy: 321, r: 2.6 }, p); },
+    text: "Obligatoire dans chaque logement depuis 2015. Nous le fixons dans le dégagement de chaque étage, loin de la cuisine.", price: ['45 €', 'fourni et posé'] },
+  { id: 'borne', name: 'Borne de recharge', x: 1104, y: 608, r: 30, draw: (p) => { el('rect', { x: 1094, y: 588, width: 20, height: 34, rx: 4, fill: '#E3E6E6', stroke: '#1E2428', 'stroke-width': 2 }, p); el('path', { d: 'M1104 622 C1104 650 1090 650 1080 640', fill: 'none', stroke: '#1E2428', 'stroke-width': 3 }, p); },
+    text: "Borne 7 kW avec sa ligne dédiée depuis le tableau. Nous vérifions d'abord la puissance de votre abonnement.", price: ['1 390 €', 'posée, hors aides'] },
+  { id: 'visio', name: 'Visiophone', x: 70, y: 630, r: 30, draw: (p) => { el('rect', { x: 52, y: 600, width: 36, height: 100, fill: '#6B6C71', stroke: '#1E2428', 'stroke-width': 2 }, p); el('rect', { x: 61, y: 616, width: 18, height: 26, rx: 3, fill: '#E3E6E6', stroke: '#1E2428', 'stroke-width': 2 }, p); el('circle', { cx: 70, cy: 626, r: 4, fill: '#1E2428' }, p); },
+    text: "Platine au portail et écran dans l'entrée. Vous voyez qui sonne et vous ouvrez le portail sans sortir.", price: ['390 €', 'posé'] },
+  { id: 'applique', name: 'Applique extérieure', x: 136, y: 560, r: 26, draw: (p) => { el('path', { d: 'M150 552 H134 L128 572 H150 Z', fill: '#E3E6E6', stroke: '#1E2428', 'stroke-width': 2 }, p); },
+    text: "Applique avec détecteur de présence sur la façade ou l'allée, protégée par un différentiel 30 mA.", price: ['120 €', 'posée'] },
+];
+const objBtns = document.getElementById('objs');
+for (const o of OBJS) {
+  const p = g('obj', objLayer);
+  p.setAttribute('tabindex', 0); p.setAttribute('role', 'button'); p.setAttribute('aria-label', o.name); p.dataset.id = o.id;
+  el('circle', { class: 'ring', cx: o.x, cy: o.y, r: o.r }, p);
+  o.draw(p);
+  el('circle', { cx: o.x, cy: o.y, r: o.r, fill: 'transparent' }, p);
+  o.node = p;
+}
+objBtns.innerHTML = OBJS.map((o) => `<button type="button" data-id="${o.id}" aria-pressed="false">${o.name}</button>`).join('');
+
+// Interrupteurs
+const swList = document.getElementById('sw');
+swList.innerHTML = ROOMS.map((r) => `<button type="button" class="sw" data-id="${r.id}" aria-pressed="false"><i></i>${r.name}</button>`).join('');
+function toggle(id) {
+  const s = state[id]; s.on = !s.on;
+  s.shape.classList.toggle('on', s.on); s.lamps.forEach((l) => l.classList.toggle('on', s.on));
+  if (id === 'sejour') cat.classList.toggle('awake', s.on);
+  if (s.on && !matchMedia('(prefers-reduced-motion: reduce)').matches) s.lamps.forEach((l) => { if (!l.dataset.o) return; l.style.transformOrigin = l.dataset.o.replace(' ', 'px ') + 'px'; l.animate([{ transform: 'rotate(7deg)' }, { transform: 'rotate(-5deg)' }, { transform: 'rotate(3deg)' }, { transform: 'rotate(-1deg)' }, { transform: 'none' }], { duration: 1100, easing: 'ease-out' }); });
+  swList.querySelector(`[data-id="${id}"]`).setAttribute('aria-pressed', String(s.on));
+}
+swList.addEventListener('click', (e) => { const b = e.target.closest('.sw'); if (b) toggle(b.dataset.id); });
+roomLayer.addEventListener('click', (e) => { const r = e.target.closest('.room'); if (r) toggle(r.dataset.id); });
+roomLayer.addEventListener('keydown', (e) => { const r = e.target.closest('.room'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(r.dataset.id); } });
+
+// Fiche d'un objet
+const info = document.getElementById('info');
+const list = objBtns;
+function pick(id) {
+  const o = OBJS.find((x) => x.id === id);
+  OBJS.forEach((x) => x.node.classList.toggle('sel', x === o));
+  svg.dataset.sel = id;
+  info.querySelector('h2').textContent = o.name;
+  info.querySelector('p').textContent = o.text;
+  let pr = info.querySelector('.price');
+  if (!pr) { pr = document.createElement('p'); pr.className = 'price'; info.querySelector('p').after(pr); }
+  pr.innerHTML = `<span>${o.price[1]}</span><b>${o.price[0]}</b>`;
+  list.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+}
+objLayer.addEventListener('click', (e) => { const o = e.target.closest('.obj'); if (o) pick(o.dataset.id); });
+objLayer.addEventListener('keydown', (e) => { const o = e.target.closest('.obj'); if (o && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(o.dataset.id); } });
+list.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(b.dataset.id); });
+
+// L'heure : le ciel tombe de 16 h à 23 h
+const mix = (a, b, t) => '#' + [0, 2, 4].map((i) => Math.round(parseInt(a.substr(i + 1, 2), 16) * (1 - t) + parseInt(b.substr(i + 1, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const root = document.documentElement.style;
+const hour = document.getElementById('hour'), out = document.getElementById('hour-out'), stage = document.getElementById('stage');
+function sky() {
+  const h = +hour.value; const t = Math.min(1, Math.max(0, (h - 16.5) / 5));
+  root.setProperty('--sky', mix('#D6E3E6', '#26313D', t));
+  root.setProperty('--puy', mix('#BFCBCE', '#36424F', t));
+  root.setProperty('--off', mix('#C9CFD1', '#4A525B', t));
+  root.setProperty('--ground', mix('#77736C', '#2B2A28', t));
+  const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+  out.textContent = `${hh} h${mm ? ' ' + String(mm).padStart(2, '0') : ''}`;
+  stage.classList.toggle('night', t > .6);
+}
+hour.addEventListener('input', sky); sky();
+// À l'arrivée, deux pièces sont déjà allumées
+toggle('sejour'); toggle('cuisine');
+
+// Questions en SMS
+const QA = [
+  ['Mon tableau a encore des fusibles, c\'est dangereux ?', 'Il ne protège pas les personnes : sans différentiel 30 mA, un défaut peut passer par vous. C\'est souvent la première chose qu\'on change.'],
+  ['Faut-il tout refaire pour poser une borne ?', 'Non. La borne a sa propre ligne depuis le tableau. On vérifie juste l\'abonnement et la place dans le tableau.'],
+  ['Une rénovation complète, ça dure combien ?', 'Deux à trois semaines pour 90 m². Le courant revient chaque soir, vous restez chez vous.'],
+  ['Vous faites les petits dépannages ?', 'Oui, du lundi au vendredi. 79 € le déplacement et la première demi-heure dans Clermont.'],
+];
+const screen = document.getElementById('screen'), chips = document.getElementById('chips');
+chips.insertAdjacentHTML('beforeend', QA.map(([q], i) => `<button type="button" data-i="${i}">${q}</button>`).join(''));
+chips.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  b.disabled = true; const [q, a] = QA[b.dataset.i];
+  const add = (cls, html) => { const m = document.createElement('p'); m.className = 'msg ' + cls; m.innerHTML = html; screen.appendChild(m); m.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return m; };
+  add('me', q);
+  const dots = add('her dots', '<span></span><span></span><span></span>');
+  setTimeout(() => { dots.remove(); add('her', a); }, 900);
+});
+
+const form = document.getElementById('form');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const bad = [...form.querySelectorAll('[required]')].filter((f) => !f.value.trim());
+  form.querySelectorAll('[required]').forEach((f) => f.setAttribute('aria-invalid', String(bad.includes(f))));
+  if (bad.length) { bad[0].focus(); return; }
+  form.querySelector('.sent')?.remove();
+  form.insertAdjacentHTML('beforeend', '<p class="sent" role="status">Message reçu. Nous vous rappelons aujourd\'hui.</p>');
+});
+}
+
+// Avant / après
+const ba = document.getElementById('ba');
+if (ba) { const r = ba.querySelector('input'); const set = () => ba.style.setProperty('--x', r.value + '%'); r.addEventListener('input', set); set(); }
+// Apparitions des titres et des cartes
+if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll('h2.t').forEach((h) => gsap.from(h, { y: 40, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
+  ['.works .work', '.tips .tip', '.revs figure', '.floors > div'].forEach((sel) => { const els = document.querySelectorAll(sel); if (els.length) gsap.from(els, { y: 40, opacity: 0, duration: .8, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: els[0], start: 'top 85%' } }); });
+  gsap.from('#house', { scale: .96, opacity: 0, duration: 1.1, ease: 'power3.out' });
+}
+</script>
+</body>
+</html>

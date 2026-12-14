@@ -37,6 +37,39 @@ export const templates = [
     ],
   },
   {
+    slug: 'chassaing-electricite', src: 'chassaing-electricite', name: 'Électricité Chassaing', job: 'Électricien', jobSlug: 'electricien', city: 'Clermont-Ferrand', series: 'mesure',
+    look: 'Maison en coupe, nuit et jour',
+    short: "Une maison en coupe qui vit : le chat se réveille, la voiture se branche, la nuit tombe.",
+    lead: "Un site pour un électricien de Clermont-Ferrand. La page d'accueil montre une maison en coupe devant le puy de Dôme : on allume les pièces, on branche la voiture sur la borne, on fait tomber la nuit. Chaque objet de la maison mène à un service.",
+    strengths: [
+      ['La maison vivante', "Lumières, VMC, détecteur de fumée, borne de recharge : chaque équipement réagit au clic et ouvre l'explication qui va avec."],
+      ['Les chantiers avec leur prix', "Les derniers chantiers sont présentés avec leur durée et leur prix, et un avant/après se compare au curseur."],
+      ['Les questions en SMS', "La FAQ prend la forme d'une conversation par SMS avec l'électricien, comme le ferait un client."],
+    ],
+  },
+  {
+    slug: 'herve-electricite', src: 'herve-electricite', name: 'Hervé Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Tours', series: 'mesure',
+    look: 'Plâtre et film de radio',
+    short: "Une loupe à rayons X montre les circuits cachés derrière les murs de la cuisine.",
+    lead: "Un site pour un électricien de Tours, construit sur une idée : voir ce qu'il y a derrière les murs. Le visiteur promène une loupe à rayons X sur une cuisine et découvre les circuits. Plus bas, les photos passent en radio pendant qu'on descend.",
+    strengths: [
+      ['La loupe à rayons X', "Cinq circuits sont cachés dans la cuisine. Un compteur indique combien le visiteur en a trouvé."],
+      ['Le scanner du salon', "Un curseur fait passer la pièce de la surface à la radio, avec les prises, les boîtes et les câbles annotés."],
+      ['Deux mondes de couleurs', "Le plâtre pour le devant du mur, le bleu nuit d'un film de radio pour le derrière, et l'ambre seulement pour ce qui est sous tension."],
+    ],
+  },
+  {
+    slug: 'kessler-electricite', src: 'kessler-electricite', name: 'Kessler Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Strasbourg', series: 'mesure',
+    look: 'Plâtre, encre et jaune courant',
+    short: "On branche la prise, et un câble allume la page section par section.",
+    lead: "Un site pour un électricien de Strasbourg où la page est un circuit. Tout est éteint au départ. Le visiteur branche la prise, puis un câble descend la page avec une étincelle et allume chaque section à son passage, jusqu'à l'ampoule finale.",
+    strengths: [
+      ['Le câble qui allume tout', "Les textes passent du gris à l'encre et les photos reprennent leurs couleurs en clignotant quand le courant arrive. Un interrupteur bascule à côté de chaque titre."],
+      ['Le compteur électrique', "Le délai moyen, la note et le nombre d'avis s'affichent sur un compteur à écran vert."],
+      ['Une police de norme', "Barlow, dessinée d'après le DIN, la norme allemande qui étiquette le matériel électrique."],
+    ],
+  },
+  {
     slug: 'volta-elec', src: 'volta-elec', name: 'Volta Élec', job: 'Électricien', jobSlug: 'electricien', city: 'Bordeaux', series: 'generateur', design: 'Delta',
     look: 'Fond sombre et orange',
     short: "Un anneau chromé en 3D suit la souris, les communes sortent de terre sur la carte.",

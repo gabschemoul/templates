@@ -156,7 +156,7 @@ ${body(root)}
 // ---------- composants ----------
 const label = (s, extra = '') => `<p class="label${extra}">${t(s)}</p>`;
 const secHead = (n, lab, title, lead = '') => `<div class="sec-head rise">${label(`${pad(n)} · ${lab}`)}<h2 class="title">${t(title)}</h2>${lead ? `<p class="lead">${t(lead)}</p>` : ''}</div>`;
-const tags = (x, info) => `<div class="tags"><span class="tag">${x.series === 'mesure' ? 'Sur mesure' : 'Design ' + x.design}</span><span class="tag">${info[x.slug].total} pages</span></div>`;
+const tags = (x, info) => `<div class="tags"><span class="tag">${x.series === 'mesure' ? 'Sur mesure' : 'Design ' + x.design}</span><span class="tag">${info[x.slug].total} page${info[x.slug].total > 1 ? 's' : ''}</span></div>`;
 
 function card(x, root, info, h = 'h3') {
   return `<a class="tcard rise" href="${root}catalogue/${x.slug}/" data-job="${x.jobSlug}">
@@ -291,8 +291,8 @@ ${cta(root)}`,
 <section class="wrap block">
   ${secHead(1, 'Deux séries', 'Sur mesure ou générateur')}
   <div class="plain-cards">
-    <div class="pcard rise"><p class="label">Sur mesure · 2 templates</p><h3>Dessinés un par un</h3><p>Chacun a sa palette, ses polices et ses photos. Pages de services, zones, réalisations filtrables, conseils, devis en plusieurs étapes. Les classes sont pensées pour être reprises dans Webflow.</p></div>
-    <div class="pcard rise"><p class="label">Générateur · 8 templates</p><h3>Deux fichiers, un site</h3><p>Un fichier métier (services, tarifs, FAQ, module interactif) et un fichier client (nom, ville, communes, avis) suffisent à produire un site d'environ 25 pages. Quatre designs au choix.</p></div>
+    <div class="pcard rise"><p class="label">Sur mesure · ${templates.filter((x) => x.series === 'mesure').length} templates</p><h3>Dessinés un par un</h3><p>Chacun a sa palette, ses polices et ses photos. Pages de services, zones, réalisations filtrables, conseils, devis en plusieurs étapes. Les classes sont pensées pour être reprises dans Webflow.</p></div>
+    <div class="pcard rise"><p class="label">Générateur · ${templates.filter((x) => x.series !== 'mesure').length} templates</p><h3>Deux fichiers, un site</h3><p>Un fichier métier (services, tarifs, FAQ, module interactif) et un fichier client (nom, ville, communes, avis) suffisent à produire un site d'environ 25 pages. Quatre designs au choix.</p></div>
   </div>
 </section>
 ${cta(root)}`,

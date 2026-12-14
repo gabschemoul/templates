@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Électricien à Strasbourg : le courant passe | Kessler Électricité</title>
+<meta name="description" content="Dépannage, tableaux, bornes de recharge et rénovation à Strasbourg et dans l'Eurométropole. Thomas et Inès arrivent en 3 h 40 en moyenne. 03 53 01 41 07.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23141414%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%226%22 fill=%22%23FFC400%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@700;800&display=swap">
+<style>
+/* Système « Le courant passe »
+   La page est un circuit. Éteint : gris, photos sans couleur. Allumé : encre, photos en couleur.
+   Le jaune courant n'appartient qu'à ce qui est sous tension (étincelle, prix allumés, bouton d'appel final).
+   Barlow : dessinée d'après le DIN, la norme allemande qui étiquette le matériel électrique. */
+:root {
+  --plaster: #ECEAE4; --wall: #E2DFD7; --ink: #141414; --soft: #55534E;
+  --off: #B4B0A6; --off-line: #D2CEC5;
+  --live: #FFC400; --copper: #C46A2F;
+  --lcd: #B9C4A2; --lcd-ink: #1F2A1A;
+  --text: "Barlow", Arial, sans-serif;
+  --cond: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --ease: cubic-bezier(.22, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 70px; }
+body { margin: 0; background: var(--plaster); color: var(--ink); font: 400 18px/1.6 var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.wrap { max-width: 1440px; margin: 0 auto; padding-left: clamp(80px, 8vw, 140px); padding-right: clamp(80px, 8vw, 140px); position: relative; z-index: 1; }
+
+/* Le câble, sous tout le contenu */
+#cable { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; overflow: visible; }
+#cable .dead { fill: none; stroke: var(--off-line); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+#cable .live { fill: none; stroke: var(--ink); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+#cable .spark { fill: var(--live); }
+#cable .halo { fill: var(--live); opacity: .28; }
+#cable .plate { fill: #F6F5F1; stroke: #D2CEC5; stroke-width: 2; }
+#cable .rocker { fill: #fff; stroke: #CFCBC2; stroke-width: 1.5; }
+#cable .press { fill: #E2DFD7; transition: transform .18s var(--ease); }
+#cable .sw.on .press { transform: translateY(17px); }
+#cable .pilot { fill: var(--off-line); transition: fill .2s; }
+#cable .sw.on .pilot { fill: var(--live); }
+
+/* Éléments éteints / allumés */
+.node { transition: color .35s; }
+.off-text { color: var(--off); transition: color .5s; }
+p.off-text, ul.off-text, .off-text p { color: #6F6B63; }
+.on .off-text, .on.off-text { color: inherit; }
+.photo { position: relative; overflow: hidden; border-radius: 10px; background: #2a2a2a; }
+.photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.35); }
+.on .photo img, .photo.on img { filter: none; animation: flick .95s steps(1) both; }
+@keyframes flick { 0% { filter: grayscale(1) brightness(.35); } 10% { filter: none; } 18% { filter: grayscale(1) brightness(.45); } 30% { filter: none; } 38% { filter: grayscale(.5) brightness(.6); } 50%, 100% { filter: none; } }
+
+/* En-tête */
+.top { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; gap: 24px; padding: 16px clamp(20px, 3vw, 40px); background: rgba(236, 234, 228, .94); }
+.word { font: 800 26px/1 var(--cond); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; margin-right: auto; color: var(--off); transition: color .4s; display: flex; align-items: center; gap: 10px; }
+.word i { width: 10px; height: 10px; border-radius: 50%; background: var(--off-line); transition: background .3s, box-shadow .3s; }
+.powered .word { color: var(--ink); }
+.powered .word i { background: var(--live); box-shadow: 0 0 0 4px rgba(255, 196, 0, .25); }
+.top nav { display: flex; gap: 22px; font-weight: 600; font-size: 15px; }
+.top nav a { text-decoration: none; }
+.pill { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: var(--plaster); font: 700 15px var(--text); text-decoration: none; border: 0; cursor: pointer; transition: transform .2s var(--ease), background .2s, color .2s; }
+.pill:hover { transform: translateY(-2px); }
+.pill.live { background: var(--live); color: var(--ink); }
+
+/* Héros : la prise */
+.hero { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 32px 48px; align-items: center; padding-top: 90px; padding-bottom: 40px; }
+.hero h1 { font: 800 clamp(54px, 8.4vw, 132px)/.92 var(--cond); letter-spacing: -.02em; text-transform: uppercase; color: var(--off); transition: color .5s; }
+.powered .hero h1 { color: var(--ink); animation: flickt .8s steps(1); }
+@keyframes flickt { 0% { color: var(--off); } 12% { color: var(--ink); } 22% { color: var(--off); } 34%, 100% { color: var(--ink); } }
+.hero .sub { font-size: 21px; color: var(--soft); max-width: 34ch; margin-top: 22px; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; align-items: center; }
+.hero .hint { font-weight: 600; color: var(--soft); }
+.powered .hero .hint { display: none; }
+#socket { width: 100%; max-width: 420px; justify-self: center; height: auto; overflow: visible; }
+#socket .plug { cursor: pointer; }
+#socket .led { fill: var(--off-line); transition: fill .3s; }
+.powered #socket .led { fill: var(--live); }
+
+/* Services */
+.svc { min-height: 88vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px 64px; align-items: center; padding-top: 70px; padding-bottom: 70px; }
+.svc.rev .photo { order: -1; }
+.svc .photo { aspect-ratio: 4 / 3; }
+.svc .k { font: 700 15px var(--text); letter-spacing: .02em; }
+.svc h2 { font: 800 clamp(44px, 5.6vw, 84px)/.95 var(--cond); text-transform: uppercase; letter-spacing: -.01em; margin-top: 10px; }
+.svc p.d { margin-top: 16px; max-width: 36ch; font-size: 19px; }
+.svc ul { margin-top: 20px; display: grid; gap: 8px; }
+.svc li { display: flex; gap: 12px; align-items: baseline; }
+.svc li::before { content: ""; flex: none; width: 14px; height: 4px; border-radius: 2px; background: var(--off-line); transform: translateY(-4px); transition: background .4s; }
+.svc.on li::before { background: var(--ink); }
+.price { display: inline-flex; align-items: baseline; gap: 8px; margin-top: 26px; padding: 12px 20px; border-radius: 999px; background: var(--wall); color: var(--off); font: 800 24px var(--cond); transition: background .4s, color .4s; }
+.price small { font: 500 14px var(--text); }
+.svc.on .price { background: var(--live); color: var(--ink); }
+
+/* Compteur */
+.meter-sec { padding-top: 80px; padding-bottom: 100px; }
+.meter { background: #2B2B29; border-radius: 22px; padding: clamp(20px, 3vw, 34px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; box-shadow: inset 0 -6px 0 rgba(0,0,0,.25); }
+.cell { background: #5d6253; border-radius: 10px; padding: 18px 18px 14px; box-shadow: inset 0 3px 10px rgba(0,0,0,.35); transition: background .5s; }
+.meter.on .cell { background: var(--lcd); }
+.cell b { display: block; white-space: nowrap; font: 700 clamp(34px, 4.6vw, 68px)/1 var(--cond); font-variant-numeric: tabular-nums; color: #464a3f; letter-spacing: .02em; transition: color .5s; }
+.meter.on .cell b { color: var(--lcd-ink); }
+.cell span { display: block; margin-top: 8px; font: 600 14px var(--text); color: #464a3f; transition: color .5s; }
+.meter.on .cell span { color: var(--lcd-ink); }
+.meter-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.meter-head h2 { font: 800 clamp(40px, 4.8vw, 72px)/.95 var(--cond); text-transform: uppercase; }
+
+/* Équipe */
+.team { padding-top: 80px; padding-bottom: 80px; }
+.team h2, .quotes-sec h2, .city h2, .faq-sec h2 { font: 800 clamp(40px, 4.8vw, 72px)/.95 var(--cond); text-transform: uppercase; max-width: 14ch; }
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
+.mate .photo { aspect-ratio: 4 / 5; }
+.mate h3 { font: 800 34px/1 var(--cond); text-transform: uppercase; margin-top: 18px; }
+.mate p { margin-top: 6px; max-width: 38ch; }
+
+/* Avis */
+.quotes-sec { padding-top: 80px; padding-bottom: 80px; }
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
+.quote { border-top: 4px solid var(--off-line); padding-top: 20px; transition: border-color .4s; }
+.quote.on { border-top-color: var(--live); }
+.quote blockquote { font: 600 22px/1.35 var(--text); }
+.quote p { margin-top: 14px; font-size: 15px; }
+
+/* Strasbourg */
+.city { padding-top: 80px; padding-bottom: 80px; }
+.gal { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-auto-rows: 280px; gap: 14px; margin-top: 40px; }
+.gal .photo:first-child { grid-row: span 2; }
+.gal .photo:last-child { grid-column: span 2; }
+.gal figcaption { position: absolute; left: 12px; bottom: 12px; background: var(--plaster); border-radius: 999px; padding: 6px 12px; font: 600 14px var(--text); }
+
+/* FAQ */
+.faq-sec { padding-top: 80px; padding-bottom: 60px; }
+.faq { margin-top: 36px; max-width: 900px; }
+.faq details { border-top: 2px solid var(--off-line); }
+.faq details:last-child { border-bottom: 2px solid var(--off-line); }
+.faq summary { list-style: none; cursor: pointer; padding: 20px 56px 20px 0; position: relative; font: 700 20px var(--text); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 36px; height: 20px; margin-top: -10px; border-radius: 999px; background: var(--off-line); transition: background .25s; }
+.faq summary::before { content: ""; position: absolute; right: 24px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fff; z-index: 1; transition: transform .25s var(--ease); }
+.faq details[open] summary::after { background: var(--ink); }
+.faq details[open] summary::before { transform: translateX(14px); }
+.faq details p { padding: 0 0 20px; color: var(--soft); max-width: 64ch; }
+
+/* Fin : l'ampoule */
+.end { min-height: 100vh; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px 64px; align-items: start; padding-top: 140px; padding-bottom: 100px; }
+.bulb { width: 100%; max-width: 230px; justify-self: center; margin-top: 60px; transform-origin: 50% 0; }
+.end.on .bulb { animation: sway 3.2s var(--ease) 1; }
+@keyframes sway { 0% { transform: rotate(0); } 25% { transform: rotate(3deg); } 55% { transform: rotate(-2deg); } 80% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
+.bulb .glass { fill: var(--wall); transition: fill .4s; }
+.bulb .glow { fill: var(--live); opacity: 0; transition: opacity .5s; }
+.end.on .bulb .glass { fill: var(--live); }
+.end.on .bulb .glow { opacity: .22; }
+.end h2 { font: 800 clamp(48px, 6.6vw, 104px)/.92 var(--cond); text-transform: uppercase; }
+.end .tel { display: inline-block; margin-top: 20px; font: 800 clamp(36px, 4.4vw, 60px) var(--cond); text-decoration: none; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }
+.f { display: grid; gap: 6px; grid-column: 1 / -1; }
+.f.h { grid-column: span 1; }
+.f label { font: 600 14px var(--text); }
+.f input, .f select { font: 17px/1.4 var(--text); color: var(--ink); background: #fff; border: 2px solid transparent; border-radius: 12px; min-height: 54px; padding: 12px 16px; width: 100%; }
+.f input:focus, .f select:focus { outline: none; border-color: var(--ink); }
+form .pill { justify-self: start; }
+.sent { grid-column: 1 / -1; font-weight: 700; }
+footer { padding: 30px clamp(20px, 3vw, 40px) 100px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--soft); font-size: 14.5px; position: relative; z-index: 1; }
+.callbar { display: none; }
+
+@media (max-width: 1000px) {
+  .top nav { display: none; }
+  .hero, .svc, .end { grid-template-columns: minmax(0, 1fr); }
+  .svc.rev .photo { order: 0; }
+  #socket { max-width: 280px; }
+  .meter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quotes { grid-template-columns: minmax(0, 1fr); }
+  .gal { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; }
+}
+@media (max-width: 640px) {
+  .wrap { padding-left: 46px; padding-right: 20px; }
+  .top .pill { display: none; }
+  .duo { grid-template-columns: minmax(0, 1fr); }
+  .gal { grid-template-columns: minmax(0, 1fr); }
+  .gal .photo:first-child { grid-row: auto; }
+  .gal .photo:last-child { grid-column: auto; }
+  form { grid-template-columns: minmax(0, 1fr); }
+  .f.h { grid-column: 1 / -1; }
+  .callbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 40; }
+  .callbar a { min-height: 54px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: none; background: var(--ink); color: #fff; }
+  .callbar a + a { background: var(--live); color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<svg id="cable" aria-hidden="true"><path class="dead" id="dead"/><path class="live" id="live"/><circle class="halo" id="halo" r="24" opacity="0"/><circle class="spark" id="spark" r="9" opacity="0"/></svg>
+
+<header class="top" id="top">
+  <a class="word" href="#"><i></i>Kessler</a>
+  <nav aria-label="Navigation principale"><a href="#depannage">Dépannage</a><a href="#tableau">Tableaux</a><a href="#borne">Bornes</a><a href="#equipe">L'équipe</a><a href="#questions">Questions</a></nav>
+  <a class="pill" href="tel:+33353014107">03 53 01 41 07</a>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Le courant passe à Strasbourg.</h1>
+      <p class="sub">Dépannage, tableaux, bornes, rénovation. Thomas et Inès sont chez vous en 3 h 40 en moyenne.</p>
+      <div class="cta"><button class="pill live" type="button" id="plug-btn">Brancher</button><span class="hint">Branchez la prise pour allumer le site.</span></div>
+    </div>
+    <svg id="socket" viewBox="0 0 300 420" role="img" aria-label="Prise murale et fiche au bout du câble">
+      <rect x="40" y="20" width="220" height="220" rx="36" fill="#F6F5F1" stroke="#D2CEC5" stroke-width="3"/>
+      <circle cx="150" cy="130" r="74" fill="#E9E7E1"/>
+      <circle cx="150" cy="130" r="74" fill="none" stroke="#D2CEC5" stroke-width="3"/>
+      <circle cx="122" cy="130" r="9" fill="#141414"/><circle cx="178" cy="130" r="9" fill="#141414"/>
+      <rect x="146" y="70" width="8" height="22" rx="4" fill="#9E9A90"/>
+      <circle class="led" cx="150" cy="212" r="6"/>
+      <g class="plug" id="plug" role="button" tabindex="0" aria-label="Brancher la fiche">
+        <rect x="132" y="302" width="36" height="120" rx="10" fill="#141414"/>
+        <path d="M104 238 H196 Q206 238 206 248 V292 Q206 306 192 306 H108 Q94 306 94 292 V248 Q94 238 104 238 Z" fill="#141414"/>
+        <rect x="116" y="216" width="10" height="24" rx="4" fill="#C46A2F"/><rect x="174" y="216" width="10" height="24" rx="4" fill="#C46A2F"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="wrap svc node" data-x="right" id="depannage">
+    <div><p class="k off-text">01, en urgence</p><h2 class="off-text">Dépannage</h2><p class="d off-text">Plus de courant, un disjoncteur qui saute, une prise qui chauffe. On décroche, on vient.</p>
+      <ul class="off-text"><li>Recherche de la panne avec mesures</li><li>Réparation sur place dans 9 cas sur 10</li><li>Le prix annoncé avant de commencer</li></ul>
+      <p class="price">85 € <small>déplacement et première demi-heure</small></p></div>
+    <figure class="photo"><img src="img/lustre-1600.webp" srcset="img/lustre-800.webp 800w, img/lustre-1600.webp 1600w" sizes="(max-width: 1000px) 86vw, 560px" alt="Électricien fixant une suspension au plafond" width="1600" height="1068" loading="lazy"></figure>
+  </section>
+
+  <section class="wrap svc rev node" data-x="left" id="tableau">
+    <div><p class="k off-text">02, pour dormir tranquille</p><h2 class="off-text">Tableau neuf</h2><p class="d off-text">Les immeubles de la Neustadt ont encore des fusibles à broches. On remplace tout le tableau en une journée.</p>
+      <ul class="off-text"><li>Différentiels 30 mA, type A pour la cuisine</li><li>Chaque circuit repéré, schéma remis</li><li>Attestation pour l'assurance</li></ul>
+      <p class="price">1 290 € <small>tableau 2 rangées posé</small></p></div>
+    <figure class="photo"><img src="img/tableau-1600.webp" srcset="img/tableau-800.webp 800w, img/tableau-1600.webp 1600w" sizes="(max-width: 1000px) 86vw, 560px" alt="Tableau électrique neuf, disjoncteurs câblés" width="1600" height="2397" loading="lazy"></figure>
+  </section>
+
+  <section class="wrap svc node" data-x="right" id="borne">
+    <div><p class="k off-text">03, pour la voiture</p><h2 class="off-text">Borne de recharge</h2><p class="d off-text">Dans votre garage, votre cour ou le parking de la copropriété. Inès s'occupe de toutes les bornes.</p>
+      <ul class="off-text"><li>Vérification de l'abonnement avant devis</li><li>Ligne dédiée depuis le tableau</li><li>Dossier de la prime rempli pour vous</li></ul>
+      <p class="price">1 450 € <small>borne 7 kW posée</small></p></div>
+    <figure class="photo"><img src="img/borne-1600.webp" srcset="img/borne-800.webp 800w, img/borne-1600.webp 1600w" sizes="(max-width: 1000px) 86vw, 560px" alt="Électricien branchant une voiture électrique dans un garage" width="1600" height="1067" loading="lazy"></figure>
+  </section>
+
+  <section class="wrap svc rev node" data-x="left" id="renovation">
+    <div><p class="k off-text">04, de fond en comble</p><h2 class="off-text">Rénovation</h2><p class="d off-text">Appartement de la Krutenau ou maison à colombages : toute l'installation refaite, pièce par pièce.</p>
+      <ul class="off-text"><li>Relevé gratuit avant le devis</li><li>Courant rétabli chaque soir</li><li>Saignées rebouchées, prêtes à peindre</li></ul>
+      <p class="price">95 € <small>le m², tout compris</small></p></div>
+    <figure class="photo"><img src="img/chantier-1600.webp" srcset="img/chantier-800.webp 800w, img/chantier-1600.webp 1600w" sizes="(max-width: 1000px) 86vw, 560px" alt="Pièce en chantier, parquet en cours de pose" width="1600" height="1200" loading="lazy"></figure>
+  </section>
+
+  <section class="wrap meter-sec node" data-x="right">
+    <div class="meter-head"><h2 class="off-text">Le compteur</h2><p class="off-text">Relevé au 1<sup>er</sup> décembre 2026</p></div>
+    <div class="meter" id="meter">
+      <div class="cell"><b data-v="3.40" data-f="h">0 h 00</b><span>d'attente moyenne</span></div>
+      <div class="cell"><b data-v="4.9" data-f="note">0,0</b><span>sur 5, avis Google</span></div>
+      <div class="cell"><b data-v="212" data-f="int">000</b><span>avis laissés</span></div>
+      <div class="cell"><b data-v="12" data-f="int">00</b><span>communes desservies</span></div>
+    </div>
+  </section>
+
+  <section class="wrap team node" data-x="left" id="equipe">
+    <h2 class="off-text">Celui qui décroche, c'est celui qui vient.</h2>
+    <div class="duo">
+      <article class="mate"><figure class="photo"><img src="img/thomas-960.webp" srcset="img/thomas-480.webp 480w, img/thomas-960.webp 960w" sizes="(max-width: 640px) 86vw, 480px" alt="Thomas Kessler souriant, des fils à la main" width="960" height="1200" loading="lazy"></figure><h3 class="off-text">Thomas</h3><p class="off-text">A repris l'atelier de son père en 2014. Les tableaux des immeubles anciens, c'est lui.</p></article>
+      <article class="mate"><figure class="photo"><img src="img/ines-960.webp" srcset="img/ines-480.webp 480w, img/ines-960.webp 960w" sizes="(max-width: 640px) 86vw, 480px" alt="Inès Brandt dénudant un câble" width="960" height="1200" loading="lazy"></figure><h3 class="off-text">Inès</h3><p class="off-text">Les dépannages du matin et toutes les bornes. Parle français, alsacien et allemand.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap quotes-sec node" data-x="right">
+    <h2 class="off-text">Ils ont rallumé avec nous.</h2>
+    <div class="quotes">
+      <figure class="quote"><blockquote class="off-text">Prise du salon noircie à 9 h, Inès était là à 11 h. Boîtier changé, tout expliqué.</blockquote><p class="off-text">Lucie, Krutenau, décembre 2026</p></figure>
+      <figure class="quote"><blockquote class="off-text">Tableau de 1974 remplacé en une journée. Le devis était le prix final.</blockquote><p class="off-text">Marc et Anne, Robertsau, novembre 2026</p></figure>
+      <figure class="quote"><blockquote class="off-text">Borne posée un samedi matin, avec le dossier de la prime déjà rempli.</blockquote><p class="off-text">Yanis, Schiltigheim, octobre 2026</p></figure>
+    </div>
+  </section>
+
+  <section class="wrap city node" data-x="left">
+    <h2 class="off-text">De la Petite France à Illkirch.</h2>
+    <div class="gal">
+      <figure class="photo"><img src="img/petite-france-1280.webp" alt="Maisons à colombages au bord de l'Ill" width="1280" height="1707" loading="lazy"><figcaption>Petite France</figcaption></figure>
+      <figure class="photo"><img src="img/quais-640.webp" srcset="img/quais-640.webp 640w, img/quais-1280.webp 1280w" sizes="(max-width: 640px) 86vw, 340px" alt="Quais de l'Ill et façades anciennes" width="640" height="427" loading="lazy"><figcaption>Krutenau</figcaption></figure>
+      <figure class="photo"><img src="img/canal-640.webp" srcset="img/canal-640.webp 640w, img/canal-1280.webp 1280w" sizes="(max-width: 640px) 86vw, 340px" alt="Canal bordé de maisons à colombages" width="640" height="427" loading="lazy"><figcaption>Neustadt</figcaption></figure>
+      <figure class="photo"><img src="img/nuit-1600.webp" srcset="img/nuit-640.webp 640w, img/nuit-1600.webp 1600w" sizes="(max-width: 640px) 86vw, 700px" alt="Petite France éclairée la nuit" width="1600" height="900" loading="lazy"><figcaption>Grande Île, le soir</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap faq-sec node" data-x="right" id="questions">
+    <h2 class="off-text">Avant d'appeler.</h2>
+    <div class="faq">
+      <details><summary>Ça sent le brûlé, je fais quoi ?</summary><p>Coupez le disjoncteur général et ne touchez plus à la prise. Appelez-nous : une odeur de brûlé passe avant tout le reste.</p></details>
+      <details><summary>Je suis locataire, qui paie ?</summary><p>Une prise abîmée par l'usage, en général vous. Le tableau, les câbles et la mise en sécurité, le propriétaire. On peut facturer l'agence directement.</p></details>
+      <details><summary>Le prix peut-il changer sur place ?</summary><p>Le prix de départ couvre le déplacement et la première demi-heure. S'il faut plus, vous avez le montant avant qu'on commence.</p></details>
+      <details><summary>Vous venez le dimanche ?</summary><p>Non. Le samedi, oui, jusqu'à 19 h. Une demande du dimanche est traitée le lundi à 7 h 30, en premier.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap end node" id="end">
+    <svg class="bulb" viewBox="0 0 150 220" aria-hidden="true"><circle class="glow" cx="75" cy="150" r="74"/><rect x="60" y="0" width="30" height="14" rx="5" fill="#141414"/><rect x="52" y="16" width="46" height="12" rx="4" fill="#141414"/><rect x="48" y="30" width="54" height="16" rx="4" fill="#141414"/><path class="glass" d="M46 52 H104 C112 70 130 82 130 106 C130 134 110 160 75 160 C40 160 20 134 20 106 C20 82 38 70 46 52 Z" stroke="#141414" stroke-width="5"/><path d="M62 52 L62 92 L70 112 L80 82 L88 112 L88 52" fill="none" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg>
+    <div>
+      <h2>Et chez vous, ça passe ?</h2>
+      <a class="tel" href="tel:+33353014107">03 53 01 41 07</a>
+      <p>Lundi au samedi, 7 h 30 à 19 h. Ou laissez votre numéro, on rappelle dans l'heure.</p>
+      <form id="form" novalidate>
+        <div class="f h"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required></div>
+        <div class="f h"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" required></div>
+        <div class="f"><label for="pb">C'est pour</label><select id="pb" name="pb"><option>Un dépannage</option><option>Un tableau</option><option>Une borne</option><option>Une rénovation</option></select></div>
+        <button class="pill live" type="submit">Me rappeler</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><span>Kessler Électricité, 8 rue de Molsheim, 67000 Strasbourg</span><span>Qualifelec, IRVE, assurance décennale</span></footer>
+<nav class="callbar" aria-label="Contact rapide"><a href="tel:+33353014107">Appeler</a><a href="#end">Être rappelé</a></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = document.getElementById('cable'), dead = document.getElementById('dead'), live = document.getElementById('live'), spark = document.getElementById('spark'), halo = document.getElementById('halo');
+const nodes = [...document.querySelectorAll('.node')], end = document.getElementById('end');
+const plug = document.getElementById('plug');
+let L = 1, table = [], powered = false;
+
+// ---------- Brancher la fiche ----------
+function power() {
+  if (powered) return; powered = true;
+  const done = () => { document.body.classList.add('powered'); spark.setAttribute('opacity', 1); halo.setAttribute('opacity', .28); build(); };
+  if (window.gsap && !reduce) {
+    gsap.to(plug, { y: -92, duration: .55, ease: 'power3.in', onComplete: () => {
+      const s = document.getElementById('socket'); gsap.fromTo(s, { x: -6 }, { x: 0, duration: .4, ease: 'elastic.out(1, .3)' }); done();
+    } });
+  } else { plug.setAttribute('transform', 'translate(0 -92)'); done(); }
+}
+document.getElementById('plug-btn').addEventListener('click', power);
+plug.addEventListener('click', power);
+plug.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); power(); } });
+addEventListener('scroll', () => { if (!powered && scrollY > 60) power(); }, { passive: true });
+
+// ---------- Le câble qui serpente ----------
+function build() {
+  const W = document.documentElement.clientWidth, H = document.body.scrollHeight;
+  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const pr = plug.getBoundingClientRect();
+  let x = pr.left + pr.width / 2, y = pr.bottom + scrollY - 4;
+  const gut = Math.max(22, Math.min(W * .045, 60));
+  const gx = (s) => (s === 'left' || W < 700) ? gut : W - gut;
+  let d = `M${x} ${y}`;
+  svg.querySelectorAll('.sw').forEach((g) => g.remove());
+  const sc = W < 700 ? .7 : 1;
+  for (const n of nodes) {
+    if (n === end) continue;
+    const r = n.getBoundingClientRect(), top = r.top + scrollY, bot = r.bottom + scrollY, nx = gx(n.dataset.x || 'right');
+    d += ` C${x} ${top - 20} ${nx} ${top - 70} ${nx} ${top + 30} L${nx} ${bot - 50}`; x = nx; y = bot - 50;
+    // un interrupteur posé sur le câble, à hauteur du titre
+    const h = n.querySelector('h2'), hy = h ? h.getBoundingClientRect().top + scrollY + 30 : top + 120;
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'sw' + (n.classList.contains('on') ? ' on' : ''));
+    g.setAttribute('transform', `translate(${nx} ${Math.min(Math.max(hy, top + 60), bot - 120)}) scale(${sc})`);
+    g.innerHTML = '<rect class="plate" x="-26" y="-34" width="52" height="68" rx="10"/><rect class="rocker" x="-15" y="-22" width="30" height="44" rx="5"/><rect class="press" x="-13" y="-20" width="26" height="23" rx="4"/><circle class="pilot" cx="0" cy="27" r="2.6"/>';
+    svg.appendChild(g); n._sw = g;
+  }
+  const b = end.querySelector('.bulb').getBoundingClientRect(), et = end.getBoundingClientRect().top + scrollY;
+  const ex = b.left + b.width / 2, ey = b.top + scrollY + 4;
+  d += ` L${x} ${et - 30} C${x} ${et + 40} ${ex} ${et - 10} ${ex} ${et + 60} L${ex} ${ey}`;
+  dead.setAttribute('d', d); live.setAttribute('d', d);
+  L = live.getTotalLength(); live.setAttribute('stroke-dasharray', L);
+  table = []; for (let i = 0; i <= 600; i++) { const p = live.getPointAtLength(L * i / 600); table.push([p.y, L * i / 600]); }
+  update();
+}
+function update() {
+  if (!powered || !table.length) { live && live.setAttribute('stroke-dashoffset', L); return; }
+  const y = scrollY + innerHeight * .66;
+  let k = 0; while (k < table.length - 1 && table[k + 1][0] <= y) k++;
+  const len = Math.max(table[k][1], 1);
+  live.setAttribute('stroke-dashoffset', L - len);
+  const p = live.getPointAtLength(len);
+  spark.setAttribute('cx', p.x); spark.setAttribute('cy', p.y); halo.setAttribute('cx', p.x); halo.setAttribute('cy', p.y);
+  for (const n of nodes) {
+    const top = n.getBoundingClientRect().top + scrollY;
+    if (p.y > top + 40 && !n.classList.contains('on')) turnOn(n);
+  }
+  if (k >= table.length - 3) turnOn(end);
+}
+function turnOn(n) {
+  n.classList.add('on'); if (n._sw) n._sw.classList.add('on');
+  n.querySelectorAll('.photo').forEach((ph, i) => setTimeout(() => ph.classList.add('on'), i * 160));
+  n.querySelectorAll('.quote').forEach((q, i) => setTimeout(() => q.classList.add('on'), 200 + i * 220));
+  const meter = n.querySelector('.meter'); if (meter) countUp(meter);
+}
+function countUp(meter) {
+  meter.classList.add('on');
+  meter.querySelectorAll('b[data-v]').forEach((b) => {
+    const v = +b.dataset.v, f = b.dataset.f, o = { t: 0 };
+    const fmt = (x) => f === 'h' ? `${Math.floor(x)} h ${String(Math.round((x % 1) * 100)).padStart(2, '0')}` : f === 'note' ? x.toFixed(1).replace('.', ',') : String(Math.round(x)).padStart(String(v).length, '0');
+    if (!window.gsap || reduce) { b.textContent = fmt(v); return; }
+    gsap.to(o, { t: v, duration: 1.4, ease: 'power2.out', onUpdate: () => { b.textContent = fmt(o.t); } });
+  });
+}
+addEventListener('scroll', update, { passive: true });
+addEventListener('resize', () => { if (powered) build(); });
+addEventListener('load', () => { if (powered) build(); });
+
+// ---------- Formulaire ----------
+const form = document.getElementById('form');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const bad = [...form.querySelectorAll('[required]')].filter((f) => !f.value.trim());
+  form.querySelectorAll('[required]').forEach((f) => f.setAttribute('aria-invalid', String(bad.includes(f))));
+  if (bad.length) { bad[0].focus(); return; }
+  form.querySelector('.sent')?.remove();
+  form.insertAdjacentHTML('beforeend', '<p class="sent" role="status">Reçu. On vous rappelle dans l\'heure.</p>');
+});
+if (reduce) { power(); nodes.forEach(turnOn); }
+}
+</script>
+</body>
+</html>

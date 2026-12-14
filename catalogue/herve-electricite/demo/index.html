@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230A1322%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=none stroke=%22%23A9D2F5%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<title>Électricien à Tours : on voit derrière vos murs | Hervé Électricité</title>
+<meta name="description" content="Relevé gratuit de votre installation, mise aux normes et rénovation électrique des maisons anciennes à Tours. Mathieu Hervé et son équipe, depuis 2011.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Système « Rayons X »
+   Surface : la pièce telle qu'on la voit (plâtre, encre).
+   Dedans : ce qu'il y a derrière (film radio bleu nuit, traits cyan).
+   Courant : ce qu'on révèle ou ce qu'on pose (ambre). C'est la seule couleur vive, rien d'autre ne la porte. */
+:root {
+  --paper: #F4F2EE; --stone: #E6E1D8; --ink: #10141C; --grey: #5C6370;
+  --film: #0A1322; --film-2: #112138; --ray: #A9D2F5; --ray-2: #6E93BB; --line-film: #1F3352;
+  --live: #FFB23E;
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.22, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.6 var(--sans); font-stretch: 100%; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--live); outline-offset: 3px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-left: clamp(20px, 4vw, 48px); padding-right: clamp(20px, 4vw, 48px); }
+.film { background: var(--film); color: #E8F1FB; }
+.mono { font-family: var(--mono); font-size: 13px; letter-spacing: 0; }
+h2.t { font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: -.035em; max-width: 15ch; }
+.lede { font-size: 19px; color: var(--grey); max-width: 48ch; margin-top: 18px; }
+.film .lede { color: var(--ray-2); }
+.mask { overflow: hidden; display: block; padding-bottom: .08em; margin-bottom: -.08em; }
+.mask > span { display: block; }
+.sec { padding-top: clamp(96px, 12vw, 168px); padding-bottom: clamp(96px, 12vw, 168px); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--live); color: var(--film); font: 700 16px/1 var(--sans); text-decoration: none; border: 0; cursor: pointer; transition: transform .25s var(--ease); }
+.btn:hover { transform: scale(1.04); }
+.btn.ink { background: var(--ink); color: var(--paper); }
+
+/* Barre */
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s, color .3s; color: #fff; }
+.bar .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
+.bar.solid { background: rgba(244, 242, 238, .96); color: var(--ink); box-shadow: 0 1px 0 rgba(16, 20, 28, .08); }
+.logo { display: flex; align-items: baseline; gap: 8px; text-decoration: none; margin-right: auto; }
+.logo b { font-weight: 900; font-stretch: 112%; font-size: 23px; letter-spacing: -.03em; }
+.logo span { font-size: 14px; opacity: .7; }
+.nav { display: flex; gap: 24px; font-size: 15px; font-weight: 500; }
+.nav a { text-decoration: none; opacity: .85; }
+.nav a:hover { opacity: 1; }
+
+/* Héros : la loupe */
+.hero { position: relative; height: 100vh; min-height: 620px; overflow: hidden; background: var(--film); cursor: none; touch-action: pan-y; }
+#lens-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cable { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.box { fill: var(--film); stroke: var(--live); stroke-width: 2.5; }
+.lab { font: 500 12.5px var(--mono); fill: var(--live); opacity: 0; transition: opacity .25s; }
+.lab.on { opacity: 1; }
+.ring { fill: none; stroke: #fff; stroke-width: 2; }
+.ring2 { fill: none; stroke: rgba(255,255,255,.4); stroke-width: 1; stroke-dasharray: 2 6; }
+.hero-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(10,19,34,.82) 0%, rgba(10,19,34,.5) 36%, rgba(10,19,34,0) 62%), linear-gradient(180deg, rgba(10,19,34,.35), transparent 22%); }
+.hero-ui { position: absolute; left: 0; right: 0; bottom: 0; color: #fff; pointer-events: none; padding-bottom: clamp(32px, 7vh, 72px); }
+.hero h1 { font-weight: 800; font-stretch: 112%; font-size: clamp(46px, 6.6vw, 104px); line-height: .96; letter-spacing: -.045em; max-width: 11.5ch; }
+.hero .hint { font-size: 19px; color: #C9D8EA; max-width: 40ch; margin-top: 18px; }
+.hero .row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; pointer-events: auto; }
+.count { display: inline-flex; align-items: center; gap: 10px; background: rgba(10,19,34,.75); border: 1px solid var(--line-film); padding: 12px 16px; border-radius: 999px; color: var(--ray); }
+.count i { display: inline-flex; gap: 5px; }
+.count i b { width: 9px; height: 9px; border-radius: 50%; background: #2A3D5C; transition: background .3s, transform .3s var(--ease); }
+.count i b.on { background: var(--live); transform: scale(1.25); }
+.found-msg { margin-top: 14px; color: var(--live); font-weight: 600; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; }
+.found-msg.on { opacity: 1; transform: none; }
+@media (hover: none) { .hero { cursor: auto; } }
+
+/* Trois époques */
+.eras-head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px 64px; align-items: end; }
+.eras { position: relative; margin-top: 72px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+#era-wire { position: absolute; left: 0; right: 0; top: 14px; height: 6px; background: var(--stone); border-radius: 3px; overflow: hidden; }
+#era-wire i { display: block; height: 100%; background: var(--live); transform-origin: left; transform: scaleX(0); }
+.era { position: relative; padding-top: 52px; }
+.era::before { content: ""; position: absolute; top: 4px; left: 0; width: 26px; height: 26px; border-radius: 6px; background: var(--paper); border: 3px solid var(--ink); }
+.era .y { font-weight: 800; font-stretch: 112%; font-size: clamp(54px, 6vw, 88px); line-height: 1; letter-spacing: -.05em; }
+.era h3 { font-weight: 700; font-size: 21px; margin-top: 10px; }
+.era p { color: var(--grey); margin-top: 6px; max-width: 32ch; }
+
+/* Radiographies */
+.plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 64px; }
+.plate { position: relative; }
+.plate .ph { position: relative; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: var(--film-2); }
+.plate .ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.plate .xr { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); }
+.plate .xr img { width: 100%; height: 100%; object-fit: cover; filter: url(#xray); }
+.plate .xr svg, .scan-x svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plate .scanline { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--live); box-shadow: 0 0 0 1px rgba(255,178,62,.25); opacity: 0; }
+.plate figcaption { margin-top: 20px; }
+.plate .tag { color: var(--ray-2); }
+.plate h3 { font-weight: 700; font-size: 23px; line-height: 1.2; margin-top: 6px; color: #fff; }
+.plate p { color: #B6C8DD; font-size: 16px; margin-top: 8px; }
+.plate .pr { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--live); }
+.xl { fill: none; stroke: var(--live); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.xz { fill: rgba(169, 210, 245, .14); stroke: var(--ray); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.xt { font: 500 11px var(--mono); fill: #fff; }
+.xt-bg { fill: var(--film); opacity: .85; }
+
+/* Scanner glissant */
+.scan-wrap { margin-top: 56px; }
+.scan { position: relative; aspect-ratio: 4 / 3; width: min(100%, calc(80vh * 4 / 3)); margin: 0 auto; border-radius: 6px; overflow: hidden; user-select: none; touch-action: pan-y; background: var(--film); }
+.scan > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scan-x { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--x, 55%)); }
+.scan-x img { width: 100%; height: 100%; object-fit: cover; filter: url(#xray); }
+.scan .bar-x { position: absolute; top: 0; bottom: 0; left: var(--x, 55%); width: 3px; margin-left: -1.5px; background: var(--live); }
+.scan .knob { position: absolute; top: 50%; left: var(--x, 55%); width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--live); display: grid; place-items: center; box-shadow: 0 8px 30px rgba(0,0,0,.3); }
+.scan .knob svg { width: 26px; height: 26px; }
+.scan input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; }
+.scan .side { position: absolute; top: 18px; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; }
+.scan .side.l { left: 18px; background: rgba(244,242,238,.92); color: var(--ink); }
+.scan .side.r { right: 18px; background: var(--film); color: var(--ray); }
+.scan .sl { fill: none; stroke: var(--live); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.scan .st { font: 500 5px var(--mono); fill: #fff; }
+.scan-cap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 16px auto 0; color: var(--grey); width: min(100%, calc(80vh * 4 / 3)); }
+
+/* Le relevé */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 64px; border-top: 1px solid var(--line-film); }
+.steps li { padding: 30px 26px 0 0; position: relative; }
+.steps li::before { content: ""; position: absolute; top: -1px; left: 0; height: 3px; width: 0; background: var(--live); transition: width 1s var(--ease); }
+.steps.on li::before { width: 100%; }
+.steps.on li:nth-child(2)::before { transition-delay: .25s; } .steps.on li:nth-child(3)::before { transition-delay: .5s; } .steps.on li:nth-child(4)::before { transition-delay: .75s; }
+.steps .n { color: var(--ray-2); }
+.steps h3 { font-weight: 700; font-stretch: 105%; font-size: 26px; line-height: 1.15; margin-top: 10px; color: #fff; letter-spacing: -.02em; }
+.steps p { color: #B6C8DD; font-size: 16px; margin-top: 10px; max-width: 26ch; }
+.relev { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 56px; }
+.relev p { color: var(--ray); }
+
+/* Tarifs */
+.prices { margin-top: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; }
+.prices li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 22px 0; border-top: 1px solid #D5CFC4; position: relative; }
+.prices li::after { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--live); transition: width .5s var(--ease); }
+.prices li:hover::after { width: 100%; }
+.prices b { font-weight: 700; font-size: 20px; }
+.prices span { grid-column: 1; color: var(--grey); font-size: 15.5px; }
+.prices em { grid-row: 1; grid-column: 2; font-style: normal; font-weight: 800; font-stretch: 112%; font-size: 22px; white-space: nowrap; }
+
+/* Avis */
+.quotes { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.quotes blockquote { font-weight: 600; font-stretch: 100%; font-size: 22px; line-height: 1.38; letter-spacing: -.01em; }
+.quotes blockquote::before { content: "“"; display: block; font-weight: 800; font-size: 72px; line-height: .6; color: var(--live); margin-bottom: 12px; }
+.quotes p { margin-top: 16px; color: var(--grey); font-size: 15px; }
+.quotes p b { display: block; color: var(--ink); }
+.rating { display: flex; align-items: baseline; gap: 14px; margin-top: 22px; }
+.rating b { font-weight: 800; font-stretch: 112%; font-size: 64px; letter-spacing: -.04em; line-height: 1; }
+
+/* Équipe */
+.team { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 32px 64px; align-items: end; }
+.team figure { border-radius: 6px; overflow: hidden; }
+.team img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.people { margin-top: 28px; }
+.people li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #D5CFC4; }
+.people li span { color: var(--grey); }
+
+/* Secteur */
+.zone { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; margin-top: 40px; }
+#map { width: 100%; height: auto; display: block; }
+#map .river { fill: none; stroke: var(--ray); stroke-width: 10; stroke-linecap: round; opacity: .55; }
+#map .river.thin { stroke-width: 6; }
+#map .grid { stroke: var(--line-film); stroke-width: 1; }
+#map .town { cursor: pointer; }
+#map .town circle { fill: var(--film); stroke: var(--live); stroke-width: 3; transition: fill .2s; }
+#map .town.on circle, #map .town:hover circle { fill: var(--live); }
+#map .town text { font: 500 15px var(--mono); fill: #DCE8F5; }
+#map .town:focus-visible { outline: none; }
+#map .town:focus-visible circle { stroke-width: 6; }
+.townbox b { display: block; font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 4vw, 54px); letter-spacing: -.035em; line-height: 1; color: #fff; }
+.townbox p { color: var(--ray); margin-top: 12px; }
+
+/* FAQ */
+.faq-g { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px 64px; }
+.faq details { border-top: 1px solid #D5CFC4; }
+.faq details:last-child { border-bottom: 1px solid #D5CFC4; }
+.faq summary { list-style: none; cursor: pointer; padding: 22px 48px 22px 0; position: relative; font-weight: 700; font-size: 19px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 6px; border: 2.5px solid var(--ink); background: linear-gradient(var(--ink), var(--ink)) center / 10px 2.5px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2.5px 10px no-repeat; transition: background-color .2s; }
+.faq details[open] summary::after { background: var(--live) linear-gradient(var(--ink), var(--ink)) center / 10px 2.5px no-repeat; }
+.faq details p { padding: 0 0 22px; color: var(--grey); max-width: 62ch; }
+
+/* Réservation */
+.book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; align-items: start; }
+.book .tel { display: inline-block; margin-top: 26px; font-weight: 800; font-stretch: 112%; font-size: clamp(34px, 4vw, 54px); letter-spacing: -.03em; text-decoration: none; color: var(--live); }
+.book .hours { color: var(--ray); margin-top: 10px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.f { display: grid; gap: 6px; grid-column: 1 / -1; }
+.f.h { grid-column: span 1; }
+.f label { font: 500 13px var(--mono); color: var(--ray); }
+.f input, .f select, .f textarea { font: 17px/1.4 var(--sans); color: #fff; background: var(--film-2); border: 1px solid var(--line-film); border-radius: 6px; min-height: 54px; padding: 13px 16px; width: 100%; }
+.f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--live); }
+.f textarea { resize: vertical; }
+form .btn { justify-self: start; margin-top: 4px; }
+.sent { grid-column: 1 / -1; color: var(--live); font-weight: 600; }
+
+footer { border-top: 1px solid var(--line-film); padding: 36px 0 100px; font-size: 14.5px; color: var(--ray-2); }
+footer .wrap { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 24px 40px; }
+footer b { display: block; color: #fff; margin-bottom: 8px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--live); }
+footer li { padding: 3px 0; }
+.callbar { display: none; }
+
+@media (max-width: 1080px) {
+  .nav { display: none; }
+  .plates { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  .quotes { grid-template-columns: minmax(0, 1fr); }
+  .eras-head, .team, .zone, .faq-g, .book { grid-template-columns: minmax(0, 1fr); }
+  footer .wrap { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .bar .btn { display: none; }
+  .eras { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  #era-wire { display: none; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .prices { grid-template-columns: minmax(0, 1fr); }
+  form { grid-template-columns: minmax(0, 1fr); }
+  .f.h { grid-column: 1 / -1; }
+  .callbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 60; }
+  .callbar a { min-height: 54px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: none; background: var(--ink); color: #fff; }
+  .callbar a + a { background: var(--live); color: var(--film); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .plate .xr { clip-path: none; } #era-wire i { transform: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="xray" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.80 0.06"/><feFuncG type="table" tableValues="0.92 0.12"/><feFuncB type="table" tableValues="1 0.28"/></feComponentTransfer></filter>
+</defs></svg>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="logo" href="#"><b>Hervé</b><span>électricité, Tours</span></a>
+    <nav class="nav" aria-label="Navigation principale"><a href="#derriere">Derrière vos murs</a><a href="#releve">Le relevé</a><a href="#tarifs">Tarifs</a><a href="#avis">Avis</a><a href="#secteur">Secteur</a></nav>
+    <a class="btn" href="#reserver">Réserver un relevé</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <svg id="lens-scene" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-label="Cuisine refaite. Une loupe montre les câbles cachés dans les murs.">
+      <defs><clipPath id="lens"><circle id="lens-c" cx="450" cy="300" r="110"/></clipPath></defs>
+      <image href="img/cuisine-2400.webp" width="900" height="600" preserveAspectRatio="xMidYMid slice"/>
+      <g clip-path="url(#lens)">
+        <image href="img/cuisine-1200.webp" width="900" height="600" preserveAspectRatio="xMidYMid slice" filter="url(#xray)"/>
+        <path class="cable" stroke="#FFB23E" d="M-10 30 H600 M350 30 V44 M440 30 V44 M508 30 V44 M585 30 V44"/>
+        <path class="cable" stroke="#FF8A3D" d="M-10 262 H637 M338 262 V295 M492 262 V295 M637 262 V295"/>
+        <path class="cable" stroke="#FF6B5A" stroke-width="7" d="M-10 282 H600 C640 282 670 286 670 316"/>
+        <path class="cable" stroke="#A9D2F5" d="M910 300 H770 C756 300 750 310 750 330"/>
+        <path class="cable" stroke="#B9E58C" d="M-10 200 H20 V305"/>
+        <g><rect class="box" x="341" y="40" width="18" height="12" rx="2"/><rect class="box" x="431" y="40" width="18" height="12" rx="2"/><rect class="box" x="499" y="40" width="18" height="12" rx="2"/><rect class="box" x="576" y="40" width="18" height="12" rx="2"/><rect class="box" x="329" y="292" width="18" height="18" rx="3"/><rect class="box" x="483" y="292" width="18" height="18" rx="3"/><rect class="box" x="628" y="292" width="18" height="18" rx="3"/><rect class="box" x="11" y="304" width="18" height="18" rx="3"/><rect class="box" x="660" y="312" width="20" height="14" rx="3"/><rect class="box" x="741" y="326" width="18" height="18" rx="3"/></g>
+        <text class="lab" x="360" y="74">Spots, circuit éclairage 10 A</text>
+        <text class="lab" x="350" y="250">Prises du plan de travail, 20 A</text>
+        <text class="lab" x="520" y="352">Plaques, ligne dédiée 32 A</text>
+        <text class="lab" x="600" y="372">Four, ligne dédiée 20 A</text>
+        <text class="lab" x="30" y="340">Prise reliée à la terre</text>
+      </g>
+      <circle class="ring" id="ring" cx="450" cy="300" r="110"/><circle class="ring2" id="ring2" cx="450" cy="300" r="120"/>
+    </svg>
+    <div class="hero-shade"></div>
+    <div class="hero-ui wrap">
+      <h1>On voit ce qu'il y a derrière vos murs.</h1>
+      <p class="hint">Électricien à Tours depuis 2011. Promenez la loupe sur la cuisine : cinq circuits y sont cachés.</p>
+      <div class="row"><p class="count mono" aria-live="polite"><span>Circuits trouvés</span><i id="dots"><b></b><b></b><b></b><b></b><b></b></i><span id="n">0 sur 5</span></p><a class="btn" href="#reserver">Réserver un relevé gratuit</a></div>
+      <p class="found-msg" id="found-msg">Tout trouvé. Chez vous, ce relevé prend une heure et il est gratuit.</p>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="epoques">
+    <div class="eras-head">
+      <h2 class="t r">Derrière un mur blanc, il y a souvent trois époques d'électricité.</h2>
+      <p class="lede">Une maison tourangelle de 1900 a été rebranchée plusieurs fois, rarement en entier. Le relevé sert à les démêler avant de chiffrer quoi que ce soit.</p>
+    </div>
+    <div class="eras">
+      <div id="era-wire"><i></i></div>
+      <div class="era"><p class="y">1955</p><h3>Le fil sous moulure</h3><p>Câbles en tissu posés en apparent, sans fil de terre. On les retrouve au-dessus des plinthes et le long des corniches.</p></div>
+      <div class="era"><p class="y">1978</p><h3>Le tableau à fusibles</h3><p>Fusibles en porcelaine ou à broches, aucun différentiel. Rien ne coupe si un appareil fuit vers vous.</p></div>
+      <div class="era"><p class="y">2003</p><h3>Les prises ajoutées</h3><p>Une rallonge devenue définitive, une prise piquée sur la ligne d'éclairage. C'est souvent là que le disjoncteur saute.</p></div>
+    </div>
+  </section>
+
+  <section class="film">
+    <div class="sec wrap" id="derriere">
+      <h2 class="t r">Ce qu'on trouve derrière vos murs.</h2>
+      <p class="lede">Descendez : chaque photo passe aux rayons X sous vos yeux.</p>
+      <div class="plates">
+        <figure class="plate">
+          <div class="ph"><img src="img/sdb-800.webp" srcset="img/sdb-800.webp 800w, img/sdb-1600.webp 1600w" sizes="(max-width: 1080px) 92vw, 410px" alt="Salle de bains blanche avec baignoire et douche" width="800" height="600" loading="lazy">
+            <div class="xr"><img src="img/sdb-800.webp" alt="" width="800" height="600" loading="lazy"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="xz" x="150" y="60" width="250" height="240"/><rect class="xz" x="96" y="60" width="54" height="240"/><path class="xl" d="M305 300 V232 M200 300 V250 H305"/><rect class="xt-bg" x="160" y="70" width="150" height="20" rx="3"/><text class="xt" x="166" y="84">Volume 1 : rien d'électrique</text><rect class="xt-bg" x="20" y="100" width="124" height="34" rx="3"/><text class="xt" x="26" y="114">Volume 2 : luminaire</text><text class="xt" x="26" y="128">classe II seulement</text><rect class="xt-bg" x="196" y="262" width="150" height="20" rx="3"/><text class="xt" x="202" y="276">Liaison équipotentielle</text></svg></div>
+            <span class="scanline"></span></div>
+          <figcaption><span class="tag mono">Salle de bains</span><h3>Les zones autour de la douche</h3><p>Une prise ou un spot mal placé près de l'eau, c'est le défaut le plus fréquent qu'on relève.</p><span class="pr">Mise en sécurité dès 390 €</span></figcaption>
+        </figure>
+        <figure class="plate">
+          <div class="ph"><img src="img/vieux-800.webp" srcset="img/vieux-800.webp 800w, img/vieux-1600.webp 1600w" sizes="(max-width: 1080px) 92vw, 410px" alt="Vieil interrupteur sur un mur bleu, câbles apparents" width="800" height="600" loading="lazy">
+            <div class="xr"><img src="img/vieux-800.webp" alt="" width="800" height="600" loading="lazy"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="xl" d="M175 0 C172 40 190 60 190 140"/><path class="xl" d="M215 0 C220 50 205 80 205 140" stroke-dasharray="6 5"/><circle cx="60" cy="160" r="18" fill="none" stroke="#FF6B5A" stroke-width="3"/><path d="M47 147 L73 173" stroke="#FF6B5A" stroke-width="3"/><rect class="xt-bg" x="226" y="30" width="160" height="20" rx="3"/><text class="xt" x="232" y="44">Câbles en tissu, vers 1955</text><rect class="xt-bg" x="20" y="190" width="104" height="34" rx="3"/><text class="xt" x="26" y="204">Pas de fil</text><text class="xt" x="26" y="218">de terre</text><rect class="xt-bg" x="140" y="236" width="190" height="20" rx="3"/><text class="xt" x="146" y="250">Interrupteur sans boîte</text></svg></div>
+            <span class="scanline"></span></div>
+          <figcaption><span class="tag mono">Couloir, maison de 1932</span><h3>Une installation d'origine</h3><p>Ça fonctionne encore, mais rien ne vous protège. On remplace tout, en gardant les murs.</p><span class="pr">Rénovation dès 90 € le m²</span></figcaption>
+        </figure>
+        <figure class="plate">
+          <div class="ph"><img src="img/borne-800.webp" srcset="img/borne-800.webp 800w, img/borne-1600.webp 1600w" sizes="(max-width: 1080px) 92vw, 410px" alt="Électricien branchant une voiture électrique dans un garage" width="800" height="600" loading="lazy">
+            <div class="xr"><img src="img/borne-800.webp" alt="" width="800" height="600" loading="lazy"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="xl" d="M0 42 H100 V104"/><rect x="88" y="104" width="26" height="34" rx="4" fill="none" stroke="#FFB23E" stroke-width="2.5"/><rect class="xt-bg" x="20" y="10" width="170" height="20" rx="3"/><text class="xt" x="26" y="24">Ligne dédiée 6 mm², 18 m</text><rect class="xt-bg" x="126" y="110" width="110" height="20" rx="3"/><text class="xt" x="132" y="124">Borne 7 kW</text><rect class="xt-bg" x="20" y="250" width="200" height="20" rx="3"/><text class="xt" x="26" y="264">Différentiel 30 mA au tableau</text></svg></div>
+            <span class="scanline"></span></div>
+          <figcaption><span class="tag mono">Garage, Saint-Avertin</span><h3>Une ligne pour la voiture</h3><p>On vérifie d'abord l'abonnement et la place dans le tableau. La ligne passe en goulotte, sans percer partout.</p><span class="pr">Borne posée dès 1 390 €</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="scanner">
+    <h2 class="t r">Glissez le scanner.</h2>
+    <p class="lede">Un salon des Prébendes après travaux. À gauche, ce que voient ses propriétaires. À droite, ce qu'on y a posé.</p>
+    <div class="scan-wrap">
+      <div class="scan" id="scan">
+        <img src="img/salon-1600.webp" srcset="img/salon-800.webp 800w, img/salon-1600.webp 1600w" sizes="(max-width: 1320px) 92vw, 1220px" alt="Salon avec moulures, cheminée et parquet en point de Hongrie" width="1600" height="1200" loading="lazy">
+        <div class="scan-x"><img src="img/salon-1600.webp" alt="" width="1600" height="1200" loading="lazy"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path class="sl" d="M0 22 H390 M255 22 V8 M226 22 V58 M300 22 V58"/>
+          <path class="sl" d="M130 22 V196 H395 M60 196 H130 M180 196 V202 M330 196 V202 M60 196 V202"/>
+          <rect x="176" y="201" width="8" height="7" rx="1" fill="#0A1322" stroke="#FFB23E" stroke-width=".9"/><rect x="326" y="201" width="8" height="7" rx="1" fill="#0A1322" stroke="#FFB23E" stroke-width=".9"/><rect x="56" y="201" width="8" height="7" rx="1" fill="#0A1322" stroke="#FFB23E" stroke-width=".9"/>
+          <rect class="xt-bg" x="262" y="28" width="46" height="9" rx="1.5"/><text class="st" x="265" y="34.4">Appliques, 10 A</text>
+          <rect class="xt-bg" x="284" y="212" width="90" height="9" rx="1.5"/><text class="st" x="287" y="218.4">8 prises, toutes à la terre</text>
+          <rect class="xt-bg" x="134" y="96" width="56" height="9" rx="1.5"/><text class="st" x="137" y="102.4">Passage en doublage</text>
+          <rect class="xt-bg" x="258" y="2" width="50" height="9" rx="1.5"/><text class="st" x="261" y="8.4">Plafonnier, 10 A</text>
+        </svg></div>
+        <span class="bar-x" aria-hidden="true"></span>
+        <span class="knob" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M9 6 L3 13 L9 20 M17 6 L23 13 L17 20" fill="none" stroke="#0A1322" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="side l">Ce que vous voyez</span><span class="side r mono">Ce qu'on a posé</span>
+        <input type="range" min="0" max="100" value="55" aria-label="Déplacer le scanner">
+      </div>
+      <p class="scan-cap"><span>32 m², 17 jours de chantier, moulures intactes.</span><span>Rénovation complète, 9 800 €</span></p>
+    </div>
+  </section>
+
+  <section class="film">
+    <div class="sec wrap" id="releve">
+      <h2 class="t r">Le relevé, en quatre temps.</h2>
+      <p class="lede">C'est par là que tout commence, et c'est gratuit. Vous savez exactement ce qu'il y a derrière vos murs avant de décider quoi que ce soit.</p>
+      <ol class="steps" id="steps">
+        <li><span class="n mono">01</span><h3>On vient une heure</h3><p>Le tableau ouvert, chaque pièce visitée, chaque prise testée.</p></li>
+        <li><span class="n mono">02</span><h3>On dessine le plan</h3><p>Ce qui existe, à quelle époque, et ce qui pose problème.</p></li>
+        <li><span class="n mono">03</span><h3>On vous l'explique</h3><p>Ce qui est urgent, ce qui peut attendre, ce qui est très bien comme ça.</p></li>
+        <li><span class="n mono">04</span><h3>Le devis suit</h3><p>Pièce par pièce, sous cinq jours, au prix qui sera facturé.</p></li>
+      </ol>
+      <div class="relev"><a class="btn" href="#reserver">Réserver mon relevé</a><p class="mono">Prochains créneaux : mardi et jeudi matin</p></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="tarifs">
+    <h2 class="t r">Les tarifs, sans surprise.</h2>
+    <p class="lede">Prix de départ TTC, TVA à 10 % pour un logement de plus de deux ans.</p>
+    <ul class="prices">
+      <li><b>Relevé de l'installation</b><span>1 heure, plan et explications</span><em>gratuit</em></li>
+      <li><b>Dépannage</b><span>Déplacement et première heure</span><em>89 €</em></li>
+      <li><b>Tableau électrique neuf</b><span>Différentiels 30 mA, tout repéré</span><em>1 150 €</em></li>
+      <li><b>Mise en sécurité</b><span>Terre, différentiels, salle de bains</span><em>390 €</em></li>
+      <li><b>Mise aux normes</b><span>Installation conservée et complétée</span><em>45 €/m²</em></li>
+      <li><b>Rénovation complète</b><span>Tout refait, saignées rebouchées</span><em>90 €/m²</em></li>
+      <li><b>Borne de recharge 7 kW</b><span>Ligne dédiée comprise</span><em>1 390 €</em></li>
+      <li><b>Point lumineux</b><span>Applique, plafonnier, spot</span><em>65 €</em></li>
+    </ul>
+  </section>
+
+  <section class="sec wrap" id="avis" style="padding-top:0">
+    <h2 class="t r">Ils nous ont ouvert leurs murs.</h2>
+    <div class="rating"><b>4,9</b><span>sur 5, 87 avis Google</span></div>
+    <div class="quotes">
+      <figure><blockquote>Il nous a montré sur un plan ce qui datait de 1955 et ce qui datait de 2003. Pour la première fois, on comprenait notre maison.</blockquote><p><b>Claire D.</b>Les Prébendes, Tours, octobre 2026</p></figure>
+      <figure><blockquote>Le relevé a montré que le tableau suffisait à refaire. On a économisé une rénovation complète qu'un autre nous proposait.</blockquote><p><b>Hugo M.</b>Saint-Cyr-sur-Loire, septembre 2026</p></figure>
+      <figure><blockquote>Les moulures du salon sont intactes. Les câbles passent par le doublage, on ne voit rien.</blockquote><p><b>Nadia et Paul R.</b>Saint-Avertin, novembre 2026</p></figure>
+    </div>
+  </section>
+
+  <section class="sec wrap" style="padding-top:0">
+    <div class="team">
+      <figure><img src="img/equipe-1600.webp" srcset="img/equipe-800.webp 800w, img/equipe-1600.webp 1600w" sizes="(max-width: 1080px) 92vw, 700px" alt="Mathieu et Léa sur un chantier, une gaine rouge à la main" width="1600" height="1067" loading="lazy"></figure>
+      <div>
+        <h2 class="t r">Celui qui fait le relevé est celui qui câble.</h2>
+        <ul class="people"><li>Mathieu Hervé <span>fondateur, depuis 2011</span></li><li>Léa Moreau <span>électricienne, depuis 2018</span></li><li>Romain Petit <span>apprenti</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="film">
+    <div class="sec wrap" id="secteur">
+      <h2 class="t r">Entre Loire et Cher.</h2>
+      <div class="zone">
+        <svg id="map" viewBox="0 0 1000 600" role="group" aria-label="Carte du secteur : communes cliquables"></svg>
+        <div class="townbox" id="townbox" aria-live="polite"><b>Tours</b><p>Atelier rue Michelet. Dépannage dans la journée, relevé sous une semaine.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap">
+    <div class="faq-g">
+      <h2 class="t r">Avant le relevé.</h2>
+      <div class="faq">
+        <details><summary>Le relevé est-il vraiment gratuit ?</summary><p>Oui, dans un rayon de 20 km autour de Tours. Il dure une heure et vous gardez le plan, même si vous ne faites pas les travaux avec nous.</p></details>
+        <details><summary>Faut-il tout refaire si la maison a encore des fusibles ?</summary><p>Pas forcément. Si les câbles sont sains, un tableau neuf et la terre peuvent suffire. Le devis sépare les deux.</p></details>
+        <details><summary>Les saignées abîment-elles le tuffeau ?</summary><p>On passe d'abord par les doublages, les plinthes et les combles. La pierre, en dernier recours.</p></details>
+        <details><summary>Peut-on rester dans la maison pendant les travaux ?</summary><p>Oui. On avance pièce par pièce et le courant revient chaque soir.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="film" id="reserver">
+    <div class="sec wrap">
+      <div class="book">
+        <div>
+          <h2 class="t r">Réservez votre relevé.</h2>
+          <a class="tel" href="tel:+33261915208">02 61 91 52 08</a>
+          <p class="hours">Lundi au vendredi, 8 h à 19 h. Samedi matin.<br>41 rue Michelet, 37000 Tours.</p>
+        </div>
+        <form id="form" novalidate>
+          <div class="f h"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required></div>
+          <div class="f h"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" required></div>
+          <div class="f h"><label for="ville">Commune</label><input id="ville" name="ville" autocomplete="address-level2"></div>
+          <div class="f h"><label for="annee">Année de la maison</label><input id="annee" name="annee" inputmode="numeric" placeholder="1930"></div>
+          <div class="f"><label for="msg">Ce qui vous inquiète</label><textarea id="msg" name="msg" rows="3" placeholder="Disjoncteur qui saute, fusibles, prises sans terre"></textarea></div>
+          <button class="btn" type="submit">Demander mon relevé</button>
+        </form>
+      </div>
+    </div>
+    <footer>
+      <div class="wrap">
+        <div><b>Hervé Électricité</b><p>41 rue Michelet, 37000 Tours<br>02 61 91 52 08<br>IRVE, assurance décennale</p></div>
+        <div><b>Travaux</b><ul><li><a href="#derriere">Mise en sécurité</a></li><li><a href="#tarifs">Rénovation</a></li><li><a href="#tarifs">Tableaux</a></li><li><a href="#tarifs">Bornes</a></li></ul></div>
+        <div><b>L'entreprise</b><ul><li><a href="#releve">Le relevé</a></li><li><a href="#avis">Avis</a></li><li><a href="#secteur">Secteur</a></li></ul></div>
+        <div><b>Légal</b><ul><li><a href="#">Mentions légales</a></li><li><a href="#">Confidentialité</a></li></ul></div>
+      </div>
+    </footer>
+  </section>
+</main>
+<nav class="callbar" aria-label="Contact rapide"><a href="tel:+33261915208">Appeler</a><a href="#reserver">Un relevé</a></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar = document.getElementById('bar'), hero = document.getElementById('hero');
+const onScroll = () => bar.classList.toggle('solid', scrollY > hero.offsetHeight - 70);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// ---------- La loupe ----------
+const svg = document.getElementById('lens-scene'), lc = document.getElementById('lens-c'), ring = document.getElementById('ring'), ring2 = document.getElementById('ring2');
+const labels = [...svg.querySelectorAll('.lab')];
+const targets = [[470, 45], [480, 285], [670, 318], [750, 335], [20, 312]];
+const dots = [...document.querySelectorAll('#dots b')], n = document.getElementById('n'), msg = document.getElementById('found-msg');
+const seen = new Set();
+let pos = [600, 260], goal = [600, 260], auto = true, t0 = performance.now(), visible = true;
+const toSvg = (x, y) => { const p = svg.createSVGPoint(); p.x = x; p.y = y; const r = p.matrixTransform(svg.getScreenCTM().inverse()); return [r.x, r.y]; };
+function frame(now) {
+  if (visible) {
+    if (auto) { const t = (now - t0) / 1000; goal = [560 + Math.sin(t * .55) * 260, 220 + Math.sin(t * 1.05) * 110]; }
+    pos[0] += (goal[0] - pos[0]) * .16; pos[1] += (goal[1] - pos[1]) * .16;
+    const m = svg.getScreenCTM(); const r = (innerWidth < 700 ? 90 : 135) / (m ? m.a : 1);
+    for (const c of [lc, ring]) { c.setAttribute('cx', pos[0]); c.setAttribute('cy', pos[1]); c.setAttribute('r', r); }
+    ring2.setAttribute('cx', pos[0]); ring2.setAttribute('cy', pos[1]); ring2.setAttribute('r', r + 12);
+    targets.forEach(([x, y], i) => {
+      const near = Math.hypot(x - pos[0], y - pos[1]) < r * .8;
+      labels[i].classList.toggle('on', near);
+      if (near && !auto && !seen.has(i)) { seen.add(i); dots[i].classList.add('on'); n.textContent = `${seen.size} sur 5`; if (seen.size === 5) msg.classList.add('on'); }
+    });
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(hero);
+hero.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; auto = false; goal = toSvg(e.clientX, e.clientY); });
+hero.addEventListener('pointerdown', (e) => { auto = false; goal = toSvg(e.clientX, e.clientY); });
+hero.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch' && e.buttons) goal = toSvg(e.clientX, e.clientY); });
+
+// ---------- Scanner glissant ----------
+const scan = document.getElementById('scan'), range = scan.querySelector('input');
+const setX = () => scan.style.setProperty('--x', range.value + '%');
+range.addEventListener('input', setX); setX();
+
+// ---------- Carte ----------
+const map = document.getElementById('map'); const NS = 'http://www.w3.org/2000/svg';
+const m = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p || map).appendChild(e); return e; };
+for (let x = 0; x <= 1000; x += 100) m('line', { class: 'grid', x1: x, y1: 0, x2: x, y2: 600 });
+for (let y = 0; y <= 600; y += 100) m('line', { class: 'grid', x1: 0, y1: y, x2: 1000, y2: y });
+m('path', { class: 'river', d: 'M-20 262 C120 250 220 230 340 238 C460 246 560 262 680 252 C800 242 900 226 1020 232' });
+m('path', { class: 'river thin', d: 'M-20 300 C100 330 200 390 330 392 C470 394 580 380 700 396 C820 410 920 420 1020 412' });
+const lab = (x, y, t) => { const e = m('text', { x, y, 'font-family': 'JetBrains Mono, monospace', 'font-size': 14, fill: '#6E93BB' }); e.textContent = t; };
+lab(860, 216, 'la Loire'); lab(860, 446, 'le Cher');
+const TOWNS = [['Tours', 520, 320, 'Atelier rue Michelet. Dépannage dans la journée, relevé sous une semaine.'], ['Saint-Cyr-sur-Loire', 400, 170, '5 km. Dépannage dans la journée.'], ['Fondettes', 170, 150, '9 km. Dépannage sous 24 h.'], ['La Riche', 330, 330, '4 km. Dépannage dans la journée.'], ['Saint-Pierre-des-Corps', 690, 320, '4 km. Dépannage dans la journée.'], ['Montlouis', 870, 300, '13 km. Dépannage sous 24 h.'], ['Joué-lès-Tours', 420, 480, '6 km. Dépannage dans la journée.'], ['Saint-Avertin', 640, 480, '6 km. Dépannage dans la journée.'], ['Chambray-lès-Tours', 600, 560, '9 km. Dépannage sous 24 h.'], ['Ballan-Miré', 220, 520, '12 km. Dépannage sous 24 h.']];
+const box = document.getElementById('townbox');
+const tEls = TOWNS.map(([name, x, y, txt], i) => {
+  const g = m('g', { class: 'town' + (i === 0 ? ' on' : ''), tabindex: 0, role: 'button', 'aria-label': name });
+  m('circle', { cx: x, cy: y, r: i === 0 ? 14 : 10 }, g); const t = m('text', { x: x + 20, y: y + 5 }, g); t.textContent = name;
+  const pick = () => { tEls.forEach((e) => e.classList.remove('on')); g.classList.add('on'); box.innerHTML = `<b>${name}</b><p>${txt}</p>`; };
+  g.addEventListener('click', pick); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  return g;
+});
+
+// ---------- Formulaire ----------
+const form = document.getElementById('form');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const bad = [...form.querySelectorAll('[required]')].filter((f) => !f.value.trim());
+  form.querySelectorAll('[required]').forEach((f) => f.setAttribute('aria-invalid', String(bad.includes(f))));
+  if (bad.length) { bad[0].focus(); return; }
+  form.querySelector('.sent')?.remove();
+  form.insertAdjacentHTML('beforeend', '<p class="sent" role="status">C\'est noté. Mathieu vous rappelle aujourd\'hui pour fixer le relevé.</p>');
+});
+
+// ---------- Mouvement ----------
+const steps = document.getElementById('steps');
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { steps.classList.add('on'); o.disconnect(); } }, { threshold: .4 }).observe(steps);
+if (reduce || !window.gsap || !window.ScrollTrigger) {
+  document.querySelectorAll('.plate .xr').forEach((x) => x.style.clipPath = 'none');
+  document.querySelector('#era-wire i').style.transform = 'none';
+} else {
+  gsap.registerPlugin(ScrollTrigger);
+  // Chaque photo passe aux rayons X : une ligne de scan descend avec le défilement
+  document.querySelectorAll('.plate').forEach((p) => {
+    const xr = p.querySelector('.xr'), line = p.querySelector('.scanline'), ph = p.querySelector('.ph');
+    const tl = gsap.timeline({ scrollTrigger: { trigger: ph, start: 'top 78%', end: 'bottom 38%', scrub: .6 } });
+    tl.set(line, { opacity: 1 }).fromTo(xr, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none' }, 0).fromTo(line, { top: '0%' }, { top: '100%', ease: 'none' }, 0).to(line, { opacity: 0, duration: .05 });
+  });
+  // Le câble des époques se tire
+  gsap.to('#era-wire i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.eras', start: 'top 80%', end: 'top 30%', scrub: true } });
+  gsap.from('.era', { y: 40, opacity: 0, duration: .9, stagger: .15, ease: 'power3.out', scrollTrigger: { trigger: '.eras', start: 'top 82%' } });
+  // Le scanner glisse tout seul une fois, pour montrer qu'il bouge
+  ScrollTrigger.create({ trigger: scan, start: 'top 70%', once: true, onEnter: () => { const o = { v: 85 }; gsap.to(o, { v: 55, duration: 1.4, ease: 'power3.inOut', onUpdate: () => { range.value = o.v; setX(); } }); } });
+  // Titres : lignes masquées
+  if (window.SplitText) {
+    gsap.registerPlugin(SplitText);
+    document.fonts.ready.then(() => document.querySelectorAll('h2.r').forEach((h) => {
+      const sp = new SplitText(h, { type: 'lines', mask: 'lines' });
+      gsap.from(sp.lines, { yPercent: 110, duration: 1, ease: 'power4.out', stagger: .08, scrollTrigger: { trigger: h, start: 'top 86%' } });
+    }));
+  }
+  gsap.from('.hero h1, .hero .hint, .hero .row', { y: 40, opacity: 0, duration: 1.1, ease: 'power4.out', stagger: .12, delay: .2 });
+  gsap.from('.prices li', { opacity: 0, y: 20, duration: .6, stagger: .05, ease: 'power2.out', scrollTrigger: { trigger: '.prices', start: 'top 82%' } });
+}
+}
+</script>
+</body>
+</html>
