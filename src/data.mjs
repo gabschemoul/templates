@@ -15,17 +15,6 @@ export const studio = {
 // series : 'mesure' (dessiné à la main) ou 'generateur' (produit par le générateur à deux fichiers)
 export const templates = [
   {
-    slug: 'rambaud-electricite', src: 'rambaud-electricite', name: 'Rambaud Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Grenoble', series: 'mesure',
-    look: 'Blanc, encre et un seul bleu',
-    short: "Le site est rangé comme un tableau électrique : un départ par service, avec son disjoncteur, son calibre et son prix.",
-    lead: "Un site pour un électricien de Grenoble, construit sur le schéma unifilaire. L'accueil montre le schéma d'un trois-pièces qui se trace dans l'ordre du courant. Une barre d'alimentation court ensuite à gauche de toute la page, et chaque service en est un départ, avec un disjoncteur dessiné qui s'enclenche quand on y arrive.",
-    strengths: [
-      ['Une page qui se lit comme un schéma', "Repère, calibre et section de fil pour chaque service : Q1 dépannage en 16 A, Q4 borne en 40 A et 10 mm²."],
-      ['Des animations sobres', "Titres qui montent mot à mot, dessins au trait qui se tracent, barre qui se remplit de bleu au fil du défilement."],
-      ['Le cartouche en pied de page', "Comme en bas d'un plan : entreprise, document, folio, indice."],
-    ],
-  },
-  {
     slug: 'vanhoutte-electricite', src: 'vanhoutte-electricite', name: 'Vanhoutte Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Lille', series: 'mesure',
     look: 'Surligneur jaune et stylo rouge',
     short: "Votre diagnostic électrique a relevé des anomalies : le site les reprend une par une, de B1 à B8, avec un prix pour chacune.",
@@ -34,39 +23,6 @@ export const templates = [
       ['Un besoin, une page', "Le site parle à quelqu'un qui a un rapport de douze pages entre les mains et une vente à signer."],
       ['Le rapport annoté', "Le surligneur passe sur les phrases importantes, le stylo rouge entoure le total et écrit les prix dans la marge."],
       ['Un exemple chiffré', "Une maison de 1931 à Fives, point par point : 2 380 € au lieu des 9 800 € d'un premier devis."],
-    ],
-  },
-  {
-    slug: 'lesage-electricite', src: 'lesage-electricite', name: 'Lesage Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Paris', series: 'mesure',
-    look: 'Une revue, Bodoni et laiton',
-    short: "Refaire l'électricité d'un haussmannien sans toucher aux moulures, présenté comme un article de revue.",
-    lead: "Un site pour un électricien parisien des appartements anciens, mis en page comme une revue : rubrique, éditorial avec lettrine, sections en chiffres romains. Un interrupteur en laiton se dessine et sa manette bascule. On visite un appartement pièce par pièce, on choisit une finition dans le nuancier, et on apprend par où passent les fils.",
-    strengths: [
-      ['Ce qui se voit', "Le nuancier des quatre familles d'interrupteurs, porcelaine, laiton, bakélite et blanc, avec le prix d'un interrupteur posé."],
-      ['Pièce par pièce', "De l'entrée à la salle de bains, ce qu'on a fait dans un 95 m² rue de Lancry, et pourquoi."],
-      ['Les questions de la première visite', "Par où passent les fils, ce que dit la copropriété, combien coûte le m²."],
-    ],
-  },
-  {
-    slug: 'morizot-electricite', src: 'morizot-electricite', name: 'Électricité Morizot', job: 'Électricien', jobSlug: 'electricien', city: 'Dijon', series: 'mesure',
-    look: 'Papier quadrillé, plans au trait',
-    short: "La norme électrique expliquée pièce par pièce, avec un plan qui se dessine pour chacune.",
-    lead: "Un site pour un électricien de Dijon, en forme de petit guide : six chapitres, du séjour au tableau. Pour chaque pièce, un plan sur papier quadrillé se trace, puis les prises, les points lumineux et les circuits apparaissent un par un. À côté, ce que demande la norme et ce que l'électricien conseille en plus.",
-    strengths: [
-      ['Un guide qui rend service', "Combien de prises dans un séjour, pourquoi la cuisine a ses circuits, ce qui est permis près de la baignoire."],
-      ['Des plans qui se dessinent', "Murs, meubles, fenêtres et porte se tracent, puis chaque symbole apparaît, avec la légende en tête de page."],
-      ['Neuf ou ancien', "La différence entre rénovation complète, rénovation d'une pièce et mise en sécurité, avec un prix pour chacune."],
-    ],
-  },
-  {
-    slug: 'castagne-electricite', src: 'castagne-electricite', name: 'Castagné Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Toulouse', series: 'mesure',
-    look: 'Tableau blanc et quatre aimants',
-    short: "Pas de promesses, le planning de la semaine passée : 32 interventions avec l'heure, le quartier et le prix.",
-    lead: "Un site pour un électricien de Toulouse qui montre son tableau blanc. Chaque électricien a son aimant de couleur, chaque intervention de la semaine est une carte : l'heure, le quartier, ce qu'on a trouvé, la durée et le prix. On filtre par électricien, puis on lit les chiffres de la semaine et la façon dont les prix sont calculés.",
-    strengths: [
-      ['La preuve par le planning', "Un dépannage de restaurant à 11 h 30, une borne en copropriété, un retour gratuit pour un réglage oublié."],
-      ['Un filtre, pas un jeu', "Un clic sur un aimant montre la semaine d'un seul électricien."],
-      ["Des prix qu'on peut refaire", "Déplacement, heure au quart d'heure, majoration du soir : un exemple du planning recalculé à la main."],
     ],
   },
   {
