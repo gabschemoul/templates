@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Électricien à Montpellier : dépannage, tableau, borne | Fabre Électricité</title>
+<meta name="description" content="Fabre Électricité, électriciens à Montpellier depuis 2006. Dépannage 7 jours sur 7, tableau électrique, borne de recharge, climatisation. Visitez la maison en 3D et faites sauter les plombs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faites sauter les plombs">
+<meta property="og:description" content="Allumez les appareils d'une maison en 3D. À 9 kVA, tout s'éteint. On vous montre comment l'éviter chez vous.">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#0C1322">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230C1322%22/%3E%3Ccircle cx=%2216%22 cy=%2217%22 r=%228%22 fill=none stroke=%22%232AD9C0%22 stroke-width=%223%22/%3E%3Crect x=%2214.5%22 y=%225%22 width=%223%22 height=%2211%22 rx=%221.5%22 fill=%22%232AD9C0%22 stroke=%22%230C1322%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<link rel="stylesheet" href="css/maison.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Electrician","@id":"https://www.fabre-electricite.fr/#entreprise","name":"Fabre Électricité","description":"Électriciens à Montpellier depuis 2006 : dépannage, tableau électrique, borne de recharge, climatisation, éclairage.","url":"https://www.fabre-electricite.fr/","telephone":"+33465712340","foundingDate":"2006","address":{"@type":"PostalAddress","streetAddress":"23 rue des Tonneliers","postalCode":"34000","addressLocality":"Montpellier","addressCountry":"FR"},"areaServed":["Montpellier","Castelnau-le-Lez","Lattes","Pérols","Mauguio","Saint-Jean-de-Védas","Juvignac","Grabels","Le Crès","Jacou","Clapiers","Saint-Gély-du-Fesc"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"22:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"127","bestRating":"5"},"priceRange":"dès 79 €"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Pourquoi ça disjoncte quand je lance le four ?","acceptedAnswer":{"@type":"Answer","text":"Le plus souvent, trop d'appareils fonctionnent en même temps et dépassent la puissance de votre abonnement. Si le courant saute même avec un seul appareil, c'est cet appareil ou son circuit qui est en défaut."}},
+{"@type":"Question","name":"Quelle puissance d'abonnement choisir ?","acceptedAnswer":{"@type":"Answer","text":"6 kVA suffisent pour un logement chauffé au gaz. Une maison tout électrique demande 9 ou 12 kVA. Avec une borne de recharge, un délesteur évite souvent de monter d'un cran."}},
+{"@type":"Question","name":"Faut-il un électricien qualifié pour poser une borne de recharge ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Au-dessus de 3,7 kW, la borne doit être posée par un installateur qualifié IRVE."}},
+{"@type":"Question","name":"Mon tableau a encore des fusibles, c'est dangereux ?","acceptedAnswer":{"@type":"Answer","text":"Les fusibles ne sont pas interdits dans un logement existant. Le risque vient de ce qui manque autour : pas de différentiel 30 mA, pas de terre sur certaines prises."}}
+]}]}
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="Maquette 3D de l'intérieur d'une maison, que l'on peut faire tourner" role="img"></canvas>
+
+<header class="top">
+  <a class="brand" href="#" data-go="maison" aria-label="Fabre Électricité, retour à la vue d'ensemble">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="13.2" y="3.5" width="3.6" height="12" rx="1.8" fill="currentColor" stroke="var(--bg)" stroke-width="2.4"/></svg>
+    <span><b>Fabre Électricité</b><small>Montpellier, depuis 2006</small></span>
+  </a>
+  <nav class="pages" aria-label="Pages">
+    <button type="button" data-go="tarifs">Tarifs</button><button type="button" data-go="avis">Avis</button><button type="button" data-go="equipe">L'équipe</button><button type="button" data-go="zone">Secteur</button><button type="button" data-go="questions">Questions</button>
+  </nav>
+  <a class="tbtn tel" href="tel:+33465712340">04 65 71 23 40</a>
+  <button class="tbtn solid" type="button" data-go="devis">Devis gratuit</button>
+  <button class="tbtn menu-btn" type="button" aria-expanded="false" aria-controls="board">Tableau</button>
+  <button class="tbtn icon snd" type="button" aria-pressed="false" aria-label="Activer le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</header>
+
+<aside class="board" id="board" aria-label="Le tableau électrique de la maison">
+  <div class="board-h">
+    <p class="cap">Le tableau</p>
+    <button class="main-sw" type="button" id="main-sw" aria-label="Disjoncteur général"><i></i><span id="main-txt">Sous tension</span></button>
+  </div>
+  <ul class="rows" id="rows"></ul>
+  <div class="shed" id="shed-row" hidden><span class="lever on" aria-hidden="true"><i></i></span><span class="rl">Délesteur</span><span class="rk">posé</span></div>
+  <nav class="pages-m" aria-label="Pages">
+    <button type="button" data-go="tarifs">Tarifs</button><button type="button" data-go="avis">Avis</button><button type="button" data-go="equipe">L'équipe</button><button type="button" data-go="zone">Secteur</button><button type="button" data-go="questions">Questions</button>
+  </nav>
+  <a class="textlink" href="#lire" id="to-text">Lire sans la 3D</a>
+</aside>
+
+<div class="pins" id="pins" aria-label="Repères dans la maison"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="toast-b" hidden></button></div>
+
+<section class="meter" aria-label="Compteur de la maison">
+  <div class="m-read">
+    <p class="cap">Puissance appelée</p>
+    <div class="digits" id="digits" role="img" aria-label="0 kVA"></div>
+    <p class="unit">kVA<small>abonnement 9</small></p>
+  </div>
+  <div class="m-mid">
+    <div class="bar" aria-hidden="true"><div class="bar-f" id="bar-f"></div><span class="bar-l"></span></div>
+    <p class="status" id="status">Tout va bien.</p>
+  </div>
+  <div class="m-act">
+    <button class="mbtn hot" type="button" id="all-on">Tout allumer</button>
+    <button class="mbtn" type="button" id="all-off">Tout éteindre</button>
+    <button class="mbtn danger" type="button" id="rearm" hidden>Réarmer le disjoncteur</button>
+  </div>
+  <div class="m-view">
+    <button class="chip" type="button" id="wires" aria-pressed="false">Voir les câbles</button>
+    <button class="chip" type="button" id="tour" aria-pressed="false">Visite guidée</button>
+    <label class="dn"><span>Jour</span><input type="range" id="night" min="0" max="1" step="0.01" value="0.82" aria-label="Du jour à la nuit"><span>Nuit</span></label>
+  </div>
+</section>
+
+<main id="lire" class="panels">
+  <h1 class="sr">Fabre Électricité, électriciens à Montpellier</h1>
+
+  <section class="panel" id="p-maison" aria-labelledby="t-maison">
+    <header class="ph"><p class="kick">Fabre Électricité, Montpellier</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-maison">Deux électriciens, père et fille, depuis 2006.</h2>
+    <p class="lede">Dépannage, tableaux, bornes de recharge, climatisation, éclairage. À Montpellier et dans un rayon de 15 km, 7 jours sur 7.</p>
+    <p>Cette maison est une maquette. Allumez les appareils en touchant les repères, regardez le compteur monter, et voyez ce qui se passe au-delà de 9 kVA. Chaque appareil mène à la prestation qui va avec.</p>
+    <dl class="facts"><div><dt>Depuis</dt><dd>2006</dd></div><div><dt>Avis Google</dt><dd>4,9 sur 5</dd></div><div><dt>Dépannage</dt><dd>7 j sur 7</dd></div><div><dt>Rayon</dt><dd>15 km</dd></div></dl>
+    <div class="actions"><a class="btn solid" href="tel:+33465712340">Appeler le 04 65 71 23 40</a><button class="btn" type="button" data-go="devis">Demander un devis</button></div>
+  </section>
+
+  <section class="panel" id="p-depannage" aria-labelledby="t-depannage">
+    <header class="ph"><p class="kick">Dépannage, 7 jours sur 7</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-depannage">Ça vient de disjoncter. Voici pourquoi.</h2>
+    <p class="lede">Trois causes expliquent presque toutes les coupures. La première est celle que vous venez de provoquer.</p>
+    <ol class="causes">
+      <li><h3>Trop d'appareils en même temps</h3><p>La maison a demandé plus que les 9 kVA de l'abonnement. Le compteur coupe tout. On règle ça avec un délesteur, qui met en pause le chauffe-eau ou ralentit la borne pendant que le four tourne.</p><p class="price">Délesteur posé <b>dès 290 €</b></p></li>
+      <li><h3>Un appareil en défaut</h3><p>Le différentiel saute dès qu'on branche le lave-linge ou le four : l'appareil ou son circuit laisse fuir du courant. On isole le circuit, on mesure, on répare.</p><p class="price">Recherche de panne <b>79 €</b> la première demi-heure</p></li>
+      <li><h3>Une ligne en surcharge</h3><p>Trop de prises sur le même disjoncteur, ou un câble trop fin pour ce qu'on lui demande. On crée une ligne dédiée.</p><p class="price">Ligne dédiée <b>dès 190 €</b></p></li>
+    </ol>
+    <div class="try"><p class="cap">Essayez dans la maquette</p><p>Posez un délesteur dans cette maison, puis rallumez tout. Regardez la borne ralentir toute seule.</p><button class="btn hot" type="button" id="shed-btn">Poser un délesteur</button></div>
+    <h3>En attendant qu'on arrive</h3>
+    <ul class="ticks"><li>Débranchez les gros appareils, puis réarmez.</li><li>Si ça ressaute tout de suite, ne forcez pas.</li><li>Une odeur de brûlé ou une prise noircie : coupez le général et appelez.</li></ul>
+    <div class="callbox"><p class="cap">Dépannage de 7 h à 22 h</p><a class="big-tel" href="tel:+33465712340">04 65 71 23 40</a><p>79 € en semaine de 8 h à 18 h, 129 € le soir et le week-end. Déplacement et première demi-heure compris.</p></div>
+  </section>
+
+  <section class="panel" id="p-tableau" aria-labelledby="t-tableau">
+    <header class="ph"><p class="kick">Dans le cellier</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-tableau">Tableau électrique et mise en sécurité</h2>
+    <p class="lede">Le tableau répartit le courant et coupe quand il y a un danger. Un tableau à fusibles, sans différentiel 30 mA, ne vous protège pas d'une électrocution.</p>
+    <ul class="ticks"><li>Interrupteurs différentiels 30 mA, dont un de type A pour les plaques, le lave-linge et la borne.</li><li>Un disjoncteur par circuit, étiqueté pièce par pièce.</li><li>Un parafoudre : l'Hérault est l'un des départements les plus foudroyés.</li><li>Vérification de la terre et des liaisons de la salle de bains.</li></ul>
+    <dl class="prices"><div><dt>Mise en sécurité d'un tableau existant</dt><dd>dès 690 €</dd></div><div><dt>Tableau neuf, 2 rangées, posé</dt><dd>dès 1 190 €</dd></div><div><dt>Durée</dt><dd>une journée</dd></div></dl>
+    <p class="note">Vous recevez le schéma du tableau et une attestation pour votre assurance.</p>
+    <footer class="pnav"><button type="button" class="btn solid" data-go="devis">Demander un devis</button></footer>
+  </section>
+
+  <section class="panel" id="p-cuisine" aria-labelledby="t-cuisine">
+    <header class="ph"><p class="kick">Cuisine et buanderie</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-cuisine">Une ligne pour chaque gros appareil</h2>
+    <p class="lede">Plaques, four, lave-vaisselle, lave-linge : chacun a son circuit et son disjoncteur. C'est ce qui évite qu'une rallonge chauffe derrière un meuble.</p>
+    <ul class="ticks"><li>Plaques de cuisson : ligne en 6 mm² protégée par un disjoncteur 32 A.</li><li>Four, lave-linge, lave-vaisselle, sèche-linge : une prise 20 A chacun.</li><li>Six prises au moins dans une cuisine, dont quatre au-dessus du plan de travail.</li></ul>
+    <dl class="prices"><div><dt>Ligne pour plaques de cuisson</dt><dd>dès 240 €</dd></div><div><dt>Prise spécialisée 20 A</dt><dd>dès 130 €</dd></div><div><dt>Cuisine complète à recâbler</dt><dd>sur devis, visite gratuite</dd></div></dl>
+    <footer class="pnav"><button type="button" class="btn solid" data-go="devis">Demander un devis</button></footer>
+  </section>
+
+  <section class="panel" id="p-sdb" aria-labelledby="t-sdb">
+    <header class="ph"><p class="kick">Salle de bains</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-sdb">L'eau et le courant, chacun à sa place</h2>
+    <p class="lede">Autour de la douche et de la baignoire, la norme définit des volumes. Dans chacun, seuls certains appareils sont permis.</p>
+    <ul class="ticks"><li>Dans la douche : rien, sauf du matériel en très basse tension.</li><li>À moins de 60 cm : sèche-serviettes et luminaires prévus pour, protégés contre les projections.</li><li>Tout est relié à la terre, y compris les canalisations en métal.</li></ul>
+    <dl class="prices"><div><dt>Mise en conformité d'une salle de bains</dt><dd>dès 450 €</dd></div><div><dt>Sèche-serviettes posé, hors appareil</dt><dd>dès 190 €</dd></div></dl>
+    <footer class="pnav"><button type="button" class="btn solid" data-go="devis">Demander un devis</button></footer>
+  </section>
+
+  <section class="panel" id="p-eclairage" aria-labelledby="t-eclairage">
+    <header class="ph"><p class="kick">Éclairage</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-eclairage">La bonne lumière au bon endroit</h2>
+    <p class="lede">Dans cette maison, toutes les lampes réunies consomment moins qu'un sèche-cheveux. Touchez une lampe pour l'éteindre.</p>
+    <ul class="ticks"><li>Suspensions, spots encastrés, rubans sous les meubles hauts.</li><li>Va-et-vient, variateurs, détecteurs dans les couloirs.</li><li>Éclairage de jardin et de terrasse, avec horloge ou cellule.</li></ul>
+    <dl class="prices"><div><dt>Point lumineux créé</dt><dd>dès 95 €</dd></div><div><dt>Spot encastré</dt><dd>dès 45 € pièce</dd></div><div><dt>Variateur</dt><dd>dès 110 €</dd></div></dl>
+    <footer class="pnav"><button type="button" class="btn solid" data-go="devis">Demander un devis</button></footer>
+  </section>
+
+  <section class="panel" id="p-prises" aria-labelledby="t-prises">
+    <header class="ph"><p class="kick">Prises et réseau</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-prises">Assez de prises, là où il en faut</h2>
+    <p class="lede">Une multiprise derrière la télé, une autre sous le bureau : c'est le signe qu'il manque des prises. On en ajoute sans refaire les murs quand c'est possible.</p>
+    <ul class="ticks"><li>Prises supplémentaires, avec terre, sur un circuit qui peut les supporter.</li><li>Prises réseau RJ45 pour la box, la télé et le bureau.</li><li>Prises avec USB, volets roulants, interrupteurs connectés.</li></ul>
+    <dl class="prices"><div><dt>Prise supplémentaire</dt><dd>dès 85 €</dd></div><div><dt>Prise réseau RJ45</dt><dd>dès 120 €</dd></div></dl>
+    <footer class="pnav"><button type="button" class="btn solid" data-go="devis">Demander un devis</button></footer>
+  </section>
+
+  <section class="panel" id="p-clim" aria-labelledby="t-clim">
+    <header class="ph"><p class="kick">Climatisation réversible</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-clim">Fraîche en août, chaude en janvier</h2>
+    <p class="lede">Une climatisation réversible rafraîchit l'été et chauffe l'hiver, en consommant trois à quatre fois moins qu'un radiateur électrique.</p>
+    <ul class="ticks"><li>Unité intérieure, groupe extérieur et liaison posés dans la journée.</li><li>Ligne électrique dédiée depuis le tableau.</li><li>Attestation de capacité pour la manipulation des fluides.</li></ul>
+    <dl class="prices"><div><dt>Une pièce, appareil et pose</dt><dd>dès 1 650 €</dd></div><div><dt>Entretien annuel</dt><dd>120 €</dd></div></dl>
+    <footer class="pnav"><button type="button" class="btn solid" data-go="devis">Demander un devis</button></footer>
+  </section>
+
+  <section class="panel" id="p-chauffe-eau" aria-labelledby="t-chauffe-eau">
+    <header class="ph"><p class="kick">Chauffe-eau</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-chauffe-eau">De l'eau chaude au tarif de la nuit</h2>
+    <p class="lede">Un contacteur lance le chauffe-eau pendant les heures creuses. Avec un délesteur, il se met aussi en pause quand la maison tire trop.</p>
+    <ul class="ticks"><li>Remplacement dans la journée, ancien appareil évacué.</li><li>Contacteur heures creuses dans le tableau.</li><li>Groupe de sécurité neuf à chaque pose.</li></ul>
+    <dl class="prices"><div><dt>Chauffe-eau 200 litres, posé</dt><dd>dès 890 €</dd></div><div><dt>Contacteur heures creuses</dt><dd>150 €</dd></div></dl>
+    <footer class="pnav"><button type="button" class="btn solid" data-go="devis">Demander un devis</button></footer>
+  </section>
+
+  <section class="panel" id="p-borne" aria-labelledby="t-borne">
+    <header class="ph"><p class="kick">Dans le garage</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-borne">Borne de recharge</h2>
+    <p class="lede">Une borne de 7,4 kW prend à elle seule plus des trois quarts d'un abonnement de 9 kVA. Allumez-la avec les plaques : vous verrez.</p>
+    <ul class="ticks"><li>Chloé est qualifiée IRVE : c'est obligatoire au-dessus de 3,7 kW.</li><li>Ligne dédiée et protection différentielle propre à la borne.</li><li>Pilotage de la charge : la borne ralentit quand la maison a besoin de courant.</li></ul>
+    <dl class="prices"><div><dt>Borne 7,4 kW posée</dt><dd>dès 1 390 €</dd></div><div><dt>Pilotage de charge, délesteur</dt><dd>dès 290 €</dd></div><div><dt>Durée</dt><dd>une demi-journée</dd></div></dl>
+    <footer class="pnav"><button type="button" class="btn solid" data-go="devis">Demander un devis</button></footer>
+  </section>
+
+  <section class="panel" id="p-exterieur" aria-labelledby="t-exterieur">
+    <header class="ph"><p class="kick">Jardin et piscine</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-exterieur">Dehors, le courant demande plus de soin</h2>
+    <p class="lede">Pompe de piscine, projecteur du bassin, éclairage du jardin, portail : tout ce qui vit dehors a son propre différentiel et du matériel étanche.</p>
+    <ul class="ticks"><li>Coffret de piscine : pompe, horloge, transformateur 12 V pour le projecteur.</li><li>Liaison à la terre de tout ce qui est en métal autour du bassin.</li><li>Câbles enterrés sous gaine, à la bonne profondeur.</li></ul>
+    <dl class="prices"><div><dt>Coffret de piscine posé</dt><dd>dès 480 €</dd></div><div><dt>Point lumineux de jardin</dt><dd>dès 120 €</dd></div><div><dt>Alimentation d'un portail</dt><dd>dès 350 €</dd></div></dl>
+    <footer class="pnav"><button type="button" class="btn solid" data-go="devis">Demander un devis</button></footer>
+  </section>
+
+  <section class="panel" id="p-tarifs" aria-labelledby="t-tarifs">
+    <header class="ph"><p class="kick">Tarifs</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-tarifs">Les prix, avant de nous appeler</h2>
+    <p class="lede">Prix TTC de départ. Le devis est gratuit et le prix annoncé ne bouge pas en cours de chantier.</p>
+    <dl class="prices long">
+      <div><dt>Dépannage en semaine, 8 h à 18 h</dt><dd>79 €</dd></div>
+      <div><dt>Dépannage le soir et le week-end</dt><dd>129 €</dd></div>
+      <div><dt>Mise en sécurité d'un tableau</dt><dd>dès 690 €</dd></div>
+      <div><dt>Tableau neuf, 2 rangées</dt><dd>dès 1 190 €</dd></div>
+      <div><dt>Borne de recharge 7,4 kW</dt><dd>dès 1 390 €</dd></div>
+      <div><dt>Délesteur</dt><dd>dès 290 €</dd></div>
+      <div><dt>Climatisation, une pièce</dt><dd>dès 1 650 €</dd></div>
+      <div><dt>Chauffe-eau 200 litres</dt><dd>dès 890 €</dd></div>
+      <div><dt>Prise supplémentaire</dt><dd>dès 85 €</dd></div>
+      <div><dt>Point lumineux</dt><dd>dès 95 €</dd></div>
+      <div><dt>Rénovation complète</dt><dd>dès 95 € le m²</dd></div>
+    </dl>
+    <p class="note">Le forfait de dépannage comprend le déplacement et la première demi-heure. Au-delà, 29 € par demi-heure, annoncés avant de continuer.</p>
+    <footer class="pnav"><button type="button" class="btn solid" data-go="devis">Demander un devis</button></footer>
+  </section>
+
+  <section class="panel" id="p-avis" aria-labelledby="t-avis">
+    <header class="ph"><p class="kick">Sur le frigo, les mots des clients</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-avis">4,9 sur 5, sur 127 avis Google</h2>
+    <ul class="quotes">
+      <li><blockquote>Plus de courant un dimanche à 20 h. Denis était là à 21 h, c'était le lave-linge. Reparti à 21 h 40.</blockquote><p>Sandrine, Castelnau-le-Lez, octobre 2026</p></li>
+      <li><blockquote>Borne posée en une matinée par Chloé. Elle a réglé le pilotage : ça ne disjoncte plus quand on cuisine.</blockquote><p>Karim, Lattes, septembre 2026</p></li>
+      <li><blockquote>Tableau de 1982 remplacé en une journée. Chaque disjoncteur a son étiquette, je sais enfin quoi coupe quoi.</blockquote><p>Monique, Montpellier, juin 2026</p></li>
+      <li><blockquote>Devis clair, prix tenu, chantier propre. La clim tourne depuis juillet.</blockquote><p>Julien et Aurélie, Pérols, juillet 2026</p></li>
+    </ul>
+  </section>
+
+  <section class="panel" id="p-equipe" aria-labelledby="t-equipe">
+    <header class="ph"><p class="kick">L'équipe</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-equipe">Ils sont dans la maison</h2>
+    <ul class="team">
+      <li><h3>Denis Fabre</h3><p class="role">Fondateur, électricien depuis 1991</p><p>Il est devant le tableau, dans le cellier. Les pannes et les vieilles installations, c'est lui.</p></li>
+      <li><h3>Chloé Fabre</h3><p class="role">Sa fille, dans l'entreprise depuis 2019</p><p>Elle est dans le garage, à côté de la borne. Qualifiée IRVE, elle pose les bornes, les climatisations et tout ce qui se pilote depuis un téléphone.</p></li>
+      <li><h3>Yanis</h3><p class="role">Apprenti, deuxième année de BTS</p><p>Il est resté à la camionnette pour préparer le matériel.</p></li>
+    </ul>
+    <p class="note">Qualifelec, mention IRVE. Assurance décennale et responsabilité civile professionnelle.</p>
+  </section>
+
+  <section class="panel" id="p-zone" aria-labelledby="t-zone">
+    <header class="ph"><p class="kick">La camionnette, dans la rue</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-zone">Montpellier et 15 km autour</h2>
+    <p class="lede">En dépannage, nous arrivons en moins de deux heures dans ces communes.</p>
+    <ul class="towns"><li>Montpellier</li><li>Castelnau-le-Lez</li><li>Lattes</li><li>Pérols</li><li>Mauguio</li><li>Saint-Jean-de-Védas</li><li>Juvignac</li><li>Grabels</li><li>Le Crès</li><li>Jacou</li><li>Clapiers</li><li>Montferrier-sur-Lez</li><li>Saint-Gély-du-Fesc</li><li>Lavérune</li><li>Villeneuve-lès-Maguelone</li><li>Palavas-les-Flots</li></ul>
+    <div class="callbox"><p class="cap">L'atelier</p><p>23 rue des Tonneliers, 34000 Montpellier<br>Du lundi au vendredi, 8 h à 18 h. Dépannage 7 jours sur 7, de 7 h à 22 h.</p></div>
+  </section>
+
+  <section class="panel" id="p-questions" aria-labelledby="t-questions">
+    <header class="ph"><p class="kick">Questions</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-questions">Ce qu'on nous demande au téléphone</h2>
+    <div class="faq">
+      <details><summary>Pourquoi ça disjoncte quand je lance le four ?</summary><p>Le plus souvent, trop d'appareils fonctionnent en même temps et dépassent la puissance de votre abonnement. Si le courant saute même avec un seul appareil, c'est cet appareil ou son circuit qui est en défaut.</p></details>
+      <details><summary>Quelle puissance d'abonnement choisir ?</summary><p>6 kVA suffisent pour un logement chauffé au gaz. Une maison tout électrique demande 9 ou 12 kVA. Avec une borne de recharge, un délesteur évite souvent de monter d'un cran.</p></details>
+      <details><summary>Faut-il un électricien qualifié pour poser une borne ?</summary><p>Oui. Au-dessus de 3,7 kW, la borne doit être posée par un installateur qualifié IRVE. Chloé l'est.</p></details>
+      <details><summary>Mon tableau a encore des fusibles, c'est dangereux ?</summary><p>Les fusibles ne sont pas interdits dans un logement existant. Le risque vient de ce qui manque autour : pas de différentiel 30 mA, pas de terre sur certaines prises. Une mise en sécurité corrige ces points sans tout refaire.</p></details>
+      <details><summary>Vous venez le dimanche ?</summary><p>Oui, pour les pannes, de 7 h à 22 h. Les travaux prévus se font en semaine.</p></details>
+      <details><summary>Le devis est payant ?</summary><p>Non. La visite et le devis sont gratuits à Montpellier et dans les communes voisines.</p></details>
+    </div>
+  </section>
+
+  <section class="panel" id="p-devis" aria-labelledby="t-devis">
+    <header class="ph"><p class="kick">À la porte d'entrée</p><button class="x" type="button">Fermer</button></header>
+    <h2 id="t-devis">Sonnez, on vous répond</h2>
+    <p class="lede">Décrivez votre besoin. Nous rappelons dans la journée, et le devis est gratuit.</p>
+    <form class="form" id="form" novalidate>
+      <div class="f"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+      <div class="f"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" required></div>
+      <div class="f"><label for="f-commune">Commune</label><input id="f-commune" name="commune" autocomplete="address-level2"></div>
+      <div class="f"><label for="f-besoin">C'est pour</label><select id="f-besoin" name="besoin"><option>Une panne</option><option>Un tableau électrique</option><option>Une borne de recharge</option><option>Une climatisation</option><option>Des prises ou de l'éclairage</option><option>Une rénovation</option><option>Autre chose</option></select></div>
+      <div class="f"><label for="f-msg">Quelques mots</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+      <button class="btn solid" type="submit">Envoyer</button>
+      <p class="fmsg" id="fmsg" role="status"></p>
+    </form>
+    <div class="callbox"><p class="cap">Plus rapide pour une panne</p><a class="big-tel" href="tel:+33465712340">04 65 71 23 40</a></div>
+  </section>
+
+  <footer class="legal">Fabre Électricité, 23 rue des Tonneliers, 34000 Montpellier. Entreprise fictive de démonstration. <a href="#lire">Revenir à la maquette 3D</a></footer>
+</main>
+
+<div class="intro" id="intro">
+  <div class="intro-in">
+    <p class="intro-k">Fabre Électricité, électriciens à Montpellier depuis 2006</p>
+    <h2 class="intro-h">Faites sauter les plombs.</h2>
+    <p class="intro-p">Allumez les appareils de cette maison, un par un. À 9 kVA, tout s'éteint. On vous montre ensuite comment l'éviter chez vous.</p>
+    <div class="intro-cta">
+      <button class="btn hot big" type="button" id="enter" disabled>Entrer dans la maison</button>
+      <button class="btn big" type="button" id="enter-snd" disabled>Entrer avec le son</button>
+    </div>
+    <p class="load" id="load"><span id="loadtxt">On tire les câbles</span><i><s id="loadbar"></s></i></p>
+    <a class="intro-text" href="#lire" id="intro-text">Lire sans la 3D</a>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+<noscript><style>.intro,#scene,.meter,.board,.pins{display:none}.panels .panel{position:static;transform:none;visibility:visible}</style></noscript>
+</body>
+</html>

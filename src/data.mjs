@@ -48,6 +48,17 @@ export const templates = [
     ],
   },
   {
+    slug: 'fabre-electricite', src: 'fabre-electricite', name: 'Fabre Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Montpellier', series: 'mesure',
+    look: 'Villa en 3D, de nuit',
+    short: "On allume les appareils d'une villa en 3D jusqu'à faire sauter les plombs.",
+    lead: "Un site pour un électricien, entièrement en 3D. On voit l'intérieur d'une villa, toit enlevé. Le visiteur allume les plaques, le four, la climatisation, la borne de recharge, et le compteur monte. Au-delà de 9 kVA, tout disjoncte : il prend la lampe torche et va réarmer le tableau.",
+    strengths: [
+      ['Le compteur qui monte', "Chaque appareil a sa puissance réelle. Le compteur à sept segments s'affole à l'approche des 9 kVA, puis la maison plonge dans le noir."],
+      ['La coupure, puis la solution', "On réarme le tableau à la lampe torche, le site explique les trois causes d'une coupure, et on peut poser un délesteur dans la maquette pour voir la borne ralentir toute seule."],
+      ['Les prestations dans les pièces', "Tableau dans le cellier, borne dans le garage, piscine au jardin : chaque appareil mène à sa prestation et à son prix. On peut aussi voir les câbles, passer du jour à la nuit et lancer une visite guidée."],
+    ],
+  },
+  {
     slug: 'chassaing-electricite', src: 'chassaing-electricite', name: 'Électricité Chassaing', job: 'Électricien', jobSlug: 'electricien', city: 'Clermont-Ferrand', series: 'mesure',
     look: 'Maison en coupe, nuit et jour',
     short: "Une maison en coupe qui vit : le chat se réveille, la voiture se branche, la nuit tombe.",
