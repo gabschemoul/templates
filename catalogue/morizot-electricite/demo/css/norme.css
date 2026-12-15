@@ -1,0 +1,153 @@
+/* Électricité Morizot, Dijon. Un petit guide en six chapitres : un plan par pièce, dessiné sur papier quadrillé, puis les règles. */
+:root {
+  --calque: #F3F5F2; --papier: #FFFFFF; --encre: #1E2A23; --gris: #66706A; --trait: #CCD3CD;
+  --vert: #276A4C; --vert-p: #DDE9E2; --ocre: #C9971A;
+  --doux: cubic-bezier(.2,.7,.2,1); --bord: clamp(1rem, 4vw, 3.5rem);
+  --sans: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; --it: "Crimson Pro", Georgia, serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--calque); color: var(--encre); font: 400 1.06rem/1.6 var(--sans); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--vert); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+p { margin: 0 0 1rem; }
+
+.tete { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: auto 1fr auto; gap: 2rem; align-items: center; padding: .8rem var(--bord); background: rgba(243,245,242,.95); border-bottom: 1px solid var(--trait); }
+.marque { display: flex; align-items: center; gap: .6rem; font-weight: 700; text-decoration: none; letter-spacing: -.01em; }
+.marque svg { width: 24px; height: 24px; } .marque rect { fill: none; stroke: var(--encre); stroke-width: 3; } .marque path { fill: var(--vert); }
+.tete nav { display: flex; justify-content: center; gap: 1.4rem; font-size: .93rem; }
+.tete nav a { text-decoration: none; } .tete nav a:hover { color: var(--vert); }
+.tbtn { text-decoration: none; font-weight: 600; padding: .5rem .9rem; background: var(--vert); color: #fff; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.tbtn:hover { background: #1D513A; }
+
+/* ouverture : titre et sommaire */
+.ouverture { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; max-width: 1440px; margin: 0 auto; padding: clamp(3rem, 8vw, 7rem) var(--bord) clamp(3rem, 6vw, 5rem); }
+.sur { font: italic 400 1.25rem var(--it); color: var(--gris); margin-bottom: 1.4rem; }
+.ouverture h1 { font-size: clamp(3rem, 7vw, 6.8rem); line-height: .95; letter-spacing: -.04em; margin-bottom: 2rem; }
+.chapo { font-size: clamp(1.1rem, 1.4vw, 1.28rem); line-height: 1.55; max-width: 34em; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; margin: 2rem 0 0; }
+.btn { display: inline-block; font: 600 1rem var(--sans); color: #fff; background: var(--encre); border: 0; border-radius: 4px; padding: 1rem 1.4rem; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--vert); }
+.tel-lien { font-weight: 600; font-size: 1.15rem; font-variant-numeric: tabular-nums; text-decoration-color: var(--vert); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.sommaire { background: var(--papier); border: 1px solid var(--trait); padding: 1.6rem 1.6rem 1.2rem; }
+.s-titre { font: italic 400 1.3rem var(--it); margin-bottom: .6rem; }
+.sommaire ol { list-style: none; counter-reset: c; padding: 0; margin: 0 0 1rem; }
+.sommaire li { counter-increment: c; border-top: 1px solid var(--trait); }
+.sommaire a { display: grid; grid-template-columns: 2rem 1fr; padding: .65rem 0; text-decoration: none; }
+.sommaire a::before { content: counter(c); grid-row: 1 / 3; font: 500 1.3rem/1.2 var(--it); color: var(--vert); }
+.sommaire span { font-weight: 600; } .sommaire i { font-style: normal; font-size: .88rem; color: var(--gris); }
+.sommaire a:hover span { color: var(--vert); }
+.s-note { font-size: .85rem; color: var(--gris); margin: 0; border-top: 1px solid var(--encre); padding-top: .7rem; }
+
+.legende { max-width: 1440px; margin: 0 auto; padding: 1rem var(--bord); display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 2rem; border-top: 1px solid var(--encre); border-bottom: 1px solid var(--trait); font-size: .9rem; }
+.legende p { margin: 0; font: italic 400 1.1rem var(--it); }
+.legende ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 0; padding: 0; }
+.legende li { display: flex; align-items: center; gap: .45rem; }
+.legende svg { width: 24px; height: 24px; } .legende path, .legende circle, .legende rect { fill: var(--papier); stroke: var(--vert); stroke-width: 1.8; }
+
+/* chapitres */
+.chapitre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); max-width: 1440px; margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) var(--bord); border-bottom: 1px solid var(--trait); }
+.chapitre.inverse .planche { order: 2; }
+.planche { margin: 0; position: sticky; top: 96px; align-self: start; }
+.planche svg { display: block; width: 100%; height: auto; overflow: visible; background-color: var(--papier); background-image: linear-gradient(var(--vert-p) 1px, transparent 1px), linear-gradient(90deg, var(--vert-p) 1px, transparent 1px); background-size: 20px 20px; border: 1px solid var(--trait); padding: 4%; }
+.planche figcaption { font: italic 400 1.05rem/1.4 var(--it); color: var(--gris); margin-top: .8rem; }
+.plan .mur { fill: none; stroke: var(--encre); stroke-width: 6; stroke-linejoin: miter; }
+.plan .meuble { fill: none; stroke: #8D978F; stroke-width: 1.2; }
+.plan .baie { fill: none; stroke: #9DC0AE; stroke-width: 6.5; }
+.plan .porte { fill: none; stroke: #8D978F; stroke-width: 1.2; }
+.plan .vol { fill: rgba(39,106,76,.14); stroke: none; }
+.plan .cotes text { font: italic 400 15px var(--it); fill: var(--gris); }
+.plan .sym path, .plan .sym circle, .plan .sym rect { fill: var(--papier); stroke: var(--vert); stroke-width: 2; }
+.plan .sym text { font: 600 9px var(--sans); fill: var(--vert); stroke: none; }
+.plan .sym.l path { fill: none; }
+.plan .mod rect { fill: var(--papier); stroke: var(--encre); stroke-width: 1.4; }
+.plan .mod.id rect { fill: var(--vert-p); stroke: var(--vert); }
+.plan .mod.res rect { stroke: #9AA39C; stroke-dasharray: 4 4; }
+.plan .mod path { stroke: var(--encre); stroke-width: 2.2; }
+.plan .mod text { font: 600 13px var(--sans); fill: var(--vert); }
+.ch-num { font: italic 400 1.25rem var(--it); color: var(--vert); margin-bottom: .4rem; }
+.texte h2 { font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: 1; margin-bottom: 1.6rem; }
+.gros { font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.4; font-weight: 500; letter-spacing: -.01em; }
+.regles { margin: 1.8rem 0; border-top: 2px solid var(--encre); }
+.regles div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--trait); }
+.regles dt { color: var(--gris); }
+.regles dd { margin: 0; font-weight: 600; }
+.texte > p:last-child { max-width: 36em; }
+.texte b { color: var(--vert); }
+
+/* neuf ou rénovation */
+.neuf { max-width: 1440px; margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) var(--bord); }
+.neuf h2, .faq-s h2 { font-size: clamp(2.2rem, 4.2vw, 3.8rem); line-height: 1.02; margin-bottom: 2.5rem; max-width: 18em; }
+.trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 3vw, 2.5rem); margin-bottom: 2rem; }
+.trois > div { background: var(--papier); border: 1px solid var(--trait); border-top: 4px solid var(--vert); padding: 1.5rem; }
+.trois h3 { font-size: 1.35rem; margin-bottom: .8rem; }
+.tarif { font: italic 500 1.5rem var(--it); color: var(--vert); margin: 1.2rem 0 0; }
+.petit { font-size: .92rem; color: var(--gris); }
+
+/* l'entreprise et les avis */
+.maison { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); max-width: 1440px; margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) var(--bord); border-top: 1px solid var(--encre); }
+.maison h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.02; margin-bottom: 1.6rem; }
+.noms { list-style: none; padding: 0; margin: 1.6rem 0; border-top: 2px solid var(--encre); }
+.noms li { padding: .7rem 0; border-bottom: 1px solid var(--trait); }
+.note-avis { font: italic 400 1.4rem var(--it); color: var(--vert); margin-bottom: 1.4rem; }
+.avis blockquote { margin: 0 0 1.6rem; padding: 0 0 1.6rem; border-bottom: 1px solid var(--trait); }
+.avis blockquote p { font: 400 1.45rem/1.35 var(--it); }
+.avis cite { font-style: normal; font-size: .88rem; color: var(--gris); }
+.anim .avis blockquote:nth-of-type(2) { transition-delay: .12s; } .anim .avis blockquote:nth-of-type(3) { transition-delay: .24s; }
+
+.faq-s { max-width: 1440px; margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) var(--bord); border-top: 1px solid var(--encre); }
+.faq { max-width: 900px; border-top: 2px solid var(--encre); }
+.faq details { border-bottom: 1px solid var(--trait); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; font-weight: 600; font-size: 1.15rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 18px; height: 18px; margin-top: .2rem; background: linear-gradient(var(--vert), var(--vert)) 50% 50% / 100% 2px no-repeat, linear-gradient(var(--vert), var(--vert)) 50% 50% / 2px 100% no-repeat; transition: transform .3s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { max-width: 42em; }
+
+.contact { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); max-width: 1440px; margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) var(--bord); border-top: 1px solid var(--encre); }
+.contact h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.02; margin-bottom: 1.6rem; }
+.tel a { font-weight: 700; font-size: clamp(2rem, 4.2vw, 3.4rem); letter-spacing: -.03em; color: var(--vert); text-decoration: none; font-variant-numeric: tabular-nums; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.2rem; background: var(--papier); border: 1px solid var(--trait); padding: 1.6rem; }
+.form label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 500; }
+.form .large { grid-column: 1 / -1; }
+.form input, .form select, .form textarea { font: 400 1rem var(--sans); color: var(--encre); background: var(--calque); border: 1px solid #A7B1AA; border-radius: 4px; padding: .7rem .8rem; width: 100%; }
+.form input[type="file"] { background: var(--papier); border-style: dashed; }
+.form [aria-invalid="true"] { border-color: #A3271C; box-shadow: inset 0 0 0 1px #A3271C; }
+.form .btn { justify-self: start; }
+.fmsg { grid-column: 1 / -1; margin: 0; min-height: 1.6em; font-weight: 500; }
+.pied { border-top: 1px solid var(--encre); padding: 1.6rem var(--bord) 2rem; font-size: .86rem; color: var(--gris); display: grid; gap: .3rem; }
+.pied p { margin: 0; } .pied b { color: var(--encre); }
+
+/* animations */
+.anim [data-mots] .mot { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .12em 0 .1em; margin: -.12em 0 -.1em; }
+.anim [data-mots] .mot > span { display: inline-block; transform: translateY(110%); transition: transform .9s var(--doux); }
+.anim [data-mots].vu .mot > span { transform: none; }
+.anim [data-monte] { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--doux), transform .8s var(--doux); }
+.anim [data-monte].vu { opacity: 1; transform: none; }
+.anim .trois > div:nth-child(2) { transition-delay: .12s; } .anim .trois > div:nth-child(3) { transition-delay: .24s; }
+.anim .plan .traits path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--doux); }
+.anim .plan .traits .meuble, .anim .plan .traits .porte { transition-delay: .6s; }
+.anim .plan .traits .baie { transition-delay: .9s; transition-duration: .6s; }
+.anim .plan.vu .traits path { stroke-dashoffset: 0; }
+.anim .plan .vol, .anim .plan .cotes { opacity: 0; transition: opacity .8s 1.2s; }
+.anim .plan.vu .vol, .anim .plan.vu .cotes { opacity: 1; }
+.anim .plan .sym path, .anim .plan .sym circle, .anim .plan .sym rect { stroke-dasharray: none; stroke-dashoffset: 0; }
+.plan .mod.res rect { stroke-dasharray: 4 4; }
+.anim .plan .sym { opacity: 0; transition: opacity .35s calc(1.5s + var(--k) * .09s); }
+.anim .plan.vu .sym { opacity: 1; }
+
+@media (max-width: 1000px) {
+  .tete { grid-template-columns: 1fr auto; } .tete nav { display: none; }
+  .ouverture, .chapitre, .maison, .contact { grid-template-columns: 1fr; }
+  .chapitre.inverse .planche { order: 0; }
+  .planche { position: static; max-width: 560px; }
+  .trois { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .tbtn { font-size: .88rem; padding: .45rem .7rem; } .marque { font-size: .95rem; }
+  .regles div { grid-template-columns: 1fr; gap: .1rem; }
+  .form { grid-template-columns: 1fr; padding: 1.2rem; }
+  .legende { gap: .4rem 1rem; } .legende ul { gap: .3rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
