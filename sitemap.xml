@@ -2,6 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://namma-templates.vercel.app/</loc></url>
   <url><loc>https://namma-templates.vercel.app/catalogue/</loc></url>
+  <url><loc>https://namma-templates.vercel.app/catalogue/etxeberri-electricite/</loc></url>
+  <url><loc>https://namma-templates.vercel.app/catalogue/larrieu-electricite/</loc></url>
+  <url><loc>https://namma-templates.vercel.app/catalogue/maison-brossard/</loc></url>
   <url><loc>https://namma-templates.vercel.app/catalogue/vanhoutte-electricite/</loc></url>
   <url><loc>https://namma-templates.vercel.app/catalogue/delattre-plomberie/</loc></url>
   <url><loc>https://namma-templates.vercel.app/catalogue/jardins-de-la-maine/</loc></url>

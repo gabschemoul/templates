@@ -15,6 +15,39 @@ export const studio = {
 // series : 'mesure' (dessiné à la main) ou 'generateur' (produit par le générateur à deux fichiers)
 export const templates = [
   {
+    slug: 'etxeberri-electricite', src: 'etxeberri-electricite', name: 'Etxeberri Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Bayonne', series: 'mesure',
+    look: "La maison basque, rouge saumon et vert",
+    short: "Une ferme labourdine dont les fenêtres s'allument une à une, et le ciel qui passe au crépuscule quand on descend.",
+    lead: "Un site pour un électricien de Bayonne qui rallume les vieilles maisons du Pays basque. En ouverture, une ferme labourdine dessinée, avec ses colombages, ses volets verts et ses hortensias : les fenêtres s'allument une à une, et le ciel passe du jour au crépuscule au fil du défilement. Les services sont gravés sur des linteaux, comme les noms au-dessus des portes, et la zone tient dans un fronton de pelote.",
+    strengths: [
+      ["Une identité tirée du lieu", "Colombages, linge basque, linteaux gravés, fronton : tout vient de la maison basque, rien d'un modèle générique."],
+      ["Ce qui change ici", "Murs de 70 cm qu'on ne saigne pas, embruns qui rouillent le matériel extérieur, orages et parafoudre."],
+      ["Un chantier raconté", "Une ferme de 1784 à Ustaritz, en douze jours, chaque étape avec une fenêtre qui s'allume."],
+    ],
+  },
+  {
+    slug: 'larrieu-electricite', src: 'larrieu-electricite', name: 'Larrieu Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Bordeaux', series: 'mesure',
+    look: "Le mur de chantier, plâtre et gaines orange",
+    short: "Le cordeau bleu claque, les marques au feutre s'écrivent sur le mur, puis les gaines orange montent dans les saignées.",
+    lead: "Un site pour un électricien de Bordeaux qui trace tout avec ses clients avant de percer. L'ouverture est un mur en plâtre brut : le cordeau bleu se tend et claque, les marques au feutre s'écrivent (VV, DCL, 2 PC à 30, la note pour la cliente), puis les saignées et les gaines orange apparaissent. Le même mur est montré en quatre étapes, et l'équipe signe derrière les murs, comme sur un vrai chantier.",
+    strengths: [
+      ["Le chantier comme décor", "Plâtre, cordeau bleu, feutre noir, gaine orange, mètre jaune : les couleurs viennent du métier."],
+      ["Une méthode qui rassure", "Le tracé fait avec le client avant les travaux, expliqué en quatre étapes sur le même mur."],
+      ["Les échoppes bordelaises", "Pierre blonde qu'on ne saigne pas, plafonds hauts, prix au m² et durée d'un chantier."],
+    ],
+  },
+  {
+    slug: 'maison-brossard', src: 'maison-brossard', name: 'Maison Brossard', job: 'Peintre en lettres', jobSlug: 'peintre-en-lettres', city: 'Lyon', series: 'mesure',
+    look: "Affiche des années 50 et fresque à l'huile",
+    short: "Une affiche qui s'imprime couleur par couleur, des enseignes qui se peignent lettre par lettre, et les tarifs sur une fresque murale.",
+    lead: "Un site pour un atelier de peintres en lettres de la Croix-Rousse, fondé en 1952. L'ouverture est une affiche lithographiée qui s'imprime encre par encre : un grand pinceau devant le soleil, des rayons qui tournent, et les enseignes des boutiques qui se peignent lettre par lettre. Les services sont un mur d'affichettes, le geste du poncif est expliqué, et les tarifs sont peints sur une fresque à l'huile, avec un peintre sur son tréteau.",
+    strengths: [
+      ["Un métier qui fabrique son propre style", "Les lettres d'enseigne, l'affiche et la fresque sont exactement ce que vend l'atelier."],
+      ["Des animations qui racontent", "Impression en trois encres, enseignes peintes lettre par lettre, lignes de tarifs peintes une à une."],
+      ["Trois générations", "Marcel, Jean-Louis et Claire : une histoire de famille qui donne confiance."],
+    ],
+  },
+  {
     slug: 'vanhoutte-electricite', src: 'vanhoutte-electricite', name: 'Vanhoutte Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Lille', series: 'mesure',
     look: 'Surligneur jaune et stylo rouge',
     short: "Votre diagnostic électrique a relevé des anomalies : le site les reprend une par une, de B1 à B8, avec un prix pour chacune.",
@@ -303,6 +336,7 @@ export const jobs = [
   { slug: 'couvreur', name: 'Couvreur', plural: 'Couvreurs' },
   { slug: 'peintre', name: 'Peintre', plural: 'Peintres' },
   { slug: 'carreleur', name: 'Carreleur', plural: 'Carreleurs' },
+  { slug: 'peintre-en-lettres', name: 'Peintre en lettres', plural: 'Peintres en lettres' },
 ];
 
 // Ce que contient chaque site
