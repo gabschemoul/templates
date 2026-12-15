@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Constructeur de maisons à Dijon : visitez le chantier | Maisons Brévan</title>
+<meta name="description" content="Maisons Brévan construit des maisons individuelles à Dijon et en Côte-d'Or depuis 1998. Visitez un chantier en 3D, semaine par semaine, avec les prix et les garanties du contrat CCMI.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Entrez sur le chantier d'une maison Brévan">
+<meta property="og:description" content="Une maison se construit en 32 semaines. Faites défiler le temps, ouvrez les murs, regardez les prix.">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231C1B18%22/%3E%3Cpath d=%22M16 7v18M7 16h18%22 stroke=%22%23FF5A1F%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/chantier.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"HomeAndConstructionBusiness","@id":"https://www.maisons-brevan.fr/#entreprise","name":"Maisons Brévan","description":"Constructeur de maisons individuelles en contrat CCMI à Dijon et en Côte-d'Or depuis 1998.","url":"https://www.maisons-brevan.fr/","telephone":"+33353015218","foundingDate":"1998","address":{"@type":"PostalAddress","streetAddress":"8 allée des Bâtisseurs","postalCode":"21000","addressLocality":"Dijon","addressCountry":"FR"},"areaServed":{"@type":"AdministrativeArea","name":"Côte-d'Or"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"18:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"63","bestRating":"5"},"priceRange":"dès 1 590 € le m²"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Combien de temps dure la construction ?","acceptedAnswer":{"@type":"Answer","text":"Huit mois de chantier en moyenne pour une maison à étage, sept pour un plain-pied. Avant cela, comptez quatre à six mois pour le permis de construire et le financement."}},
+{"@type":"Question","name":"Que se passe-t-il si le chantier prend du retard ?","acceptedAnswer":{"@type":"Answer","text":"Le contrat CCMI fixe des pénalités de retard d'au moins 1/3000e du prix par jour, versées par le constructeur."}},
+{"@type":"Question","name":"Puis-je modifier les plans ?","acceptedAnswer":{"@type":"Answer","text":"Oui, librement jusqu'au dépôt du permis de construire. Après, une modification passe par un permis modificatif."}},
+{"@type":"Question","name":"Je n'ai pas encore de terrain, vous pouvez m'aider ?","acceptedAnswer":{"@type":"Answer","text":"Nous connaissons les lotissements en cours autour de Dijon et nous étudions un terrain avant que vous signiez : pente, sol, accès, règles d'urbanisme."}}
+]}]}
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="Maquette 3D d'une maison en construction, que l'on peut faire tourner" role="img"></canvas>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="Maisons Brévan, retour à la vue du chantier" data-place="maison">
+    <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="#1C1B18"/><path d="M13 5v16M5 13h16" stroke="#FF5A1F" stroke-width="2.4"/></svg>
+    <span><b>Maisons Brévan</b><small>Constructeur à Dijon</small></span>
+  </a>
+  <a class="tbtn tel" href="tel:+33353015218">03 53 01 52 18</a>
+  <button class="tbtn ink" type="button" data-place="devis">Votre projet</button>
+  <button class="tbtn menu-btn" type="button" aria-expanded="false" aria-controls="rail">Lieux</button>
+  <button class="tbtn icon snd" type="button" aria-pressed="false" aria-label="Activer le son du chantier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</header>
+
+<nav class="rail" id="rail" aria-label="Lieux du chantier">
+  <p class="rail-h">Sur le terrain</p>
+  <button type="button" data-place="maison"><span>01</span>La maison</button>
+  <button type="button" data-place="prix"><span>02</span>Les prix, sur la grue</button>
+  <button type="button" data-place="r1"><span>03</span>Les maisons livrées</button>
+  <button type="button" data-place="bureau"><span>04</span>Le bureau de chantier</button>
+  <button type="button" data-place="avis"><span>05</span>La palissade des avis</button>
+  <button type="button" data-place="panneau"><span>06</span>Le panneau et les garanties</button>
+  <button type="button" data-place="questions"><span>07</span>Vos questions</button>
+  <a class="textlink" href="#lire" id="to-text">Lire sans la 3D</a>
+</nav>
+
+<div class="pins" id="pins" aria-label="Repères sur la maquette"></div>
+<p class="toast mono" id="toast" role="status" aria-live="polite"></p>
+
+<section class="time" aria-label="Frise du chantier">
+  <div class="trow">
+    <button class="play" type="button" aria-label="Lancer le chantier"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M6 4l10 6-10 6z" fill="currentColor"/><path class="i-pause" d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" fill="currentColor"/></svg></button>
+    <p class="wk mono"><b id="wk">Semaine 0</b><span id="date">2 mars 2026</span></p>
+    <p class="pname" id="pname">Le terrain nu</p>
+    <p class="paid mono" id="paid"><span>Réglé</span><b>0 %</b><i><s></s></i></p>
+    <button class="cut" type="button" aria-pressed="false" id="cut">Vue en coupe</button>
+  </div>
+  <div class="track">
+    <div class="ruler" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <label class="sr" for="week">Semaine du chantier</label>
+    <input type="range" id="week" min="0" max="32" step="0.1" value="0">
+  </div>
+  <div class="phases" id="phases">
+    <button type="button" data-phase="fondations" style="--w:4">Fondations</button>
+    <button type="button" data-phase="murs" style="--w:8.4">Murs</button>
+    <button type="button" data-phase="toiture" style="--w:3.6">Toiture</button>
+    <button type="button" data-phase="menuiseries" style="--w:2">Fenêtres</button>
+    <button type="button" data-phase="reseaux" style="--w:6">Réseaux</button>
+    <button type="button" data-phase="finitions" style="--w:8">Finitions</button>
+  </div>
+</section>
+
+<main id="lire" class="panels">
+  <h1 class="sr">Maisons Brévan, constructeur de maisons individuelles à Dijon</h1>
+
+  <section class="panel" id="p-maison" aria-labelledby="t-maison">
+    <header class="ph"><p class="kick mono">Maisons Brévan, Dijon</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-maison">On construit votre maison, et vous suivez tout.</h2>
+    <p class="lede">Depuis 1998, nous construisons des maisons individuelles à Dijon et en Côte-d'Or, en contrat de construction de maison individuelle (CCMI). 214 maisons livrées, huit mois de chantier en moyenne.</p>
+    <p>Nous avons construit cette maison à étage de 128 m² entre le 2 mars et le 12 octobre 2026. Faites glisser la frise en bas de l'écran pour avancer ou reculer dans le temps, touchez les repères orange, ouvrez les murs avec la vue en coupe.</p>
+    <dl class="facts"><div><dt>Maisons livrées</dt><dd>214</dd></div><div><dt>Chantier moyen</dt><dd>8 mois</dd></div><div><dt>Avis Google</dt><dd>4,8 sur 5</dd></div><div><dt>Rayon</dt><dd>40 km</dd></div></dl>
+    <div class="actions"><button class="btn ink" type="button" data-place="devis">Parler de votre maison</button><button class="btn" type="button" data-phase="fondations">Commencer par les fondations</button></div>
+  </section>
+
+  <section class="panel" id="p-fondations" aria-labelledby="t-fondations" data-phase-panel="fondations">
+    <header class="ph"><p class="kick mono">Étape 1 sur 6, semaines 1 à 4</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-fondations">Terrassement et fondations</h2>
+    <p class="lede">La pelleteuse décape la terre végétale et creuse les tranchées. On coule les semelles en béton armé, on monte le vide sanitaire en blocs béton, puis on coule la dalle du rez-de-chaussée.</p>
+    <figure class="photo"><img src="img/fondations-640.webp" srcset="img/fondations-640.webp 640w, img/fondations-1100.webp 1100w" sizes="(max-width: 760px) 92vw, 380px" alt="Ferraillage d'une dalle avant le coulage du béton" width="640" height="427" loading="lazy"><figcaption>Le ferraillage, juste avant le coulage.</figcaption></figure>
+    <h3>Ce que vous voyez</h3>
+    <ul class="ticks"><li>Les tranchées suivent le plan, piquet par piquet.</li><li>Les semelles descendent à la profondeur fixée par l'étude de sol.</li><li>Le vide sanitaire garde la maison au sec et laisse passer les réseaux.</li></ul>
+    <div class="visit"><p class="mono">Votre visite</p><p>L'implantation : avant le premier coup de pelle, vous vérifiez avec nous la position exacte de la maison sur le terrain.</p></div>
+    <div class="pay"><p class="mono">Échéancier légal</p><p>15 % du prix à l'ouverture du chantier, puis 25 % cumulés à la fin des fondations.</p></div>
+    <footer class="pnav"><button type="button" class="btn" data-phase="murs">Étape suivante : les murs</button></footer>
+  </section>
+
+  <section class="panel" id="p-murs" aria-labelledby="t-murs" data-phase-panel="murs">
+    <header class="ph"><p class="kick mono">Étape 2 sur 6, semaines 5 à 12</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-murs">Les murs, rang par rang</h2>
+    <p class="lede">Les maçons montent les murs en blocs béton de 20 cm. La grue pose le plancher de l'étage, puis viennent les murs de l'étage et les deux pignons.</p>
+    <figure class="photo"><img src="img/charpente2-640.webp" srcset="img/charpente2-640.webp 640w, img/charpente2-1100.webp 1100w" sizes="(max-width: 760px) 92vw, 380px" alt="Murs en blocs terminés à l'étage, avant la couverture" width="640" height="427" loading="lazy"><figcaption>Les murs de l'étage terminés, la charpente arrive.</figcaption></figure>
+    <h3>Ce que vous voyez</h3>
+    <ul class="ticks"><li>Des chaînages en béton armé dans les angles et en haut des murs.</li><li>Un linteau au-dessus de chaque fenêtre et de chaque porte.</li><li>Les ouvertures prennent leur taille définitive : c'est le moment de regarder la vue.</li></ul>
+    <div class="visit"><p class="mono">Votre visite</p><p>Dès que le plancher est posé, vous montez à l'étage avec le conducteur de travaux pour voir les chambres et les fenêtres en vrai.</p></div>
+    <div class="pay"><p class="mono">Échéancier légal</p><p>40 % cumulés à la fin des murs.</p></div>
+    <footer class="pnav"><button type="button" class="btn" data-phase="fondations">Étape précédente</button><button type="button" class="btn" data-phase="toiture">Étape suivante : le toit</button></footer>
+  </section>
+
+  <section class="panel" id="p-toiture" aria-labelledby="t-toiture" data-phase-panel="toiture">
+    <header class="ph"><p class="kick mono">Étape 3 sur 6, semaines 13 à 16</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-toiture">Charpente et couverture</h2>
+    <p class="lede">Les fermettes arrivent prêtes de l'atelier. La grue les pose une par une, tous les 60 cm. Les couvreurs posent ensuite l'écran sous toiture, les liteaux et les tuiles. La maison est hors d'eau.</p>
+    <figure class="photo"><img src="img/charpente-640.webp" srcset="img/charpente-640.webp 640w, img/charpente-1100.webp 1100w" sizes="(max-width: 760px) 92vw, 380px" alt="Fermettes en bois vues d'en dessous, contre le ciel" width="640" height="427" loading="lazy"><figcaption>Des fermettes en épicéa, posées tous les 60 cm.</figcaption></figure>
+    <h3>Ce que vous voyez</h3>
+    <ul class="ticks"><li>17 fermettes en épicéa traité pour cette maison.</li><li>Des tuiles en terre cuite, posées du bas vers le faîtage.</li><li>Des gouttières en zinc et leurs descentes.</li></ul>
+    <div class="pay"><p class="mono">Échéancier légal</p><p>60 % cumulés à la mise hors d'eau.</p></div>
+    <footer class="pnav"><button type="button" class="btn" data-phase="murs">Étape précédente</button><button type="button" class="btn" data-phase="menuiseries">Étape suivante : les fenêtres</button></footer>
+  </section>
+
+  <section class="panel" id="p-menuiseries" aria-labelledby="t-menuiseries" data-phase-panel="menuiseries">
+    <header class="ph"><p class="kick mono">Étape 4 sur 6, semaines 17 et 18</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-menuiseries">Fenêtres et portes</h2>
+    <p class="lede">Fenêtres, baies coulissantes, porte d'entrée et porte de garage sont posées en deux semaines. La maison est hors d'air : on peut travailler à l'intérieur par tous les temps.</p>
+    <h3>Ce que vous voyez</h3>
+    <ul class="ticks"><li>Des menuiseries en aluminium gris anthracite, en double vitrage.</li><li>Des volets roulants motorisés, commandés depuis le téléphone.</li><li>Une porte d'entrée avec serrure trois points.</li></ul>
+    <div class="visit"><p class="mono">Votre visite</p><p>Vous recevez les clés de chantier : la maison ferme, vous pouvez passer le week-end pour prendre des mesures.</p></div>
+    <footer class="pnav"><button type="button" class="btn" data-phase="toiture">Étape précédente</button><button type="button" class="btn" data-phase="reseaux">Étape suivante : les réseaux</button></footer>
+  </section>
+
+  <section class="panel" id="p-reseaux" aria-labelledby="t-reseaux" data-phase-panel="reseaux">
+    <header class="ph"><p class="kick mono">Étape 5 sur 6, semaines 19 à 24</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-reseaux">Réseaux et isolation</h2>
+    <p class="lede">La maquette passe en coupe pour vous montrer l'intérieur. L'électricien et le plombier passent les gaines avant les cloisons. On pose le plancher chauffant, on coule la chape, on isole les murs et les combles.</p>
+    <h3>Ce que vous voyez dans la coupe</h3>
+    <ul class="ticks"><li>Les gaines électriques orange partent du tableau, dans le garage.</li><li>Les tuyaux bleus et rouges amènent l'eau à la cuisine et à la salle de bains.</li><li>Le plancher chauffant serpente sous la future chape.</li><li>40 cm de laine soufflée dans les combles.</li></ul>
+    <div class="visit"><p class="mono">Votre visite</p><p>Avant les cloisons, on fait le tour des prises et des interrupteurs avec vous, plan en main. C'est la dernière occasion d'en ajouter sans frais.</p></div>
+    <div class="pay"><p class="mono">Échéancier légal</p><p>75 % cumulés à la fin des cloisons et à la mise hors d'air, 95 % à la fin des équipements.</p></div>
+    <footer class="pnav"><button type="button" class="btn" data-phase="menuiseries">Étape précédente</button><button type="button" class="btn" data-phase="finitions">Étape suivante : les finitions</button></footer>
+  </section>
+
+  <section class="panel" id="p-finitions" aria-labelledby="t-finitions" data-phase-panel="finitions">
+    <header class="ph"><p class="kick mono">Étape 6 sur 6, semaines 25 à 32</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-finitions">Finitions et remise des clés</h2>
+    <p class="lede">L'enduit de façade est projeté du haut vers le bas. Dedans, l'escalier, le carrelage et les peintures. Dehors, la terrasse, l'allée et le gazon. On termine par la réception.</p>
+    <h3>Ce que vous voyez</h3>
+    <ul class="ticks"><li>Un enduit gratté fin, teinte pierre de Bourgogne.</li><li>Un escalier droit en chêne.</li><li>L'échafaudage et la grue partent, le jardin arrive.</li></ul>
+    <div class="visit"><p class="mono">La réception</p><p>Vous faites le tour de la maison avec nous et vous signez le procès-verbal. S'il reste des défauts, on les note comme réserves et on les lève dans les semaines qui suivent.</p></div>
+    <div class="pay"><p class="mono">Échéancier légal</p><p>Les 5 % restants à la réception. En cas de réserves, ils peuvent être consignés jusqu'à leur levée.</p></div>
+    <footer class="pnav"><button type="button" class="btn" data-phase="reseaux">Étape précédente</button><button type="button" class="btn ink" data-place="devis">Parler de votre maison</button></footer>
+  </section>
+
+  <section class="panel" id="p-prix" aria-labelledby="t-prix">
+    <header class="ph"><p class="kick mono">Accroché à la grue</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-prix">Nos prix, maison prête à habiter</h2>
+    <p class="lede">Prix hors terrain, pour une maison livrée finie : études, permis de construire, assurance dommages-ouvrage et garanties du contrat compris.</p>
+    <ul class="prices">
+      <li><p class="pr-k">Maison à étage, comme celle-ci</p><p class="pr-v">dès 1 590 € <small>le m²</small></p><p class="pr-e mono">Exemple : 128 m², 4 chambres, 203 520 €</p></li>
+      <li><p class="pr-k">Maison de plain-pied</p><p class="pr-v">dès 1 650 € <small>le m²</small></p><p class="pr-e mono">Exemple : 95 m², 3 chambres, 156 750 €</p></li>
+      <li><p class="pr-k">Sur plan d'architecte</p><p class="pr-v">dès 1 950 € <small>le m²</small></p><p class="pr-e mono">Plan dessiné pour votre terrain</p></li>
+    </ul>
+    <h3>Quand vous payez</h3>
+    <p>L'échéancier du contrat CCMI est fixé par la loi. Pourcentages cumulés du prix :</p>
+    <ol class="sched mono">
+      <li><span>Ouverture du chantier</span><b>15 %</b></li>
+      <li><span>Fondations terminées</span><b>25 %</b></li>
+      <li><span>Murs terminés</span><b>40 %</b></li>
+      <li><span>Hors d'eau</span><b>60 %</b></li>
+      <li><span>Cloisons et hors d'air</span><b>75 %</b></li>
+      <li><span>Équipements posés</span><b>95 %</b></li>
+      <li><span>Réception</span><b>100 %</b></li>
+    </ol>
+    <p class="note">Ne sont pas compris : le terrain, les frais de notaire et les raccordements aux réseaux publics.</p>
+    <footer class="pnav"><button type="button" class="btn ink" data-place="devis">Demander une étude gratuite</button></footer>
+  </section>
+
+  <section class="panel" id="p-r1" aria-labelledby="t-r1" data-real="r1">
+    <header class="ph"><p class="kick mono">Maison livrée, 1 sur 3</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-r1">Plain-pied à Talant</h2>
+    <p class="lede">Un toit à quatre pans, un enduit ton pierre et un grand séjour ouvert sur le jardin, plein sud.</p>
+    <dl class="facts"><div><dt>Surface</dt><dd>104 m²</dd></div><div><dt>Chambres</dt><dd>3</dd></div><div><dt>Chantier</dt><dd>7 mois</dd></div><div><dt>Livrée</dt><dd>Mai 2025</dd></div></dl>
+    <p>Les propriétaires voulaient tout de plain-pied pour y vieillir sans escalier. Les portes font 90 cm et la douche est à l'italienne.</p>
+    <footer class="pnav"><button type="button" class="btn" data-place="r3">Maison précédente</button><button type="button" class="btn" data-place="r2">Maison suivante</button></footer>
+  </section>
+
+  <section class="panel" id="p-r2" aria-labelledby="t-r2" data-real="r2">
+    <header class="ph"><p class="kick mono">Maison livrée, 2 sur 3</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-r2">Toit plat à Chenôve</h2>
+    <p class="lede">Deux volumes à toit plat, un bardage en mélèze à l'étage et une baie de six mètres sur la terrasse.</p>
+    <dl class="facts"><div><dt>Surface</dt><dd>138 m²</dd></div><div><dt>Chambres</dt><dd>4</dd></div><div><dt>Chantier</dt><dd>9 mois</dd></div><div><dt>Livrée</dt><dd>Octobre 2024</dd></div></dl>
+    <p>Dessinée par l'architecte des clients, construite par nous. Le toit plat est végétalisé et récupère l'eau de pluie pour le jardin.</p>
+    <footer class="pnav"><button type="button" class="btn" data-place="r1">Maison précédente</button><button type="button" class="btn" data-place="r3">Maison suivante</button></footer>
+  </section>
+
+  <section class="panel" id="p-r3" aria-labelledby="t-r3" data-real="r3">
+    <header class="ph"><p class="kick mono">Maison livrée, 3 sur 3</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-r3">Maison à étage à Fontaine-lès-Dijon</h2>
+    <p class="lede">Le même modèle que la maison en chantier, avec un enduit gris clair et un garage double.</p>
+    <dl class="facts"><div><dt>Surface</dt><dd>126 m²</dd></div><div><dt>Chambres</dt><dd>4</dd></div><div><dt>Chantier</dt><dd>8 mois</dd></div><div><dt>Livrée</dt><dd>Mars 2025</dd></div></dl>
+    <p>Le terrain était en pente : on a ajouté un sous-sol partiel côté jardin, sans changer le prix au mètre carré de la maison.</p>
+    <footer class="pnav"><button type="button" class="btn" data-place="r2">Maison précédente</button><button type="button" class="btn" data-place="r1">Maison suivante</button></footer>
+  </section>
+
+  <section class="panel" id="p-bureau" aria-labelledby="t-bureau">
+    <header class="ph"><p class="kick mono">Le bureau de chantier</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-bureau">Trois personnes suivent votre maison</h2>
+    <ul class="team">
+      <li><p class="tm-n">Élise Brévan</p><p class="tm-r mono">Dirigeante</p><p>Elle a repris l'entreprise de son père en 2012. C'est elle qui signe votre contrat et qui répond si quelque chose coince.</p></li>
+      <li><p class="tm-n">Karim Haddad</p><p class="tm-r mono">Conducteur de travaux</p><p>Il passe sur chaque chantier deux fois par semaine et vous envoie chaque vendredi un compte rendu avec photos.</p></li>
+      <li><p class="tm-n">Margaux Petit</p><p class="tm-r mono">Dessinatrice</p><p>Elle dessine les plans avec vous, prépare le permis de construire et suit les échanges avec la mairie.</p></li>
+    </ul>
+    <div class="contact">
+      <p class="mono">Le bureau, le vrai</p>
+      <p><a class="big-tel" href="tel:+33353015218">03 53 01 52 18</a></p>
+      <p>8 allée des Bâtisseurs, 21000 Dijon<br>Du lundi au vendredi, 8 h 30 à 18 h. Le samedi sur rendez-vous.</p>
+    </div>
+    <footer class="pnav"><button type="button" class="btn ink" data-place="devis">Parler de votre maison</button></footer>
+  </section>
+
+  <section class="panel" id="p-avis" aria-labelledby="t-avis">
+    <header class="ph"><p class="kick mono">Imprimé sur la palissade</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-avis">4,8 sur 5, sur 63 avis Google</h2>
+    <ul class="quotes">
+      <li><blockquote>Karim nous envoyait des photos tous les vendredis. On a suivi la maison depuis Lyon sans jamais s'inquiéter.</blockquote><p class="mono">Julie et Thomas, Fontaine-lès-Dijon, 2025</p></li>
+      <li><blockquote>Huit mois annoncés, huit mois et une semaine réalisés, à cause de la neige de janvier.</blockquote><p class="mono">Michel, Plombières-lès-Dijon, 2024</p></li>
+      <li><blockquote>Deux petites réserves à la réception, levées en trois semaines.</blockquote><p class="mono">Nadia, Quetigny, 2025</p></li>
+      <li><blockquote>Le prix du contrat est resté le prix final. Aucun avenant.</blockquote><p class="mono">Pierre et Anne, Longvic, 2024</p></li>
+    </ul>
+  </section>
+
+  <section class="panel" id="p-panneau" aria-labelledby="t-panneau">
+    <header class="ph"><p class="kick mono">Le panneau à l'entrée</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-panneau">Qui construit, et ce qui vous protège</h2>
+    <p class="lede">Le panneau de permis est obligatoire sur tout chantier. Il affiche le numéro du permis et fait courir le délai de recours des voisins : deux mois.</p>
+    <h3>Vos garanties</h3>
+    <ul class="ticks">
+      <li><b>Contrat CCMI.</b> Le prix et le délai sont fixés au contrat, l'échéancier est encadré par la loi.</li>
+      <li><b>Garantie de livraison.</b> Si nous ne pouvions pas finir, un garant prendrait le relais au prix et dans les délais prévus.</li>
+      <li><b>Dommages-ouvrage.</b> En cas de désordre grave, vous êtes indemnisé avant même que l'on sache qui est responsable.</li>
+      <li><b>Parfait achèvement, 1 an.</b> Tous les défauts signalés pendant la première année.</li>
+      <li><b>Bon fonctionnement, 2 ans.</b> Volets, robinetterie, chaudière, tout ce qui se démonte.</li>
+      <li><b>Décennale, 10 ans.</b> Ce qui touche la solidité de la maison.</li>
+    </ul>
+    <p class="note mono">Maisons Brévan SAS, constructeur depuis 1998. Assurance décennale et dommages-ouvrage souscrites pour chaque chantier. Exemple fictif : coordonnées, SIRET et numéro de permis à remplacer.</p>
+  </section>
+
+  <section class="panel" id="p-questions" aria-labelledby="t-questions">
+    <header class="ph"><p class="kick mono">Vos questions</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-questions">Ce qu'on nous demande au premier rendez-vous</h2>
+    <div class="faq">
+      <details><summary>Combien de temps dure la construction ?</summary><p>Huit mois de chantier en moyenne pour une maison à étage, sept pour un plain-pied. Avant cela, comptez quatre à six mois pour le permis de construire et le financement.</p></details>
+      <details><summary>Que se passe-t-il si le chantier prend du retard ?</summary><p>Le contrat CCMI fixe des pénalités de retard d'au moins 1/3000e du prix par jour, versées par le constructeur.</p></details>
+      <details><summary>Puis-je modifier les plans ?</summary><p>Oui, librement jusqu'au dépôt du permis de construire. Après, une modification passe par un permis modificatif.</p></details>
+      <details><summary>Je n'ai pas encore de terrain, vous pouvez m'aider ?</summary><p>Nous connaissons les lotissements en cours autour de Dijon et nous étudions un terrain avant que vous signiez : pente, sol, accès, règles d'urbanisme.</p></details>
+      <details><summary>Puis-je faire une partie des travaux moi-même ?</summary><p>Oui. Peintures et sols peuvent être sortis du contrat. Ils sont alors chiffrés et listés comme travaux que vous vous réservez.</p></details>
+    </div>
+  </section>
+
+  <section class="panel" id="p-devis" aria-labelledby="t-devis">
+    <header class="ph"><p class="kick mono">Votre projet</p><button class="x" type="button" aria-label="Fermer">Fermer</button></header>
+    <h2 id="t-devis">Parlons de votre maison</h2>
+    <p class="lede">Une première étude est gratuite : plan, prix et calendrier. Réponse sous 48 heures ouvrées.</p>
+    <form class="form" id="form" novalidate>
+      <div class="f"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+      <div class="f"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" required></div>
+      <div class="f"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
+      <div class="f"><label for="f-commune">Commune du terrain</label><input id="f-commune" name="commune" autocomplete="address-level2"></div>
+      <fieldset class="f chips"><legend>Le terrain</legend>
+        <label><input type="radio" name="terrain" value="oui" checked><span>J'ai un terrain</span></label>
+        <label><input type="radio" name="terrain" value="non"><span>Je cherche</span></label>
+      </fieldset>
+      <div class="f"><label for="f-budget">Budget pour la maison</label><select id="f-budget" name="budget"><option>Moins de 180 000 €</option><option selected>180 000 à 250 000 €</option><option>Plus de 250 000 €</option><option>Je ne sais pas encore</option></select></div>
+      <div class="f"><label for="f-msg">Votre projet en quelques mots</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+      <button class="btn ink" type="submit">Envoyer ma demande</button>
+      <p class="fmsg" id="fmsg" role="status"></p>
+    </form>
+  </section>
+
+  <footer class="legal mono">Maisons Brévan, 8 allée des Bâtisseurs, 21000 Dijon. Entreprise fictive de démonstration. <a href="#lire">Version texte</a></footer>
+</main>
+
+<div class="intro" id="intro">
+  <div class="intro-in">
+    <p class="mono intro-k">Maisons Brévan, constructeur à Dijon depuis 1998</p>
+    <h2 class="intro-h">Entrez sur le chantier.</h2>
+    <p class="intro-p">Une maison à étage se construit en 32 semaines. Faites défiler le temps, ouvrez les murs, demandez le prix au bureau de chantier.</p>
+    <div class="intro-cta">
+      <button class="btn ink big" type="button" id="enter" disabled>Entrer</button>
+      <button class="btn big" type="button" id="enter-snd" disabled>Entrer avec le son</button>
+    </div>
+    <p class="load mono" id="load"><span id="loadtxt">Préparation du terrain</span><i><s id="loadbar"></s></i></p>
+    <a class="intro-text" href="#lire" id="intro-text">Lire sans la 3D</a>
+  </div>
+</div>
+
+<script type="module" src="js/chantier.js"></script>
+<noscript><style>.intro,#scene,.time,.rail{display:none}.panels .panel{position:static;transform:none;visibility:visible}</style></noscript>
+</body>
+</html>

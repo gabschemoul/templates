@@ -37,6 +37,17 @@ export const templates = [
     ],
   },
   {
+    slug: 'maisons-brevan', src: 'maisons-brevan', name: 'Maisons Brévan', job: 'Constructeur', jobSlug: 'constructeur', city: 'Dijon', series: 'mesure',
+    look: 'Maquette 3D du chantier',
+    short: "Une maison se construit en 3D, semaine par semaine. Tout le site se visite sur le chantier.",
+    lead: "Un site pour un constructeur de maisons individuelles, entièrement en 3D. Le visiteur fait défiler 32 semaines de chantier : terrassement, murs posés bloc par bloc, charpente, tuiles, réseaux, enduit, jardin. Les prix sont sur la bâche de la grue, les avis sur la palissade, l'équipe au bureau de chantier.",
+    strengths: [
+      ['La frise du chantier', "Chaque bloc, chaque fermette et chaque tuile a sa semaine de pose. On avance, on recule, on lance la lecture, et la part du prix déjà réglée s'affiche à chaque étape."],
+      ['La vue en coupe', "La façade disparaît et montre ce qu'on ne voit jamais : gaines électriques, tuyaux, plancher chauffant, isolation, cloisons, escalier."],
+      ['Un site rangé dans des lieux', "Prix sur la grue, maisons livrées dans le lotissement, avis sur la palissade, garanties sur le panneau de permis, devis sur le terrain d'à côté. Tout le contenu reste lisible sans la 3D."],
+    ],
+  },
+  {
     slug: 'chassaing-electricite', src: 'chassaing-electricite', name: 'Électricité Chassaing', job: 'Électricien', jobSlug: 'electricien', city: 'Clermont-Ferrand', series: 'mesure',
     look: 'Maison en coupe, nuit et jour',
     short: "Une maison en coupe qui vit : le chat se réveille, la voiture se branche, la nuit tombe.",
@@ -165,6 +176,7 @@ export const jobs = [
   { slug: 'paysagiste', name: 'Paysagiste', plural: 'Paysagistes' },
   { slug: 'macon', name: 'Maçon', plural: 'Maçons' },
   { slug: 'renovation', name: 'Rénovation', plural: 'Rénovation' },
+  { slug: 'constructeur', name: 'Constructeur', plural: 'Constructeurs' },
 ];
 
 // Ce que contient chaque site
