@@ -37,7 +37,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'maison-brossard', src: 'maison-brossard', name: 'Maison Brossard', job: 'Peintre en lettres', jobSlug: 'peintre-en-lettres', city: 'Lyon', series: 'mesure',
+    slug: 'maison-brossard', src: 'maison-brossard', name: 'Maison Brossard', job: 'Peintre', jobSlug: 'peintre', city: 'Lyon', series: 'mesure',
     look: "Affiche des années 50 et fresque à l'huile",
     short: "Une affiche qui s'imprime couleur par couleur, des enseignes qui se peignent lettre par lettre, et les tarifs sur une fresque murale.",
     lead: "Un site pour un atelier de peintres en lettres de la Croix-Rousse, fondé en 1952. L'ouverture est une affiche lithographiée qui s'imprime encre par encre : un grand pinceau devant le soleil, des rayons qui tournent, et les enseignes des boutiques qui se peignent lettre par lettre. Les services sont un mur d'affichettes, le geste du poncif est expliqué, et les tarifs sont peints sur une fresque à l'huile, avec un peintre sur son tréteau.",
@@ -336,7 +336,6 @@ export const jobs = [
   { slug: 'couvreur', name: 'Couvreur', plural: 'Couvreurs' },
   { slug: 'peintre', name: 'Peintre', plural: 'Peintres' },
   { slug: 'carreleur', name: 'Carreleur', plural: 'Carreleurs' },
-  { slug: 'peintre-en-lettres', name: 'Peintre en lettres', plural: 'Peintres en lettres' },
 ];
 
 // Ce que contient chaque site
