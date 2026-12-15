@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Électricien et panneaux solaires à Avignon | Brémond Électricité</title>
+<meta name="description" content="Brémond Électricité, électriciens à Avignon depuis 2009, installateurs RGE QualiPV. Suivez une journée de soleil sur une maison de Montfavet en 3D : production, batterie, voiture, revente. Simulateur et prix.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Une journée de juin sur un toit de Montfavet">
+<meta property="og:description" content="Panneaux, batterie, voiture, réseau : ce que fait vraiment une installation solaire, heure par heure.">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#15202B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2315202B%22/%3E%3Ccircle cx=%2216%22 cy=%2215%22 r=%227%22 fill=%22%23F4B400%22/%3E%3Cpath d=%22M5 25h22%22 stroke=%22%23F6F4EF%22 stroke-width=%222.4%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/soleil.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Electrician","@id":"https://www.bremond-electricite.fr/#entreprise","name":"Brémond Électricité","description":"Électriciens à Avignon depuis 2009 : panneaux solaires, batteries, bornes de recharge, tableaux électriques, dépannage.","url":"https://www.bremond-electricite.fr/","telephone":"+33465712640","email":"contact@bremond-electricite.example","foundingDate":"2009","founder":{"@type":"Person","name":"Sylvie Brémond"},"numberOfEmployees":{"@type":"QuantitativeValue","value":7},"priceRange":"90 € à 30 000 €",
+"address":{"@type":"PostalAddress","streetAddress":"214 avenue de la Croix Rouge","postalCode":"84000","addressLocality":"Avignon","addressCountry":"FR"},
+"geo":{"@type":"GeoCoordinates","latitude":43.9372,"longitude":4.8236},
+"areaServed":[{"@type":"City","name":"Avignon"},{"@type":"City","name":"Le Pontet"},{"@type":"City","name":"Sorgues"},{"@type":"City","name":"Villeneuve-lès-Avignon"},{"@type":"City","name":"Les Angles"},{"@type":"City","name":"Châteaurenard"},{"@type":"City","name":"L'Isle-sur-la-Sorgue"},{"@type":"City","name":"Cavaillon"},{"@type":"City","name":"Carpentras"},{"@type":"City","name":"Vedène"}],
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:30","closes":"18:00"}],
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"187","bestRating":"5"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Combien produit un kilowatt-crête à Avignon ?","acceptedAnswer":{"@type":"Answer","text":"Autour de 1 400 à 1 500 kWh par an pour un toit orienté plein sud et incliné à 25 ou 30 degrés, sans ombre. Une installation de 6 kWc produit donc environ 8 700 kWh par an."}},
+{"@type":"Question","name":"Faut-il une batterie ?","acceptedAnswer":{"@type":"Answer","text":"Pas toujours. Si vous pouvez faire tourner le ballon, le lave-linge et la voiture en journée, un routeur et une borne pilotée suffisent souvent. La batterie sert surtout le soir, quand on cuisine et qu'on regarde la télé."}},
+{"@type":"Question","name":"Faut-il une autorisation pour poser des panneaux ?","acceptedAnswer":{"@type":"Answer","text":"Une déclaration préalable de travaux en mairie, avec un mois d'instruction en général, et l'avis de l'Architecte des Bâtiments de France en secteur protégé, comme dans une partie de l'intra-muros. Nous montons le dossier."}},
+{"@type":"Question","name":"Que se passe-t-il en cas de coupure de courant ?","acceptedAnswer":{"@type":"Answer","text":"Par sécurité, l'onduleur s'arrête quand le réseau est coupé, même en plein soleil. Seules certaines batteries équipées d'une fonction secours peuvent alimenter quelques circuits choisis."}}
+]}]}
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body class="loading">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="etiquettes" id="etiquettes" aria-hidden="true"></div>
+
+<header class="tete">
+  <a class="marque" href="#debut" aria-label="Brémond Électricité, haut de page"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="14" r="7" fill="#F4B400"/><path d="M4 25h24" stroke="currentColor" stroke-width="2.6"/></svg><span><b>Brémond</b> Électricité</span></a>
+  <a class="tbtn" href="tel:+33465712640">04 65 71 26 40</a>
+  <a class="tbtn plein" href="#devis">Étude gratuite</a>
+</header>
+
+<aside class="tableau" id="tableau" aria-label="Tableau de bord de la journée">
+  <p class="t-heure"><span>21 juin 2026</span><b id="t-heure">5:36</b></p>
+  <ul>
+    <li class="sol"><i></i>Panneaux<b id="t-p">0,0 kW</b></li>
+    <li class="mai"><i></i>Maison<b id="t-c">0,4 kW</b></li>
+    <li class="bat"><i></i>Batterie<b id="t-b">30 %</b><s id="t-bs"></s></li>
+    <li class="res"><i></i><span id="t-rl">Réseau</span><b id="t-r">0,4 kW</b></li>
+  </ul>
+  <canvas id="courbe" width="560" height="170" aria-hidden="true"></canvas>
+  <p class="t-cumul"><span>Produit <b id="t-prod">0,0 kWh</b></span><span>Autoconsommé <b id="t-auto">0 %</b></span></p>
+</aside>
+
+<main class="recit" id="debut">
+  <section class="arret ouverture" data-h="5.6">
+    <div class="carte intro">
+      <p class="sur">Brémond Électricité, électriciens à Avignon depuis 2009</p>
+      <h1>Électricien solaire à Avignon. Regardez une journée de juin sur un toit de Montfavet.</h1>
+      <p class="lede">Faites défiler&nbsp;: le soleil se lève, les seize panneaux des Mercier produisent, la maison consomme, la batterie se remplit, la voiture se charge. Le tableau en haut à droite compte tout, au kilowattheure près.</p>
+      <p class="preuves"><span>420 toits équipés dans le Vaucluse et le Gard</span><span>RGE QualiPV et IRVE</span><span>4,9 sur 5, 187 avis</span></p>
+      <p class="charge"><i><s id="charge"></s></i><span id="charge-txt">On attend le lever du soleil</span></p>
+    </div>
+  </section>
+
+  <section class="arret" data-h="7.2">
+    <div class="carte">
+      <p class="heure">7 h 12</p>
+      <h2>Le soleil est levé, la maison aussi</h2>
+      <p>Café, bouilloire, grille-pain&nbsp;: la maison demande 1,6&nbsp;kW. Les panneaux, encore rasés par le soleil, en donnent 0,6. La batterie s'est vidée hier soir. Le reste vient du réseau, comme avant.</p>
+      <p class="retenir">Un panneau produit dès qu'il fait jour, mais vraiment à partir de 9 h en été. Le matin, on achète encore un peu d'électricité.</p>
+    </div>
+  </section>
+
+  <section class="arret" data-h="10">
+    <div class="carte">
+      <p class="heure">10 h</p>
+      <h2>3,3&nbsp;kW sur le toit, 0,3 dans la maison</h2>
+      <p>Seize panneaux de 400 watts-crête&nbsp;: 6,4&nbsp;kWc. Le «&nbsp;crête&nbsp;», c'est la puissance en plein soleil de laboratoire. Sur un vrai toit à Avignon, un jour de juin, on plafonne vers 5&nbsp;kW à 13 h 30, l'heure où le soleil est au plus haut.</p>
+      <p>L'onduleur, sur le mur du garage, transforme le courant continu des panneaux en courant alternatif pour la maison. Tout le surplus part dans la batterie, à 2,5&nbsp;kW.</p>
+      <p class="retenir">Un toit plein sud incliné à 25° produit ici 1 400 à 1 500&nbsp;kWh par an et par kWc. Orienté est ou ouest, environ 15&nbsp;% de moins.</p>
+    </div>
+  </section>
+
+  <section class="arret" data-h="12.5">
+    <div class="carte">
+      <p class="heure">12 h 30</p>
+      <h2>Le ballon, le lave-linge et la clim tournent au soleil</h2>
+      <p>Le routeur solaire envoie le surplus dans le ballon d'eau chaude au lieu de le chauffer la nuit en heures creuses. Le lave-linge a été programmé pour midi, plus pour 20 h. La batterie est pleine depuis 11 h&nbsp;: tout ce qu'on consomme maintenant ne coûte rien.</p>
+      <p class="prix">Routeur solaire posé et réglé&nbsp;: 450 à 650&nbsp;€ <span>c'est souvent le meilleur placement de l'installation</span></p>
+    </div>
+  </section>
+
+  <section class="arret" data-h="13.5">
+    <div class="carte">
+      <p class="heure">13 h 30</p>
+      <h2>La voiture se charge avec ce qui reste</h2>
+      <p>La borne pilotée lit la production toutes les dix secondes et règle la charge entre 1,4 et 7,4&nbsp;kW pour ne prendre que le surplus. En trois heures, la voiture d'Anne récupère 9&nbsp;kWh, une soixantaine de kilomètres. Achetés au réseau, ils auraient coûté 1,80&nbsp;€.</p>
+      <p class="prix">Borne 7,4&nbsp;kW pilotée, posée&nbsp;: 1 390 à 1 790&nbsp;€ <span>pose par un installateur qualifié IRVE, obligatoire au-dessus de 3,7&nbsp;kW</span></p>
+    </div>
+  </section>
+
+  <section class="arret" data-h="16">
+    <div class="carte">
+      <p class="heure">16 h</p>
+      <h2>Tout est plein&nbsp;: le surplus part sur le réseau</h2>
+      <p>Batterie à 100&nbsp;%, voiture chargée, ballon chaud. Les panneaux donnent encore 4&nbsp;kW&nbsp;: ce qui n'est pas consommé est vendu, au tarif de rachat du surplus fixé chaque trimestre, de l'ordre de 4 centimes le kWh.</p>
+      <p class="retenir">On revend environ cinq fois moins cher qu'on achète. C'est pour ça qu'on dimensionne pour consommer soi-même, pas pour vendre.</p>
+    </div>
+  </section>
+
+  <section class="arret" data-h="19.6">
+    <div class="carte">
+      <p class="heure">19 h 36</p>
+      <h2>Le soleil baisse, la batterie prend le relais</h2>
+      <p>Plaques et four pour le dîner&nbsp;: 2,4&nbsp;kW. Les panneaux n'en donnent plus qu'un. La batterie fournit le reste et tiendra jusqu'à minuit environ, avec la télé et les lumières.</p>
+      <p class="prix">Batterie de 5&nbsp;kWh posée&nbsp;: 3 900 à 4 800&nbsp;€ <span>garantie 10 ans, environ 6 000 cycles de charge</span></p>
+    </div>
+  </section>
+
+  <section class="arret fin-recit" data-h="22.5">
+    <div class="carte nuit">
+      <p class="heure">22 h 30, le bilan</p>
+      <h2>La journée des Mercier</h2>
+      <dl class="bilan" id="bilan">
+        <div><dt>Produit par le toit</dt><dd id="b-prod">43,7 kWh</dd></div>
+        <div><dt>Consommé par la maison et la voiture</dt><dd id="b-conso">34,8 kWh</dd></div>
+        <div><dt>Part de la production consommée sur place</dt><dd id="b-auto">73 %</dd></div>
+        <div><dt>Acheté au réseau</dt><dd id="b-achat">1,6 kWh</dd></div>
+        <div><dt>Vendu au réseau</dt><dd id="b-vente">11,8 kWh</dd></div>
+        <div><dt>Économisé aujourd'hui</dt><dd id="b-eco">6,90 €</dd></div>
+      </dl>
+      <p>Un 21 décembre, le même toit produit trois fois moins et la maison achète plus de la moitié de son électricité. Le calcul honnête se fait sur un an&nbsp;: c'est juste en dessous.</p>
+      <p><a class="btn" href="#simulateur">Faire le calcul pour votre maison</a></p>
+    </div>
+  </section>
+</main>
+
+<div class="suite">
+  <section class="simulateur" id="simulateur" aria-labelledby="t-sim">
+    <div class="sec-tete"><h2 id="t-sim">Et chez vous, sur un an&nbsp;?</h2><p>Une estimation pour un toit plein sud sans ombre, dans le Vaucluse. Nous la refaisons sur place avec votre facture, votre toit et une étude d'ombrage.</p></div>
+    <div class="sim">
+      <form class="sim-reglages" id="sim" aria-label="Réglages du simulateur">
+        <fieldset><legend>Taille de l'installation</legend>
+          <label><input type="radio" name="kwc" value="3"> 3&nbsp;kWc <small>8 panneaux, 15&nbsp;m²</small></label>
+          <label><input type="radio" name="kwc" value="6.4" checked> 6,4&nbsp;kWc <small>16 panneaux, 30&nbsp;m²</small></label>
+          <label><input type="radio" name="kwc" value="9"> 9&nbsp;kWc <small>22 panneaux, 42&nbsp;m²</small></label>
+        </fieldset>
+        <fieldset><legend>Batterie</legend>
+          <label><input type="radio" name="bat" value="0"> Sans</label>
+          <label><input type="radio" name="bat" value="5" checked> 5&nbsp;kWh</label>
+          <label><input type="radio" name="bat" value="10"> 10&nbsp;kWh</label>
+        </fieldset>
+        <fieldset><legend>Vos habitudes</legend>
+          <label class="case"><input type="checkbox" name="midi" checked> Lave-linge programmé à midi</label>
+          <label class="case"><input type="checkbox" name="routeur" checked> Ballon d'eau chaude piloté par routeur</label>
+          <label class="case"><input type="checkbox" name="voiture" checked> Une voiture électrique</label>
+        </fieldset>
+        <fieldset><legend>Le jour affiché</legend>
+          <label><input type="radio" name="jour" value="juin" checked> 21 juin</label>
+          <label><input type="radio" name="jour" value="dec"> 21 décembre</label>
+        </fieldset>
+      </form>
+      <div class="sim-res">
+        <canvas id="sim-courbe" width="1200" height="420" aria-label="Courbes de production et de consommation sur la journée"></canvas>
+        <p class="legende"><span class="sol">production</span><span class="mai">consommation</span><span class="bat">batterie</span></p>
+        <dl class="sim-chiffres" aria-live="polite">
+          <div><dt>Production par an</dt><dd id="s-prod"></dd></div>
+          <div><dt>Consommée sur place</dt><dd id="s-auto"></dd></div>
+          <div><dt>Vos besoins couverts</dt><dd id="s-couv"></dd></div>
+          <div><dt>Économie par an</dt><dd id="s-eco"></dd></div>
+          <div><dt>Prix posé, TTC</dt><dd id="s-prix"></dd></div>
+          <div><dt>Remboursé en</dt><dd id="s-retour"></dd></div>
+        </dl>
+        <p class="note">Électricité achetée à 0,2016&nbsp;€ le kWh, surplus vendu à 0,04&nbsp;€, prix 2026. Avant la prime à l'autoconsommation, dont le montant par kWc est fixé chaque trimestre par l'État, et avant une éventuelle TVA réduite selon les conditions en vigueur.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="etapes" aria-labelledby="t-etapes">
+    <div class="sec-tete"><h2 id="t-etapes">De la visite à la mise en service&nbsp;: trois mois en moyenne</h2><p>Les délais qui ne dépendent pas de nous sont ceux de la mairie et d'Enedis. On vous les annonce dès le départ.</p></div>
+    <ol class="frise-etapes">
+      <li><b>Visite et étude</b><span>Semaine 1</span><p>Sylvie ou Damien montent sur le toit, mesurent les ombres (cheminée, platane, voisin) et lisent vos factures. L'étude et le devis arrivent sous 8 jours.</p></li>
+      <li><b>Déclaration en mairie</b><span>1 mois</span><p>Nous déposons la déclaration préalable. En secteur protégé, l'Architecte des Bâtiments de France donne son avis&nbsp;: comptez deux mois.</p></li>
+      <li><b>La pose</b><span>1 à 2 jours</span><p>Intégration ou surimposition sur les tuiles canal, câblage, onduleur, tableau. Un couvreur de l'équipe s'occupe des tuiles cassées.</p></li>
+      <li><b>Consuel</b><span>2 à 4 semaines</span><p>L'organisme contrôle l'installation et délivre l'attestation de conformité exigée pour le raccordement.</p></li>
+      <li><b>Raccordement Enedis</b><span>1 à 2 mois</span><p>Enedis valide la demande et paramètre le compteur pour la revente du surplus. Vous produisez souvent pour vous avant.</p></li>
+    </ol>
+  </section>
+
+  <section class="metier" aria-labelledby="t-metier">
+    <div class="sec-tete"><h2 id="t-metier">Le solaire, mais d'abord l'électricité</h2><p>Avant de poser des panneaux, il faut un tableau capable de les recevoir. Et on reste vos électriciens pour le reste.</p></div>
+    <table class="tarifs">
+      <tbody>
+        <tr><th scope="row">Installation solaire 3&nbsp;kWc, posée</th><td>7 200 à 8 600&nbsp;€</td></tr>
+        <tr><th scope="row">Installation solaire 6,4&nbsp;kWc, posée</th><td>11 900 à 14 200&nbsp;€</td></tr>
+        <tr><th scope="row">Installation solaire 9&nbsp;kWc, posée</th><td>16 800 à 19 900&nbsp;€</td></tr>
+        <tr><th scope="row">Batterie 5&nbsp;kWh, 10&nbsp;kWh</th><td>3 900 à 4 800&nbsp;€, 6 900 à 8 200&nbsp;€</td></tr>
+        <tr><th scope="row">Routeur solaire pour ballon d'eau chaude</th><td>450 à 650&nbsp;€</td></tr>
+        <tr><th scope="row">Borne de recharge 7,4&nbsp;kW pilotée</th><td>1 390 à 1 790&nbsp;€</td></tr>
+        <tr><th scope="row">Mise en sécurité d'un tableau électrique</th><td>dès 690&nbsp;€</td></tr>
+        <tr><th scope="row">Nettoyage et contrôle d'une installation</th><td>180&nbsp;€</td></tr>
+        <tr><th scope="row">Dépannage électrique, déplacement et première heure</th><td>90&nbsp;€</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Prix TTC 2026, pour Avignon et 30 km autour. Les installations existantes posées par d'autres&nbsp;: on les reprend, on les dépanne, on change les onduleurs.</p>
+  </section>
+
+  <section class="avis" aria-labelledby="t-avis">
+    <div class="sec-tete"><h2 id="t-avis">Ceux qui regardent leur compteur tous les soirs</h2><p class="note-g">4,9 sur 5, 187 avis Google</p></div>
+    <ul>
+      <li><blockquote>«&nbsp;On a reçu la facture d'été&nbsp;: 23&nbsp;€ pour deux mois. Damien nous avait dit d'oublier la batterie la première année, il avait raison.&nbsp;»</blockquote><cite>Anne Mercier, Montfavet, septembre 2026</cite></li>
+      <li><blockquote>«&nbsp;L'Architecte des Bâtiments de France a refusé les panneaux noirs sur le toit côté rue. Sylvie a refait le plan pour tout mettre côté jardin, ça a été accepté.&nbsp;»</blockquote><cite>Jacques, Villeneuve-lès-Avignon, mai 2026</cite></li>
+      <li><blockquote>«&nbsp;Six semaines de plus qu'annoncé pour le raccordement. Ce n'était pas leur faute, mais ils ont relancé Enedis chaque semaine.&nbsp;»</blockquote><cite>Farida, Sorgues, mars 2026</cite></li>
+      <li><blockquote>«&nbsp;Ils ont d'abord refait le tableau électrique de 1982 avant de poser quoi que ce soit. Plus cher au départ, mais on dort tranquille.&nbsp;»</blockquote><cite>Gérard, L'Isle-sur-la-Sorgue, octobre 2025</cite></li>
+    </ul>
+  </section>
+
+  <section class="equipe" aria-labelledby="t-eq">
+    <div class="sec-tete"><h2 id="t-eq">Sept personnes, avenue de la Croix Rouge</h2></div>
+    <div class="eq">
+      <p>Sylvie Brémond a repris l'entreprise de son père en 2009, une affaire d'électricité générale. Les premiers panneaux ont été posés en 2011. Aujourd'hui, la moitié des chantiers sont solaires, l'autre moitié est de l'électricité de tous les jours.</p>
+      <ul>
+        <li><b>Sylvie Brémond</b>, gérante. Les études et les dossiers.</li>
+        <li><b>Damien Roche</b>, chef d'équipe solaire. Les visites de toits.</li>
+        <li><b>Yanis</b> et <b>Paul</b>, électriciens poseurs.</li>
+        <li><b>Marc</b>, couvreur. Les tuiles canal, les étanchéités.</li>
+        <li><b>Inès</b>, électricienne, dépannages et tableaux.</li>
+        <li><b>Coralie</b>, au bureau. Mairie, Consuel, Enedis.</li>
+      </ul>
+      <p class="petit">RGE QualiPV (obligatoire pour la prime à l'autoconsommation), qualification IRVE pour les bornes, Qualifelec. Assurance décennale et responsabilité civile professionnelle, attestations jointes au devis.</p>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="t-faq">
+    <div class="sec-tete"><h2 id="t-faq">Les questions qu'on nous pose sur le toit</h2></div>
+    <details><summary>Combien produit un kilowatt-crête à Avignon&nbsp;?</summary><p>Autour de 1 400 à 1 500&nbsp;kWh par an pour un toit orienté plein sud et incliné à 25 ou 30 degrés, sans ombre. Une installation de 6&nbsp;kWc produit donc environ 8 700&nbsp;kWh par an.</p></details>
+    <details><summary>Faut-il une batterie&nbsp;?</summary><p>Pas toujours. Si vous pouvez faire tourner le ballon, le lave-linge et la voiture en journée, un routeur et une borne pilotée suffisent souvent. La batterie sert surtout le soir, quand on cuisine et qu'on regarde la télé.</p></details>
+    <details><summary>Faut-il une autorisation&nbsp;?</summary><p>Une déclaration préalable de travaux en mairie, avec un mois d'instruction en général, et l'avis de l'Architecte des Bâtiments de France en secteur protégé, comme dans une partie de l'intra-muros. Nous montons le dossier.</p></details>
+    <details><summary>Et le mistral&nbsp;?</summary><p>Les fixations sont calculées pour la zone de vent du site et vérifiées tuile par tuile. Le mistral a un avantage&nbsp;: il nettoie la poussière et refroidit les panneaux, qui produisent mieux quand ils sont frais.</p></details>
+    <details><summary>Que se passe-t-il en cas de coupure de courant&nbsp;?</summary><p>Par sécurité, l'onduleur s'arrête quand le réseau est coupé, même en plein soleil. Seules certaines batteries équipées d'une fonction secours peuvent alimenter quelques circuits choisis.</p></details>
+  </section>
+
+  <section class="devis" id="devis" aria-labelledby="t-devis">
+    <div>
+      <h2 id="t-devis">Une étude gratuite de votre toit</h2>
+      <p>On vient, on monte, on mesure les ombres et on lit vos factures. Vous recevez l'étude et le devis sous 8 jours, avec la production mois par mois.</p>
+      <p class="tel"><a href="tel:+33465712640">04 65 71 26 40</a><span>du lundi au vendredi, 7 h 30 à 18 h</span></p>
+      <p class="adr">214 avenue de la Croix Rouge, 84000 Avignon. Avignon et 30 km autour&nbsp;: Le Pontet, Sorgues, Vedène, Villeneuve-lès-Avignon, Les Angles, Châteaurenard, L'Isle-sur-la-Sorgue, Cavaillon, Carpentras.</p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label>Votre nom <input name="nom" autocomplete="name" required></label>
+      <label>Téléphone <input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Commune <input name="ville" autocomplete="address-level2"></label>
+      <label>Votre facture annuelle <select name="fact"><option>moins de 1 000 €</option><option selected>1 000 à 2 000 €</option><option>2 000 à 3 000 €</option><option>plus de 3 000 €</option></select></label>
+      <label class="large">Votre projet <textarea name="msg" rows="4" placeholder="Panneaux, batterie, borne, tableau électrique..."></textarea></label>
+      <button class="btn" type="submit">Demander l'étude</button>
+      <p class="fmsg" id="fmsg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <footer class="pied">
+    <p><b>Brémond Électricité</b>, SARL, 214 avenue de la Croix Rouge, 84000 Avignon. Entreprise fictive de démonstration&nbsp;: les numéros de téléphone sont réservés à la fiction.</p>
+    <p>La journée affichée est calculée heure par heure&nbsp;: course du soleil d'un 21 juin à Avignon, profil de consommation d'une famille de quatre, batterie, borne et routeur pilotés.</p>
+  </footer>
+</div>
+<script type="module" src="js/soleil.js"></script>
+</body>
+</html>

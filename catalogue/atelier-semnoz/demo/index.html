@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menuisier ébéniste à Annecy : meubles et agencements sur mesure | Atelier Semnoz</title>
+<meta name="description" content="Atelier Semnoz, menuisiers ébénistes à Annecy depuis 2008. Dessinez votre bibliothèque en 3D : dimensions, essence, assemblages, prix et délai calculés. Chêne, noyer, frêne, arolle, mélèze.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dessinez le meuble, l'Atelier Semnoz le fabrique">
+<meta property="og:description" content="Une bibliothèque sur mesure en 3D, cotée comme sur un plan d'atelier, avec son prix.">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#E7ECEF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23E7ECEF%22/%3E%3Cpath d=%22M5 27L16 6l11 21z%22 fill=%22none%22 stroke=%22%232E3136%22 stroke-width=%222%22/%3E%3Cpath d=%22M10 27h12%22 stroke=%22%23A9793F%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/atelier.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"HomeAndConstructionBusiness","@id":"https://www.atelier-semnoz.fr/#entreprise","name":"Atelier Semnoz","description":"Menuiserie et ébénisterie à Annecy depuis 2008 : bibliothèques, cuisines, escaliers, dressings, portes et agencements sur mesure en bois massif.","url":"https://www.atelier-semnoz.fr/","telephone":"+33465718215","email":"atelier@atelier-semnoz.example","foundingDate":"2008","founder":{"@type":"Person","name":"Baptiste Mermillod"},"numberOfEmployees":{"@type":"QuantitativeValue","value":6},"priceRange":"1 500 € à 60 000 €",
+"address":{"@type":"PostalAddress","streetAddress":"6 rue des Glaisins","postalCode":"74940","addressLocality":"Annecy","addressCountry":"FR"},
+"geo":{"@type":"GeoCoordinates","latitude":45.9206,"longitude":6.1561},
+"areaServed":[{"@type":"City","name":"Annecy"},{"@type":"City","name":"Veyrier-du-Lac"},{"@type":"City","name":"Sevrier"},{"@type":"City","name":"Talloires-Montmin"},{"@type":"City","name":"Menthon-Saint-Bernard"},{"@type":"City","name":"Épagny Metz-Tessy"},{"@type":"City","name":"Poisy"},{"@type":"City","name":"Argonay"},{"@type":"City","name":"La Clusaz"},{"@type":"City","name":"Le Grand-Bornand"}],
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}],
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"74","bestRating":"5"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Combien coûte une bibliothèque sur mesure en chêne massif ?","acceptedAnswer":{"@type":"Answer","text":"Pour une bibliothèque de 2,40 m de large et 2,50 m de haut en chêne massif, huilée et posée, comptez en général entre 6 000 et 8 000 € TTC selon le nombre de tablettes et de portes."}},
+{"@type":"Question","name":"Quel délai pour un meuble sur mesure ?","acceptedAnswer":{"@type":"Answer","text":"Dix à quatorze semaines entre la commande et la pose en moyenne : trois semaines de plans, le séchage et le débit du bois, la fabrication, la finition, puis la pose."}},
+{"@type":"Question","name":"Pourquoi l'arolle sent-il si fort ?","acceptedAnswer":{"@type":"Answer","text":"L'arolle, ou pin cembro, contient une résine très parfumée qui reste présente des années. On l'utilise dans les chambres de chalet pour cette odeur et pour sa couleur claire à nœuds rouges."}}
+]}]}
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="tete">
+  <a class="marque" href="#haut"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M3 29L20 3l17 26z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 29h18" stroke="#A9793F" stroke-width="3"/></svg><span><b>Atelier Semnoz</b><small>Menuiserie, ébénisterie, Annecy</small></span></a>
+  <nav aria-label="Sections"><a href="#dessin">Dessiner</a><a href="#essences">Essences</a><a href="#atelier">L'atelier</a><a href="#devis">Rendez-vous</a></nav>
+  <a class="tbtn" href="tel:+33465718215">04 65 71 82 15</a>
+</header>
+
+<main id="haut">
+  <section class="planche" id="dessin" aria-labelledby="t-titre">
+    <div class="p-tete">
+      <p class="cartouche"><span>Planche n° 1</span><span>Échelle libre</span><span>Annecy, décembre 2026</span></p>
+      <h1 id="t-titre">Menuisier ébéniste à Annecy. Dessinez le meuble, on le fabrique.</h1>
+      <p class="chapo">Une bibliothèque pour une niche de séjour, en bois massif. Changez les cotes, le nombre de tablettes, l'essence&nbsp;: le dessin se met à jour, le prix aussi. C'est ainsi que commence chacun de nos projets, au crayon, avant la machine.</p>
+    </div>
+    <div class="p-texte">
+      <form class="reglages" id="reglages" aria-label="Dimensions et options du meuble">
+        <div class="cote"><label for="l">Largeur</label><input type="range" id="l" name="l" min="60" max="320" step="5" value="240"><output for="l" id="o-l">240 cm</output></div>
+        <div class="cote"><label for="h">Hauteur</label><input type="range" id="h" name="h" min="80" max="270" step="5" value="240"><output for="h" id="o-h">240 cm</output></div>
+        <div class="cote"><label for="p">Profondeur</label><input type="range" id="p" name="p" min="25" max="45" step="1" value="34"><output for="p" id="o-p">34 cm</output></div>
+        <div class="cote"><label for="c">Colonnes</label><input type="range" id="c" name="c" min="1" max="6" step="1" value="3"><output for="c" id="o-c">3</output></div>
+        <div class="cote"><label for="t">Tablettes par colonne</label><input type="range" id="t" name="t" min="1" max="8" step="1" value="5"><output for="t" id="o-t">5</output></div>
+        <label class="case"><input type="checkbox" name="portes" checked> Portes en bas, sur 60&nbsp;cm</label>
+        <label class="case"><input type="checkbox" name="socle" checked> Socle en retrait</label>
+        <fieldset class="ess"><legend>Essence</legend><div id="ess-choix" class="ess-choix"></div></fieldset>
+        <fieldset class="fin"><legend>Finition</legend>
+          <label><input type="radio" name="fin" value="huile" checked> Huile dure</label>
+          <label><input type="radio" name="fin" value="cire"> Cire</label>
+          <label><input type="radio" name="fin" value="vernis"> Vernis mat</label>
+        </fieldset>
+      </form>
+    </div>
+    <div class="p-vue">
+      <div class="vue">
+        <canvas id="scene" aria-label="Le meuble en 3D. Faites glisser pour tourner autour."></canvas>
+        <div class="cotes" id="cotes" aria-hidden="true"></div>
+        <div class="vue-boutons"><button type="button" class="vb" id="eclate" aria-pressed="false">Vue éclatée</button><button type="button" class="vb" id="face" aria-pressed="false">Vue de face</button></div>
+        <p class="tourner">Faites glisser pour tourner autour</p>
+      </div>
+      <div class="devis-ligne" aria-live="polite">
+        <dl>
+          <div><dt>Bois massif</dt><dd id="d-bois"></dd></div>
+          <div><dt>Heures d'atelier</dt><dd id="d-heures"></dd></div>
+          <div><dt>Délai jusqu'à la pose</dt><dd id="d-delai"></dd></div>
+        </dl>
+        <p class="d-prix"><span>Fabriqué, fini et posé, TTC</span><b id="d-prix"></b></p>
+        <p class="d-note" id="d-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="essences" id="essences" aria-labelledby="t-ess">
+    <div class="sec-tete"><h2 id="t-ess">Cinq essences, et d'où elles viennent</h2><p>Le bois est acheté en plateaux chez des scieurs de Savoie, du Jura et de Bourgogne, et sèche dans notre atelier au moins trois mois avant d'être débité.</p></div>
+    <ul class="echantillons" id="echantillons"></ul>
+  </section>
+
+  <section class="processus" id="atelier" aria-labelledby="t-proc">
+    <div class="sec-tete"><h2 id="t-proc">De votre mur à l'atelier, et retour&nbsp;: douze semaines</h2><p>Pour la bibliothèque dessinée plus haut. Une cuisine ou un escalier demandent plus de plans, le reste est identique.</p></div>
+    <ol class="frise">
+      <li><span class="sem">sem. 1</span><b>Relevé</b><p>Baptiste vient mesurer au laser et au mètre&nbsp;: un mur n'est jamais droit, une niche jamais d'équerre. On note les prises, les plinthes, le sens du parquet.</p></li>
+      <li><span class="sem">sem. 2 à 4</span><b>Plans</b><p>Clément, notre dessinateur, fait les plans cotés et une vue en 3D. Vous les corrigez, on les signe ensemble.</p></li>
+      <li><span class="sem">sem. 5 à 7</span><b>Débit et usinage</b><p>Les plateaux sont choisis un à un pour que le fil coure d'une tablette à l'autre. Rainures, tourillons, entailles des crémaillères.</p></li>
+      <li><span class="sem">sem. 8 à 10</span><b>Montage et finition</b><p>Montage à blanc à l'atelier, ponçage au grain 180, trois couches d'huile dure en salle de finition, sans poussière.</p></li>
+      <li><span class="sem">sem. 11 à 12</span><b>Pose</b><p>Une journée sur place, deux menuisiers. Le meuble est calé, fixé au mur, ajusté au plafond. On repart avec les chutes.</p></li>
+    </ol>
+  </section>
+
+  <section class="realisations" aria-labelledby="t-real">
+    <div class="sec-tete"><h2 id="t-real">Trois projets de l'année</h2></div>
+    <ol class="projets">
+      <li><svg viewBox="0 0 220 160" aria-hidden="true"><rect x="20" y="20" width="180" height="120" fill="none" stroke="currentColor"/><path d="M20 60h180M20 100h180M80 20v120M140 20v120" stroke="currentColor" opacity=".5"/><path d="M20 150h180" stroke="#A9793F" stroke-width="2"/><text x="110" y="158" text-anchor="middle">4,20 m</text></svg>
+        <div><p class="lieu">Veyrier-du-Lac, mai 2026</p><h3>Cuisine en frêne et plan en pierre de Savoie</h3><p>Façades en frêne massif à cadre, sans poignée, ouverture par une entaille dans le chant. Un seul plateau pour toutes les façades, pour que le fil se suive.</p><p class="chiffres">9 semaines, 31 500&nbsp;€ TTC hors électroménager</p></div></li>
+      <li><svg viewBox="0 0 220 160" aria-hidden="true"><path d="M30 140h30v-20h30v-20h30v-20h30v-20h30" fill="none" stroke="currentColor"/><path d="M30 145l150-100" stroke="#A9793F" stroke-width="2"/><text x="60" y="40">16 marches</text></svg>
+        <div><p class="lieu">Le Grand-Bornand, octobre 2026</p><h3>Escalier quart tournant en chêne pour un chalet</h3><p>Seize marches en chêne de 45&nbsp;mm, limons crémaillère, garde-corps à barreaux carrés. Calcul de giron fait sur place, au millimètre.</p><p class="chiffres">7 semaines, 14 800&nbsp;€ TTC</p></div></li>
+      <li><svg viewBox="0 0 220 160" aria-hidden="true"><rect x="40" y="20" width="140" height="120" fill="none" stroke="currentColor"/><path d="M110 20v120M40 70h70" stroke="currentColor" opacity=".5"/><circle cx="102" cy="80" r="3" fill="#A9793F"/><circle cx="118" cy="80" r="3" fill="#A9793F"/></svg>
+        <div><p class="lieu">Talloires-Montmin, août 2026</p><h3>Chambre en arolle sous les combles</h3><p>Lambris, lit et penderie en arolle. La pièce sent le pin cembro dès qu'on ouvre la porte, ce que la cliente demandait.</p><p class="chiffres">6 semaines, 18 200&nbsp;€ TTC</p></div></li>
+    </ol>
+  </section>
+
+  <section class="prix" aria-labelledby="t-prix">
+    <div class="sec-tete"><h2 id="t-prix">Ordres de prix</h2><p>Fabriqué, fini et posé, TTC 2026, autour d'Annecy. Chaque projet a son devis, ligne par ligne, après les plans.</p></div>
+    <table class="tarifs"><tbody>
+      <tr><th scope="row">Bibliothèque sur mesure, chêne massif, 2,40 × 2,40 m</th><td>6 000 à 8 000&nbsp;€</td></tr>
+      <tr><th scope="row">Cuisine en bois massif, 4 m linéaires</th><td>dès 24 000&nbsp;€</td></tr>
+      <tr><th scope="row">Escalier droit en chêne, 14 marches</th><td>dès 9 500&nbsp;€</td></tr>
+      <tr><th scope="row">Dressing sous pente, au mètre linéaire</th><td>1 800 à 2 600&nbsp;€</td></tr>
+      <tr><th scope="row">Porte intérieure en bois massif, posée</th><td>1 400 à 2 200&nbsp;€</td></tr>
+      <tr><th scope="row">Restauration d'un meuble ancien</th><td>sur devis, après visite</td></tr>
+    </tbody></table>
+    <p class="note">Ce qu'on ne fait pas&nbsp;: les meubles en panneaux de particules, les fenêtres et les charpentes. On vous donne les noms des confrères qui les font bien.</p>
+  </section>
+
+  <section class="avis" aria-labelledby="t-avis">
+    <div class="sec-tete"><h2 id="t-avis">4,9 sur 5, 74 avis</h2></div>
+    <ul>
+      <li><blockquote>«&nbsp;On a reçu les plans avec les cotes de notre mur, faux d'équerre de 2 cm sur la hauteur. La bibliothèque a été taillée pour, on ne voit aucun jour.&nbsp;»</blockquote><cite>Marion, Annecy-le-Vieux, novembre 2026</cite></li>
+      <li><blockquote>«&nbsp;Douze semaines annoncées, treize réelles, le temps que le noyer sèche. Ils ont préféré attendre plutôt que de poser un bois qui bouge.&nbsp;»</blockquote><cite>Philippe, Sevrier, septembre 2026</cite></li>
+      <li><blockquote>«&nbsp;Visite de l'atelier un samedi matin avec les enfants. Ils ont vu leur escalier en morceaux sur l'établi.&nbsp;»</blockquote><cite>Nora, Poisy, mars 2026</cite></li>
+    </ul>
+  </section>
+
+  <section class="equipe" aria-labelledby="t-eq">
+    <div class="sec-tete"><h2 id="t-eq">Six personnes, 420&nbsp;m² d'atelier aux Glaisins</h2></div>
+    <div class="eq">
+      <p>Baptiste Mermillod est compagnon menuisier, formé à l'ébénisterie pendant son tour de France. Il a ouvert l'atelier en 2008 avec une dégauchisseuse d'occasion. Aujourd'hui, une salle de finition sans poussière et un séchoir à bois tiennent la moitié du bâtiment.</p>
+      <ul>
+        <li><b>Baptiste Mermillod</b>, les relevés et les devis.</li>
+        <li><b>Clément</b>, dessinateur, les plans et les vues 3D.</li>
+        <li><b>Anaïs</b> et <b>Romain</b>, ébénistes.</li>
+        <li><b>Lucas</b> et <b>Mathieu</b>, menuisiers poseurs.</li>
+        <li><b>Jules</b>, apprenti en CAP.</li>
+      </ul>
+      <p class="petit">Artisans inscrits au répertoire des métiers. Assurance décennale et responsabilité civile professionnelle. Bois de forêts gérées, achetés chez des scieurs que nous connaissons. Huiles et vernis à faible émission. Annecy, le tour du lac et les Aravis.</p>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="t-faq">
+    <div class="sec-tete"><h2 id="t-faq">Les questions qu'on nous pose à l'atelier</h2></div>
+    <details><summary>Combien coûte une bibliothèque sur mesure en chêne massif&nbsp;?</summary><p>Pour une bibliothèque de 2,40&nbsp;m de large et 2,50&nbsp;m de haut en chêne massif, huilée et posée, comptez en général entre 6 000 et 8 000&nbsp;€ TTC selon le nombre de tablettes et de portes.</p></details>
+    <details><summary>Quel délai pour un meuble sur mesure&nbsp;?</summary><p>Dix à quatorze semaines entre la commande et la pose en moyenne&nbsp;: trois semaines de plans, le séchage et le débit du bois, la fabrication, la finition, puis la pose.</p></details>
+    <details><summary>Massif ou plaqué&nbsp;?</summary><p>Le massif se ponce et se répare pendant des décennies. Le plaqué, sur un panneau stable, sert pour les grandes surfaces qui ne doivent pas bouger, comme le fond d'une bibliothèque ou un caisson de cuisine. On mélange souvent les deux et on vous dit où.</p></details>
+    <details><summary>Huile, cire ou vernis&nbsp;?</summary><p>L'huile dure garde l'aspect du bois et se répare localement. La cire est la plus douce au toucher mais craint l'eau. Le vernis mat protège le mieux, mais une rayure se reprend sur tout le panneau.</p></details>
+    <details><summary>Pourquoi l'arolle sent-il si fort&nbsp;?</summary><p>L'arolle, ou pin cembro, contient une résine très parfumée qui reste présente des années. On l'utilise dans les chambres de chalet pour cette odeur et pour sa couleur claire à nœuds rouges.</p></details>
+  </section>
+
+  <section class="devis" id="devis" aria-labelledby="t-devis">
+    <div>
+      <h2 id="t-devis">Un premier rendez-vous, chez vous ou à l'atelier</h2>
+      <p>Sous deux semaines. Apportez une photo du mur et ses mesures approximatives, ou le dessin que vous venez de faire. Les plans et le devis suivent sous trois semaines.</p>
+      <p class="tel"><a href="tel:+33465718215">04 65 71 82 15</a><span>du lundi au vendredi, 8 h à 12 h et 13 h 30 à 18 h</span></p>
+      <p>6 rue des Glaisins, 74940 Annecy. Visite de l'atelier sur rendez-vous, aussi le samedi matin.</p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label>Votre nom <input name="nom" autocomplete="name" required></label>
+      <label>Téléphone <input name="tel" type="tel" autocomplete="tel" required></label>
+      <label class="large">Votre projet <textarea name="msg" id="msg" rows="4"></textarea></label>
+      <label class="case large"><input type="checkbox" name="joindre" checked> Joindre le meuble dessiné plus haut</label>
+      <button class="btn" type="submit">Demander le rendez-vous</button>
+      <p class="fmsg" id="fmsg" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer class="pied"><p><b>Atelier Semnoz</b>, 6 rue des Glaisins, 74940 Annecy. Entreprise fictive de démonstration&nbsp;: les numéros de téléphone sont réservés à la fiction.</p></footer>
+<script type="module" src="js/atelier.js"></script>
+</body>
+</html>

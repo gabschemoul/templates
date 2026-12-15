@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Couvreur zingueur à Rouen : ardoise, tuile, zinc, isolation | Lemarchand Couverture</title>
+<meta name="description" content="Lemarchand Couverture, couvreurs zingueurs à Rouen depuis 1987. Un toit en coupe en 3D, couche par couche : ardoise, liteaux, écran, isolant, chevrons. Pente, orage, prix au m². Bâchage d'urgence sous 3 h.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Un toit, c'est dix couches : Lemarchand Couverture, Rouen">
+<meta property="og:description" content="Épluchez un toit normand couche par couche, et lancez l'orage.">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%23fff%22/%3E%3Cpath d=%22M2 22L16 8l14 14%22 fill=%22none%22 stroke=%22%23111%22 stroke-width=%223.4%22/%3E%3Cpath d=%22M16 8l14 14%22 stroke=%22%23E2231A%22 stroke-width=%223.4%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/toit.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"RoofingContractor","@id":"https://www.lemarchand-couverture.fr/#entreprise","name":"Lemarchand Couverture","description":"Couvreurs zingueurs à Rouen depuis 1987 : ardoise, tuile plate, zinc, isolation de toiture, fenêtres de toit, urgences et bâchage.","url":"https://www.lemarchand-couverture.fr/","telephone":"+33261917730","email":"contact@lemarchand-couverture.example","foundingDate":"1987","founder":{"@type":"Person","name":"Gérard Lemarchand"},"numberOfEmployees":{"@type":"QuantitativeValue","value":11},"priceRange":"90 € à 60 000 €",
+"address":{"@type":"PostalAddress","streetAddress":"41 rue Saint-Julien","postalCode":"76100","addressLocality":"Rouen","addressCountry":"FR"},
+"geo":{"@type":"GeoCoordinates","latitude":49.4302,"longitude":1.0806},
+"areaServed":[{"@type":"City","name":"Rouen"},{"@type":"City","name":"Sotteville-lès-Rouen"},{"@type":"City","name":"Le Petit-Quevilly"},{"@type":"City","name":"Le Grand-Quevilly"},{"@type":"City","name":"Mont-Saint-Aignan"},{"@type":"City","name":"Bois-Guillaume"},{"@type":"City","name":"Bihorel"},{"@type":"City","name":"Darnétal"},{"@type":"City","name":"Canteleu"},{"@type":"City","name":"Déville-lès-Rouen"},{"@type":"City","name":"Maromme"},{"@type":"City","name":"Bonsecours"}],
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:30","closes":"18:00"}],
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"158","bestRating":"5"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Combien coûte la réfection d'un toit en ardoise à Rouen ?","acceptedAnswer":{"@type":"Answer","text":"En ardoise naturelle, avec dépose de l'ancienne couverture, écran sous-toiture, liteaux et zinguerie, comptez en général 140 à 190 € TTC le m² de toit. Un pavillon de 120 m² de toiture représente donc 17 000 à 23 000 €."}},
+{"@type":"Question","name":"À quoi sert l'écran sous-toiture ?","acceptedAnswer":{"@type":"Answer","text":"C'est une membrane posée sous les liteaux. Si une ardoise casse ou si le vent fait remonter la pluie, l'eau coule dessus jusqu'à la gouttière au lieu de tremper l'isolant. Les toits d'avant les années 90 n'en ont souvent pas."}},
+{"@type":"Question","name":"Combien de temps dure une couverture en ardoise ?","acceptedAnswer":{"@type":"Answer","text":"Une ardoise naturelle de bonne qualité dure 75 à 100 ans. Ce sont souvent les crochets, les liteaux et la zinguerie qui lâchent avant elle."}}
+]}]}
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="diag" aria-hidden="true"></div>
+<header class="tete">
+  <a class="marque" href="#haut"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 22L20 4l18 18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M20 4l18 18" stroke="#E2231A" stroke-width="4"/></svg><b>Lemarchand</b><span>Couverture, Rouen</span></a>
+  <nav aria-label="Sections"><a href="#coupe">La coupe</a><a href="#prix">Prix</a><a href="#urgence">Urgence</a><a href="#devis">Devis</a></nav>
+  <a class="tbtn" href="tel:+33261917730">02 61 91 77 30</a>
+</header>
+
+<main id="haut">
+  <section class="coupe" id="coupe" aria-labelledby="t-titre">
+    <div class="c-titre">
+      <p class="num" aria-hidden="true">10</p>
+      <h1 id="t-titre">Couvreur à Rouen. Un toit, c'est dix couches. Voici à quoi sert chacune.</h1>
+    </div>
+    <div class="c-grille">
+      <ol class="couches" id="couches" aria-label="Les couches du toit, de l'extérieur vers l'intérieur"></ol>
+      <div class="c-vue">
+        <canvas id="scene" aria-label="Un pan de toit en coupe, en 3D. Faites glisser pour tourner autour."></canvas>
+        <div class="etiq" id="etiq" aria-hidden="true"></div>
+        <div class="c-cmd">
+          <label class="pente">Pente <input type="range" id="pente" min="15" max="60" value="45" step="1"><output id="o-pente" for="pente">45°</output></label>
+          <button type="button" class="b" id="orage" aria-pressed="false">Lancer l'orage</button>
+          <label class="sans"><input type="checkbox" id="sans-ecran"> Toit ancien, sans écran</label>
+        </div>
+        <p class="message" id="message" aria-live="polite">Touchez une couche dans la liste pour retirer tout ce qui est au-dessus.</p>
+      </div>
+    </div>
+    <div class="materiaux" id="materiaux" aria-live="polite"></div>
+  </section>
+
+  <section class="diagnostic" aria-labelledby="t-diag">
+    <div class="sec-tete"><p class="num" aria-hidden="true">12</p><h2 id="t-diag">Ce qu'on regarde quand on monte sur votre toit</h2><p>Le diagnostic, avec photos de chaque point, sous 5 jours. 150&nbsp;€ TTC, déduits si les travaux sont faits avec nous.</p></div>
+    <ol class="points">
+      <li><b>Les ardoises</b> cassées, glissées, poreuses au marteau</li>
+      <li><b>Les crochets</b> rouillés, qui laissent tomber une ardoise par coup de vent</li>
+      <li><b>Les faîtages</b> et leurs scellements au mortier</li>
+      <li><b>Les noues</b>, là où deux pans se rejoignent, premières à fuir</li>
+      <li><b>La zinguerie</b>&nbsp;: gouttières, descentes, solins de cheminée</li>
+      <li><b>Les mousses et lichens</b>, qui gardent l'eau et soulèvent les ardoises</li>
+      <li><b>Les liteaux</b>, vus du grenier, pourris aux pieds de versant</li>
+      <li><b>L'écran sous-toiture</b>, s'il existe</li>
+      <li><b>L'isolant</b>&nbsp;: épaisseur, tassement, traces d'eau</li>
+      <li><b>La charpente</b>, insectes et champignons, avec notre charpentier</li>
+      <li><b>Les fenêtres de toit</b> et leurs raccords</li>
+      <li><b>La ventilation</b> entre l'écran et l'ardoise</li>
+    </ol>
+  </section>
+
+  <section class="calcul" id="prix" aria-labelledby="t-calc">
+    <div class="sec-tete"><p class="num" aria-hidden="true">m²</p><h2 id="t-calc">Réparer ou refaire&nbsp;: votre toit au m²</h2><p>La surface de toit se calcule à partir de l'emprise au sol et de la pente. Le calcul ajoute les débords.</p></div>
+    <div class="calc">
+      <form id="calc" aria-label="Calcul du prix de la toiture">
+        <label>Longueur de la maison <span><input type="number" name="lo" value="11" min="4" max="40" step=".5"> m</span></label>
+        <label>Largeur de la maison <span><input type="number" name="la" value="8" min="4" max="20" step=".5"> m</span></label>
+        <label>Pente <span><input type="number" name="pe" value="45" min="15" max="60" step="1"> °</span></label>
+        <fieldset><legend>Couverture</legend>
+          <label><input type="radio" name="mat" value="ardoise" checked> Ardoise naturelle</label>
+          <label><input type="radio" name="mat" value="plate"> Tuile plate de terre cuite</label>
+          <label><input type="radio" name="mat" value="meca"> Tuile mécanique</label>
+          <label><input type="radio" name="mat" value="zinc"> Zinc à joint debout</label>
+        </fieldset>
+        <label class="case"><input type="checkbox" name="iso" checked> Isolation par l'extérieur (sarking), 160&nbsp;mm</label>
+        <label class="case"><input type="checkbox" name="zing" checked> Gouttières et descentes en zinc neuves</label>
+      </form>
+      <div class="c-res" aria-live="polite">
+        <p class="grand"><span id="r-surf">0</span><small>m² de toit</small></p>
+        <dl><div><dt>Durée du chantier</dt><dd id="r-jours"></dd></div><div><dt>Durée de vie de la couverture</dt><dd id="r-vie"></dd></div><div><dt>Pente minimale conseillée</dt><dd id="r-min"></dd></div></dl>
+        <p class="total"><span>Prix TTC, échafaudage compris</span><b id="r-total"></b></p>
+        <p class="avert" id="r-avert"></p>
+      </div>
+    </div>
+    <table class="tarifs"><tbody>
+      <tr><th scope="row">Recherche de fuite et remplacement de quelques ardoises</th><td>dès 290&nbsp;€</td></tr>
+      <tr><th scope="row">Démoussage et traitement hydrofuge</th><td>18 à 26&nbsp;€ / m²</td></tr>
+      <tr><th scope="row">Révision de faîtage au mortier</th><td>45 à 70&nbsp;€ / mètre</td></tr>
+      <tr><th scope="row">Gouttière zinc demi-ronde posée</th><td>55 à 80&nbsp;€ / mètre</td></tr>
+      <tr><th scope="row">Fenêtre de toit 78 × 118, posée avec raccord</th><td>1 300 à 1 900&nbsp;€</td></tr>
+      <tr><th scope="row">Bâchage d'urgence</th><td>dès 390&nbsp;€</td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="urgence" id="urgence" aria-labelledby="t-urg">
+    <div class="sec-tete"><p class="num" aria-hidden="true">3 h</p><h2 id="t-urg">Tempête, fuite, ardoises arrachées</h2><p>7 jours sur 7 de 7 h à 21 h, et sans interruption pendant les alertes tempête de Météo-France. Bâchage sous 3 heures dans Rouen.</p></div>
+    <div class="u-grille">
+      <ol>
+        <li>Mettez une bassine sous la fuite et coupez l'électricité de la pièce si l'eau approche d'un plafonnier.</li>
+        <li>Ne montez pas sur le toit, ni sur une échelle par grand vent. Chaque hiver, des gens se blessent ainsi.</li>
+        <li>Photographiez les dégâts, dedans et dehors, depuis le sol.</li>
+        <li>Appelez-nous, puis votre assureur&nbsp;: la garantie tempête s'applique en général au-delà d'une certaine vitesse de vent, c'est lui qui vous le dira.</li>
+      </ol>
+      <a class="appel" href="tel:+33261917730">Appeler le 02 61 91 77 30</a>
+    </div>
+  </section>
+
+  <section class="avis" aria-labelledby="t-avis">
+    <div class="sec-tete"><p class="num" aria-hidden="true">4,8</p><h2 id="t-avis">158 avis, et ce qu'ils disent</h2></div>
+    <ul>
+      <li><blockquote>Trois ardoises tombées après la tempête de novembre. Bâche posée à 16 h, réparation le jeudi suivant, photos envoyées avant et après.</blockquote><cite>Hélène, Mont-Saint-Aignan, novembre 2026</cite></li>
+      <li><blockquote>Antoine nous a déconseillé de refaire tout le toit&nbsp;: les ardoises avaient encore trente ans, c'étaient les crochets. Le devis a été divisé par trois.</blockquote><cite>Marc, Bois-Guillaume, juin 2026</cite></li>
+      <li><blockquote>Un échafaudage dans une rue étroite du Vieux-Rouen, ils ont tout géré avec la mairie. Une semaine de pluie a décalé la fin, on était prévenus.</blockquote><cite>Sophie, Rouen centre, mars 2026</cite></li>
+    </ul>
+  </section>
+
+  <section class="equipe" aria-labelledby="t-eq">
+    <div class="sec-tete"><p class="num" aria-hidden="true">11</p><h2 id="t-eq">Onze personnes, rue Saint-Julien depuis 1987</h2></div>
+    <div class="eq">
+      <p>Gérard Lemarchand a ouvert l'entreprise rive gauche en 1987. Son fils Antoine la dirige depuis 2014. Plus de 3 100 toitures réparées ou refaites dans l'agglomération, des maisons à pans de bois du centre aux pavillons des plateaux.</p>
+      <ul>
+        <li><b>Antoine Lemarchand</b>, gérant, les diagnostics et les devis.</li>
+        <li><b>Six couvreurs zingueurs</b>, dont Didier, compagnon, pour les ardoises et le zinc.</li>
+        <li><b>Deux charpentiers</b>, pour ce qu'on trouve sous la couverture.</li>
+        <li><b>Mathis</b>, apprenti, <b>Karine</b>, métreuse, <b>Laëtitia</b>, au bureau et aux urgences.</li>
+      </ul>
+      <p class="petit">Qualibat couverture, RGE pour l'isolation de toiture, assurance décennale et responsabilité civile professionnelle. Travaux selon les DTU de la série 40. Rouen et 25 km autour&nbsp;: Sotteville-lès-Rouen, Le Petit-Quevilly, Le Grand-Quevilly, Mont-Saint-Aignan, Bois-Guillaume, Bihorel, Darnétal, Canteleu, Déville-lès-Rouen, Maromme, Bonsecours.</p>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="t-faq">
+    <div class="sec-tete"><p class="num" aria-hidden="true">?</p><h2 id="t-faq">Les questions qu'on nous pose depuis le jardin</h2></div>
+    <details><summary>Combien coûte la réfection d'un toit en ardoise&nbsp;?</summary><p>En ardoise naturelle, avec dépose de l'ancienne couverture, écran sous-toiture, liteaux et zinguerie, comptez en général 140 à 190&nbsp;€ TTC le m² de toit. Un pavillon de 120&nbsp;m² de toiture représente donc 17 000 à 23 000&nbsp;€.</p></details>
+    <details><summary>À quoi sert l'écran sous-toiture&nbsp;?</summary><p>C'est une membrane posée sous les liteaux. Si une ardoise casse ou si le vent fait remonter la pluie, l'eau coule dessus jusqu'à la gouttière au lieu de tremper l'isolant. Les toits d'avant les années 90 n'en ont souvent pas.</p></details>
+    <details><summary>Combien de temps dure une couverture en ardoise&nbsp;?</summary><p>Une ardoise naturelle de bonne qualité dure 75 à 100 ans. Ce sont souvent les crochets, les liteaux et la zinguerie qui lâchent avant elle.</p></details>
+    <details><summary>Faut-il démousser tous les ans&nbsp;?</summary><p>Non. Tous les 5 à 10 ans selon l'exposition. Côté nord et sous les arbres, plus souvent. Le nettoyeur haute pression abîme l'ardoise et la tuile&nbsp;: on brosse et on traite.</p></details>
+    <details><summary>Faut-il une autorisation pour refaire son toit&nbsp;?</summary><p>À l'identique, en général non. Pour changer de matériau, de couleur ou ajouter une fenêtre de toit, il faut une déclaration préalable, et l'accord de l'Architecte des Bâtiments de France dans le centre historique de Rouen.</p></details>
+  </section>
+
+  <section class="devis" id="devis" aria-labelledby="t-devis">
+    <div>
+      <h2 id="t-devis">Un diagnostic, un devis sous 8 jours</h2>
+      <p>Antoine ou Karine montent, photographient, mesurent. Vous recevez le diagnostic sous 5 jours et le devis sous 8.</p>
+      <p class="tel"><a href="tel:+33261917730">02 61 91 77 30</a><span>du lundi au vendredi, 7 h 30 à 18 h. Urgences 7 jours sur 7, 7 h à 21 h.</span></p>
+      <p>41 rue Saint-Julien, 76100 Rouen</p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label>Votre nom <input name="nom" autocomplete="name" required></label>
+      <label>Téléphone <input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Commune <input name="ville"></label>
+      <label>C'est pour <select name="objet"><option>Une fuite</option><option>Un diagnostic</option><option>Refaire la toiture</option><option>Isoler par le toit</option><option>De la zinguerie</option></select></label>
+      <label class="large">Quelques mots <textarea name="msg" rows="3"></textarea></label>
+      <button class="b plein" type="submit">Envoyer</button>
+      <p class="fmsg" id="fmsg" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer class="pied"><p><b>Lemarchand Couverture</b>, 41 rue Saint-Julien, 76100 Rouen. Entreprise fictive de démonstration&nbsp;: les numéros de téléphone sont réservés à la fiction.</p></footer>
+<script type="module" src="js/toit.js"></script>
+</body>
+</html>

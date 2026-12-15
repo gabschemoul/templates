@@ -15,6 +15,94 @@ export const studio = {
 // series : 'mesure' (dessiné à la main) ou 'generateur' (produit par le générateur à deux fichiers)
 export const templates = [
   {
+    slug: 'delattre-plomberie', src: 'delattre-plomberie', name: 'Delattre Plomberie Chauffage', job: 'Plombier', jobSlug: 'plombier', city: 'Lille', series: 'mesure',
+    look: 'Blanc, bleu eau froide, rouge eau chaude',
+    short: "L'eau monte dans la page : on tourne la vanne pour la couper, puis on règle six pannes sur un dessin.",
+    lead: "Un site pour un plombier chauffagiste, organisé autour d'une question : que se passe-t-il chez vous ? En arrivant, un tuyau fendu remplit le bas de l'écran et un compteur affiche les litres perdus. Le visiteur coupe l'eau en tournant la poignée du robinet d'arrêt, le premier geste du métier.",
+    strengths: [
+      ['Six pannes à régler soi-même', "La petite roue du compteur qui trahit une fuite cachée, le manomètre de la chaudière à remplir, la purge d'un radiateur, le contacteur du chauffe-eau, la ventouse, et l'odeur de gaz où il n'y a rien à essayer."],
+      ["Le bon d'intervention", "Les prix se lisent sur un bon rempli à l'encre bleue, selon la panne et l'heure, majoration du soir et du dimanche comprise."],
+      ['La chaudière et la carte', "Un curseur donne le conseil honnête selon l'âge de la chaudière, et une carte à l'échelle de la métropole lilloise donne le délai pour chaque commune."],
+    ],
+  },
+  {
+    slug: 'jardins-de-la-maine', src: 'jardins-de-la-maine', name: 'Les Jardins de la Maine', job: 'Paysagiste', jobSlug: 'paysagiste', city: 'Angers', series: 'mesure',
+    look: 'Jardin 3D, accent de saison',
+    short: "Un jardin en 3D traverse sa première année au défilement, du terrain nu au givre de janvier.",
+    lead: "Un site pour un paysagiste, construit sur une idée : un jardin se juge sur un an. On arrive sur un jardin d'Avrillé trois ans après sa création, puis le temps se rembobine jusqu'au terrain de chantier. Le défilement fait passer le plan, les travaux, la plantation et les quatre saisons.",
+    strengths: [
+      ['Chaque plante suit son calendrier', "L'amélanchier fleurit en avril et rougit en octobre, les graminées blondissent, la charmille garde ses feuilles sèches, le gazon jaunit en août. Les noms latins s'affichent à chaque arrêt."],
+      ["L'accent change avec la saison", "La couleur d'accent de la page suit la saison affichée dans le jardin : pivoine, agapanthe, vigne vierge, cornouiller."],
+      ['Un vrai outil après le récit', "Le calendrier du jardin mois par mois et une palette de plantes filtrable par exposition et par sol."],
+    ],
+  },
+  {
+    slug: 'bremond-electricite', src: 'bremond-electricite', name: 'Brémond Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Avignon', series: 'mesure',
+    look: 'Une journée de soleil en 3D',
+    short: "Le défilement fait passer une journée de juin sur une maison solaire : l'énergie circule à l'écran.",
+    lead: "Un site pour un électricien installateur solaire. Une maison provençale en 3D, et le défilement fait passer une journée de juin, de l'aube à la nuit. Le soleil suit sa vraie course, les câbles s'allument entre panneaux, maison, batterie, voiture et réseau, et un tableau de bord compte tout.",
+    strengths: [
+      ['On apprend en regardant', "Ce que veut dire kilowatt-crête, à quoi servent l'onduleur, le routeur et la borne pilotée, pourquoi on revend cinq fois moins cher qu'on achète."],
+      ['Une journée calculée', "Production, consommation, batterie et réseau sont simulés toutes les cinq minutes. Le bilan de la journée s'affiche à 22 h 30."],
+      ['Le simulateur sur un an', "Taille de l'installation, batterie, habitudes, juin ou décembre : production, économie, prix et temps de retour."],
+    ],
+  },
+  {
+    slug: 'bonnafous-serrurerie', src: 'bonnafous-serrurerie', name: 'Serrurerie Bonnafous', job: 'Serrurier', jobSlug: 'serrurier', city: 'Toulouse', series: 'mesure',
+    look: 'Acier et laiton, jour et nuit',
+    short: "Une serrure en coupe : on glisse la clé, on voit les goupilles, on essaie de crocheter un A2P.",
+    lead: "Un site pour un serrurier, qui répond à la méfiance envers le métier par des prix écrits. Les prix sont dans le premier écran et suivent l'heure qu'il est à Toulouse. La page passe en sombre le soir. Une grande serrure en coupe montre ce qui protège vraiment une porte.",
+    strengths: [
+      ['La clé et la ligne de coupe', "On enfonce la clé et chaque dent soulève une goupille, jusqu'à libérer la ligne de coupe. Une mauvaise clé la laisse bloquée."],
+      ["Crocheter, puis comprendre l'A2P", "Sur un cylindre de base, on trouve vite l'ordre des goupilles. Sur un A2P 2 étoiles, les faux positionnements font tout retomber."],
+      ["L'horloge des majorations", "Un cadran de 24 heures qu'on fait tourner pour voir le prix de jour, de soirée, de nuit et du dimanche, et le délai selon le code postal."],
+    ],
+  },
+  {
+    slug: 'atelier-outremer', src: 'atelier-outremer', name: 'Atelier Outremer', job: 'Peintre', jobSlug: 'peintre', city: 'Marseille', series: 'mesure',
+    look: 'Un nuancier qui repeint la page',
+    short: "On rebouche, on prend le rouleau et on repeint une chambre marseillaise, en deux couches.",
+    lead: "Un site pour un atelier de peintres décorateurs, où la page est un nuancier. Une chambre de trois-fenêtres marseillais est à repeindre : on rebouche les trous au couteau, on choisit une teinte et on passe le rouleau. Une couche laisse voir le fond, la deuxième donne la couleur.",
+    strengths: [
+      ['Les vrais gestes', "Peindre sans reboucher laisse les trous visibles, les rebouchages boivent la première couche, la finition satin montre les bosses, la lumière du soir change la teinte."],
+      ['La page se repeint', "Dix teintes de l'atelier avec la raison de leur nom. En choisir une charge le rouleau et recolore les bandes de la page."],
+      ['Le prix de votre pièce', "Dimensions, fenêtres, plafond, moulures, état des murs : surface, litres, jours et prix au m²."],
+    ],
+  },
+  {
+    slug: 'atelier-semnoz', src: 'atelier-semnoz', name: 'Atelier Semnoz', job: 'Menuisier', jobSlug: 'menuisier', city: 'Annecy', series: 'mesure',
+    look: 'Planche de dessin, bois en 3D',
+    short: "On dessine sa bibliothèque en 3D, cotée comme un plan d'atelier, et le prix se calcule.",
+    lead: "Un site pour un atelier de menuiserie et d'ébénisterie, présenté comme une planche de dessin. Le visiteur règle les dimensions, les colonnes, les tablettes, les portes et l'essence : la bibliothèque se reconstruit en 3D, avec ses cotes au crayon, son poids et son prix.",
+    strengths: [
+      ['La vue éclatée', "Les pièces s'écartent et les assemblages se nomment : tourillons, fond en rainure, taquets en laiton, charnières invisibles."],
+      ['Un prix tiré du métré', "Surface de bois massif au prix de l'essence, heures d'atelier, finition et pose : le prix, les heures et le délai suivent chaque réglage."],
+      ['Cinq essences dessinées', "Chêne, noyer, frêne, arolle et mélèze, avec leur veinage, leur origine et leurs qualités. Le même dessin habille le meuble 3D."],
+    ],
+  },
+  {
+    slug: 'lemarchand-couverture', src: 'lemarchand-couverture', name: 'Lemarchand Couverture', job: 'Couvreur', jobSlug: 'couvreur', city: 'Rouen', series: 'mesure',
+    look: 'Style suisse, toit en coupe 3D',
+    short: "Un pan de toit en 3D avec ses dix couches, qu'on épluche, qu'on incline et qu'on met sous l'orage.",
+    lead: "Un site pour un couvreur zingueur, en style suisse : grille visible, numéraux géants, diagonales à la pente du toit. Au centre, un pan de toit normand en coupe, couches en escalier, de l'ardoise aux pannes. On retire les couches une à une pour comprendre à quoi elles servent.",
+    strengths: [
+      ["L'orage et l'écran", "Une ardoise casse sous la pluie. Avec l'écran sous-toiture, l'eau rejoint la gouttière. Sans écran, la vue passe sous le toit et la tache s'étend au plafond."],
+      ['La pente', "Le toit bascule de 15 à 60°, les diagonales de la page suivent, et un tableau dit quels matériaux sont possibles."],
+      ['Le toit au m²', "Surface calculée depuis l'emprise et la pente, matériau, isolation, zinguerie : durée, durée de vie et prix."],
+    ],
+  },
+  {
+    slug: 'le-bihan-carrelage', src: 'le-bihan-carrelage', name: 'Le Bihan Carrelage', job: 'Carreleur', jobSlug: 'carreleur', city: 'Nantes', series: 'mesure',
+    look: 'Faïence et bleu, calepinage animé',
+    short: "On choisit un carreau et un motif, et le sol d'une cuisine se pose sous nos yeux, coupes comprises.",
+    lead: "Un site pour un carreleur mosaïste, construit autour du calepinage. Sur le plan d'une cuisine nantaise, le visiteur choisit un carreau, un motif et un joint, et le sol se pose carreau par carreau. Les coupes trop fines apparaissent en rouge, la commande et le prix se calculent.",
+    strengths: [
+      ['Le calepinage expliqué', "Un bouton centre la pose et fait disparaître les bandes fines le long des murs : la démonstration de ce qu'est un plan de pose."],
+      ['Six carreaux dessinés', "Carreau ciment, petit format émaillé, terrazzo, grand format, lames effet bois, tomette, chacun avec ses motifs possibles et ses règles (un grand format ne se décale pas de moitié)."],
+      ['Sous la douche', "Une coupe de douche à l'italienne, couche par couche, pour montrer que c'est l'étanchéité, pas le carrelage, qui protège le plafond du dessous."],
+    ],
+  },
+  {
     slug: 'ferrand-renovation', src: 'ferrand-renovation', name: 'Ferrand Rénovation', job: 'Rénovation', jobSlug: 'renovation', city: 'Lyon', series: 'mesure',
     look: 'Plâtre et chêne',
     short: "Couleurs plâtre et chêne, titres condensés en capitales, grandes photos de chantier.",
@@ -119,7 +207,7 @@ export const templates = [
     short: "Une console d'intervention avec temps d'arrivée en direct et oscilloscope.",
     lead: "Le design Réseau pour un électricien. L'accueil ressemble à une console d'intervention : on choisit sa commune et le temps d'arrivée s'affiche. Les zones sont dessinées comme un réseau électrique.",
     strengths: [
-      ['La console d\'intervention', "Le visiteur choisit sa commune, la console calcule la distance et le temps d'arrivée estimé, puis propose d'appeler."],
+      ["La console d\'intervention", "Le visiteur choisit sa commune, la console calcule la distance et le temps d'arrivée estimé, puis propose d'appeler."],
       ['Le module compteur', "On ajoute ses appareils et on voit si l'abonnement suffit ou si le disjoncteur risque de sauter."],
       ['Le réseau des zones', "Les communes sont reliées comme sur un plan de réseau, avec un tableau des départs."],
     ],
@@ -131,7 +219,7 @@ export const templates = [
     lead: "Le design Delta pour un serrurier. Une clé chromée en 3D ouvre la page, puis un module demande au visiteur de décrire sa porte et lui dit combien de temps elle résiste à une effraction.",
     strengths: [
       ['Le test de la porte', "Type de porte, serrure, cylindre : le module donne une estimation du temps de résistance, en s'appuyant sur les classes de la certification A2P."],
-      ['Les prix de l\'ouverture', "La page tarifs affiche le prix d'une ouverture de porte claquée et ce qui le fait varier."],
+      ["Les prix de l\'ouverture", "La page tarifs affiche le prix d'une ouverture de porte claquée et ce qui le fait varier."],
       ['Douze communes', "Une page par commune de la métropole lyonnaise, avec la distance et le délai."],
     ],
   },
@@ -152,7 +240,7 @@ export const templates = [
     short: "Objet 3D, carte en relief et calcul du crédit d'impôt sur l'entretien.",
     lead: "Le design Delta pour un paysagiste. Une feuille chromée en 3D ouvre la page. Le module principal calcule ce que coûte vraiment l'entretien du jardin après le crédit d'impôt de 50 %.",
     strengths: [
-      ['Le calcul du crédit d\'impôt', "Le visiteur indique la surface et les travaux, le site affiche le prix avant et après le crédit d'impôt sur les services à la personne."],
+      ["Le calcul du crédit d\'impôt", "Le visiteur indique la surface et les travaux, le site affiche le prix avant et après le crédit d'impôt sur les services à la personne."],
       ['Les prestations séparées', "Création, entretien, taille de haies, élagage, gazon, terrasses : chaque prestation a sa page et sa FAQ."],
       ['Douze communes', "Une page par commune autour de Nantes, chacune avec sa distance et ses prestations."],
     ],
@@ -174,7 +262,7 @@ export const templates = [
     short: "Objet 3D, carte en relief et estimateur de budget de travaux.",
     lead: "Le design Delta pour une entreprise de maçonnerie. Un casque chromé en 3D ouvre la page, puis un estimateur donne un ordre de prix pour une extension, un mur porteur ou une dalle.",
     strengths: [
-      ['L\'estimateur de budget', "On choisit les travaux et leurs dimensions, le module donne une fourchette de prix et invite à demander un devis précis."],
+      ["L\'estimateur de budget", "On choisit les travaux et leurs dimensions, le module donne une fourchette de prix et invite à demander un devis précis."],
       ['La garantie décennale en avant', "Elle est rappelée dès le haut de la page d'accueil, à côté du délai de devis."],
       ['Douze communes', "Une page par commune autour de Toulouse, chacune avec sa distance et ses prestations."],
     ],
@@ -199,6 +287,11 @@ export const jobs = [
   { slug: 'macon', name: 'Maçon', plural: 'Maçons' },
   { slug: 'renovation', name: 'Rénovation', plural: 'Rénovation' },
   { slug: 'constructeur', name: 'Constructeur', plural: 'Constructeurs' },
+  { slug: 'plombier', name: 'Plombier', plural: 'Plombiers' },
+  { slug: 'menuisier', name: 'Menuisier', plural: 'Menuisiers' },
+  { slug: 'couvreur', name: 'Couvreur', plural: 'Couvreurs' },
+  { slug: 'peintre', name: 'Peintre', plural: 'Peintres' },
+  { slug: 'carreleur', name: 'Carreleur', plural: 'Carreleurs' },
 ];
 
 // Ce que contient chaque site

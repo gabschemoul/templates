@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peintre décorateur à Marseille : peinture, enduits à la chaux, façades | Atelier Outremer</title>
+<meta name="description" content="Atelier Outremer, peintres décorateurs à Marseille depuis 2015. Prenez le rouleau et repeignez une pièce dans la page : préparation, deux couches, finitions. Nuancier de teintes marseillaises, prix au m², devis sous 7 jours.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prenez le rouleau : Atelier Outremer, peintres à Marseille">
+<meta property="og:description" content="Une pièce d'un trois-fenêtres marseillais à repeindre vous-même, pour voir ce que fait vraiment un peintre.">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#1F3FA8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%231F3FA8%22/%3E%3Crect x=%226%22 y=%227%22 width=%2220%22 height=%228%22 rx=%224%22 fill=%22%23F2EFE6%22/%3E%3Cpath d=%22M16 15v4h-3v8h6v-8h-3%22 fill=%22%23E9D44C%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,500..900&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/atelier.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"HousePainter","@id":"https://www.atelier-outremer.fr/#entreprise","name":"Atelier Outremer","description":"Peintres décorateurs à Marseille depuis 2015 : peinture intérieure, enduits à la chaux, boiseries, façades, conseil couleur.","url":"https://www.atelier-outremer.fr/","telephone":"+33465713905","email":"bonjour@atelier-outremer.example","foundingDate":"2015","founder":[{"@type":"Person","name":"Inès Haddad"},{"@type":"Person","name":"Rémi Castelli"}],"numberOfEmployees":{"@type":"QuantitativeValue","value":6},"priceRange":"28 € à 120 € le m²",
+"address":{"@type":"PostalAddress","streetAddress":"23 rue Sainte","postalCode":"13001","addressLocality":"Marseille","addressCountry":"FR"},
+"geo":{"@type":"GeoCoordinates","latitude":43.2918,"longitude":5.3713},
+"areaServed":[{"@type":"City","name":"Marseille"},{"@type":"City","name":"Allauch"},{"@type":"City","name":"Plan-de-Cuques"},{"@type":"City","name":"Aubagne"},{"@type":"City","name":"Cassis"},{"@type":"City","name":"Les Pennes-Mirabeau"},{"@type":"City","name":"Septèmes-les-Vallons"}],
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}],
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"96","bestRating":"5"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Combien coûte la peinture d'une pièce à Marseille ?","acceptedAnswer":{"@type":"Answer","text":"Pour des murs en bon état, préparation et deux couches comprises, comptez 28 à 38 € TTC le m² de mur. Une chambre de 12 m² au sol représente environ 33 m² de murs, soit 900 à 1 250 € TTC."}},
+{"@type":"Question","name":"Pourquoi deux couches ?","acceptedAnswer":{"@type":"Answer","text":"La première couche accroche et laisse voir le fond, surtout sur les rebouchages. La deuxième donne la couleur et l'aspect réguliers annoncés par le fabricant."}},
+{"@type":"Question","name":"Peut-on peindre un mur ancien à la peinture acrylique ?","acceptedAnswer":{"@type":"Answer","text":"Sur les murs anciens en plâtre ou à la chaux, une peinture fermée bloque l'humidité et finit par cloquer. On utilise une peinture minérale ou un badigeon à la chaux, qui laissent respirer le mur."}}
+]}]}
+</script>
+</head>
+<body>
+<header class="tete">
+  <a class="marque" href="#haut"><span class="pastilles" aria-hidden="true"><i></i><i></i><i></i></span><b>Atelier Outremer</b></a>
+  <nav aria-label="Sections"><a href="#rouleau">Le rouleau</a><a href="#prix">Prix</a><a href="#nuancier">Nuancier</a><a href="#devis">Devis</a></nav>
+  <a class="tbtn" href="tel:+33465713905">04 65 71 39 05</a>
+</header>
+
+<main id="haut">
+  <section class="ouverture" id="rouleau" aria-labelledby="t-titre">
+    <div class="o-tete">
+      <p class="qui">Atelier Outremer, peintres décorateurs à Marseille depuis 2015</p>
+      <h1 id="t-titre">Peintre à Marseille. Prenez le rouleau, on vous montre le métier.</h1>
+      <p class="chapo">Une chambre de trois-fenêtres marseillais, murs fatigués, deux trous de cheville et une fissure. Rebouchez d'abord, choisissez une teinte, puis passez le rouleau. Vous verrez pourquoi on passe deux couches.</p>
+    </div>
+    <div class="atelier">
+      <div class="piece">
+        <canvas id="piece" width="1400" height="860" aria-label="Une chambre à repeindre. Glissez sur les murs pour peindre."></canvas>
+        <p class="couverture" aria-live="polite"><span id="cov-txt">Murs repeints : 0 %</span><i><s id="cov"></s></i></p>
+      </div>
+      <div class="outils" aria-label="Outils">
+        <div class="etapes" role="group" aria-label="Outil">
+          <button type="button" class="outil" data-o="enduit" aria-pressed="true"><b>1</b> Couteau à enduire</button>
+          <button type="button" class="outil" data-o="rouleau" aria-pressed="false"><b>2</b> Rouleau</button>
+        </div>
+        <p class="consigne" id="consigne" aria-live="polite">Touchez les trous et la fissure pour les reboucher. Peindre par-dessus sans reboucher, c'est les garder.</p>
+        <fieldset class="teintes"><legend>Teinte</legend><div id="teintes"></div></fieldset>
+        <fieldset class="finitions"><legend>Finition</legend>
+          <label><input type="radio" name="fin" value="0" checked> Mat <small>chambres, plafonds</small></label>
+          <label><input type="radio" name="fin" value="1"> Velours <small>séjour, couloir</small></label>
+          <label><input type="radio" name="fin" value="2"> Satin <small>cuisine, boiseries</small></label>
+        </fieldset>
+        <div class="lumiere" role="group" aria-label="Lumière"><button type="button" class="lum" data-l="0" aria-pressed="true">Lumière de midi</button><button type="button" class="lum" data-l="1" aria-pressed="false">Lumière du soir</button></div>
+        <button type="button" class="recommencer" id="reset">Remettre le mur d'avant</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="vrai bande" data-teinte="blanc" aria-labelledby="t-vrai">
+    <p class="nom-teinte">Blanc de Cassis</p>
+    <div class="sec-tete"><h2 id="t-vrai">La même chambre, en vrai&nbsp;: deux jours et demi</h2><p>Pour une chambre de 12&nbsp;m² au sol, 2,80&nbsp;m sous plafond, 33&nbsp;m² de murs. Ce que vous venez de faire en une minute, et ce qu'il y a autour.</p></div>
+    <ol class="jours">
+      <li><b>Jour 1, matin</b><p>On vide ce qui peut l'être, on bâche le reste, on protège les sols et les tomettes au carton et au ruban. On lessive les murs&nbsp;: la peinture n'accroche pas sur la graisse.</p></li>
+      <li><b>Jour 1, après-midi</b><p>Rebouchage des trous, des fissures, des éclats. On ouvre les fissures au couteau pour que l'enduit tienne. Séchage pendant la nuit.</p></li>
+      <li><b>Jour 2, matin</b><p>Ponçage, dépoussiérage. Sous-couche sur les rebouchages, sinon ils boivent la peinture et restent visibles en lumière rasante.</p></li>
+      <li><b>Jour 2, après-midi</b><p>Première couche. Les angles et le haut des murs au pinceau d'abord, les surfaces au rouleau ensuite, de haut en bas.</p></li>
+      <li><b>Jour 3, matin</b><p>Deuxième couche, croisée. On retire les rubans avant que la peinture sèche, on nettoie, on remet les meubles.</p></li>
+    </ol>
+  </section>
+
+  <section class="calcul bande" id="prix" data-teinte="choisie" aria-labelledby="t-calcul">
+    <p class="nom-teinte" id="nom-calcul">Outremer</p>
+    <div class="sec-tete"><h2 id="t-calcul">Votre pièce, au m² près</h2><p>Mesurez au sol et sous le plafond. Le calcul retire une porte et les fenêtres, comme sur nos devis.</p></div>
+    <div class="calc">
+      <form id="calc" class="calc-form" aria-label="Calcul du prix de votre pièce">
+        <label>Longueur <span><input type="number" name="lo" value="4" min="1" max="20" step="0.1"> m</span></label>
+        <label>Largeur <span><input type="number" name="la" value="3" min="1" max="20" step="0.1"> m</span></label>
+        <label>Hauteur sous plafond <span><input type="number" name="h" value="2.8" min="2" max="5" step="0.05"> m</span></label>
+        <label>Fenêtres <span><input type="number" name="f" value="2" min="0" max="6" step="1"></span></label>
+        <label class="case"><input type="checkbox" name="plafond" checked> Avec le plafond</label>
+        <label class="case"><input type="checkbox" name="moulures"> Moulures et corniches (haussmannien)</label>
+        <fieldset><legend>État des murs</legend>
+          <label><input type="radio" name="etat" value="0"> Bon, quelques trous</label>
+          <label><input type="radio" name="etat" value="1" checked> Fissures, anciennes couches</label>
+          <label><input type="radio" name="etat" value="2"> Papier peint à retirer</label>
+        </fieldset>
+      </form>
+      <div class="calc-res" aria-live="polite">
+        <dl>
+          <div><dt>Murs à peindre</dt><dd id="r-murs"></dd></div>
+          <div><dt>Plafond</dt><dd id="r-plaf"></dd></div>
+          <div><dt>Peinture nécessaire, deux couches</dt><dd id="r-litres"></dd></div>
+          <div><dt>Durée sur place</dt><dd id="r-jours"></dd></div>
+        </dl>
+        <p class="r-total"><span>Prix TTC, fournitures comprises</span><b id="r-total"></b></p>
+        <p class="r-note">Fourchette indicative 2026, TVA à 10&nbsp;% pour un logement de plus de deux ans. Le devis exact se fait après visite, sous 7 jours.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tarifs bande" data-teinte="sable" aria-labelledby="t-tarifs">
+    <p class="nom-teinte">Ocre jaune</p>
+    <div class="sec-tete"><h2 id="t-tarifs">Ce qu'on fait d'autre</h2><p>Prix TTC au m², préparation comprise.</p></div>
+    <table class="grille">
+      <tbody>
+        <tr><th scope="row">Murs et plafonds, peinture acrylique ou minérale</th><td>28 à 38&nbsp;€</td></tr>
+        <tr><th scope="row">Badigeon et enduit à la chaux</th><td>60 à 95&nbsp;€</td></tr>
+        <tr><th scope="row">Tadelakt et béton ciré (salle de bains)</th><td>95 à 120&nbsp;€</td></tr>
+        <tr><th scope="row">Boiseries, portes, volets</th><td>45 à 65&nbsp;€</td></tr>
+        <tr><th scope="row">Pose de papier peint</th><td>22 à 30&nbsp;€</td></tr>
+        <tr><th scope="row">Façade, enduit et peinture minérale</th><td>35 à 60&nbsp;€</td></tr>
+        <tr><th scope="row">Visite de conseil couleur, deux heures</th><td>180&nbsp;€ <small>déduits du devis</small></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Les volets de Cassis et de la Corniche prennent le sel&nbsp;: on décape au lieu de repeindre par-dessus, sinon tout s'écaille l'été suivant. En secteur protégé, les teintes des façades suivent le nuancier de la commune.</p>
+  </section>
+
+  <section class="nuancier" id="nuancier" aria-labelledby="t-nuancier">
+    <div class="sec-tete"><h2 id="t-nuancier">Le nuancier de l'atelier</h2><p>Dix de nos 48 teintes, avec la raison de leur nom. Choisissez-en une&nbsp;: la page et la chambre se repeignent.</p></div>
+    <ul class="puces" id="puces"></ul>
+  </section>
+
+  <section class="chantiers bande" data-teinte="choisie2" aria-labelledby="t-chantiers">
+    <p class="nom-teinte" id="nom-chantiers">Vert Véronèse</p>
+    <div class="sec-tete"><h2 id="t-chantiers">Trois chantiers de l'automne</h2></div>
+    <ol class="cas">
+      <li><p class="lieu">Le Panier, 2e, octobre 2026</p><h3>Un trois-fenêtres de 1890, cinq pièces</h3><p>Murs à la chaux décapés jusqu'au plâtre, rebouchés, peints en peinture minérale. Plafonds de 3,40&nbsp;m, corniches nettoyées à la brosse. Teintes&nbsp;: Blanc de Cassis partout, Rose du Panier dans la chambre d'enfant.</p><p class="chiffre">14 jours, 11 800&nbsp;€ TTC</p></li>
+      <li><p class="lieu">Cassis, septembre 2026</p><h3>Volets et portail d'une maison de pêcheur</h3><p>Onze volets décapés, poncés, deux couches de laque microporeuse. Teinte imposée par le nuancier communal, on a pris la plus proche de l'ancienne.</p><p class="chiffre">6 jours, 3 400&nbsp;€ TTC</p></li>
+      <li><p class="lieu">Endoume, 7e, novembre 2026</p><h3>Une salle de bains en tadelakt</h3><p>Huit couches d'enduit à la chaux, serrées au galet, savon noir. Pas un joint dans la douche.</p><p class="chiffre">9 jours, 5 200&nbsp;€ TTC</p></li>
+    </ol>
+  </section>
+
+  <section class="avis" aria-labelledby="t-avis">
+    <div class="sec-tete"><h2 id="t-avis">4,9 sur 5, 96 avis</h2></div>
+    <ul>
+      <li><blockquote>«&nbsp;On voulait du blanc. Inès nous a fait essayer trois blancs sur le mur, à midi et à 18 h. On a pris le troisième, qu'on n'aurait jamais choisi sur la carte.&nbsp;»</blockquote><cite>Camille, Vauban, septembre 2026</cite></li>
+      <li><blockquote>«&nbsp;Chantier propre, bâches partout, les tomettes comme avant. Ils ont pris une journée de plus pour les moulures, prévenus la veille.&nbsp;»</blockquote><cite>Jean-Marc, Castellane, juin 2026</cite></li>
+      <li><blockquote>«&nbsp;Rémi a refusé de repeindre par-dessus les volets écaillés. Plus cher, mais trois étés plus tard ils sont intacts.&nbsp;»</blockquote><cite>Sylvie, Cassis, mai 2026</cite></li>
+    </ul>
+  </section>
+
+  <section class="equipe" aria-labelledby="t-eq">
+    <div class="sec-tete"><h2 id="t-eq">Six personnes, un atelier rue Sainte</h2></div>
+    <div class="eq">
+      <p>Inès Haddad est peintre en décor, formée aux enduits à la chaux. Rémi Castelli est peintre en bâtiment depuis vingt ans. Ils ont ouvert l'atelier en 2015, derrière le Vieux-Port, avec un nuancier qu'ils ont composé en regardant la ville.</p>
+      <ul>
+        <li><b>Inès Haddad</b>, couleurs, enduits, décors.</li>
+        <li><b>Rémi Castelli</b>, chantiers et devis.</li>
+        <li><b>Yacine</b> et <b>Bruno</b>, peintres.</li>
+        <li><b>Lisa</b>, apprentie en deuxième année.</li>
+        <li><b>Clémence</b>, coloriste conseil, le mardi et le samedi.</li>
+      </ul>
+      <p class="petit">Qualibat peinture, assurance décennale pour les façades, responsabilité civile professionnelle. Peintures classées A+ pour l'air intérieur, peintures minérales et chaux pour les murs anciens. Marseille et Allauch, Plan-de-Cuques, Aubagne, Cassis, Les Pennes-Mirabeau, Septèmes-les-Vallons.</p>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="t-faq">
+    <div class="sec-tete"><h2 id="t-faq">Les questions qu'on nous pose devant le mur</h2></div>
+    <details><summary>Combien coûte la peinture d'une pièce&nbsp;?</summary><p>Pour des murs en bon état, préparation et deux couches comprises, comptez 28 à 38&nbsp;€ TTC le m² de mur. Une chambre de 12&nbsp;m² au sol représente environ 33&nbsp;m² de murs, soit 900 à 1 250&nbsp;€ TTC.</p></details>
+    <details><summary>Pourquoi deux couches&nbsp;?</summary><p>La première couche accroche et laisse voir le fond, surtout sur les rebouchages. La deuxième donne la couleur et l'aspect réguliers annoncés par le fabricant.</p></details>
+    <details><summary>Mat, velours ou satin&nbsp;?</summary><p>Le mat cache les défauts du mur mais se nettoie mal. Le satin se lave mais montre chaque bosse en lumière rasante. Le velours est entre les deux, c'est ce qu'on pose le plus dans les pièces de vie.</p></details>
+    <details><summary>Peut-on peindre un mur ancien à l'acrylique&nbsp;?</summary><p>Sur les murs anciens en plâtre ou à la chaux, une peinture fermée bloque l'humidité et finit par cloquer. On utilise une peinture minérale ou un badigeon à la chaux, qui laissent respirer le mur.</p></details>
+    <details><summary>Pourquoi ma couleur n'a pas le même aspect que sur le nuancier&nbsp;?</summary><p>À Marseille, la lumière de midi écrase les teintes claires et la lumière du soir les réchauffe. On peint des échantillons d'un mètre carré sur votre mur et on les regarde à plusieurs heures avant de commander.</p></details>
+  </section>
+
+  <section class="devis bande" id="devis" data-teinte="choisie" aria-labelledby="t-devis">
+    <div>
+      <h2 id="t-devis">Une visite, un devis sous 7 jours</h2>
+      <p>Rémi vient mesurer, regarde l'état des murs et vous laisse un devis détaillé pièce par pièce. Pour hésiter entre trois blancs, prenez la visite couleur avec Inès.</p>
+      <p class="tel"><a href="tel:+33465713905">04 65 71 39 05</a><span>du lundi au vendredi, 8 h à 18 h</span></p>
+      <p>23 rue Sainte, 13001 Marseille</p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label>Votre nom <input name="nom" autocomplete="name" required></label>
+      <label>Téléphone <input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Quartier ou commune <input name="ville"></label>
+      <label>C'est pour <select name="objet"><option>Des pièces à repeindre</option><option>Des enduits à la chaux</option><option>Des volets, une façade</option><option>Une visite couleur</option></select></label>
+      <label class="large">Quelques mots <textarea name="msg" rows="3"></textarea></label>
+      <button class="btn" type="submit">Demander la visite</button>
+      <p class="fmsg" id="fmsg" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer class="pied">
+  <p><b>Atelier Outremer</b>, 23 rue Sainte, 13001 Marseille. Entreprise fictive de démonstration&nbsp;: les numéros de téléphone sont réservés à la fiction.</p>
+</footer>
+<script src="js/atelier.js" defer></script>
+</body>
+</html>

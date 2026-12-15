@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr" data-season="hiver">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paysagiste à Angers : création et entretien de jardins | Les Jardins de la Maine</title>
+<meta name="description" content="Les Jardins de la Maine, paysagistes à Angers depuis 2011. Suivez un jardin d'Avrillé sur un an en 3D : le terrain nu, le plan, les travaux, la plantation, les saisons. Prix, calendrier, plantes qui réussissent en Anjou.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Un jardin se juge sur un an : Les Jardins de la Maine, Angers">
+<meta property="og:description" content="Un jardin d'Avrillé, du terrain de chantier à sa troisième année, saison par saison.">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#14231B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%2210%22 fill=%22%2314231B%22/%3E%3Cpath d=%22M16 26C9 22 7 14 16 6c9 8 7 16 0 20z%22 fill=%22%23B5262E%22/%3E%3Cpath d=%22M16 25V12%22 stroke=%22%2314231B%22 stroke-width=%221.6%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/jardin.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"HomeAndConstructionBusiness","@id":"https://www.jardins-de-la-maine.fr/#entreprise","name":"Les Jardins de la Maine","description":"Paysagistes à Angers depuis 2011 : conception, création, maçonnerie paysagère, plantations et entretien de jardins.","url":"https://www.jardins-de-la-maine.fr/","telephone":"+33261915310","email":"bonjour@jardins-de-la-maine.example","foundingDate":"2011","founder":{"@type":"Person","name":"Étienne Rouault"},"numberOfEmployees":{"@type":"QuantitativeValue","value":8},"priceRange":"45 € à 60 000 €",
+"address":{"@type":"PostalAddress","streetAddress":"12 rue de la Chalouère","postalCode":"49100","addressLocality":"Angers","addressCountry":"FR"},
+"geo":{"@type":"GeoCoordinates","latitude":47.4805,"longitude":-0.5466},
+"areaServed":[{"@type":"City","name":"Angers"},{"@type":"City","name":"Avrillé"},{"@type":"City","name":"Bouchemaine"},{"@type":"City","name":"Les Ponts-de-Cé"},{"@type":"City","name":"Trélazé"},{"@type":"City","name":"Saint-Barthélemy-d'Anjou"},{"@type":"City","name":"Beaucouzé"},{"@type":"City","name":"Écouflant"},{"@type":"City","name":"Mûrs-Erigné"},{"@type":"City","name":"Sainte-Gemmes-sur-Loire"}],
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"}],
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"112","bestRating":"5"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Quand faut-il planter une haie ?","acceptedAnswer":{"@type":"Answer","text":"D'octobre à mars, hors périodes de gel. En Anjou, novembre est le meilleur mois : la terre est encore tiède et les pluies font l'arrosage."}},
+{"@type":"Question","name":"Combien coûte la création d'un jardin ?","acceptedAnswer":{"@type":"Answer","text":"Pour un jardin de maison neuve de 300 à 500 m², comptez en général entre 15 000 et 30 000 € TTC avec une terrasse, une allée, les plantations et le gazon. Le plan et le devis détaillé sont faits avant tout engagement."}},
+{"@type":"Question","name":"L'entretien du jardin donne-t-il droit à un crédit d'impôt ?","acceptedAnswer":{"@type":"Answer","text":"Les petits travaux de jardinage (tonte, taille de haie, désherbage) faits chez un particulier ouvrent droit au crédit d'impôt pour les services à la personne, selon les règles et plafonds en vigueur. La création et la maçonnerie n'y ouvrent pas droit."}},
+{"@type":"Question","name":"Mon terrain est en zone inondable, que peut-on planter ?","acceptedAnswer":{"@type":"Answer","text":"Au bord de la Maine et de la Loire, on choisit des arbres et des vivaces qui supportent d'avoir les pieds dans l'eau quelques semaines : saules, aulnes, cornouillers, iris des marais, salicaires. On évite aussi les murets qui bloquent l'écoulement."}}
+]}]}
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body class="loading">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="plaques" id="plaques" aria-hidden="true"></div>
+
+<header class="tete">
+  <a class="marque" href="#debut" aria-label="Les Jardins de la Maine, retour au début">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29C7 24 5 13 16 3c11 10 9 21 0 26z" fill="var(--accent)"/><path d="M16 28V11M16 18l-4-3M16 22l4-3" stroke="#14231B" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+    <span><b>Les Jardins de la Maine</b><small>Paysagistes à Angers</small></span>
+  </a>
+  <ol class="frise" id="frise" aria-label="Le mois affiché dans le jardin">
+    <li>J</li><li>F</li><li>M</li><li>A</li><li>M</li><li>J</li><li>J</li><li>A</li><li>S</li><li>O</li><li>N</li><li>D</li>
+  </ol>
+  <p class="date" id="date" aria-live="off">mai 2026</p>
+  <a class="tbtn" href="tel:+33261915310">02 61 91 53 10</a>
+  <a class="tbtn plein" href="#devis">Demander une visite</a>
+</header>
+
+<main class="recit" id="debut">
+  <section class="arret ouverture" data-t="40.3">
+    <div class="carte intro">
+      <p class="sur">Les Jardins de la Maine, paysagistes à Angers depuis 2011</p>
+      <h1>Un jardin se juge sur un an, pas le jour du chantier.</h1>
+      <p class="lede">Voici le jardin de Claire et Mathieu Guérin, à Avrillé, en mai 2026. Faites défiler&nbsp;: on remonte en mars 2023, quand ce n'était qu'un terrain de chantier, et on traverse sa première année avec eux.</p>
+      <p class="preuves"><span>380 jardins créés ou repris</span><span>95 entretenus à l'année</span><span>4,9 sur 5, 112 avis</span></p>
+      <p class="charge" id="charge"><i><s id="charge-barre"></s></i><span id="charge-txt">On prépare le jardin</span></p>
+    </div>
+  </section>
+
+  <section class="arret" data-t="2.3">
+    <div class="carte">
+      <p class="quand">Mars 2023</p>
+      <h2>Un terrain de 420 m² après la construction</h2>
+      <p>De la terre de remblai tassée par les engins, des gravats, des ornières, une pente de 4&nbsp;% vers la maison. Rien ne poussera là sans travail du sol.</p>
+      <p>La première visite est gratuite, sous 10 jours. On regarde le sol (ici, 40&nbsp;cm de limon sur du schiste), l'exposition, l'endroit où l'eau stagne après la pluie, et ce que vous voulez faire du jardin.</p>
+      <dl class="notes"><div><dt>Exposition</dt><dd>sud-ouest, vent d'ouest</dd></div><div><dt>Sol</dt><dd>limon sur schiste, pH 6,5</dd></div><div><dt>Ce qu'ils voulaient</dt><dd>une terrasse, de l'herbe pour les enfants, ne plus voir le voisin</dd></div><div><dt>Ce qu'ils ne voulaient pas</dt><dd>arroser tous les soirs</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="arret" data-t="2.6" data-plan="1">
+    <div class="carte">
+      <p class="quand">Trois semaines plus tard</p>
+      <h2>Le plan, vu du ciel</h2>
+      <p>Esquisse à la main pendant la deuxième visite, puis plan au propre&nbsp;: la terrasse contre la maison, une allée en pas japonais vers le portillon, la pelouse au milieu pour les enfants, un massif de vivaces le long du muret, une haie de charmes côté voisin, et un arbre pour l'ombre de l'après-midi.</p>
+      <p>Avec le plan, la liste des végétaux (164 plants, 31 espèces) et un devis ligne par ligne.</p>
+      <p class="prix">Étude et plan&nbsp;: 450&nbsp;€ TTC <span>déduits si vous faites les travaux avec nous</span></p>
+    </div>
+  </section>
+
+  <section class="arret" data-t="3.75">
+    <div class="carte">
+      <p class="quand">Avril 2023, trois semaines</p>
+      <h2>Les travaux&nbsp;: d'abord la pierre, ensuite les plantes</h2>
+      <p>Décompactage du sol à la sous-soleuse, drain le long de la maison, puis Thomas, notre maçon paysagiste, a monté le muret en pierre sèche de schiste&nbsp;: 11 mètres, 50&nbsp;cm de haut, sans un gramme de ciment. La terrasse fait 28&nbsp;m² en dalles de schiste posées sur lit de sable, l'allée 14 pas japonais.</p>
+      <dl class="notes"><div><dt>Terrasse en schiste</dt><dd>160 à 220&nbsp;€ le m²</dd></div><div><dt>Muret en pierre sèche</dt><dd>380 à 520&nbsp;€ le m²</dd></div><div><dt>Pas japonais posés</dt><dd>45 à 70&nbsp;€ pièce</dd></div><div><dt>Drain le long d'un mur</dt><dd>55&nbsp;€ le mètre</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="arret" data-t="4.3">
+    <div class="carte">
+      <p class="quand">Mai 2023</p>
+      <h2>La plantation, en deux jours</h2>
+      <p>164 plants en godets et en conteneurs, l'amélanchier livré en motte, la haie de charmes en plants de 80&nbsp;cm. Paillage de bois broyé au pied de tout, goutte-à-goutte programmé, gazon semé (rustique, pour des enfants qui jouent au ballon).</p>
+      <p>Garantie de reprise d'un an&nbsp;: tout plant mort dans l'année est remplacé, sauf s'il a manqué d'eau pendant que le programmateur était coupé.</p>
+      <p class="prix">Plantation des massifs&nbsp;: 35 à 60&nbsp;€ le m² fourni et planté <span>haie&nbsp;: 35 à 55&nbsp;€ le mètre</span></p>
+    </div>
+  </section>
+
+  <section class="arret" data-t="6.6">
+    <div class="carte">
+      <p class="quand">Juillet 2023</p>
+      <h2>Le premier été&nbsp;: les vivaces fleurissent déjà</h2>
+      <p>La <i>nepeta</i> bleue depuis mai, les échinacées roses, les achillées jaunes. Les plants ont été choisis pour fleurir l'année de la plantation, sinon on attend deux ans.</p>
+      <p>Le gazon jaunit en août. C'est normal, on ne l'arrose pas&nbsp;: il repart avec les pluies de septembre. Le goutte-à-goutte, lui, passe deux fois par semaine au pied des massifs, une heure avant le lever du soleil.</p>
+      <p class="prix">Entretien du premier été&nbsp;: un passage par mois, 2 heures, 90&nbsp;€ <span>dont la moitié en crédit d'impôt selon les règles en vigueur</span></p>
+    </div>
+  </section>
+
+  <section class="arret" data-t="9.8">
+    <div class="carte">
+      <p class="quand">Octobre 2023</p>
+      <h2>L'amélanchier rougit, la vigne vierge aussi</h2>
+      <p>On a choisi un amélanchier pour ça&nbsp;: des fleurs blanches en avril, des petits fruits que mangent les merles en juin, et ce rouge orangé à l'automne. Sur le mur du voisin, la vigne vierge prend la même couleur.</p>
+      <p>Les feuilles tombées ne partent pas à la déchetterie&nbsp;: tondues avec l'herbe, elles nourrissent les massifs. Et c'est la saison pour planter arbres et haies, jusqu'en mars.</p>
+      <dl class="notes"><div><dt>Ramassage et broyage des feuilles</dt><dd>compris dans le contrat</dd></div><div><dt>Arbre tige planté</dt><dd>180 à 450&nbsp;€</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="arret" data-t="12.5">
+    <div class="carte">
+      <p class="quand">Janvier 2024</p>
+      <h2>En hiver, un jardin doit rester beau</h2>
+      <p>Les graminées sont devenues blondes et on les laisse debout jusqu'en février&nbsp;: elles tiennent la gelée blanche. Les tiges du cornouiller sont rouge vif. La charmille garde ses feuilles sèches tout l'hiver et cache toujours le voisin.</p>
+      <p>C'est le moment de tailler les fruitiers, d'élaguer et de préparer le printemps. On coupe les graminées au ras fin février, elles repartent en mars.</p>
+      <dl class="notes"><div><dt>Taille de haie</dt><dd>3 à 6&nbsp;€ le mètre</dd></div><div><dt>Élagage d'un arbre</dt><dd>dès 380&nbsp;€</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="arret fin-recit" data-t="40.3">
+    <div class="carte">
+      <p class="quand">Mai 2026, trois ans après</p>
+      <h2>Le jardin est installé</h2>
+      <p>L'amélanchier fait quatre mètres, la haie 1,80&nbsp;m, les vivaces se sont ressemées là où elles se plaisent et on en a déplacé quelques-unes. Les Guérin n'arrosent plus que les pots de la terrasse.</p>
+      <dl class="notes"><div><dt>Création complète</dt><dd>23 400&nbsp;€ TTC</dd></div><div><dt>Dont étude et plan</dt><dd>450&nbsp;€</dd></div><div><dt>Entretien, 6 passages par an</dt><dd>1 140&nbsp;€ TTC par an</dd></div><div><dt>Végétaux remplacés en garantie</dt><dd>7 sur 164</dd></div></dl>
+      <p><a class="btn" href="#devis">Demander une visite de votre jardin</a></p>
+    </div>
+  </section>
+</main>
+
+<div class="suite">
+  <section class="calendrier" id="calendrier" aria-labelledby="t-cal">
+    <div class="sec-tete">
+      <h2 id="t-cal">Ce qui se fait au jardin, mois par mois</h2>
+      <p>En Anjou, avec la douceur angevine&nbsp;: rarement plus de quinze jours de gel, des étés de plus en plus secs. Choisissez un mois.</p>
+    </div>
+    <div class="cal">
+      <div class="cal-mois" role="tablist" aria-label="Mois" id="cal-mois"></div>
+      <div class="cal-detail" id="cal-detail" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="prestations" id="prix" aria-labelledby="t-prix">
+    <div class="sec-tete">
+      <h2 id="t-prix">Ce qu'on fait, et à quel prix</h2>
+      <p>Prix TTC 2026, pour Angers et 20 km autour. Le devis est détaillé ligne par ligne&nbsp;: quantités, végétaux, tailles des plants.</p>
+    </div>
+    <div class="presta">
+      <article>
+        <h3>Conception</h3>
+        <p>Deux visites, un relevé du terrain, une esquisse, puis le plan au propre avec la liste des végétaux. Pour les jardins compliqués (pente, zone inondable, mitoyenneté), Inès, notre conceptrice, fait aussi des vues en coupe.</p>
+        <ul><li><span>Étude et plan, jardin jusqu'à 600&nbsp;m²</span><b>450&nbsp;€</b></li><li><span>Au-delà, ou avec coupes</span><b>sur devis</b></li></ul>
+      </article>
+      <article>
+        <h3>Terrasses, allées, murets</h3>
+        <p>Schiste et ardoise d'Anjou, tuffeau, bois. Les murets en pierre sèche laissent passer l'eau et abritent les lézards. Garantie décennale sur tout ce qui est maçonné.</p>
+        <ul><li><span>Terrasse en dalles de schiste</span><b>160 à 220&nbsp;€ / m²</b></li><li><span>Terrasse bois (pin traité ou robinier)</span><b>140 à 190&nbsp;€ / m²</b></li><li><span>Muret en pierre sèche</span><b>380 à 520&nbsp;€ / m²</b></li><li><span>Allée en gravier stabilisé</span><b>45 à 75&nbsp;€ / m²</b></li></ul>
+      </article>
+      <article>
+        <h3>Plantations</h3>
+        <p>Des plants de pépiniéristes de l'Anjou quand c'est possible. On plante d'octobre à avril pour les arbres et les haies, de mars à juin pour les vivaces.</p>
+        <ul><li><span>Massif de vivaces fourni et planté</span><b>35 à 60&nbsp;€ / m²</b></li><li><span>Haie plantée et paillée</span><b>35 à 55&nbsp;€ / mètre</b></li><li><span>Gazon semé, terre préparée</span><b>8 à 12&nbsp;€ / m²</b></li><li><span>Arbre tige planté et tuteuré</span><b>180 à 450&nbsp;€</b></li></ul>
+      </article>
+      <article>
+        <h3>Entretien à l'année</h3>
+        <p>Tonte, taille, désherbage à la main, feuilles. Le même jardinier à chaque passage. Ces travaux ouvrent droit au crédit d'impôt pour les services à la personne, selon les règles en vigueur&nbsp;: nous vous envoyons l'attestation en janvier.</p>
+        <ul><li><span>Passage de 2 heures</span><b>90&nbsp;€</b></li><li><span>Contrat 6 passages par an</span><b>dès 1 140&nbsp;€</b></li><li><span>Taille de haie</span><b>3 à 6&nbsp;€ / mètre</b></li><li><span>Élagage</span><b>dès 380&nbsp;€</b></li></ul>
+      </article>
+    </div>
+    <p class="rien">Ce qu'on ne fait pas&nbsp;: les piscines, l'abattage de grands arbres près des lignes électriques (on vous donne le nom d'un élagueur grimpeur), et les désherbants chimiques, nulle part.</p>
+  </section>
+
+  <section class="palette" id="palette" aria-labelledby="t-pal">
+    <div class="sec-tete">
+      <h2 id="t-pal">Les plantes qui réussissent en Anjou</h2>
+      <p>Celles qu'on plante le plus, et qu'on n'a presque jamais eu à remplacer. Dites-nous où elles iraient chez vous.</p>
+    </div>
+    <div class="filtres" role="group" aria-label="Filtrer les plantes">
+      <span>Exposition</span>
+      <button type="button" class="f" data-f="soleil" aria-pressed="false">plein soleil</button><button type="button" class="f" data-f="mi" aria-pressed="false">mi-ombre</button><button type="button" class="f" data-f="ombre" aria-pressed="false">ombre</button>
+      <span>Sol</span>
+      <button type="button" class="f" data-f="sec" aria-pressed="false">sec, sur schiste</button><button type="button" class="f" data-f="humide" aria-pressed="false">frais à humide, bord de Maine</button>
+    </div>
+    <ul class="plantes" id="plantes">
+      <li data-t="soleil mi sec"><b>Amélanchier</b><i>Amelanchier lamarckii</i><span>Petit arbre de 4 à 6 m. Fleurs blanches en avril, rouge à l'automne.</span></li>
+      <li data-t="soleil mi humide"><b>Charme commun</b><i>Carpinus betulus</i><span>La haie qui garde ses feuilles sèches l'hiver. Se taille deux fois par an.</span></li>
+      <li data-t="soleil sec"><b>Herbe aux chats</b><i>Nepeta × faassenii</i><span>Bleue de mai à septembre si on la rabat en juillet. Ne craint pas la sécheresse.</span></li>
+      <li data-t="soleil sec"><b>Échinacée</b><i>Echinacea purpurea</i><span>Rose, de juillet à septembre. Les têtes séchées nourrissent les chardonnerets.</span></li>
+      <li data-t="soleil sec"><b>Herbe aux écouvillons</b><i>Pennisetum alopecuroides</i><span>Graminée en touffe, épis duveteux en août, blonde tout l'hiver.</span></li>
+      <li data-t="soleil mi humide"><b>Cornouiller blanc</b><i>Cornus alba 'Sibirica'</i><span>Tiges rouge vif en hiver. Supporte les inondations de quelques semaines.</span></li>
+      <li data-t="mi ombre humide"><b>Hortensia</b><i>Hydrangea macrophylla</i><span>Bleu sur les sols acides de schiste, rose ailleurs. Aime l'ombre du matin.</span></li>
+      <li data-t="mi ombre"><b>Géranium vivace</b><i>Geranium 'Rozanne'</i><span>Couvre-sol violet de juin aux gelées. Le plus planté de nos massifs.</span></li>
+      <li data-t="soleil sec"><b>Ciste</b><i>Cistus × pulverulentus</i><span>Arbuste persistant pour les talus secs. Fleurs roses en juin.</span></li>
+      <li data-t="soleil mi humide"><b>Saule pourpre nain</b><i>Salix purpurea 'Nana'</i><span>Haie basse pour les terrains qui se gorgent d'eau l'hiver.</span></li>
+      <li data-t="ombre humide"><b>Fougère mâle</b><i>Dryopteris filix-mas</i><span>Pour le pied des murs au nord. Ne demande rien.</span></li>
+      <li data-t="soleil mi sec"><b>Vigne vierge</b><i>Parthenocissus tricuspidata</i><span>Sur un mur ou un grillage. Rouge sang en octobre, s'accroche seule.</span></li>
+    </ul>
+    <p class="rien" id="plantes-vide" hidden>Aucune plante de cette liste ne va à ces deux endroits à la fois. Appelez Inès, elle en connaît d'autres.</p>
+  </section>
+
+  <section class="jardins" aria-labelledby="t-jardins">
+    <div class="sec-tete"><h2 id="t-jardins">Trois autres jardins</h2></div>
+    <ol class="liste-jardins">
+      <li>
+        <svg viewBox="0 0 200 140" aria-hidden="true" class="mini"><rect x="2" y="2" width="196" height="136" rx="10" fill="none" stroke="currentColor"/><path d="M10 130C50 100 80 110 120 70s60-30 72-60" fill="none" stroke="currentColor" stroke-dasharray="3 4"/><circle cx="58" cy="42" r="22" fill="var(--accent)" opacity=".25"/><path d="M20 110h50v22H20z" fill="currentColor" opacity=".15"/></svg>
+        <div><p class="lieu">Bouchemaine, 2025, 900&nbsp;m² en pente</p><h3>Un jardin en terrasses au-dessus de la Maine</h3><p>Trois murets en pierre sèche pour tenir la pente, des escaliers en schiste, des vivaces de rocaille. Le bas du terrain est inondable&nbsp;: saules et iris des marais.</p><p class="cout">38 000&nbsp;€ TTC, 7 semaines</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 200 140" aria-hidden="true" class="mini"><rect x="2" y="2" width="196" height="136" rx="10" fill="none" stroke="currentColor"/><rect x="20" y="20" width="60" height="100" fill="currentColor" opacity=".12"/><circle cx="140" cy="60" r="16" fill="none" stroke="currentColor"/><circle cx="150" cy="100" r="12" fill="var(--accent)" opacity=".3"/></svg>
+        <div><p class="lieu">Angers, quartier Saint-Serge, 2024, 85&nbsp;m²</p><h3>Une cour de ville devenue jardin d'ombre</h3><p>Une cour en béton entre trois murs de tuffeau. On a cassé la dalle, apporté de la terre, planté fougères, hortensias et un érable du Japon. Tout est passé par le couloir de la maison, dans des sacs.</p><p class="cout">11 800&nbsp;€ TTC, 9 jours</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 200 140" aria-hidden="true" class="mini"><rect x="2" y="2" width="196" height="136" rx="10" fill="none" stroke="currentColor"/><path d="M10 30h180M10 60h180M10 90h180M10 120h180" stroke="currentColor" opacity=".3"/><path d="M30 20v110" stroke="var(--accent)" stroke-width="5" opacity=".5"/></svg>
+        <div><p class="lieu">Trélazé, 2025, 1 200&nbsp;m²</p><h3>Une pelouse remplacée par une prairie fleurie</h3><p>Le client ne voulait plus tondre toutes les semaines. Prairie semée sur les deux tiers, fauchée deux fois par an, et des allées tondues pour circuler. Il tond désormais 20 minutes au lieu de deux heures.</p><p class="cout">6 400&nbsp;€ TTC, 4 jours</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="avis" aria-labelledby="t-avis">
+    <div class="sec-tete"><h2 id="t-avis">Ce que disent les jardins qu'on entretient</h2><p class="note">4,9 sur 5, sur 112 avis Google</p></div>
+    <ul>
+      <li><blockquote>«&nbsp;Le plan d'Inès tenait sur une feuille et on a tout compris. Trois ans après, la seule chose qu'on a changée, c'est l'emplacement du trampoline.&nbsp;»</blockquote><cite>Claire Guérin, Avrillé</cite></li>
+      <li><blockquote>«&nbsp;Kevin vient tous les deux mois depuis 2019. Il connaît chaque plante, il nous laisse un mot quand il a déplacé quelque chose.&nbsp;»</blockquote><cite>Jean-Pierre, Les Ponts-de-Cé, octobre 2026</cite></li>
+      <li><blockquote>«&nbsp;Le chantier a pris deux semaines de retard à cause de la pluie de novembre. Ils nous ont appelés chaque vendredi pour dire où ils en étaient.&nbsp;»</blockquote><cite>Sofia, Beaucouzé, janvier 2026</cite></li>
+      <li><blockquote>«&nbsp;Muret en pierre sèche magnifique. Un peu plus cher que du parpaing enduit, mais on ne regrette pas.&nbsp;»</blockquote><cite>Hervé, Écouflant, juin 2025</cite></li>
+    </ul>
+  </section>
+
+  <section class="equipe" aria-labelledby="t-eq">
+    <div class="sec-tete"><h2 id="t-eq">Huit personnes, quatre camions, une pépinière d'attente à la Chalouère</h2></div>
+    <div class="eq">
+      <p>Étienne Rouault a créé l'entreprise en 2011, après dix ans comme chef d'équipe dans une pépinière de Saint-Barthélemy. Les plants attendent leur jardin dans notre cour, à l'ombre et arrosés, jamais plus de deux semaines.</p>
+      <ul>
+        <li><b>Étienne Rouault</b>, gérant. Les visites et les devis.</li>
+        <li><b>Inès Morel</b>, conceptrice paysagiste. Les plans.</li>
+        <li><b>Thomas Gaudin</b>, maçon paysagiste. Murets, terrasses, escaliers.</li>
+        <li><b>Kevin</b>, Lucie, Bastien et Mathis, jardiniers paysagistes.</li>
+        <li><b>Noé</b>, apprenti en BTS aménagements paysagers.</li>
+      </ul>
+      <p class="petit">Adhérents de l'Unep. Assurance décennale pour les ouvrages maçonnés, responsabilité civile professionnelle. Entretien déclaré en services à la personne. Aucun désherbant chimique depuis 2017.</p>
+    </div>
+  </section>
+
+  <section class="zone" aria-labelledby="t-zone">
+    <div class="sec-tete"><h2 id="t-zone">Angers et vingt kilomètres autour</h2></div>
+    <div class="zone-g">
+      <p>Avrillé, Bouchemaine, Les Ponts-de-Cé, Trélazé, Saint-Barthélemy-d'Anjou, Beaucouzé, Écouflant, Mûrs-Erigné, Sainte-Gemmes-sur-Loire. Au-delà, pour une création seulement.</p>
+      <p>Les terrains de la confluence, à Bouchemaine et Sainte-Gemmes, sont souvent inondables&nbsp;: on y pense dès le plan, pour les plantes comme pour les murets. À Trélazé, le sous-sol d'ardoise affleure parfois à 30&nbsp;cm, on apporte alors de la terre.</p>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="t-faq">
+    <div class="sec-tete"><h2 id="t-faq">Les questions qu'on nous pose à la première visite</h2></div>
+    <details><summary>Quand faut-il planter une haie&nbsp;?</summary><p>D'octobre à mars, hors périodes de gel. En Anjou, novembre est le meilleur mois&nbsp;: la terre est encore tiède et les pluies font l'arrosage.</p></details>
+    <details><summary>Combien coûte la création d'un jardin&nbsp;?</summary><p>Pour un jardin de maison neuve de 300 à 500&nbsp;m², comptez en général entre 15 000 et 30 000&nbsp;€ TTC avec une terrasse, une allée, les plantations et le gazon. Le plan et le devis détaillé sont faits avant tout engagement.</p></details>
+    <details><summary>Peut-on faire le jardin en deux fois&nbsp;?</summary><p>Oui, et c'est souvent plus sage. Le plan est fait pour l'ensemble, on réalise la terrasse et la haie la première année, les massifs l'année suivante. Le plan reste valable.</p></details>
+    <details><summary>L'entretien donne-t-il droit à un crédit d'impôt&nbsp;?</summary><p>Les petits travaux de jardinage (tonte, taille de haie, désherbage) faits chez un particulier ouvrent droit au crédit d'impôt pour les services à la personne, selon les règles et plafonds en vigueur. La création et la maçonnerie n'y ouvrent pas droit.</p></details>
+    <details><summary>Mon terrain est en zone inondable, que peut-on planter&nbsp;?</summary><p>Au bord de la Maine et de la Loire, on choisit des arbres et des vivaces qui supportent d'avoir les pieds dans l'eau quelques semaines&nbsp;: saules, aulnes, cornouillers, iris des marais, salicaires. On évite aussi les murets qui bloquent l'écoulement.</p></details>
+  </section>
+
+  <section class="devis" id="devis" aria-labelledby="t-devis">
+    <div>
+      <h2 id="t-devis">Une première visite de votre jardin</h2>
+      <p>Gratuite, sous 10 jours, une heure environ. Étienne regarde le terrain avec vous et vous dit ce qui est possible et à peu près combien ça coûte, avant tout plan.</p>
+      <p class="tel"><a href="tel:+33261915310">02 61 91 53 10</a><span>du lundi au vendredi, 8 h à 18 h, visites le samedi matin</span></p>
+      <p class="adr">12 rue de la Chalouère, 49100 Angers</p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label>Votre nom <input name="nom" autocomplete="name" required></label>
+      <label>Téléphone <input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Commune <input name="ville" autocomplete="address-level2"></label>
+      <label>Surface du jardin <select name="surf"><option>moins de 200 m²</option><option selected>200 à 600 m²</option><option>600 à 1 500 m²</option><option>plus de 1 500 m²</option></select></label>
+      <label class="large">Ce que vous aimeriez <textarea name="msg" rows="4" placeholder="Une terrasse, une haie, moins de pelouse..."></textarea></label>
+      <button class="btn" type="submit">Demander la visite</button>
+      <p class="fmsg" id="fmsg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <footer class="pied">
+    <p><b>Les Jardins de la Maine</b>, SARL, 12 rue de la Chalouère, 49100 Angers. Entreprise fictive de démonstration&nbsp;: les numéros de téléphone sont réservés à la fiction.</p>
+    <p>Le jardin des Guérin est dessiné en 3D, à l'échelle, et pousse mois par mois selon les dates réelles de floraison et de feuillaison en Anjou.</p>
+  </footer>
+</div>
+<script type="module" src="js/jardin.js"></script>
+</body>
+</html>
