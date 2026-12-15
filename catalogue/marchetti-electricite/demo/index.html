@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Électricien à Nice : suivez le courant, de la rue à la prise | Marchetti Électricité</title>
+<meta name="description" content="Marchetti Électricité, électriciens à Nice depuis 2011. Visitez une maison en 3D en faisant défiler la page : compteur, tableau, fils, prises, borne de recharge. Dépannage 7 jours sur 7.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Suivez le courant, de la rue à la prise">
+<meta property="og:description" content="Faites défiler : vous traversez une maison et vous comprenez ce qu'il y a derrière vos murs.">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#070C16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23F6F2E9%22/%3E%3Crect x=%227%22 y=%227%22 width=%224.5%22 height=%2218%22 rx=%222%22 fill=%22%23E0352B%22/%3E%3Crect x=%2213.75%22 y=%227%22 width=%224.5%22 height=%2218%22 rx=%222%22 fill=%22%232A62D9%22/%3E%3Crect x=%2220.5%22 y=%227%22 width=%224.5%22 height=%2218%22 rx=%222%22 fill=%22%236FB52C%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+<link rel="stylesheet" href="css/visite.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Electrician","@id":"https://www.marchetti-electricite.fr/#entreprise","name":"Marchetti Électricité","description":"Électriciens à Nice depuis 2011 : dépannage, tableau électrique, rénovation, borne de recharge.","url":"https://www.marchetti-electricite.fr/","telephone":"+33465718012","foundingDate":"2011","address":{"@type":"PostalAddress","streetAddress":"9 avenue des Oliviers","postalCode":"06000","addressLocality":"Nice","addressCountry":"FR"},"areaServed":["Nice","Saint-Laurent-du-Var","Cagnes-sur-Mer","Villefranche-sur-Mer","La Trinité","Saint-André-de-la-Roche","Falicon","Colomars","Carros","Vence","Beaulieu-sur-Mer","Èze"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"07:00","closes":"22:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"94","bestRating":"5"},"priceRange":"dès 79 €"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"À quoi sert le fil vert et jaune ?","acceptedAnswer":{"@type":"Answer","text":"C'est la terre. Si un appareil a un défaut, elle évacue le courant qui fuit et fait couper le différentiel, avant que vous ne touchiez l'appareil."}},
+{"@type":"Question","name":"Pourquoi ça disjoncte quand je lance plusieurs appareils ?","acceptedAnswer":{"@type":"Answer","text":"La maison demande plus de puissance que votre abonnement n'en autorise. Le disjoncteur de branchement coupe tout. Un délesteur ou un abonnement plus élevé règle le problème."}},
+{"@type":"Question","name":"Qu'est-ce qu'un différentiel 30 mA ?","acceptedAnswer":{"@type":"Answer","text":"Un appareil du tableau qui compare le courant qui part et celui qui revient. S'il manque 30 milliampères, c'est qu'il fuit quelque part, peut-être à travers une personne : il coupe en une fraction de seconde."}},
+{"@type":"Question","name":"Faut-il un électricien qualifié pour poser une borne de recharge ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Au-dessus de 3,7 kW, la borne doit être posée par un installateur qualifié IRVE."}}
+]}]}
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body class="loading">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="chips" id="chips" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#depart" aria-label="Marchetti Électricité, retour au début">
+    <span class="wires" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span><b>Marchetti Électricité</b><small>Nice, depuis 2011</small></span>
+  </a>
+  <div class="meter" id="meter" aria-live="off"><span class="m-k">Puissance appelée</span><span class="m-v"><b id="kva">2,2</b> kVA <small>sur 9</small></span><i class="m-bar"><s id="kbar"></s></i></div>
+  <a class="tbtn phone" href="tel:+33465718012">04 65 71 80 12</a>
+  <a class="tbtn ink" href="#fin" id="go-devis">Devis<span class="m-hide">&nbsp;gratuit</span></a>
+  <button class="tbtn icon snd" type="button" aria-pressed="false" aria-label="Activer le son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</header>
+
+<nav class="rail" id="rail" aria-label="Étapes de la visite"></nav>
+<p class="hint" id="hint" aria-hidden="true"><span></span>Faites défiler pour entrer</p>
+
+<main class="route" id="route">
+  <section class="stop hero" id="depart" data-title="La rue">
+    <div class="card intro">
+      <p class="kick">Marchetti Électricité, électriciens à Nice depuis 2011</p>
+      <h1>Suivez le courant.</h1>
+      <p class="lede">De la rue jusqu'à la prise. Faites défiler : vous traversez une maison, et vous comprenez ce qu'il y a derrière vos murs.</p>
+      <p class="load" id="load"><span id="loadtxt">On allume la maison</span><i><s id="loadbar"></s></i></p>
+    </div>
+  </section>
+
+  <section class="stop" data-title="L'arrivée">
+    <article class="card">
+      <p class="kick"><span>Arrêt 1 sur 11</span> La limite de propriété</p>
+      <h2>Le courant arrive de la rue</h2>
+      <p>Le réseau public s'arrête à ce coffret. Il livre du 230 volts sur deux fils : la <b class="ph">phase</b>, qui amène le courant, et le <b class="ne">neutre</b>, qui le ramène.</p>
+      <p class="keep">Avant le compteur, tout appartient au réseau. Après, c'est votre installation, et c'est notre métier.</p>
+      <div class="svc"><h3>Ce que nous faisons</h3><p>Raccordement d'une maison neuve, déplacement d'un compteur, passage en triphasé : nous montons le dossier avec le gestionnaire du réseau et nous faisons les travaux côté maison.</p><p class="price">Sur devis <span>visite gratuite</span></p></div>
+    </article>
+  </section>
+
+  <section class="stop" data-title="Le compteur">
+    <article class="card">
+      <p class="kick"><span>Arrêt 2 sur 11</span> Dans le garage</p>
+      <h2>Le compteur mesure, le disjoncteur limite</h2>
+      <p>Le compteur vert compte ce que vous consommez. Juste en dessous, le disjoncteur de branchement coupe tout si la maison demande plus que la puissance de l'abonnement.</p>
+      <p>Ici : 9 kVA, soit environ 9 000 watts en même temps. Le chiffre en haut de l'écran vous suivra pendant toute la visite.</p>
+      <p class="keep">Un four : 2 400 W. Des plaques : 3 200 W. Une borne de recharge : 7 400 W. Gardez ces chiffres en tête.</p>
+      <div class="svc"><h3>Ce que nous faisons</h3><p>Un bilan de puissance : on additionne vos appareils et on vous dit quel abonnement il vous faut, sans payer pour rien.</p><p class="price">90 € <span>offert si des travaux suivent</span></p></div>
+    </article>
+  </section>
+
+  <section class="stop" data-title="Le tableau">
+    <article class="card">
+      <p class="kick"><span>Arrêt 3 sur 11</span> Dans le cellier</p>
+      <h2>Le tableau répartit et protège</h2>
+      <p>Chaque disjoncteur protège un fil : si le fil chauffe trop, il coupe. L'interrupteur différentiel 30 mA vous protège, vous. Il compare le courant qui part et celui qui revient. S'il en manque, c'est qu'il fuit quelque part, peut-être à travers quelqu'un. Il coupe en une fraction de seconde.</p>
+      <button class="try" type="button" data-act="test">Appuyer sur le bouton test</button>
+      <p class="keep">Ce bouton existe sur votre tableau. Appuyez dessus une fois par mois : si rien ne coupe, appelez-nous.</p>
+      <div class="svc"><h3>Ce que nous faisons</h3><p>C'est Lucas qui pose les tableaux : son escabeau et sa caisse sont encore là. Un tableau neuf, c'est une journée, avec le schéma et une étiquette sur chaque disjoncteur.</p><p class="price">Mise en sécurité dès 690 € <span>tableau neuf dès 1 190 €</span></p></div>
+    </article>
+  </section>
+
+  <section class="stop" data-title="Les fils">
+    <article class="card">
+      <p class="kick"><span>Arrêt 4 sur 11</span> Dans le mur du séjour</p>
+      <h2>Dans les murs, trois fils</h2>
+      <p>La <b class="ph">phase</b> amène le courant. Le <b class="ne">neutre</b>, toujours bleu, le ramène. La <b class="te">terre</b>, verte et jaune, ne sert à rien. Jusqu'au jour où un appareil a un défaut : elle évacue le courant qui fuit et fait couper le différentiel.</p>
+      <p>Plus un appareil consomme, plus le fil est gros : 1,5 mm² pour la lumière, 2,5 mm² pour les prises, 6 mm² pour les plaques de cuisson.</p>
+      <p class="keep">Un fil trop fin pour ce qu'on lui demande chauffe dans le mur. Beaucoup d'incendies d'origine électrique commencent ainsi.</p>
+      <div class="svc"><h3>Ce que nous faisons</h3><p>Rénovation complète ou partielle. On passe dans les cloisons, les combles et sous les plinthes pour casser le moins possible.</p><p class="price">Dès 95 € le m² <span>logement refait à neuf</span></p></div>
+    </article>
+  </section>
+
+  <section class="stop" data-title="L'interrupteur">
+    <article class="card">
+      <p class="kick"><span>Arrêt 5 sur 11</span> Sur le même mur</p>
+      <h2>L'interrupteur coupe la phase</h2>
+      <p>Un interrupteur ne coupe qu'un seul fil, la phase. Le neutre et la terre filent droit vers la lampe. Quand deux interrupteurs commandent la même lampe, on parle de va-et-vient.</p>
+      <button class="try" type="button" data-act="switch">Actionner l'interrupteur</button>
+      <p class="keep">Lampe éteinte ne veut pas dire fil sans courant. Avant de changer un luminaire, on coupe au tableau.</p>
+      <div class="svc"><h3>Ce que nous faisons</h3><p>Points lumineux, va-et-vient, variateurs, détecteurs de présence, éclairage extérieur.</p><p class="price">Point lumineux dès 95 € <span>va-et-vient dès 140 €</span></p></div>
+    </article>
+  </section>
+
+  <section class="stop" data-title="La prise">
+    <article class="card">
+      <p class="kick"><span>Arrêt 6 sur 11</span> Dans le séjour</p>
+      <h2>La prise et sa broche de terre</h2>
+      <p>Deux trous : la <b class="ph">phase</b> et le <b class="ne">neutre</b>. Et une broche qui dépasse : la <b class="te">terre</b>. Quand vous branchez un appareil en métal, sa carcasse est reliée à cette broche avant même que le courant passe.</p>
+      <p class="keep">Dans les logements anciens, beaucoup de prises n'ont pas cette broche. On peut souvent tirer la terre sans refaire les murs.</p>
+      <div class="svc"><h3>Ce que nous faisons</h3><p>Prises en plus, mise à la terre, prises réseau pour la box et le bureau. Fini les multiprises en cascade derrière la télé.</p><p class="price">Prise supplémentaire dès 85 € <span>mise à la terre d'un circuit dès 180 €</span></p></div>
+      <blockquote class="quote">Trois prises ajoutées dans le séjour en une matinée, sans une saignée. <cite>Hélène, Nice Cimiez, septembre 2026</cite></blockquote>
+    </article>
+  </section>
+
+  <section class="stop" data-title="La cuisine">
+    <article class="card">
+      <p class="kick"><span>Arrêt 7 sur 11</span> Dans la cuisine</p>
+      <h2>Un gros appareil, une ligne à lui</h2>
+      <p>Les plaques et le four ne partagent leur fil avec personne. Chacun a sa ligne et son disjoncteur : 32 ampères en 6 mm² pour les plaques, 20 ampères pour le four, le lave-linge et le lave-vaisselle.</p>
+      <p>On vient d'allumer les plaques et le four. Regardez le compteur, en haut : 7,8 kVA.</p>
+      <div class="svc"><h3>Ce que nous faisons</h3><p>Lignes dédiées, prises du plan de travail, hotte, éclairage sous les meubles hauts. On travaille avec votre cuisiniste.</p><p class="price">Ligne pour plaques dès 240 € <span>prise spécialisée dès 130 €</span></p></div>
+    </article>
+  </section>
+
+  <section class="stop" data-title="La salle de bains">
+    <article class="card">
+      <p class="kick"><span>Arrêt 8 sur 11</span> Dans la salle de bains</p>
+      <h2>L'eau et le courant, chacun sa zone</h2>
+      <p>Autour de la douche, la norme dessine des volumes. <b class="v0">Volume 0</b>, dans le receveur : rien, sauf de la très basse tension. <b class="v1">Volume 1</b>, au-dessus : des appareils prévus pour les jets d'eau. <b class="v2">Volume 2</b>, à 60 cm autour : le sèche-serviettes et les luminaires protégés contre les projections.</p>
+      <p class="keep">Pas de prise ordinaire à moins de 60 cm de la douche. Et tout ce qui est en métal est relié à la terre.</p>
+      <div class="svc"><h3>Ce que nous faisons</h3><p>Mise en conformité, sèche-serviettes, miroir éclairant, ventilation. Le sèche-serviettes vient de s'allumer : 8,6 kVA au compteur.</p><p class="price">Mise en conformité dès 450 € <span>sèche-serviettes posé dès 190 €</span></p></div>
+    </article>
+  </section>
+
+  <section class="stop" data-title="La borne">
+    <article class="card">
+      <p class="kick"><span>Arrêt 9 sur 11</span> Dans la cour</p>
+      <h2>La borne : plus que tout le reste réuni</h2>
+      <p>Une borne de 7,4 kW charge une voiture en une nuit. Mais le four et les plaques sont restés allumés. La maison demande maintenant 16 kVA, pour 9 autorisés.</p>
+      <p>Vous devinez la suite.</p>
+      <p class="keep">Au-dessus de 3,7 kW, une borne doit être posée par un installateur qualifié IRVE. Sarah, qui pose les nôtres, l'est.</p>
+      <div class="svc"><h3>Ce que nous faisons</h3><p>Borne posée en une demi-journée, avec sa ligne et sa protection. On ajoute un pilotage de charge : la borne ralentit toute seule quand la maison a besoin de courant.</p><p class="price">Borne 7,4 kW posée dès 1 390 € <span>pilotage de charge dès 290 €</span></p></div>
+    </article>
+  </section>
+
+  <section class="stop" data-title="La panne">
+    <article class="card dark">
+      <p class="kick"><span>Arrêt 10 sur 11</span> Dans le séjour</p>
+      <h2>Et tout s'éteint</h2>
+      <p>Le disjoncteur de branchement a fait son travail : trop de puissance demandée, il a tout coupé. C'est la panne la plus fréquente, et la moins grave.</p>
+      <p>Les deux autres : un appareil en défaut qui fait sauter le différentiel, ou une ligne en surcharge. Dans les deux cas, on mesure, on isole, on répare.</p>
+      <p class="keep">Débranchez les gros appareils, puis réarmez. Si ça ressaute tout de suite, ou si ça sent le brûlé : n'insistez pas.</p>
+      <div class="svc"><h3>Dépannage, 7 jours sur 7, de 7 h à 22 h</h3><p class="price">79 € en semaine <span>129 € le soir et le week-end, première demi-heure comprise</span></p><a class="call" href="tel:+33465718012">04 65 71 80 12</a></div>
+      <p class="next">Continuez à défiler : on réarme.</p>
+    </article>
+  </section>
+
+  <section class="stop" data-title="Dehors">
+    <article class="card">
+      <p class="kick"><span>Arrêt 11 sur 11</span> Sur la terrasse</p>
+      <h2>Dehors, le courant demande plus de soin</h2>
+      <p>Le projecteur du bassin fonctionne en 12 volts : même en cas de défaut, il ne peut pas vous blesser. La pompe, les bornes du jardin et le portail ont leur propre différentiel, et des câbles enterrés sous gaine.</p>
+      <p class="keep">Une rallonge qui traverse la pelouse n'est pas une installation. La pluie finit toujours par trouver la prise.</p>
+      <div class="svc"><h3>Ce que nous faisons</h3><p>Coffret de piscine, éclairage de jardin, alimentation de portail, prises extérieures étanches.</p><p class="price">Coffret de piscine dès 480 € <span>point lumineux de jardin dès 120 €</span></p></div>
+    </article>
+  </section>
+
+  <section class="stop last" id="fin" data-title="Votre maison">
+    <article class="card wide">
+      <p class="kick"><span>Fin de la visite</span> Et chez vous ?</p>
+      <h2>Vous savez maintenant d'où vient le courant de votre prise.</h2>
+      <p class="lede">Chez vous, le trajet est le même. S'il coince quelque part, on vient voir.</p>
+
+      <h3 class="sec">Les prix</h3>
+      <dl class="prices">
+        <div><dt>Dépannage en semaine, 8 h à 18 h</dt><dd>79 €</dd></div>
+        <div><dt>Dépannage le soir et le week-end</dt><dd>129 €</dd></div>
+        <div><dt>Mise en sécurité d'un tableau</dt><dd>dès 690 €</dd></div>
+        <div><dt>Tableau neuf</dt><dd>dès 1 190 €</dd></div>
+        <div><dt>Borne de recharge 7,4 kW</dt><dd>dès 1 390 €</dd></div>
+        <div><dt>Prise supplémentaire</dt><dd>dès 85 €</dd></div>
+        <div><dt>Rénovation complète</dt><dd>dès 95 € le m²</dd></div>
+      </dl>
+      <p class="note">Prix TTC de départ. Le devis est gratuit et le prix annoncé ne bouge pas en cours de chantier.</p>
+
+      <h3 class="sec">Ils nous ont ouvert leur porte</h3>
+      <ul class="quotes">
+        <li><blockquote>Plus de courant un dimanche soir. Lucas était là en une heure, c'était le lave-linge.</blockquote><cite>Patrick, Saint-Laurent-du-Var, octobre 2026</cite></li>
+        <li><blockquote>Borne posée par Sarah en une matinée. Elle a réglé le pilotage : ça ne disjoncte plus quand on cuisine.</blockquote><cite>Nadia, Cagnes-sur-Mer, août 2026</cite></li>
+        <li><blockquote>Tableau de 1979 remplacé en une journée. Chaque disjoncteur a son étiquette.</blockquote><cite>Jeanne, Nice Nord, juin 2026</cite></li>
+      </ul>
+      <p class="note">4,9 sur 5, sur 94 avis Google.</p>
+
+      <h3 class="sec">L'équipe</h3>
+      <ul class="team">
+        <li><b>Lucas Marchetti</b> a fondé l'entreprise en 2011. Les tableaux et les pannes, c'est lui.</li>
+        <li><b>Sarah Benali</b> pose les bornes de recharge et tout ce qui se pilote depuis un téléphone. Qualifiée IRVE.</li>
+        <li><b>Théo</b>, apprenti en deuxième année, prépare le matériel dans la camionnette.</li>
+      </ul>
+
+      <h3 class="sec">Le secteur</h3>
+      <p>Nice et les communes voisines, en moins de deux heures pour une panne.</p>
+      <ul class="towns"><li>Nice</li><li>Saint-Laurent-du-Var</li><li>Cagnes-sur-Mer</li><li>Villefranche-sur-Mer</li><li>La Trinité</li><li>Saint-André-de-la-Roche</li><li>Falicon</li><li>Colomars</li><li>Carros</li><li>Vence</li><li>Beaulieu-sur-Mer</li><li>Èze</li></ul>
+
+      <h3 class="sec" id="devis">Demander un devis</h3>
+      <form class="form" id="form" novalidate>
+        <div class="f"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required></div>
+        <div class="f"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" required></div>
+        <div class="f full"><label for="f-besoin">C'est pour</label><select id="f-besoin" name="besoin"><option>Une panne</option><option>Un tableau électrique</option><option>Une borne de recharge</option><option>Des prises ou de l'éclairage</option><option>Une rénovation</option><option>Autre chose</option></select></div>
+        <div class="f full"><label for="f-msg">Quelques mots</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+        <button class="send" type="submit">Envoyer</button>
+        <p class="fmsg" id="fmsg" role="status"></p>
+      </form>
+      <a class="call" href="tel:+33465718012">04 65 71 80 12</a>
+      <p class="legal">Marchetti Électricité, 9 avenue des Oliviers, 06000 Nice. Qualifelec, mention IRVE. Assurance décennale. Entreprise fictive de démonstration.</p>
+    </article>
+  </section>
+</main>
+
+<script type="module" src="js/visite.js"></script>
+<noscript><style>#scene,.rail,.hint,.chips,.meter{display:none}body{overflow:auto!important}.route{background:#F6F2E9}</style></noscript>
+</body>
+</html>

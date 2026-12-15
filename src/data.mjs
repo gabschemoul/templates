@@ -48,6 +48,17 @@ export const templates = [
     ],
   },
   {
+    slug: 'marchetti-electricite', src: 'marchetti-electricite', name: 'Marchetti Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Nice', series: 'mesure',
+    look: 'Visite 3D vue de l\'intérieur',
+    short: "On traverse une maison en 3D en faisant défiler la page, et on suit le courant de la rue à la prise.",
+    lead: "Un site pour un électricien, à visiter comme une maison. Le visiteur n'a rien à piloter : il fait défiler la page et il avance, à hauteur d'yeux, de la rue au jardin. À chaque arrêt, un cartel explique une notion d'électricité, puis la prestation et son prix.",
+    strengths: [
+      ['Le défilement fait avancer', "Coffret, compteur, tableau, séjour, cuisine, salle de bains, borne, jardin : treize arrêts reliés par un câble à trois fils qui se déroule devant le visiteur."],
+      ['On apprend en regardant', "Le mur du séjour devient transparent et montre la phase, le neutre et la terre. Le bouton test fait tomber le différentiel. Les volumes de sécurité apparaissent autour de la douche."],
+      ['La coupure en direct', "Le compteur suit la visite : plaques, four, puis la voiture qui se branche. À 16 kVA pour 9 autorisés, tout s'éteint, on finit à la lampe torche et le dépannage se présente tout seul."],
+    ],
+  },
+  {
     slug: 'fabre-electricite', src: 'fabre-electricite', name: 'Fabre Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Montpellier', series: 'mesure',
     look: 'Villa en 3D, de nuit',
     short: "On allume les appareils d'une villa en 3D jusqu'à faire sauter les plombs.",
