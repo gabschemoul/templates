@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/catalogue/batisseurs/:path*", "destination": "/catalogue/maconnerie-fourcade/:path*", "permanent": true },
+    { "source": "/catalogue/atelier-maconnerie/:path*", "destination": "/catalogue/le-bras-maconnerie/:path*", "permanent": true }
+  ]
+}

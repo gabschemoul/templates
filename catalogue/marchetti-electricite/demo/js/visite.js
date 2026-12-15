@@ -177,6 +177,15 @@ canvas.addEventListener('pointerup', (e) => {
 // ---------- repères, formulaire, démarrage ----------
 function buildRail() { const rail = $('#rail'); stops.forEach((el, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span>${el.dataset.title}</span><i></i>`; b.setAttribute('aria-label', 'Aller à : ' + el.dataset.title); b.addEventListener('click', () => goStop(i)); rail.appendChild(b); railBtns.push(b); }); }
 function goStop(i, instant) { const y = i === 0 ? 0 : anchors[i][0] + (anchors[i][1] - anchors[i][0]) * 0.42; scrollTo({ top: y, behavior: instant || reduce ? 'auto' : 'smooth' }); }
+{ // menu des étapes (tablette et téléphone)
+  const rail = $('#rail'), mb = $('.menu-btn');
+  const setMenu = (o, focusBtn) => { rail.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); if (!o && focusBtn) mb.focus(); };
+  mb.addEventListener('click', () => setMenu(!rail.classList.contains('open')));
+  rail.addEventListener('click', (e) => { if (e.target.closest('button')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rail.classList.contains('open')) setMenu(false, true); });
+  document.addEventListener('pointerdown', (e) => { if (rail.classList.contains('open') && !e.target.closest('#rail, .menu-btn')) setMenu(false); });
+  matchMedia('(min-width: 1001px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+}
 $('#go-devis').addEventListener('click', (e) => { e.preventDefault(); $('#devis').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); });
 $('.brand').addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
 const form = $('#form'), fmsg = $('#fmsg');

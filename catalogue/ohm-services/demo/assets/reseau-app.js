@@ -19,8 +19,16 @@ if (clocks.length) { tick(); setInterval(tick, 1000); }
 const cv = $("[data-wave]");
 if (cv) {
   const g = cv.getContext("2d"); let w, h, mx = .5, my = .5, amp = 1, vis = true;
-  const size = () => { const r = cv.getBoundingClientRect(), pr = Math.min(devicePixelRatio, 2); w = r.width; h = r.height; cv.width = w * pr; cv.height = h * pr; g.setTransform(pr, 0, 0, pr, 0, 0); };
-  size(); addEventListener("resize", size);
+  // les ondes passent dans la bande libre sous le texte du hero (jamais à travers le paragraphe)
+  const hero = cv.parentElement, proofs = $(".r-proofs", hero) || $(".hero-actions", hero), con = $(".r-console", hero);
+  let y0 = 0, A = 0;
+  const band = () => {
+    const cr = cv.getBoundingClientRect(), top = (proofs ? proofs.getBoundingClientRect().bottom - cr.top : h * .62) + 12;
+    let bot = h - 6; if (con) { const ct = con.getBoundingClientRect().top - cr.top; if (ct > top) bot = Math.min(bot, ct - 12); }
+    y0 = (top + bot) / 2; A = Math.max(0, (bot - top) / 2);
+  };
+  const size = () => { const r = cv.getBoundingClientRect(), pr = Math.min(devicePixelRatio, 2); w = r.width; h = r.height; cv.width = w * pr; cv.height = h * pr; g.setTransform(pr, 0, 0, pr, 0, 0); band(); };
+  size(); addEventListener("resize", size); addEventListener("load", size); if (document.fonts) document.fonts.ready.then(size);
   addEventListener("pointermove", e => { mx = e.clientX / innerWidth; my = e.clientY / innerHeight; amp = 1.8; }, { passive: true });
   new IntersectionObserver(en => { vis = en[0].isIntersecting; }).observe(cv);
   const lines = [[ACC, .55, 1.6, 0], ["#7aa2ff", .35, 2.4, 1.3], [VOLT, .5, 1.1, 2.1]];
@@ -31,7 +39,7 @@ if (cv) {
         g.beginPath(); g.strokeStyle = col; g.globalAlpha = a; g.lineWidth = i === 2 ? 1.2 : 1.6;
         for (let x = 0; x <= w; x += 4) {
           const k = x / w, near = Math.exp(-Math.pow((k - mx) * 4, 2));
-          const y = h * (.62 + (my - .5) * .1) + Math.sin(k * Math.PI * 2 * f + t / 900 + ph) * (18 + near * 46 * amp) * Math.sin(k * Math.PI);
+          const y = y0 + Math.sin(k * Math.PI * 2 * f + t / 900 + ph) * (18 + near * 46 * amp) * Math.min(1, A / 101) * Math.sin(k * Math.PI);
           x ? g.lineTo(x, y) : g.moveTo(x, y);
         }
         g.stroke();
@@ -131,7 +139,7 @@ if (net && D.geo) {
       map.addLayer({ id: "l-flow", type: "line", source: "lines", layout: { "line-cap": "round" }, paint: { "line-color": ACC, "line-width": 2.4, "line-dasharray": [0, 4, 3] } });
       map.addLayer({ id: "l-sel", type: "line", source: "lines", filter: ["==", ["get", "name"], ""], layout: { "line-cap": "round" }, paint: { "line-color": VOLT, "line-width": 5, "line-blur": 1 } });
       map.addSource("lab", { type: "geojson", data: D.geo.labels });
-      map.addLayer({ id: "lab", type: "symbol", source: "lab", layout: { "text-field": ["get", "name"], "text-font": ["literal", ["Noto Sans Bold"]], "text-size": ["case", ["==", ["get", "main"], 1], 15, 12] }, paint: { "text-color": "#0a1431", "text-halo-color": "#fff", "text-halo-width": 2 } });
+      map.addLayer({ id: "lab", type: "symbol", source: "lab", layout: { "text-offset": ["case", ["==", ["get", "main"], 1], ["literal", [0, 1.4]], ["literal", [0, 0]]], "text-field": ["get", "name"], "text-font": ["literal", ["Noto Sans Bold"]], "text-size": ["case", ["==", ["get", "main"], 1], 15, 12] }, paint: { "text-color": "#0a1431", "text-halo-color": "#fff", "text-halo-width": 2 } });
       const pin = document.createElement("div"); pin.className = "zv-pin"; pin.innerHTML = "<i></i><b></b><b></b>";
       new ml.Marker({ element: pin }).setLngLat(C0).addTo(map);
       // le courant circule le long des lignes

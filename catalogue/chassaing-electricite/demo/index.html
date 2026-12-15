@@ -4,11 +4,17 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Électricien à Clermont-Ferrand, de la cave au grenier | Électricité Chassaing</title>
+<title>Électricien à Clermont-Ferrand, pour toute la maison | Électricité Chassaing</title>
 <meta name="description" content="Tableaux, rénovation, éclairage, VMC, bornes de recharge à Clermont-Ferrand et autour. Lucie et Rémi Chassaing, électriciens depuis 2009. Devis gratuit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,400..900&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Electrician","@id":"#entreprise","name":"Électricité Chassaing","description":"Lucie et Rémi Chassaing, électriciens à Clermont-Ferrand depuis 2009 : tableaux, rénovation, éclairage, VMC, bornes de recharge.","telephone":"+33465716318","foundingDate":"2009","address":{"@type":"PostalAddress","streetAddress":"27 rue Fontgiève","postalCode":"63000","addressLocality":"Clermont-Ferrand","addressCountry":"FR"},"areaServed":["Clermont-Ferrand","Chamalières","Royat","Aubière","Beaumont","Ceyrat","Durtol","Gerzat","Lempdes","Cournon-d'Auvergne","Pont-du-Château","Riom"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:30"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"134","bestRating":"5"},"priceRange":"dès 45 €"},
+{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mon tableau a encore des fusibles, c'est dangereux ?","acceptedAnswer":{"@type":"Answer","text":"Il ne protège pas les personnes : sans différentiel 30 mA, un défaut peut passer par vous. C'est souvent la première chose qu'on change."}},{"@type":"Question","name":"Faut-il tout refaire pour poser une borne ?","acceptedAnswer":{"@type":"Answer","text":"Non. La borne a sa propre ligne depuis le tableau. On vérifie juste l'abonnement et la place dans le tableau."}},{"@type":"Question","name":"Une rénovation complète, ça dure combien ?","acceptedAnswer":{"@type":"Answer","text":"Deux à trois semaines pour 90 m². Le courant revient chaque soir, vous restez chez vous."}},{"@type":"Question","name":"Vous faites les petits dépannages ?","acceptedAnswer":{"@type":"Answer","text":"Oui, du lundi au vendredi. 79 € le déplacement et la première demi-heure dans Clermont."}}]}
+]}
+</script>
 <style>
 :root {
   --bg: #E3ECEE;
@@ -42,19 +48,21 @@ ul, ol { padding: 0; list-style: none; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
 .logo svg { width: 34px; height: 34px; }
 .logo b { font-weight: 900; font-stretch: 80%; font-size: 24px; letter-spacing: .01em; line-height: 1; }
-.logo span { display: block; font-size: 13px; color: var(--soft); font-weight: 500; }
+.logo span { display: block; font-size: 13px; color: var(--soft); font-weight: 500; white-space: nowrap; }
+@media (min-width: 1241px) { .logo span { display: none; } }
 .nav { display: flex; gap: 22px; font-size: 15.5px; font-weight: 600; white-space: nowrap; }
 .nav a { text-decoration: none; }
 .nav a:hover { text-decoration: underline; text-decoration-color: var(--lamp); text-decoration-thickness: 4px; text-underline-offset: 4px; }
 .tel { font-weight: 800; font-size: 19px; text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #fff; border: 2px solid var(--ink); font: 700 16px/1 var(--font); text-decoration: none; cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #fff; border: 2px solid var(--ink); font: 700 16px/1 var(--font); text-decoration: none; cursor: pointer; white-space: nowrap; }
 .btn:hover { background: #000; }
 .btn.light { background: var(--lamp); border-color: var(--lamp); color: var(--ink); }
 .btn.light:hover { background: #ffd666; }
 
 .hero { padding-top: clamp(28px, 4vw, 52px); }
 .hero-text { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px 56px; align-items: end; margin-bottom: 26px; }
-h1 { font-weight: 900; font-stretch: 78%; font-size: clamp(40px, 6.2vw, 86px); line-height: .95; letter-spacing: -.01em; }
+h1 { font-weight: 900; font-stretch: 78%; font-size: clamp(38px, 5.6vw, 76px); line-height: .95; letter-spacing: -.01em; text-wrap: balance; }
+.nw { white-space: nowrap; }
 .hero-text p { font-size: 18.5px; color: var(--soft); max-width: 42ch; }
 .hero-text .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
@@ -117,7 +125,7 @@ h1 { font-weight: 900; font-stretch: 78%; font-size: clamp(40px, 6.2vw, 86px); l
 
 /* Sections */
 .block { padding-top: clamp(64px, 8vw, 110px); }
-h2.t { font-weight: 900; font-stretch: 80%; font-size: clamp(32px, 4.2vw, 54px); line-height: .98; max-width: 18ch; }
+h2.t { font-weight: 900; font-stretch: 80%; font-size: clamp(32px, 4.2vw, 54px); line-height: .98; max-width: 18ch; text-wrap: balance; }
 .lede { color: var(--soft); max-width: 56ch; margin-top: 12px; }
 .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 56px; align-items: end; margin-bottom: 32px; }
 
@@ -191,6 +199,8 @@ form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .f input, .f select, .f textarea { font: 16px/1.4 var(--font); color: var(--ink); min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--bg); width: 100%; }
 .f textarea { resize: vertical; }
 form .btn { justify-self: start; }
+.f [aria-invalid="true"] { border-color: #B3261E; box-shadow: 0 0 0 1px #B3261E; }
+.err { grid-column: 1 / -1; color: #B3261E; font-weight: 700; font-size: 15px; }
 .sent { grid-column: 1 / -1; background: var(--lit); border: 1.5px solid var(--ink); border-radius: 12px; padding: 12px 14px; font-weight: 700; }
 
 .foot { margin-top: clamp(64px, 8vw, 110px); background: var(--stone); color: #E9EAEA; padding: 36px 0 96px; font-size: 15px; }
@@ -202,6 +212,18 @@ form .btn { justify-self: start; }
 .callbar { display: none; }
 
 @media (max-width: 1240px) { .nav { display: none; } }
+.menu-btn { display: none; flex: none; width: 46px; height: 46px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; padding: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.menu-btn i { display: block; width: 18px; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.menu-btn[aria-expanded="true"] { background: var(--lamp); }
+.menu-btn[aria-expanded="true"] i:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] i:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+@media (max-width: 1240px) {
+  .menu-btn { display: inline-flex; }
+  .top.open .nav { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; padding: 4px clamp(18px, 4vw, 44px) 16px; background: var(--bg); border-bottom: 2px solid var(--ink); white-space: normal; font-size: 18px; }
+  .top.open .nav a { padding: 13px 0; border-top: 1px solid var(--line); }
+  .top.open .nav a:first-child { border-top: 0; }
+}
 @media (max-width: 1080px) {
   .stage { grid-template-columns: minmax(0, 1fr); }
   .side { border-left: 0; border-top: 2px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; }
@@ -221,11 +243,20 @@ form .btn { justify-self: start; }
 @media (max-width: 640px) {
   .logo span { display: none; }
   .tel { font-size: 16px; }
+  .top .wrap { gap: 14px; }
   .side { grid-template-columns: minmax(0, 1fr); }
   .switches { border-right: 0; border-bottom: 2px solid var(--ink); }
   .stage { border-radius: 12px; }
   form { grid-template-columns: minmax(0, 1fr); }
   .f.h { grid-column: 1 / -1; }
+}
+@media (max-width: 380px) {
+  .top .wrap { gap: 10px; }
+  .logo { gap: 7px; }
+  .logo svg { width: 30px; height: 30px; }
+  .logo b { font-size: 21px; }
+  .tel { font-size: 14px; }
+  .callbar a { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 #house .smoke circle { fill: #E8ECEC; opacity: 0; animation: smoke 4.5s ease-out infinite; transform-box: fill-box; transform-origin: center; }
@@ -291,16 +322,17 @@ form .btn { justify-self: start; }
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 16 L17 5 L30 16 V30 H4 Z" fill="#4E4F55" stroke="#1E2428" stroke-width="2" stroke-linejoin="round"/><rect x="11" y="17" width="12" height="9" fill="#FFC83D" stroke="#1E2428" stroke-width="2"/></svg><div><b>Chassaing</b><span>Électricité, Clermont-Ferrand</span></div></a>
-    <nav class="nav" aria-label="Navigation principale"><a href="#travaux">Travaux et prix</a><a href="#chantiers">Chantiers</a><a href="#volvic">Maisons anciennes</a><a href="#avis">Avis</a><a href="#secteur">Secteur</a></nav>
+    <nav class="nav" id="nav" aria-label="Navigation principale"><a href="#travaux">Travaux et prix</a><a href="#chantiers">Chantiers</a><a href="#volvic">Maisons anciennes</a><a href="#avis">Avis</a><a href="#secteur">Secteur</a></nav>
     <a class="tel" href="tel:+33465716318">04 65 71 63 18</a>
     <a class="btn" href="#contact">Demander un devis</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
   </div>
 </header>
 
 <main>
   <section class="wrap hero">
     <div class="hero-text">
-      <h1>L'électricité de la cave au grenier, à Clermont-Ferrand</h1>
+      <h1>L'électricité de toute la maison, à <span class="nw">Clermont-Ferrand</span></h1>
       <div>
         <p>Lucie et Rémi Chassaing posent des tableaux, refont des installations entières, installent l'éclairage, la ventilation et les bornes de recharge, depuis 2009.</p>
         <div class="cta"><a class="btn" href="#contact">Demander un devis gratuit</a><a class="btn light" href="tel:+33465716318">Appeler</a></div>
@@ -421,9 +453,9 @@ form .btn { justify-self: start; }
   <section class="block wrap" id="conseils">
     <div class="head"><h2 class="t">Nos conseils</h2><p class="lede">Ce qu'on explique le plus souvent au téléphone.</p></div>
     <div class="tips">
-      <a class="tip" href="#questions"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="6" fill="#E3E6E6" stroke="#1E2428" stroke-width="3"/><path d="M20 22 H44 M20 32 H44 M20 42 H44" stroke="#1E2428" stroke-width="4"/></svg><h3>Lire son tableau en 5 minutes</h3><p>Différentiel, disjoncteur, repérage : ce qu'il faut regarder avant d'appeler.</p></a>
-      <a class="tip" href="#questions"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="28" r="14" fill="#FFC83D" stroke="#1E2428" stroke-width="3"/><path d="M26 44 H38 M27 50 H37" stroke="#1E2428" stroke-width="3" stroke-linecap="round"/></svg><h3>Éclairer une maison en pierre</h3><p>Murs épais, plafonds hauts : où mettre les points lumineux.</p></a>
-      <a class="tip" href="#questions"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="10" width="20" height="34" rx="5" fill="#E3E6E6" stroke="#fff" stroke-width="3"/><path d="M32 44 C32 56 20 54 18 48" fill="none" stroke="#fff" stroke-width="3"/></svg><h3>Borne ou prise renforcée ?</h3><p>Ce qui change selon vos trajets et votre abonnement.</p></a>
+      <a class="tip" href="#q-tableau"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="6" fill="#E3E6E6" stroke="#1E2428" stroke-width="3"/><path d="M20 22 H44 M20 32 H44 M20 42 H44" stroke="#1E2428" stroke-width="4"/></svg><h3>Lire son tableau en 5&nbsp;minutes</h3><p>Différentiel, disjoncteur, repérage&nbsp;: ce qu'il faut regarder avant d'appeler.</p></a>
+      <a class="tip" href="#volvic"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="28" r="14" fill="#FFC83D" stroke="#1E2428" stroke-width="3"/><path d="M26 44 H38 M27 50 H37" stroke="#1E2428" stroke-width="3" stroke-linecap="round"/></svg><h3>Éclairer une maison en pierre</h3><p>Murs épais, plafonds hauts&nbsp;: où mettre les points lumineux.</p></a>
+      <a class="tip" href="#q-borne"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="10" width="20" height="34" rx="5" fill="#E3E6E6" stroke="#fff" stroke-width="3"/><path d="M32 44 C32 56 20 54 18 48" fill="none" stroke="#fff" stroke-width="3"/></svg><h3>Borne ou prise renforcée&nbsp;?</h3><p>Ce qui change selon vos trajets et votre abonnement.</p></a>
     </div>
   </section>
 
@@ -439,7 +471,7 @@ form .btn { justify-self: start; }
   <section class="block wrap" id="questions">
     <div class="head"><h2 class="t">Posez-nous la question</h2><p class="lede">Les questions qu'on reçoit le plus souvent par SMS. Touchez-en une.</p></div>
     <div class="chat">
-      <div class="screen" id="screen" aria-live="polite"><p class="who"><i>L</i><span>Lucie<small>Électricité Chassaing</small></span></p><p class="msg her">Bonjour, c'est Lucie. Une question sur votre installation ?</p></div>
+      <div class="screen" id="screen" aria-live="polite"><p class="who"><i>L</i><span>Lucie<small>Électricité Chassaing</small></span></p><p class="msg her">Bonjour, c'est Lucie. Une question sur votre installation&nbsp;?</p></div>
       <div class="chips" id="chips"><p>Vos questions</p></div>
     </div>
   </section>
@@ -450,7 +482,7 @@ form .btn { justify-self: start; }
         <h2 class="t">Un devis, une question</h2>
         <a class="big" href="tel:+33465716318">04 65 71 63 18</a>
         <p class="lede" style="margin-top:0">Ou laissez un message ici, nous répondons le jour même.</p>
-        <dl><dt>Atelier</dt><dd>27 rue Fontgiève, 63000 Clermont-Ferrand</dd><dt>Horaires</dt><dd>Lundi au vendredi, 8 h à 18 h 30</dd><dt>Mobile</dt><dd><a href="tel:+33639986318">06 39 98 63 18</a></dd></dl>
+        <dl><dt>Atelier</dt><dd>27 rue Fontgiève, 63000 Clermont-Ferrand</dd><dt>Horaires</dt><dd>Lundi au vendredi, 8&nbsp;h à 18&nbsp;h&nbsp;30</dd><dt>Mobile</dt><dd><a href="tel:+33639986318">06 39 98 63 18</a></dd></dl>
       </div>
       <form id="form" novalidate>
         <div class="f h"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required></div>
@@ -466,7 +498,7 @@ form .btn { justify-self: start; }
 
 <footer class="foot">
   <div class="wrap">
-    <div><b>Électricité Chassaing</b><p>27 rue Fontgiève, 63000 Clermont-Ferrand. 04 65 71 63 18. Électriciens depuis 2009, qualification IRVE, assurance décennale.</p></div>
+    <div><b>Électricité Chassaing</b><p>27 rue Fontgiève, 63000 Clermont-Ferrand. 04&nbsp;65&nbsp;71&nbsp;63&nbsp;18. Électriciens depuis 2009, qualification IRVE, assurance décennale.</p></div>
     <div><b>Le site</b><ul><li><a href="#travaux">Travaux et prix</a></li><li><a href="#volvic">Maisons anciennes</a></li><li><a href="#avis">Avis</a></li><li><a href="#contact">Contact</a></li></ul></div>
     <div><b>Secteur</b><p>Clermont-Ferrand, Chamalières, Royat, Aubière, Beaumont, Cournon-d'Auvergne, Riom.</p></div>
   </div>
@@ -640,33 +672,50 @@ toggle('sejour'); toggle('cuisine');
 
 // Questions en SMS
 const QA = [
-  ['Mon tableau a encore des fusibles, c\'est dangereux ?', 'Il ne protège pas les personnes : sans différentiel 30 mA, un défaut peut passer par vous. C\'est souvent la première chose qu\'on change.'],
-  ['Faut-il tout refaire pour poser une borne ?', 'Non. La borne a sa propre ligne depuis le tableau. On vérifie juste l\'abonnement et la place dans le tableau.'],
-  ['Une rénovation complète, ça dure combien ?', 'Deux à trois semaines pour 90 m². Le courant revient chaque soir, vous restez chez vous.'],
-  ['Vous faites les petits dépannages ?', 'Oui, du lundi au vendredi. 79 € le déplacement et la première demi-heure dans Clermont.'],
+  ['Mon tableau a encore des fusibles, c\'est dangereux\u00a0?', 'Il ne protège pas les personnes : sans différentiel 30 mA, un défaut peut passer par vous. C\'est souvent la première chose qu\'on change.'],
+  ['Faut-il tout refaire pour poser une borne\u00a0?', 'Non. La borne a sa propre ligne depuis le tableau. On vérifie juste l\'abonnement et la place dans le tableau.'],
+  ['Une rénovation complète, ça dure combien\u00a0?', 'Deux à trois semaines pour 90 m². Le courant revient chaque soir, vous restez chez vous.'],
+  ['Vous faites les petits dépannages\u00a0?', 'Oui, du lundi au vendredi. 79 € le déplacement et la première demi-heure dans Clermont.'],
 ];
 const screen = document.getElementById('screen'), chips = document.getElementById('chips');
-chips.insertAdjacentHTML('beforeend', QA.map(([q], i) => `<button type="button" data-i="${i}">${q}</button>`).join(''));
-chips.addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b || b.disabled) return;
+const QID = ['tableau', 'borne', 'renovation', 'depannage'];
+chips.insertAdjacentHTML('beforeend', QA.map(([q], i) => `<button type="button" id="q-${QID[i]}" data-i="${i}">${q}</button>`).join(''));
+function ask(b) {
+  if (!b || b.disabled) return;
   b.disabled = true; const [q, a] = QA[b.dataset.i];
   const add = (cls, html) => { const m = document.createElement('p'); m.className = 'msg ' + cls; m.innerHTML = html; screen.appendChild(m); m.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return m; };
   add('me', q);
   const dots = add('her dots', '<span></span><span></span><span></span>');
   setTimeout(() => { dots.remove(); add('her', a); }, 900);
-});
+}
+chips.addEventListener('click', (e) => ask(e.target.closest('button')));
+// Les cartes « Nos conseils » mènent à leur question : on la pose dans la conversation
+const askHash = () => { const b = /^#q-[a-z]+$/.test(location.hash) && document.querySelector(location.hash); if (b && chips.contains(b)) setTimeout(() => ask(b), 500); };
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#q-"]'); if (a) { const b = document.querySelector(a.getAttribute('href')); if (b && chips.contains(b)) setTimeout(() => ask(b), 500); } });
+askHash(); addEventListener('hashchange', askHash);
 
 const form = document.getElementById('form');
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   const bad = [...form.querySelectorAll('[required]')].filter((f) => !f.value.trim());
   form.querySelectorAll('[required]').forEach((f) => f.setAttribute('aria-invalid', String(bad.includes(f))));
-  if (bad.length) { bad[0].focus(); return; }
+  form.querySelector('.err')?.remove();
+  if (bad.length) { form.querySelector('button[type="submit"]').insertAdjacentHTML('beforebegin', '<p class="err" role="alert">Indiquez votre nom et votre téléphone pour que nous puissions vous rappeler.</p>'); bad[0].focus(); return; }
   form.querySelector('.sent')?.remove();
   form.insertAdjacentHTML('beforeend', '<p class="sent" role="status">Message reçu. Nous vous rappelons aujourd\'hui.</p>');
 });
 }
 
+// Menu (tablette et téléphone)
+{
+  const top = document.querySelector('.top'), mb = top.querySelector('.menu-btn'), nav = document.getElementById('nav');
+  const setMenu = (o, focusBtn) => { top.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); mb.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu'); if (!o && focusBtn) mb.focus(); };
+  mb.addEventListener('click', () => setMenu(!top.classList.contains('open')));
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) setMenu(false, true); });
+  document.addEventListener('click', (e) => { if (top.classList.contains('open') && !top.contains(e.target)) setMenu(false); });
+  matchMedia('(min-width: 1241px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+}
 // Avant / après
 const ba = document.getElementById('ba');
 if (ba) { const r = ba.querySelector('input'); const set = () => ba.style.setProperty('--x', r.value + '%'); r.addEventListener('input', set); set(); }

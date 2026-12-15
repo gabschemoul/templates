@@ -63,7 +63,21 @@ function copyDemo(tpl) {
   const order = (r) => (r === 'index.html' ? 0 : r.startsWith('404') ? 99 : 10);
   const main = list.filter((p) => !communeRe.test(p.rel)).map((p) => ({ ...p, name: p.rel.startsWith('404') ? 'Page introuvable (404)' : label(p) }))
     .sort((a, b) => order(a.rel) - order(b.rel) || a.rel.localeCompare(b.rel));
-  return { main, communes, total: list.length };
+  // Démo d'une seule page : on liste ses sections (titre h2 et ancre) pour la fiche.
+  const sections = [];
+  if (list.length === 1) {
+    const h = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+    const parts = h.split(/<section\b/).slice(1);
+    for (const part of parts) {
+      const id = (part.match(/^[^>]*\sid="([^"]+)"/) || [])[1];
+      const body = part.split(/<\/section>/)[0];
+      const h2 = (body.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/) || [])[1];
+      if (!h2) continue;
+      const name = h2.replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ').trim();
+      if (name) sections.push({ id, name });
+    }
+  }
+  return { main, communes, sections, total: list.length };
 }
 
 // ---------- gabarit ----------
@@ -132,8 +146,8 @@ ${body(root)}
       <p>${t(studio.about)}</p>
     </div>
     <div>
-      <p class="label on-dark">Templates</p>
-      <ul>${templates.map((x) => `<li><a href="${root}catalogue/${x.slug}/">${t(x.name)}</a></li>`).join('')}</ul>
+      <p class="label on-dark">Templates par métier</p>
+      <ul>${jobs.map((j) => `<li><a href="${root}catalogue/#${j.slug}">${t(j.plural)} <span class="n">${templates.filter((x) => x.jobSlug === j.slug).length}</span></a></li>`).join('')}</ul>
     </div>
     <div>
       <p class="label on-dark">Le site</p>
@@ -211,7 +225,7 @@ function build() {
       <h1 class="display xl">Sites vitrines pour <span class="hl">artisans</span></h1>
     </div>
     <div class="hero-side rise">
-      <p class="lead">${t(`${templates.length} sites complets pour électriciens, serruriers, paysagistes, maçons et entreprises de rénovation. Chacun compte environ 25 pages, avec une page par commune desservie et un formulaire de devis.`)}</p>
+      <p class="lead">${t(`${templates.length} sites pour électriciens, plombiers, serruriers, peintres, paysagistes, maçons et autres artisans du bâtiment. Des sites sur mesure dessinés un par un, et des sites d'environ 25 pages avec une page par commune desservie.`)}</p>
       <div class="actions"><a class="btn" href="${root}catalogue/">Voir les ${templates.length} templates</a><a class="btn btn-o" href="${root}contact/">Nous écrire</a></div>
     </div>
   </div>
@@ -223,7 +237,7 @@ function build() {
 <section class="wrap block">
   <div class="facts rise">
     <div class="fact"><p class="fh">Templates</p><p class="big">${templates.length}</p><p>Deux séries : sur mesure et générateur.</p></div>
-    <div class="fact"><p class="fh">Métiers</p><p class="big">${jobs.length}</p><p>Quatre autres en préparation.</p></div>
+    <div class="fact"><p class="fh">Métiers</p><p class="big">${jobs.length}</p><p>Du tableau électrique au carrelage.</p></div>
     <div class="fact"><p class="fh">Pages en démo</p><p class="big">${totalPages}</p><p>Toutes consultables, page par page.</p></div>
     <div class="fact"><p class="fh">Pages de communes</p><p class="big">${totalCommunes}</p><p>Une par commune desservie.</p></div>
   </div>
@@ -241,12 +255,12 @@ function build() {
 </section>
 
 <section class="wrap block">
-  ${secHead(3, 'Les métiers', 'Cinq métiers, et d\'autres à venir')}
+  ${secHead(3, 'Les métiers', `${jobs.length} métiers, et d'autres à venir`)}
   <ul class="biglist">${jobs.map((j, i) => {
     const n = templates.filter((x) => x.jobSlug === j.slug).length;
     return `<li class="rise"><a href="${root}catalogue/#${j.slug}"${i === 0 ? ' class="hl"' : ''}>${t(j.plural)}<sup>${n}</sup></a></li>`;
   }).join('')}</ul>
-  <p class="note rise">En préparation : plombier, couvreur, menuisier et peintre.</p>
+  <p class="note rise">Votre métier n'y est pas ? Un template se transpose : un chauffagiste peut partir du plombier, un plâtrier du peintre.</p>
 </section>
 
 <section class="wrap block">
@@ -272,7 +286,7 @@ ${cta(root)}`,
   page({
     rel: 'catalogue/', section: 'catalogue/',
     title: `Les ${templates.length} templates de sites pour artisans | Studio Namma`,
-    desc: `Électricien, serrurier, paysagiste, maçon, rénovation : ${templates.length} templates de sites vitrines à parcourir en démo, avec leurs pages et leurs points forts.`,
+    desc: `Électricien, plombier, serrurier, peintre, paysagiste, maçon : ${templates.length} templates de sites vitrines à parcourir en démo, avec leurs pages et leurs points forts.`,
     ld: [org, crumbs([['Accueil', ''], ['Templates', 'catalogue/']]), { '@type': 'CollectionPage', name: 'Templates de sites pour artisans', url: SITE + '/catalogue/', mainEntity: { '@type': 'ItemList', itemListElement: templates.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/catalogue/${x.slug}/`, name: x.name })) } }],
     body: (root) => `
 <section class="wrap pagehead">
@@ -291,7 +305,7 @@ ${cta(root)}`,
 <section class="wrap block">
   ${secHead(1, 'Deux séries', 'Sur mesure ou générateur')}
   <div class="plain-cards">
-    <div class="pcard rise"><p class="label">Sur mesure · ${templates.filter((x) => x.series === 'mesure').length} templates</p><h3>Dessinés un par un</h3><p>Chacun a sa palette, ses polices et ses photos. Pages de services, zones, réalisations filtrables, conseils, devis en plusieurs étapes. Les classes sont pensées pour être reprises dans Webflow.</p></div>
+    <div class="pcard rise"><p class="label">Sur mesure · ${templates.filter((x) => x.series === 'mesure').length} templates</p><h3>Dessinés un par un</h3><p>Chacun a sa palette, ses polices et sa pièce maîtresse : une scène 3D, un plan qu'on annote, une fresque. La plupart tiennent sur une longue page, deux vont jusqu'au site complet avec services, zones, réalisations et devis.</p></div>
     <div class="pcard rise"><p class="label">Générateur · ${templates.filter((x) => x.series !== 'mesure').length} templates</p><h3>Deux fichiers, un site</h3><p>Un fichier métier (services, tarifs, FAQ, module interactif) et un fichier client (nom, ville, communes, avis) suffisent à produire un site d'environ 25 pages. Quatre designs au choix.</p></div>
   </div>
 </section>
@@ -309,7 +323,7 @@ ${cta(root)}`,
     page({
       rel: `catalogue/${x.slug}/`, section: 'catalogue/', type: 'article', image: `assets/img/${x.slug}-d.webp`,
       title: `${x.name}, template de site ${x.job === 'Rénovation' ? 'de rénovation' : x.job.toLowerCase()} | Studio Namma`,
-      desc: `${x.short} Template de site vitrine de ${i.total} pages pour ${x.job === 'Rénovation' ? 'une entreprise de rénovation' : 'un ' + x.job.toLowerCase()}, à voir en démo.`,
+      desc: `${x.short} Template de site vitrine ${i.total > 1 ? `de ${i.total} pages` : "d'une seule page"} pour ${x.job === 'Rénovation' ? 'une entreprise de rénovation' : 'un ' + x.job.toLowerCase()}, à voir en démo.`,
       ld: [org, crumbs([['Accueil', ''], ['Templates', 'catalogue/'], [x.name, `catalogue/${x.slug}/`]]), { '@type': 'CreativeWork', name: `Template ${x.name}`, description: x.lead, url: `${SITE}/catalogue/${x.slug}/`, image: `${SITE}/assets/img/${x.slug}-d.webp`, inLanguage: 'fr-FR', creator: { '@id': SITE + '/#studio' }, genre: 'Template de site web' }],
       body: (root) => `
 <section class="wrap pagehead">
@@ -329,7 +343,7 @@ ${cta(root)}`,
 <section class="wrap block">
   <div class="facts rise">
     <div class="fact"><p class="fh">Métier</p><p class="big">${t(x.job)}</p><p>Adaptable aux métiers proches.</p></div>
-    <div class="fact"><p class="fh">Pages</p><p class="big">${i.total}</p><p>Dont ${i.communes.length} page${i.communes.length > 1 ? 's' : ''} de commune${i.communes.length > 1 ? 's' : ''}.</p></div>
+    <div class="fact"><p class="fh">Pages</p><p class="big">${i.total}</p><p>${i.total > 1 ? (i.communes.length ? `Dont ${i.communes.length} page${i.communes.length > 1 ? 's' : ''} de commune${i.communes.length > 1 ? 's' : ''}.` : 'Sans page de commune.') : `Une page longue, en ${i.sections.length} sections.`}</p></div>
     <div class="fact"><p class="fh">Style</p><p class="big">${t(x.series === 'mesure' ? 'Sur mesure' : x.design)}</p><p>${t(x.look)}.</p></div>
     <div class="fact"><p class="fh">Ville de la démo</p><p class="big">${t(x.city)}</p><p>Entreprise fictive.</p></div>
   </div>
@@ -351,12 +365,13 @@ ${cta(root)}`,
   </div>
 </section>
 <section class="wrap block">
-  ${secHead(3, 'Les pages', `${i.total} pages dans la démo`)}
-  <ol class="rows compact">${i.main.map((p, n) => `<li class="rise"><a class="row" href="demo/${p.rel}" target="_blank" rel="noopener"><span class="n">${pad(n + 1)}</span><span class="k">${t(p.name)}</span><span class="d mono">${esc(p.rel.replace(/index\.html$/, '').replace(/\.html$/, '') || '/')}</span></a></li>`).join('')}</ol>
+  ${i.total > 1 ? secHead(3, 'Les pages', `${i.total} pages dans la démo`) : secHead(3, 'La page', `Une page, ${i.sections.length} sections`, 'Tout tient sur une seule page qui se lit en défilant. Cliquez sur une section pour l\'ouvrir dans la démo.')}
+  ${i.total === 1 ? `<ol class="rows compact">${i.sections.map((p, n) => `<li class="rise"><a class="row" href="demo/index.html${p.id ? '#' + p.id : ''}" target="_blank" rel="noopener"><span class="n">${pad(n + 1)}</span><span class="k">${t(p.name)}</span><span class="d mono">${p.id ? '#' + esc(p.id) : '/'}</span></a></li>`).join('')}</ol>` : ''}
+${i.total > 1 ? `<ol class="rows compact">${i.main.map((p, n) => `<li class="rise"><a class="row" href="demo/${p.rel}" target="_blank" rel="noopener"><span class="n">${pad(n + 1)}</span><span class="k">${t(p.name)}</span><span class="d mono">${esc(p.rel.replace(/index\.html$/, '').replace(/\.html$/, '') || '/')}</span></a></li>`).join('')}</ol>` : ''}
   ${i.communes.length ? `<h3 class="sub rise">Pages de communes</h3><ul class="pills rise">${i.communes.map((c) => `<li><a class="tag" href="demo/${c.rel}" target="_blank" rel="noopener">${t(c.name)}</a></li>`).join('')}</ul>` : ''}
 </section>
 <section class="wrap block">
-  ${secHead(4, 'À voir aussi', same.length ? `D'autres templates pour ${x.job === 'Rénovation' ? 'la rénovation' : 'les ' + jobs.find((j) => j.slug === x.jobSlug).plural.toLowerCase()}` : 'D\'autres templates')}
+  ${secHead(4, 'À voir aussi', same.length >= others.length ? `D'autres templates pour ${x.job === 'Rénovation' ? 'la rénovation' : 'les ' + jobs.find((j) => j.slug === x.jobSlug).plural.toLowerCase()}` : 'D\'autres templates')}
   <div class="cards">${others.map((y) => card(y, root, info)).join('')}</div>
   <nav class="prevnext rise" aria-label="Template précédent et suivant"><a href="${root}catalogue/${prev.slug}/">Précédent : ${t(prev.name)}</a><a href="${root}catalogue/${next.slug}/">Suivant : ${t(next.name)}</a></nav>
 </section>
@@ -478,7 +493,7 @@ ${cta(root)}`,
 <h2>Les démos</h2>
 <p>Les entreprises présentées dans les démos (noms, adresses, numéros de téléphone, SIRET, avis clients, chantiers) sont fictives. Toute ressemblance avec une entreprise existante serait fortuite.</p>
 <h2>Crédits</h2>
-<p>Photos des templates Ferrand Rénovation et Le Goff Électricité : photographes de Pexels, sous licence Pexels. Polices : Anton, Inter Tight et JetBrains Mono, sous licence SIL Open Font License, hébergées sur ce site.</p>
+<p>Photos des démos : photographes de Pexels, sous licence Pexels. Polices : Anton, Inter Tight et JetBrains Mono, sous licence SIL Open Font License, hébergées sur ce site.</p>
 <h2 id="donnees">Données personnelles</h2>
 <p>Le formulaire de contact recueille votre nom, votre entreprise, votre métier, votre ville, votre e-mail, votre téléphone et votre message. Ces données servent uniquement à répondre à votre demande et ne sont ni vendues ni cédées. Elles sont conservées le temps de l'échange, puis trois ans au plus si aucun projet ne suit.</p>
 <p>Vous pouvez demander à consulter, corriger ou supprimer vos données en nous écrivant depuis la page <a href="${root}contact/">contact</a>. Vous pouvez aussi saisir la CNIL.</p>

@@ -39,6 +39,8 @@
   <a class="marque" href="#haut"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M3 29L20 3l17 26z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 29h18" stroke="#A9793F" stroke-width="3"/></svg><span><b>Atelier Semnoz</b><small>Menuiserie, ébénisterie, Annecy</small></span></a>
   <nav aria-label="Sections"><a href="#dessin">Dessiner</a><a href="#essences">Essences</a><a href="#atelier">L'atelier</a><a href="#devis">Rendez-vous</a></nav>
   <a class="tbtn" href="tel:+33465718215">04 65 71 82 15</a>
+  <button class="menu-b" id="menu-b" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 18L11 4l8 14z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 18h8" stroke="#A9793F" stroke-width="2.5"/></svg><span>Sommaire</span></button>
+  <nav class="menu" id="menu" aria-label="Menu" hidden><a href="#dessin"><span>1</span>Dessiner</a><a href="#essences"><span>2</span>Essences</a><a href="#atelier"><span>3</span>L'atelier</a><a href="#devis"><span>4</span>Rendez-vous</a></nav>
 </header>
 
 <main id="haut">
@@ -104,22 +106,22 @@
     <div class="sec-tete"><h2 id="t-real">Trois projets de l'année</h2></div>
     <ol class="projets">
       <li><svg viewBox="0 0 220 160" aria-hidden="true"><rect x="20" y="20" width="180" height="120" fill="none" stroke="currentColor"/><path d="M20 60h180M20 100h180M80 20v120M140 20v120" stroke="currentColor" opacity=".5"/><path d="M20 150h180" stroke="#A9793F" stroke-width="2"/><text x="110" y="158" text-anchor="middle">4,20 m</text></svg>
-        <div><p class="lieu">Veyrier-du-Lac, mai 2026</p><h3>Cuisine en frêne et plan en pierre de Savoie</h3><p>Façades en frêne massif à cadre, sans poignée, ouverture par une entaille dans le chant. Un seul plateau pour toutes les façades, pour que le fil se suive.</p><p class="chiffres">9 semaines, 31 500&nbsp;€ TTC hors électroménager</p></div></li>
+        <div><p class="lieu">Veyrier-du-Lac, mai 2026</p><h3>Cuisine en frêne et plan en pierre de Savoie</h3><p>Façades en frêne massif à cadre, sans poignée, ouverture par une entaille dans le chant. Un seul plateau pour toutes les façades, pour que le fil se suive.</p><p class="chiffres">9 semaines, 31&nbsp;500&nbsp;€ TTC hors électroménager</p></div></li>
       <li><svg viewBox="0 0 220 160" aria-hidden="true"><path d="M30 140h30v-20h30v-20h30v-20h30v-20h30" fill="none" stroke="currentColor"/><path d="M30 145l150-100" stroke="#A9793F" stroke-width="2"/><text x="60" y="40">16 marches</text></svg>
-        <div><p class="lieu">Le Grand-Bornand, octobre 2026</p><h3>Escalier quart tournant en chêne pour un chalet</h3><p>Seize marches en chêne de 45&nbsp;mm, limons crémaillère, garde-corps à barreaux carrés. Calcul de giron fait sur place, au millimètre.</p><p class="chiffres">7 semaines, 14 800&nbsp;€ TTC</p></div></li>
+        <div><p class="lieu">Le Grand-Bornand, octobre 2026</p><h3>Escalier quart tournant en chêne pour un chalet</h3><p>Seize marches en chêne de 45&nbsp;mm, limons crémaillère, garde-corps à barreaux carrés. Calcul de giron fait sur place, au millimètre.</p><p class="chiffres">7 semaines, 14&nbsp;800&nbsp;€ TTC</p></div></li>
       <li><svg viewBox="0 0 220 160" aria-hidden="true"><rect x="40" y="20" width="140" height="120" fill="none" stroke="currentColor"/><path d="M110 20v120M40 70h70" stroke="currentColor" opacity=".5"/><circle cx="102" cy="80" r="3" fill="#A9793F"/><circle cx="118" cy="80" r="3" fill="#A9793F"/></svg>
-        <div><p class="lieu">Talloires-Montmin, août 2026</p><h3>Chambre en arolle sous les combles</h3><p>Lambris, lit et penderie en arolle. La pièce sent le pin cembro dès qu'on ouvre la porte, ce que la cliente demandait.</p><p class="chiffres">6 semaines, 18 200&nbsp;€ TTC</p></div></li>
+        <div><p class="lieu">Talloires-Montmin, août 2026</p><h3>Chambre en arolle sous les combles</h3><p>Lambris, lit et penderie en arolle. La pièce sent le pin cembro dès qu'on ouvre la porte, ce que la cliente demandait.</p><p class="chiffres">6 semaines, 18&nbsp;200&nbsp;€ TTC</p></div></li>
     </ol>
   </section>
 
   <section class="prix" aria-labelledby="t-prix">
     <div class="sec-tete"><h2 id="t-prix">Ordres de prix</h2><p>Fabriqué, fini et posé, TTC 2026, autour d'Annecy. Chaque projet a son devis, ligne par ligne, après les plans.</p></div>
     <table class="tarifs"><tbody>
-      <tr><th scope="row">Bibliothèque sur mesure, chêne massif, 2,40 × 2,40 m</th><td>6 000 à 8 000&nbsp;€</td></tr>
-      <tr><th scope="row">Cuisine en bois massif, 4 m linéaires</th><td>dès 24 000&nbsp;€</td></tr>
-      <tr><th scope="row">Escalier droit en chêne, 14 marches</th><td>dès 9 500&nbsp;€</td></tr>
-      <tr><th scope="row">Dressing sous pente, au mètre linéaire</th><td>1 800 à 2 600&nbsp;€</td></tr>
-      <tr><th scope="row">Porte intérieure en bois massif, posée</th><td>1 400 à 2 200&nbsp;€</td></tr>
+      <tr><th scope="row">Bibliothèque sur mesure, chêne massif, 2,40 × 2,40 m</th><td>6&nbsp;000 à 8&nbsp;000&nbsp;€</td></tr>
+      <tr><th scope="row">Cuisine en bois massif, 4 m linéaires</th><td>dès 24&nbsp;000&nbsp;€</td></tr>
+      <tr><th scope="row">Escalier droit en chêne, 14 marches</th><td>dès 9&nbsp;500&nbsp;€</td></tr>
+      <tr><th scope="row">Dressing sous pente, au mètre linéaire</th><td>1&nbsp;800 à 2&nbsp;600&nbsp;€</td></tr>
+      <tr><th scope="row">Porte intérieure en bois massif, posée</th><td>1&nbsp;400 à 2&nbsp;200&nbsp;€</td></tr>
       <tr><th scope="row">Restauration d'un meuble ancien</th><td>sur devis, après visite</td></tr>
     </tbody></table>
     <p class="note">Ce qu'on ne fait pas&nbsp;: les meubles en panneaux de particules, les fenêtres et les charpentes. On vous donne les noms des confrères qui les font bien.</p>
@@ -151,7 +153,7 @@
 
   <section class="faq" aria-labelledby="t-faq">
     <div class="sec-tete"><h2 id="t-faq">Les questions qu'on nous pose à l'atelier</h2></div>
-    <details><summary>Combien coûte une bibliothèque sur mesure en chêne massif&nbsp;?</summary><p>Pour une bibliothèque de 2,40&nbsp;m de large et 2,50&nbsp;m de haut en chêne massif, huilée et posée, comptez en général entre 6 000 et 8 000&nbsp;€ TTC selon le nombre de tablettes et de portes.</p></details>
+    <details><summary>Combien coûte une bibliothèque sur mesure en chêne massif&nbsp;?</summary><p>Pour une bibliothèque de 2,40&nbsp;m de large et 2,50&nbsp;m de haut en chêne massif, huilée et posée, comptez en général entre 6&nbsp;000 et 8&nbsp;000&nbsp;€ TTC selon le nombre de tablettes et de portes.</p></details>
     <details><summary>Quel délai pour un meuble sur mesure&nbsp;?</summary><p>Dix à quatorze semaines entre la commande et la pose en moyenne&nbsp;: trois semaines de plans, le séchage et le débit du bois, la fabrication, la finition, puis la pose.</p></details>
     <details><summary>Massif ou plaqué&nbsp;?</summary><p>Le massif se ponce et se répare pendant des décennies. Le plaqué, sur un panneau stable, sert pour les grandes surfaces qui ne doivent pas bouger, comme le fond d'une bibliothèque ou un caisson de cuisine. On mélange souvent les deux et on vous dit où.</p></details>
     <details><summary>Huile, cire ou vernis&nbsp;?</summary><p>L'huile dure garde l'aspect du bois et se répare localement. La cire est la plus douce au toucher mais craint l'eau. Le vernis mat protège le mieux, mais une rayure se reprend sur tout le panneau.</p></details>
@@ -160,7 +162,7 @@
 
   <section class="devis" id="devis" aria-labelledby="t-devis">
     <div>
-      <h2 id="t-devis">Un premier rendez-vous, chez vous ou à l'atelier</h2>
+      <h2 id="t-devis">Un premier <span class="nw">rendez-vous,</span> chez vous ou à l'atelier</h2>
       <p>Sous deux semaines. Apportez une photo du mur et ses mesures approximatives, ou le dessin que vous venez de faire. Les plans et le devis suivent sous trois semaines.</p>
       <p class="tel"><a href="tel:+33465718215">04 65 71 82 15</a><span>du lundi au vendredi, 8 h à 12 h et 13 h 30 à 18 h</span></p>
       <p>6 rue des Glaisins, 74940 Annecy. Visite de l'atelier sur rendez-vous, aussi le samedi matin.</p>

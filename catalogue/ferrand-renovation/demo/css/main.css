@@ -112,7 +112,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 /* 5. Typographie */
-.display-xl, .display-l, .display-m, .display-s { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; }
+.display-xl, .display-l, .display-m, .display-s { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; text-wrap: balance; }
 .display-xl { font-size: var(--display-xl); line-height: 0.86; }
 .display-l { font-size: var(--display-l); line-height: 0.9; }
 .display-m { font-size: var(--display-m); }
@@ -218,6 +218,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .planning_bar.is-key { background: var(--chalk); }
 .planning_grid { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 9 - 1px), var(--line) calc(100% / 9 - 1px) calc(100% / 9)); pointer-events: none; }
 .planning_scroll { overflow-x: auto; }
+/* Mobile : les neuf semaines tiennent dans l'écran, sans défilement caché */
+@media (max-width: 767px) { .planning_table { min-width: 0; } .planning_lot { width: auto; font-size: 1rem; padding-right: var(--space-3); } .planning_table thead th { font-size: 0.85rem; padding-left: 0.2rem; } }
 .planning_scroll:focus-visible { outline: 3px solid var(--chalk); }
 .planning_note { margin-top: var(--space-4); }
 .js .planning:not(.is-in) .planning_bar { transform: scaleX(0); }
@@ -261,7 +263,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .faq_item { border-bottom: 1px solid var(--line); }
 .faq_question { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--space-5); padding: var(--space-5) 0; font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 1.6rem; line-height: 1; }
 .faq_question::-webkit-details-marker { display: none; }
-.faq_question::after { content: "+"; font-family: var(--font-text); font-weight: 400; font-size: 1.8rem; line-height: 0.8; transition: transform 0.25s; }
+.faq_question::after { content: "+"; flex: none; align-self: flex-start; font-family: var(--font-text); font-weight: 400; font-size: 1.8rem; line-height: 0.8; transition: transform 0.25s; }
 .faq_item[open] .faq_question::after { transform: rotate(45deg); }
 .faq_question:hover { color: var(--chalk); }
 .faq_answer { padding-bottom: var(--space-5); max-width: 40rem; }
@@ -340,3 +342,7 @@ body:has(.sticky-cta) { --sticky-h: 3.5rem; }
 @keyframes chalk-snap { 0% { transform: scaleY(1); } 12% { transform: scaleY(-2.4); } 28% { transform: scaleY(1.5); } 44% { transform: scaleY(-0.8); } 62% { transform: scaleY(0.35); } 80% { transform: scaleY(-0.12); } 100% { transform: scaleY(0.02); } }
 @keyframes chalk-dust { from { opacity: 0; } to { opacity: 0.14; } }
 @media (prefers-reduced-motion: reduce) { .js .chalk .chalk_draw { animation: none; transform: none; } .js .chalk .chalk_vibe { animation: none; transform: scaleY(0.02); } .js .chalk .chalk_dust { opacity: 0.14; transform: none; } }
+
+/* Bouton WhatsApp masqué quand le pied de page est visible (main.js) */
+.whatsapp { transition: opacity 0.2s, visibility 0.2s; }
+.whatsapp.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }

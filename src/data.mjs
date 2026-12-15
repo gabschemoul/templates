@@ -269,7 +269,7 @@ export const templates = [
   },
   {
     slug: 'maison-verrou', src: 'maison-verrou', name: 'Maison Verrou', job: 'Serrurier', jobSlug: 'serrurier', city: 'Marseille', series: 'generateur', design: 'Nuit',
-    look: 'Nuit et laiton',
+    look: 'Noir chaud et rouge gyrophare',
     short: "Un cylindre de serrure s'ouvre en tête de page, les communes sur un radar de ronde.",
     lead: "Le design Nuit pour un serrurier de garde. Un cylindre de serrure s'ouvre en haut de page, avec un compteur de temps. Les communes desservies apparaissent sur un radar de ronde de nuit.",
     strengths: [
@@ -301,7 +301,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'batisseurs', src: 'batisseurs', name: 'Bâtisseurs Exemple', job: 'Maçon', jobSlug: 'macon', city: 'Toulouse', series: 'generateur', design: 'Delta',
+    slug: 'maconnerie-fourcade', src: 'maconnerie-fourcade', name: 'Maçonnerie Fourcade', job: 'Maçon', jobSlug: 'macon', city: 'Toulouse', series: 'generateur', design: 'Delta',
     look: 'Fond sombre et jaune chantier',
     short: "Objet 3D, carte en relief et estimateur de budget de travaux.",
     lead: "Le design Delta pour une entreprise de maçonnerie. Un casque chromé en 3D ouvre la page, puis un estimateur donne un ordre de prix pour une extension, un mur porteur ou une dalle.",
@@ -312,7 +312,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'atelier-maconnerie', src: 'atelier-maconnerie', name: 'Atelier Maçonnerie Exemple', job: 'Maçon', jobSlug: 'macon', city: 'Rennes', series: 'generateur', design: 'Plan',
+    slug: 'le-bras-maconnerie', src: 'le-bras-maconnerie', name: 'Le Bras Maçonnerie', job: 'Maçon', jobSlug: 'macon', city: 'Rennes', series: 'generateur', design: 'Plan',
     look: 'Bleu plan et jaune',
     short: "Un plan d'architecte se dessine, la carte montre les chantiers par type.",
     lead: "Le design Plan pour une entreprise de maçonnerie. Un plan d'architecte se dessine en haut de page, cote par cote. La carte des chantiers se filtre par type de travaux.",
@@ -361,8 +361,8 @@ export const faq = [
   { theme: 'Les templates', items: [
     ["C'est quoi, un template ?", "Un site complet déjà construit pour un métier, avec ses pages, sa mise en page et ses textes de départ. On l'adapte à votre entreprise au lieu de partir d'une page blanche."],
     ["Les entreprises des démos existent ?", "Non. Les noms, adresses, numéros et avis des démos sont inventés pour montrer le rendu. Sur votre site, ils sont remplacés par les vôtres."],
-    ["Mon métier n'est pas dans la liste. C'est possible quand même ?", "Oui. Les textes changent, la structure reste : un plombier peut partir d'un template d'électricien, un couvreur d'un template de maçon. D'autres métiers sont en préparation : plombier, couvreur, menuisier et peintre."],
-    ["Combien de pages compte un site ?", "Environ 25. Le nombre dépend surtout des communes que vous desservez, puisque chacune a sa page."],
+    ["Mon métier n'est pas dans la liste. C'est possible quand même ?", "Oui. Les textes changent, la structure reste : un chauffagiste peut partir du template de plombier, un plâtrier de celui du peintre, un charpentier de celui du couvreur."],
+    ["Combien de pages compte un site ?", "Ça dépend de la série. Les sites sur mesure tiennent le plus souvent sur une longue page qui contient tout ce qu'un client cherche, et deux vont jusqu'au site complet en plusieurs pages. Ceux du générateur comptent environ 25 pages, selon les communes desservies, puisque chacune a sa page."],
   ]},
   { theme: 'Google et visibilité', items: [
     ["Le site est fait pour être trouvé sur Google ?", "Chaque page a son titre, sa description et ses données structurées (LocalBusiness, FAQ, fil d'Ariane). Les pages de communes répondent aux recherches du type « électricien à Pessac ». Le reste dépend aussi de votre fiche Google et de vos avis."],

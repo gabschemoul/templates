@@ -85,7 +85,7 @@ if (tour && D.geo && TD) {
       map.addLayer({ id: "z-fill", type: "fill", source: "z", paint: { "fill-color": colorExpr, "fill-opacity": ["case", ["boolean", ["feature-state", "sel"], false], .85, ["boolean", ["feature-state", "dim"], false], .08, ["boolean", ["feature-state", "hover"], false], .7, .45], "fill-opacity-transition": { duration: 500 } } });
       map.addLayer({ id: "z-line", type: "line", source: "z", paint: { "line-color": "#ffffff", "line-width": 2 } });
       map.addSource("lab", { type: "geojson", data: D.geo.labels });
-      map.addLayer({ id: "lab", type: "symbol", source: "lab", layout: { "text-field": ["get", "name"], "text-font": ["literal", ["Noto Sans Bold"]], "text-size": ["case", ["==", ["get", "main"], 1], 15, 12] }, paint: { "text-color": "#14261a", "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 2 } });
+      map.addLayer({ id: "lab", type: "symbol", source: "lab", layout: { "text-offset": ["case", ["==", ["get", "main"], 1], ["literal", [0, 1.4]], ["literal", [0, 0]]], "text-field": ["get", "name"], "text-font": ["literal", ["Noto Sans Bold"]], "text-size": ["case", ["==", ["get", "main"], 1], 15, 12] }, paint: { "text-color": "#14261a", "text-halo-color": "rgba(255,255,255,.95)", "text-halo-width": 2 } });
       const pin = document.createElement("div"); pin.className = "zv-pin"; pin.innerHTML = "<i></i><b></b><b></b>";
       new ml.Marker({ element: pin }).setLngLat(D.geo.center).addTo(map);
       let hov = null;

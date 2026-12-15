@@ -48,13 +48,15 @@
   <nav aria-label="Sections">
     <a href="#gestes">Premiers gestes</a><a href="#prix">Prix</a><a href="#chauffage">Chauffage</a><a href="#secteur">Secteur</a><a href="#devis">Devis</a>
   </nav>
+  <button class="menu-b" id="menu-b" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 8h16" stroke="#0B5FD9" stroke-width="3.2" stroke-linecap="round"/><path d="M3 14.5h16" stroke="#D5281B" stroke-width="3.2" stroke-linecap="round"/></svg><span>Menu</span></button>
+  <nav class="menu" id="menu" aria-label="Menu" hidden><a href="#gestes">Premiers gestes</a><a href="#prix">Prix</a><a href="#chauffage">Chauffage</a><a href="#secteur">Secteur</a><a href="#devis">Devis</a></nav>
   <a class="appel" href="tel:+33353016420">03 53 01 64 20</a>
 </header>
 
 <main id="haut">
   <section class="fuite" id="fuite" aria-labelledby="t-fuite">
     <canvas id="eau" aria-hidden="true"></canvas>
-    <svg class="tuyau-casse" viewBox="0 0&nbsp;420 140" aria-hidden="true">
+    <svg class="tuyau-casse" viewBox="0 0 420 140" aria-hidden="true">
       <defs><linearGradient id="cu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7A777"/><stop offset=".45" stop-color="#B8733F"/><stop offset="1" stop-color="#7C4524"/></linearGradient></defs>
       <rect x="0" y="34" width="250" height="26" fill="url(#cu)"/>
       <rect x="236" y="28" width="22" height="38" rx="3" fill="#C9A24A"/><rect x="241" y="28" width="3" height="38" fill="#E9CF80"/>
@@ -64,14 +66,14 @@
     </svg>
     <div class="fuite-texte">
       <p class="qui">Delattre Plomberie Chauffage, Lille et métropole depuis 1998</p>
-      <h1 id="t-fuite">Une fuite&nbsp;? Coupez l'eau d'abord. Ensuite, appelez-nous.</h1>
+      <h1 id="t-fuite">Une fuite&nbsp;? Coupez l'eau d'abord. Ensuite, <span class="nw">appelez-nous.</span></h1>
       <p class="chapo">Plombiers chauffagistes à Lille. Sur place en moins de 90 minutes dans Lille pour une fuite, 7&nbsp;jours sur 7 de 7&nbsp;h à 23&nbsp;h. Le prix est écrit sur le bon avant le premier coup de clé.</p>
       <p class="compteur" aria-live="polite"><span id="litres">0</span> litres perdus depuis votre arrivée sur cette page <small>(un flexible qui lâche débite environ 12 litres par minute)</small></p>
       <p class="actions"><a class="btn rouge" href="tel:+33353016420">Appeler le 03 53 01 64 20</a> <a class="lien" href="#gestes">Les premiers gestes, panne par panne</a></p>
     </div>
     <figure class="vanne-bloc">
       <button class="vanne" id="vanne" type="button" role="switch" aria-checked="false" aria-label="Robinet d'arrêt : ouvert. Tourner d'un quart de tour pour fermer l'eau">
-        <svg viewBox="0 0&nbsp;320 240" aria-hidden="true">
+        <svg viewBox="0 0 320 240" aria-hidden="true">
           <defs>
             <linearGradient id="lait" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D88E"/><stop offset=".5" stop-color="#C9A24A"/><stop offset="1" stop-color="#8E6B22"/></linearGradient>
             <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F4F7"/><stop offset=".5" stop-color="#B9C2CC"/><stop offset="1" stop-color="#7D8793"/></linearGradient>
@@ -79,12 +81,12 @@
           </defs>
           <rect x="0" y="128" width="320" height="34" fill="url(#tube)"/>
           <rect x="70" y="118" width="18" height="54" rx="3" fill="url(#lait)"/><rect x="232" y="118" width="18" height="54" rx="3" fill="url(#lait)"/>
-          <path d="M92&nbsp;116h136l10 14v30l-10 14H92l-10-14v-30z" fill="url(#lait)"/>
-          <path d="M100&nbsp;124h120" stroke="#F7E7B4" stroke-width="3" opacity=".7"/>
+          <path d="M92 116h136l10 14v30l-10 14H92l-10-14v-30z" fill="url(#lait)"/>
+          <path d="M100 124h120" stroke="#F7E7B4" stroke-width="3" opacity=".7"/>
           <rect x="146" y="84" width="28" height="36" rx="4" fill="url(#lait)"/>
           <circle cx="160" cy="84" r="17" fill="#8E6B22"/><circle cx="160" cy="84" r="11" fill="#C9A24A"/>
           <g class="levier"><rect x="150" y="72" width="150" height="24" rx="12" fill="url(#levier)"/><rect x="160" y="76" width="130" height="5" rx="2.5" fill="#FF8A7C" opacity=".55"/><circle cx="160" cy="84" r="7" fill="#5B0E08"/></g>
-          <path class="fleche" d="M268&nbsp;120a110&nbsp;110 0 0 1-60 70" fill="none" stroke="#0F2233" stroke-width="3" stroke-dasharray="4 6"/><path class="fleche" d="M214&nbsp;180l-9 12 15-1" fill="none" stroke="#0F2233" stroke-width="3" stroke-linejoin="round"/>
+          <path class="fleche" d="M268 120a110 110 0 0 1-60 70" fill="none" stroke="#0F2233" stroke-width="3" stroke-dasharray="4 6"/><path class="fleche" d="M214 180l-9 12 15-1" fill="none" stroke="#0F2233" stroke-width="3" stroke-linejoin="round"/>
           <text x="10" y="196" class="sens">arrivée de la rue</text><text x="310" y="196" text-anchor="end" class="sens">vers la maison</text>
         </svg>
       </button>
@@ -108,16 +110,16 @@
 
     <article class="panneau" id="p-fuite" role="tabpanel" aria-labelledby="o-fuite">
       <div class="essai">
-        <svg viewBox="0 0&nbsp;400 300" class="dessin" id="d-compteur" aria-hidden="true">
+        <svg viewBox="0 0 400 300" class="dessin" id="d-compteur" aria-hidden="true">
           <rect x="0" y="150" width="400" height="28" fill="#C3CBD4"/>
-          <path d="M60&nbsp;140h40v48H60z" fill="#C9A24A"/>
+          <path d="M60 140h40v48H60z" fill="#C9A24A"/>
           <g class="d-levier"><rect x="74" y="104" width="70" height="14" rx="7" fill="#D5281B"/><circle cx="80" cy="111" r="5" fill="#5B0E08"/></g>
           <rect x="74" y="111" width="12" height="32" fill="#C9A24A"/>
           <circle cx="250" cy="164" r="88" fill="#1E3A5A"/><circle cx="250" cy="164" r="76" fill="#F5F7FA"/>
           <rect x="196" y="120" width="108" height="26" rx="3" fill="#0F2233"/>
           <text x="250" y="139" text-anchor="middle" class="chiffres" id="d-index">00412,8</text>
           <text x="250" y="165" text-anchor="middle" class="petit">m³</text>
-          <g id="d-roue" transform="translate(250&nbsp;205)"><circle r="17" fill="#fff" stroke="#0F2233" stroke-width="2"/><path d="M0-15L4-4 15 0 4 4 0 15-4 4-15 0-4-4z" fill="#D5281B"/></g>
+          <g id="d-roue" transform="translate(250 205)"><circle r="17" fill="#fff" stroke="#0F2233" stroke-width="2"/><path d="M0-15L4-4 15 0 4 4 0 15-4 4-15 0-4-4z" fill="#D5281B"/></g>
           <text x="250" y="244" text-anchor="middle" class="petit">la petite roue</text>
         </svg>
         <div class="essai-boutons">
@@ -141,19 +143,19 @@
 
     <article class="panneau" id="p-pression" role="tabpanel" aria-labelledby="o-pression" hidden>
       <div class="essai">
-        <svg viewBox="0 0&nbsp;400 300" class="dessin" id="d-mano" aria-hidden="true">
+        <svg viewBox="0 0 400 300" class="dessin" id="d-mano" aria-hidden="true">
           <rect x="30" y="20" width="200" height="250" rx="10" fill="#F5F7FA" stroke="#CAD3DC" stroke-width="2"/>
           <rect x="60" y="50" width="140" height="36" rx="4" fill="#0F2233"/><text x="130" y="75" text-anchor="middle" class="chiffres ecran" id="d-code">F.22</text>
           <circle cx="130" cy="170" r="62" fill="#fff" stroke="#0F2233" stroke-width="4"/>
-          <path d="M84&nbsp;206A62 62 0 1 1&nbsp;176 206" fill="none" stroke="#EEF2F6" stroke-width="12"/>
+          <path d="M84 206A62 62 0 1 1 176 206" fill="none" stroke="#EEF2F6" stroke-width="12"/>
           <path id="d-zone" fill="none" stroke="#6FB52C" stroke-width="12"/>
           <path id="d-rouge" fill="none" stroke="#D5281B" stroke-width="12"/>
           <g class="graduations" id="d-grad"></g>
-          <g id="d-aiguille"><path d="M130&nbsp;170L127&nbsp;118 130&nbsp;112 133&nbsp;118z" fill="#D5281B"/><circle cx="130" cy="170" r="7" fill="#0F2233"/></g>
+          <g id="d-aiguille"><path d="M130 170L127 118 130 112 133 118z" fill="#D5281B"/><circle cx="130" cy="170" r="7" fill="#0F2233"/></g>
           <text x="130" y="215" text-anchor="middle" class="petit">bar</text>
           <text x="130" y="248" text-anchor="middle" class="chiffres" id="d-bar">0,4</text>
-          <path d="M230&nbsp;230h80v18h-80z" fill="#B9C2CC"/><path d="M310&nbsp;216h18v60h-18z" fill="#B9C2CC"/>
-          <g id="d-remplir" transform="translate(280&nbsp;239)"><circle r="22" fill="#0B5FD9"/><rect x="-16" y="-4" width="32" height="8" rx="4" fill="#fff"/></g>
+          <path d="M230 230h80v18h-80z" fill="#B9C2CC"/><path d="M310 216h18v60h-18z" fill="#B9C2CC"/>
+          <g id="d-remplir" transform="translate(280 239)"><circle r="22" fill="#0B5FD9"/><rect x="-16" y="-4" width="32" height="8" rx="4" fill="#fff"/></g>
           <text x="280" y="290" text-anchor="middle" class="petit">robinet de remplissage</text>
         </svg>
         <div class="essai-boutons"><button type="button" class="opt tenir" id="b-remplir">Maintenir pour remplir</button></div>
@@ -174,7 +176,7 @@
 
     <article class="panneau" id="p-radiateur" role="tabpanel" aria-labelledby="o-radiateur" hidden>
       <div class="essai">
-        <svg viewBox="0 0&nbsp;400 300" class="dessin" id="d-radiateur" aria-hidden="true">
+        <svg viewBox="0 0 400 300" class="dessin" id="d-radiateur" aria-hidden="true">
           <defs>
             <linearGradient id="chaleur" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#D5281B"/><stop id="d-front" offset=".42" stop-color="#F08A5C"/><stop id="d-front2" offset=".5" stop-color="#C9D3DE"/><stop offset="1" stop-color="#C9D3DE"/></linearGradient>
             <clipPath id="rad-clip"><path id="d-rad-forme"/></clipPath>
@@ -202,7 +204,7 @@
 
     <article class="panneau" id="p-chaude" role="tabpanel" aria-labelledby="o-chaude" hidden>
       <div class="essai">
-        <svg viewBox="0 0&nbsp;400 300" class="dessin" id="d-ballon" aria-hidden="true">
+        <svg viewBox="0 0 400 300" class="dessin" id="d-ballon" aria-hidden="true">
           <defs><linearGradient id="bal" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5FB4F0"/><stop id="d-bal-front" offset=".1" stop-color="#5FB4F0"/><stop id="d-bal-front2" offset=".18" stop-color="#D5281B"/><stop offset="1" stop-color="#D5281B"/></linearGradient></defs>
           <rect x="40" y="20" width="130" height="250" rx="60" fill="#F5F7FA" stroke="#CAD3DC" stroke-width="3"/>
           <rect x="58" y="40" width="94" height="210" rx="46" fill="url(#bal)" opacity=".85"/>
@@ -237,11 +239,11 @@
 
     <article class="panneau" id="p-bouche" role="tabpanel" aria-labelledby="o-bouche" hidden>
       <div class="essai">
-        <svg viewBox="0 0&nbsp;400 300" class="dessin" id="d-evier" aria-hidden="true">
+        <svg viewBox="0 0 400 300" class="dessin" id="d-evier" aria-hidden="true">
           <rect x="30" y="90" width="340" height="16" rx="3" fill="#B9C2CC"/>
-          <path d="M80&nbsp;106h240l-14 96H94z" fill="#DDE3EA"/>
-          <path id="d-eau-evier" d="M86&nbsp;150h228l-8 52H94z" fill="#5FB4F0" opacity=".75"/>
-          <rect x="190" y="202" width="20" height="40" fill="#B9C2CC"/><path d="M190&nbsp;242v18a14 14 0 0 0 28 0v-6h-8v6a6 6 0 0 1-12 0v-18z" fill="#B9C2CC"/>
+          <path d="M80 106h240l-14 96H94z" fill="#DDE3EA"/>
+          <path id="d-eau-evier" d="M86 150h228l-8 52H94z" fill="#5FB4F0" opacity=".75"/>
+          <rect x="190" y="202" width="20" height="40" fill="#B9C2CC"/><path d="M190 242v18a14 14 0 0 0 28 0v-6h-8v6a6 6 0 0 1-12 0v-18z" fill="#B9C2CC"/>
           <g id="d-ventouse" transform="translate(200 40)"><rect x="-5" y="-30" width="10" height="70" rx="4" fill="#B8733F"/><path d="M-34 66a34 26 0 0 1 68 0z" fill="#D5281B"/></g>
           <g id="d-glou"></g>
         </svg>
@@ -347,11 +349,11 @@
         <label for="age">Âge de la chaudière gaz&nbsp;: <output id="age-val" for="age">12&nbsp;ans</output></label>
         <input type="range" id="age" min="0" max="30" value="12" step="1">
         <div class="age-echelle" aria-hidden="true"><span>neuve</span><span>10&nbsp;ans</span><span>20&nbsp;ans</span><span>30&nbsp;ans</span></div>
-        <svg viewBox="0 0&nbsp;300 220" class="chaudiere" aria-hidden="true">
+        <svg viewBox="0 0 300 220" class="chaudiere" aria-hidden="true">
           <rect x="70" y="10" width="160" height="200" rx="10" fill="#F5F7FA" stroke="#0F2233" stroke-width="3"/>
           <rect x="95" y="34" width="110" height="34" rx="4" fill="#0F2233"/><text x="150" y="57" text-anchor="middle" class="chiffres ecran" id="ch-ecran">55 °C</text>
-          <g id="ch-flammes"><path d="M128&nbsp;170c0-14 10-18 10-32 8 10 10 18 10 32z" fill="#0B5FD9"/><path d="M146&nbsp;170c0-16 12-22 12-38 9 12 11 22 11 38z" fill="#5FB4F0"/><path d="M164&nbsp;170c0-12 9-16 9-28 7 9 9 16 9 28z" fill="#0B5FD9"/></g>
-          <path id="ch-rouille" d="M78&nbsp;196c20-6 30 4 50-2s30 6 50 0 30 4 44-2v12H78z" fill="#9A5A2A" opacity="0"/>
+          <g id="ch-flammes"><path d="M128 170c0-14 10-18 10-32 8 10 10 18 10 32z" fill="#0B5FD9"/><path d="M146 170c0-16 12-22 12-38 9 12 11 22 11 38z" fill="#5FB4F0"/><path d="M164 170c0-12 9-16 9-28 7 9 9 16 9 28z" fill="#0B5FD9"/></g>
+          <path id="ch-rouille" d="M78 196c20-6 30 4 50-2s30 6 50 0 30 4 44-2v12H78z" fill="#9A5A2A" opacity="0"/>
           <rect x="100" y="210" width="12" height="10" fill="#B8733F"/><rect x="188" y="210" width="12" height="10" fill="#0B5FD9"/>
         </svg>
       </div>
@@ -427,7 +429,7 @@
   <section class="secteur" id="secteur" aria-labelledby="t-secteur">
     <div class="sec-tete"><h2 id="t-secteur">Combien de temps pour venir chez vous</h2><p>Pour une fuite, en semaine, au départ de Wazemmes. Choisissez votre commune.</p></div>
     <div class="carte-zone">
-      <svg viewBox="0 0&nbsp;600 460" class="carte" id="carte" role="img" aria-label="Carte de la métropole lilloise avec les délais d'intervention"></svg>
+      <svg viewBox="0 0 600 460" class="carte" id="carte" role="img" aria-label="Carte de la métropole lilloise avec les délais d'intervention"></svg>
       <div class="delai" aria-live="polite"><p class="delai-ville" id="delai-ville">Lille</p><p class="delai-min" id="delai-min">45 à 90&nbsp;min</p><p id="delai-txt">Le centre, Wazemmes, Fives, Moulins, Vauban, le Vieux-Lille. C'est chez nous.</p></div>
     </div>
   </section>
@@ -444,7 +446,7 @@
 
   <section class="devis" id="devis" aria-labelledby="t-devis">
     <div class="devis-texte">
-      <h2 id="t-devis">Un devis pour une chaudière, une salle de bains, un chauffe-eau</h2>
+      <h2 id="t-devis">Un devis pour une chaudière, une salle de bains, un <span class="nw">chauffe-eau</span></h2>
       <p>On vient voir, on mesure, on vous envoie le devis sous 48&nbsp;h. La visite est gratuite. Pour une panne en cours, appelez plutôt&nbsp;: c'est plus rapide.</p>
       <p class="devis-tel"><a href="tel:+33353016420">03 53 01 64 20</a><span>Christine décroche de 7&nbsp;h à 23&nbsp;h, 7&nbsp;jours sur 7</span></p>
       <p class="adresse">52 rue des Sarrazins, 59000 Lille<br>Bureau ouvert du lundi au vendredi de 7&nbsp;h 30 à 18&nbsp;h 30, le samedi de 8&nbsp;h à 12&nbsp;h</p>
@@ -464,7 +466,7 @@
 </main>
 
 <footer class="pied">
-  <svg class="pied-tuyau" viewBox="0 0&nbsp;1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20h1200" stroke="#0B5FD9" stroke-width="8"/><path d="M0 42h1200" stroke="#D5281B" stroke-width="8"/></svg>
+  <svg class="pied-tuyau" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20h1200" stroke="#0B5FD9" stroke-width="8"/><path d="M0 42h1200" stroke="#D5281B" stroke-width="8"/></svg>
   <p><b>Delattre Plomberie Chauffage</b>, SARL au capital de 20&nbsp;000&nbsp;€, 52 rue des Sarrazins, 59000 Lille. Entreprise fictive de démonstration&nbsp;: les numéros de téléphone sont réservés à la fiction, sauf le numéro national Urgence sécurité gaz.</p>
   <p>Lille, Villeneuve-d'Ascq, Roubaix, Tourcoing, Marcq-en-Barœul, La Madeleine, Lambersart, Lomme, Loos, Ronchin, Mons-en-Barœul, Wasquehal.</p>
   <p><a href="#haut">Haut de page</a></p>

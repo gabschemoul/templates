@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const D = JSON.parse(($("#site-data") || {}).textContent || "{}");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const css = getComputedStyle(document.documentElement), V = (n, d) => css.getPropertyValue(n).trim() || d;
-const ACC = V("--accent", "#d6a645");
+const ACC = V("--accent", "#f0412c");
 const etaOf = km => Math.round(10 + (km || 0) * 1.4);
 
 /* Horloges */
@@ -56,10 +56,10 @@ if (host && D.geo) {
     let sel = null;
     map.on("load", () => {
       map.getStyle().layers.forEach(l => { try {
-        if (l.id === "background") map.setPaintProperty(l.id, "background-color", V("--g-950", "#060914"));
-        else if (l.id === "water") map.setPaintProperty(l.id, "fill-color", "#0c1530");
-        else if (/^landuse|^landcover/.test(l.id) && l.type === "fill") map.setPaintProperty(l.id, "fill-color", V("--g-900", "#0b1020"));
-        else if (l.type === "line" && /highway|road|railway/.test(l.id)) map.setPaintProperty(l.id, "line-color", /motorway|major/.test(l.id) ? "#2a3552" : "#18213a");
+        if (l.id === "background") map.setPaintProperty(l.id, "background-color", V("--g-950", "#0c0b0a"));
+        else if (l.id === "water") map.setPaintProperty(l.id, "fill-color", "#1a1d1f");
+        else if (/^landuse|^landcover/.test(l.id) && l.type === "fill") map.setPaintProperty(l.id, "fill-color", V("--g-900", "#151413"));
+        else if (l.type === "line" && /highway|road|railway/.test(l.id)) map.setPaintProperty(l.id, "line-color", /motorway|major/.test(l.id) ? "#3a3632" : "#24211f");
         else if (l.type === "symbol") map.setLayoutProperty(l.id, "visibility", "none");
         if (l.id === "building") map.setLayoutProperty(l.id, "visibility", "none");
       } catch (_) {} });
@@ -67,7 +67,7 @@ if (host && D.geo) {
       map.addLayer({ id: "z-fill", type: "fill", source: "z", paint: { "fill-color": ACC, "fill-opacity": ["case", ["boolean", ["feature-state", "sel"], false], .5, ["boolean", ["feature-state", "ping"], false], .38, ["boolean", ["feature-state", "hover"], false], .25, .06], "fill-opacity-transition": { duration: 900 } } });
       map.addLayer({ id: "z-line", type: "line", source: "z", paint: { "line-color": ACC, "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 2.4, 1], "line-opacity": ["case", ["boolean", ["feature-state", "ping"], false], 1, .45], "line-opacity-transition": { duration: 900 } } });
       map.addSource("lab", { type: "geojson", data: D.geo.labels });
-      map.addLayer({ id: "lab", type: "symbol", source: "lab", layout: { "text-field": ["get", "name"], "text-font": ["literal", ["Noto Sans Regular"]], "text-size": ["case", ["==", ["get", "main"], 1], 15, 12], "text-letter-spacing": .04 }, paint: { "text-color": "#f3e7c6", "text-halo-color": "rgba(6,9,20,.9)", "text-halo-width": 1.6 } });
+      map.addLayer({ id: "lab", type: "symbol", source: "lab", layout: { "text-offset": ["case", ["==", ["get", "main"], 1], ["literal", [0, 1.4]], ["literal", [0, 0]]], "text-field": ["get", "name"], "text-font": ["literal", ["Noto Sans Regular"]], "text-size": ["case", ["==", ["get", "main"], 1], 15, 12], "text-letter-spacing": .04 }, paint: { "text-color": "#fff3ea", "text-halo-color": "rgba(12,11,10,.9)", "text-halo-width": 1.6 } });
       // radar centré sur la base
       const el = document.createElement("div"); el.className = "n-sweep";
       const pin = document.createElement("div"); pin.className = "zv-pin"; pin.innerHTML = "<i></i><b></b><b></b>";

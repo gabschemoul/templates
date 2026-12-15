@@ -90,9 +90,10 @@
 .urgent-hero_facts { grid-template-columns: 1fr; gap: var(--space-5); }
 
 /* Contact et devis */
-.contact-card { display: grid; gap: var(--space-4); padding: var(--space-5); border: var(--border-strong); border-radius: var(--radius-module); align-content: start; }
+.contact-card { container-type: inline-size; display: grid; gap: var(--space-4); padding: var(--space-5); border: var(--border-strong); border-radius: var(--radius-module); align-content: start; }
 .contact-card.is-form { background: var(--color-ground-alt); border-color: transparent; }
 @media (min-width: 992px) { .contact-card { padding: var(--space-6); } }
+.contact-card .call-block_number { font-size: min(var(--text-phone), 13cqi); }
 .devis { background: var(--color-ground-alt); border-radius: var(--radius-module); padding: var(--space-5); }
 @media (min-width: 992px) { .devis { padding: var(--space-6); } }
 .devis_step { border: 0; padding: 0 0 var(--space-6); margin: 0 0 var(--space-6); border-bottom: var(--border); display: grid; gap: var(--space-5); min-width: 0; }
@@ -187,7 +188,7 @@
 .link-on-dark { font-weight: 700; }
 
 /* En-têtes sombres des pages projet et article, en-tête rouge de l'urgence */
-.urgent-hero { margin-top: 0; position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(90% 140% at 90% 100%, #e0412f 0%, var(--color-phase) 55%, #a8231a 100%); }
+.urgent-hero { margin-top: 0; position: relative; isolation: isolate; overflow: hidden; background: var(--color-phase); }
 .urgent-hero > .container { position: relative; z-index: 1; }
 .urgent-hero .circuit_tracks path { stroke: rgb(255 255 255 / 0.14); }
 .urgent-hero .circuit_pulses path { stroke: #fff; filter: drop-shadow(0 0 4px #fff); }
@@ -203,3 +204,17 @@
 .article_band .article_meta { color: var(--color-on-night-soft); }
 .article_band .article_lead { color: #e6ebf0; }
 .article_media { margin-top: calc(-1 * var(--space-8)); position: relative; z-index: 2; }
+
+/* Tableaux à plusieurs colonnes : en blocs quand la place manque (main.js pose data-label et .is-stackable) */
+.table-scroll { container-type: inline-size; }
+.zone-table.is-communes tbody th { white-space: nowrap; }
+@container (max-width: 459px) {
+  .zone-table.is-stackable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .zone-table.is-stackable, .zone-table.is-stackable tbody, .zone-table.is-stackable tr, .zone-table.is-stackable th, .zone-table.is-stackable td { display: block; }
+  .zone-table.is-stackable tr { padding: var(--space-3) 0; border-bottom: var(--border); }
+  .zone-table.is-stackable th, .zone-table.is-stackable td { padding: 0; border: 0; }
+  .zone-table.is-stackable tbody th { font-size: var(--text-base); margin-bottom: var(--space-1); }
+  .zone-table.is-stackable td { display: flex; gap: var(--space-3); }
+  .zone-table.is-stackable td::before { content: attr(data-label); flex: 0 0 9rem; color: var(--color-ink-soft); }
+}
+@container (min-width: 460px) { .zone-table.is-communes th, .zone-table.is-communes td { padding-right: var(--space-2); } }

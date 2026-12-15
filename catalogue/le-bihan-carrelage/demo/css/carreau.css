@@ -4,7 +4,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body { margin: 0; background: var(--faience); color: var(--encre); font: 400 17.5px/1.6 var(--texte); -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.05; margin: 0; letter-spacing: -.01em; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.05; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
 h2 { font-size: clamp(32px, 4vw, 54px); }
 h3 { font-size: 24px; }
 p { margin: 0 0 1em; }
@@ -20,6 +20,12 @@ button { font: inherit; color: inherit; }
 .logo i:nth-child(1), .logo i:nth-child(4) { background: var(--bleu); }
 .tete nav { margin-left: auto; display: flex; gap: 22px; }
 .tete nav a { text-decoration: none; font-weight: 600; }
+.menu-btn { display: none; border: 1.5px solid var(--encre); background: var(--blanc); color: var(--encre); padding: 8px 12px; font-weight: 700; min-height: 44px; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
+.menu-ico { display: grid; gap: 4px; width: 18px; }
+.menu-ico i { display: block; height: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 .tbtn { background: var(--bleu); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 16px; white-space: nowrap; }
 
 .pose { padding: 30px var(--pad) 60px; max-width: 1500px; margin: 0 auto; }
@@ -49,7 +55,7 @@ button { font: inherit; color: inherit; }
 .mot:disabled { opacity: .35; cursor: not-allowed; }
 .joint label { display: flex; align-items: center; gap: 10px; font-weight: 600; }
 .joint input { accent-color: var(--bleu); flex: 1; }
-.joint output { width: 46px; font-weight: 700; }
+.joint output { min-width: 46px; font-weight: 700; white-space: nowrap; }
 .jc { display: flex; gap: 8px; margin-top: 8px; }
 .jcol { width: 34px; height: 34px; border: 1px solid var(--filet); cursor: pointer; }
 .jcol[data-c="#E8E6DF"] { background: #E8E6DF; } .jcol[data-c="#A9ABA6"] { background: #A9ABA6; } .jcol[data-c="#4A4B4D"] { background: #4A4B4D; }
@@ -76,6 +82,7 @@ section { padding: clamp(70px, 9vw, 120px) var(--pad); }
 #douche text { fill: var(--encre); } #douche text.b { fill: #fff; }
 #douche .cd { cursor: pointer; transition: opacity .3s; }
 #douche.focus .cd:not(.on) { opacity: .3; }
+.cd-liste { display: none; }
 .cd-texte { background: var(--faience); padding: 20px 22px; border-left: 5px solid var(--bleu); min-height: 160px; }
 .cd-texte h3 { margin-bottom: 8px; }
 .tarifs table { max-width: var(--w); width: 100%; margin: 0 auto; border-collapse: collapse; }
@@ -120,11 +127,22 @@ section { padding: clamp(70px, 9vw, 120px) var(--pad); }
   .atelier, .coupe-douche, .p-tete, .sec-tete, .eq, .devis { grid-template-columns: 1fr; }
   .commande dl { grid-template-columns: repeat(3, 1fr); }
   .chantiers ol, .avis ul { grid-template-columns: 1fr; }
-  .tete nav { display: none; } .tbtn { margin-left: auto; }
+  .tete { gap: 10px; } .tete nav { display: none; } .menu-btn { display: inline-flex; margin-left: auto; }
+  .tete.menu-ouvert nav { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; margin: 0; background: var(--faience); border-bottom: 1px solid var(--filet); box-shadow: 0 10px 24px rgba(30, 38, 56, .12); }
+  .tete.menu-ouvert nav a { padding: 14px var(--pad); border-top: 1px solid var(--filet); font-size: 18px; }
+  .tete.menu-ouvert nav a:focus-visible { outline-offset: -3px; }
 }
 @media (max-width: 640px) {
   .carreaux { grid-template-columns: repeat(3, 1fr); }
   .commande dl { grid-template-columns: 1fr 1fr; }
   .form { grid-template-columns: 1fr; }
-  .tarifs tr { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--filet); } .tarifs th, .tarifs td { border: 0; } .tarifs td { white-space: normal; }
+  .menu-btn { padding: 8px 11px; } .menu-btn span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #douche { height: 170px; } #douche text { display: none; }
+  .cd-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cd-liste button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; border: 1.5px solid var(--filet); background: var(--blanc); font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
+  .cd-liste button i { flex: none; width: 18px; height: 18px; border: 1px solid var(--encre); }
+  .cd-liste button[aria-pressed="true"] { border-color: var(--encre); background: var(--encre); color: #fff; }
+  .cd-texte { min-height: 0; }
+  .tarifs tr { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--filet); } .tarifs th, .tarifs td { border: 0; } .tarifs td { font-size: 19px; }
 }
+@media (max-width: 350px) { .tete { gap: 8px; padding-left: 12px; padding-right: 12px; } .marque { font-size: 15px; gap: 8px; } .marque b { font-size: 17px; } .tbtn { font-size: 13.5px; padding: 9px 8px; } }

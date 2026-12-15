@@ -119,7 +119,7 @@ function eau(dt) {
 let az = .5, el = .42, azC = az, elC = el, drag = null;
 canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, az, el }; canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener('pointermove', (e) => { if (!drag) return; az = Math.max(-1.3, Math.min(3.3, drag.az - (e.clientX - drag.x) * .006)); el = Math.max(-.25, Math.min(1, drag.el + (e.clientY - drag.y) * .004)); });
-canvas.addEventListener('pointerup', () => { drag = null; });
+canvas.addEventListener('pointerup', () => { drag = null; }); canvas.addEventListener('pointercancel', () => { drag = null; });
 function taille() { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
 const etiq = $('#etiq'), lab = document.createElement('span'); etiq.appendChild(lab); const pv = new THREE.Vector3();
 let last = 0;
@@ -128,7 +128,7 @@ function boucle(now) {
   COUCHES.forEach(([id], i) => { const g = C[id], target = i < niveau ? 1 : 0; g.userData.k += (target - g.userData.k) * (reduce ? 1 : 1 - Math.exp(-dt * 6)); const k = g.userData.k; g.position.z = k * 1.4; g.position.y = k * .4; g.visible = k < .98; for (const m of g.userData.mats) { m.opacity = (id === 'vapeur' ? .55 : 1) * (1 - k); m.depthWrite = k < .05; } });
   gris += (ciblGris - gris) * (1 - Math.exp(-dt * 2)); ciel.material.uniforms.gris.value = gris; sun.intensity = 2.2 - gris * 1.4;
   eau(dt);
-  const k = reduce ? 1 : 1 - Math.exp(-dt * 6); azC += (az - azC) * k; elC += (el - elC) * k; const D = 8.6, T = new THREE.Vector3(.2, 3.3, -1.2);
+  const k = reduce ? 1 : 1 - Math.exp(-dt * 6); azC += (az - azC) * k; elC += (el - elC) * k; const D = 8.6 * Math.max(1, 1.1 / camera.aspect), T = new THREE.Vector3(.2, 3.3, -1.2);
   camera.position.set(T.x + Math.sin(azC) * Math.cos(elC) * D, T.y + Math.sin(elC) * D, T.z + Math.cos(azC) * Math.cos(elC) * D); camera.lookAt(T);
   renderer.render(scene, camera);
   // l'étiquette de la couche choisie
@@ -151,6 +151,14 @@ function calcul() {
 fc.addEventListener('input', calcul); fc.addEventListener('change', calcul);
 fc.pe.addEventListener('input', () => { pente.value = fc.pe.value; majPente(); });
 majPente(); calcul(); choisirCouche(0);
+
+// ---------- menu ----------
+{ const mb = document.getElementById('menu-b'), mn = document.getElementById('menu');
+  const ouvrir = (o) => { mb.setAttribute('aria-expanded', String(o)); mn.hidden = !o; };
+  mb.addEventListener('click', () => ouvrir(mn.hidden));
+  mn.addEventListener('click', (e) => { if (e.target.closest('a')) ouvrir(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mn.hidden) { ouvrir(false); mb.focus(); } });
+  document.addEventListener('click', (e) => { if (!mn.hidden && !mn.contains(e.target) && !mb.contains(e.target)) ouvrir(false); }); }
 
 // ---------- formulaire ----------
 { const f = $('#form'), m = $('#fmsg'); f.addEventListener('submit', (e) => { e.preventDefault(); const req = $$('[required]', f), bad = req.filter((q) => !q.value.trim()); req.forEach((q) => q.setAttribute('aria-invalid', String(bad.includes(q)))); if (bad.length) { m.textContent = 'Il nous faut votre nom et un numéro.'; bad[0].focus(); return; } m.textContent = `Merci ${f.nom.value.trim().split(' ')[0]}. Laëtitia vous rappelle pour fixer le diagnostic. (Démonstration : rien n'est envoyé.)`; f.reset(); }); }

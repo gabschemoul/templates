@@ -25,16 +25,18 @@
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:00"}],
 "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"173","bestRating":"5"}},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Pourquoi mon différentiel saute-t-il quand il pleut ?","acceptedAnswer":{"@type":"Answer","text":"Le plus souvent, l'eau entre dans un appareil ou une boîte à l'extérieur : prise de jardin, applique de façade, boîte de dérivation sous un auvent. Le différentiel détecte la fuite et coupe, c'est son rôle. On cherche le circuit en cause et on remplace ce qui n'est pas étanche."}},
-{"@type":"Question","name":"Faut-il un parafoudre au Pays basque ?","acceptedAnswer":{"@type":"Answer","text":"Les orages sont fréquents entre la côte et la montagne. Selon la commune et le type d'alimentation, le parafoudre est conseillé ou obligatoire dans le neuf. Il protège le tableau et les appareils branchés, pour un coût de 280 à 420 € posé."}},
-{"@type":"Question","name":"Peut-on refaire l'électricité d'une ferme ancienne sans casser les murs en pierre ?","acceptedAnswer":{"@type":"Answer","text":"Oui. On passe par les planchers, les doublages et les colombages, jamais dans la pierre. Quand il faut traverser un mur de 70 cm, on perce une seule fois et on regroupe les câbles dans le même passage."}}
+{"@type":"Question","name":"Pourquoi mon différentiel saute-t-il quand il pleut ?","acceptedAnswer":{"@type":"Answer","text":"Le plus souvent, l'eau entre dans un appareil ou une boîte à l'extérieur : prise de jardin, applique de façade, boîte de dérivation sous un auvent. Le différentiel détecte la fuite et coupe, c'est son rôle. On cherche le circuit en cause et on remplace ce qui n'est pas étanche."}},
+{"@type":"Question","name":"Faut-il un parafoudre au Pays basque ?","acceptedAnswer":{"@type":"Answer","text":"Les orages sont fréquents entre la côte et la montagne. Selon la commune et le type d'alimentation, le parafoudre est conseillé ou obligatoire dans le neuf. Il protège le tableau et les appareils branchés, pour un coût de 280 à 420 € posé."}},
+{"@type":"Question","name":"Peut-on refaire une ferme ancienne sans casser les murs ?","acceptedAnswer":{"@type":"Answer","text":"Oui. On passe par les planchers, les doublages et les colombages, jamais dans la pierre. Quand il faut traverser un mur de 70 cm, on perce une seule fois et on regroupe les câbles dans le même passage."}},
+{"@type":"Question","name":"Intervenez-vous dans les résidences secondaires en notre absence ?","acceptedAnswer":{"@type":"Answer","text":"Oui, avec une clé laissée à l'agence, au voisin ou dans une boîte à code. On vous envoie des photos avant et après, et la facture par courriel."}}
 ]}]}
 </script>
 </head>
 <body>
 <header class="tete">
   <a class="marque" href="#haut"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M2 13L17 2l15 10v16H2z" class="m-mur"/><path d="M8 13v15M26 12v16" class="m-vert"/><rect x="13" y="15" width="8" height="9" class="m-feu"/></svg><span>Etxeberri <i>Électricité</i></span></a>
-  <nav aria-label="Sommaire"><a href="#ici">Les maisons d'ici</a><a href="#services">Services</a><a href="#ferme">Un chantier</a><a href="#secteur">Secteur</a><a href="#contact">Contact</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sommaire"><span class="mb-linge" aria-hidden="true"></span><span class="mb-txt">Menu</span></button>
+  <nav id="sommaire" aria-label="Sommaire"><a href="#ici">Les maisons d'ici</a><a href="#services">Services</a><a href="#ferme">Un chantier</a><a href="#secteur">Secteur</a><a href="#contact">Contact</a></nav>
   <a class="tbtn" href="tel:+33536492861">05 36 49 28 61</a>
 </header>
 
@@ -103,7 +105,7 @@
     <h2 id="t-ici" data-mots>Ce qui change, ici</h2>
     <div class="trois">
       <article data-monte><p class="chiffre"><span data-compte="70">70</span>&nbsp;cm</p><h3>Des murs épais</h3><p>Dans une ferme ancienne, la pierre ne se saigne pas. On passe par les planchers, les doublages et le long des colombages, et quand il faut traverser, on perce une fois et on regroupe tout dans le même passage.</p></article>
-      <article data-monte><p class="chiffre"><span data-compte="1500">1 500</span>&nbsp;mm</p><h3>De pluie par an</h3><p>Près de la côte, il pleut beaucoup et l'air est chargé de sel. Les prises de jardin et les appliques de façade rouillent, les boîtes prennent l'eau, et le différentiel saute à la première averse. Dehors, on pose de l'étanche et de l'inox.</p></article>
+      <article data-monte><p class="chiffre"><span data-compte="1500">1&nbsp;500</span>&nbsp;mm</p><h3>De pluie par an</h3><p>Près de la côte, il pleut beaucoup et l'air est chargé de sel. Les prises de jardin et les appliques de façade rouillent, les boîtes prennent l'eau, et le différentiel saute à la première averse. Dehors, on pose de l'étanche et de l'inox.</p></article>
       <article data-monte><p class="chiffre">Orages</p><h3>Entre la mer et la montagne</h3><p>Les orages d'été remontent souvent de l'Espagne vers la côte. Un parafoudre au tableau protège la box, le portail, la pompe à chaleur et le congélateur. On le conseille presque partout entre la Nive et la Rhune.</p></article>
     </div>
   </section>
@@ -125,7 +127,7 @@
       <article class="serv">
         <p class="linteau"><span>Tableau</span><span class="annee">mise en sécurité</span></p>
         <p>Fusibles remplacés, différentiels 30&nbsp;mA, terre mesurée. Le schéma reste dans la porte du tableau.</p>
-        <p class="prix">1 300 à 1 900&nbsp;€ le tableau neuf</p>
+        <p class="prix">1&nbsp;300 à 1&nbsp;900&nbsp;€ le tableau neuf</p>
       </article>
       <article class="serv">
         <p class="linteau"><span>Dehors</span><span class="annee">face à l'océan</span></p>
@@ -140,7 +142,7 @@
       <article class="serv">
         <p class="linteau"><span>Borne de recharge</span><span class="annee">IRVE</span></p>
         <p>Dans le garage, sous l'auvent ou dans un parking de résidence à Anglet. Qualification IRVE au-dessus de 3,7&nbsp;kW.</p>
-        <p class="prix">1 450 à 1 900&nbsp;€ en maison</p>
+        <p class="prix">1&nbsp;450 à 1&nbsp;900&nbsp;€ en maison</p>
       </article>
     </div>
   </section>
@@ -155,11 +157,11 @@
       <li data-monte><b>Jours 1 et 2</b> Visite pièce par pièce avec les propriétaires, repérage au crayon sur les murs, dépose de l'ancienne installation.</li>
       <li data-monte><b>Jours 3 à 6</b> Passage des câbles sous le plancher de l'étage, le long des colombages et dans les doublages des pièces humides.</li>
       <li data-monte><b>Jour 7</b> Une seule traversée du mur de la grange, en 70&nbsp;cm, pour l'atelier et la future borne.</li>
-      <li data-monte><b>Jours 8 et 9</b> Tableau neuf dans l'ancien cellier, trois différentiels, parafoudre, piquet de terre mesuré à 18 ohms.</li>
+      <li data-monte><b>Jours 8 et 9</b> Tableau neuf dans l'ancien cellier, trois différentiels, parafoudre, piquet de terre mesuré à 18&nbsp;ohms.</li>
       <li data-monte><b>Jours 10 et 11</b> Appareillage, lanterne au-dessus du porche, éclairage du chemin en inox.</li>
       <li data-monte><b>Jour 12</b> Essais circuit par circuit, passage du Consuel, et la maison rallumée le soir même.</li>
     </ol>
-    <p class="total" data-monte><span>Total</span><b><span data-compte="17800">17 800</span>&nbsp;€</b><span>pour 140&nbsp;m² et la grange</span></p>
+    <p class="total" data-monte><span>Total</span><b><span data-compte="17800">17&nbsp;800</span>&nbsp;€</b><span>pour 140&nbsp;m² et la grange</span></p>
   </section>
 
   <div class="linge" aria-hidden="true"></div>
@@ -201,7 +203,7 @@
   <section class="faq-s" aria-labelledby="t-faq">
     <h2 id="t-faq" data-mots>Les questions qu'on nous pose</h2>
     <div class="faq">
-      <details><summary>Pourquoi mon différentiel saute-t-il quand il pleut&nbsp;?</summary><p>Le plus souvent, l'eau entre dans un appareil ou une boîte à l'extérieur&nbsp;: prise de jardin, applique de façade, boîte de dérivation sous un auvent. Le différentiel détecte la fuite et coupe, c'est son rôle. On cherche le circuit en cause et on remplace ce qui n'est pas étanche.</p></details>
+      <details><summary><span>Pourquoi mon différentiel <span class="nw">saute-t-il</span> quand il pleut&nbsp;?</span></summary><p>Le plus souvent, l'eau entre dans un appareil ou une boîte à l'extérieur&nbsp;: prise de jardin, applique de façade, boîte de dérivation sous un auvent. Le différentiel détecte la fuite et coupe, c'est son rôle. On cherche le circuit en cause et on remplace ce qui n'est pas étanche.</p></details>
       <details><summary>Faut-il un parafoudre au Pays basque&nbsp;?</summary><p>Les orages sont fréquents entre la côte et la montagne. Selon la commune et le type d'alimentation, le parafoudre est conseillé ou obligatoire dans le neuf. Il protège le tableau et les appareils branchés, pour un coût de 280 à 420&nbsp;€ posé.</p></details>
       <details><summary>Peut-on refaire une ferme ancienne sans casser les murs&nbsp;?</summary><p>Oui. On passe par les planchers, les doublages et les colombages, jamais dans la pierre. Quand il faut traverser un mur de 70&nbsp;cm, on perce une seule fois et on regroupe les câbles dans le même passage.</p></details>
       <details><summary>Intervenez-vous dans les résidences secondaires en notre absence&nbsp;?</summary><p>Oui, avec une clé laissée à l'agence, au voisin ou dans une boîte à code. On vous envoie des photos avant et après, et la facture par courriel.</p></details>

@@ -10,6 +10,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@700;800&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Electrician","@id":"https://www.kessler-electricite.fr/#entreprise","name":"Kessler Électricité","description":"Électriciens à Strasbourg : dépannage, tableaux électriques, bornes de recharge et rénovation dans l'Eurométropole.","url":"https://www.kessler-electricite.fr/","telephone":"+33353014107","employee":[{"@type":"Person","name":"Thomas"},{"@type":"Person","name":"Inès"}],"priceRange":"85 € à 1 450 €",
+"address":{"@type":"PostalAddress","streetAddress":"8 rue de Molsheim","postalCode":"67000","addressLocality":"Strasbourg","addressCountry":"FR"},
+"geo":{"@type":"GeoCoordinates","latitude":48.5786,"longitude":7.7353},
+"areaServed":[{"@type":"City","name":"Strasbourg"},{"@type":"City","name":"Schiltigheim"},{"@type":"City","name":"Illkirch-Graffenstaden"}],
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:30","closes":"19:00"}],
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"212","bestRating":"5"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Ça sent le brûlé, je fais quoi ?","acceptedAnswer":{"@type":"Answer","text":"Coupez le disjoncteur général et ne touchez plus à la prise. Appelez-nous : une odeur de brûlé passe avant tout le reste."}},
+{"@type":"Question","name":"Je suis locataire, qui paie ?","acceptedAnswer":{"@type":"Answer","text":"Une prise abîmée par l'usage, en général vous. Le tableau, les câbles et la mise en sécurité, le propriétaire. On peut facturer l'agence directement."}},
+{"@type":"Question","name":"Le prix peut-il changer sur place ?","acceptedAnswer":{"@type":"Answer","text":"Le prix de départ couvre le déplacement et la première demi-heure. S'il faut plus, vous avez le montant avant qu'on commence."}},
+{"@type":"Question","name":"Vous venez le dimanche ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le samedi, oui, jusqu'à 19 h. Une demande du dimanche est traitée le lundi à 7 h 30, en premier."}}
+]}]}
+</script>
 <style>
 /* Système « Le courant passe »
    La page est un circuit. Éteint : gris, photos sans couleur. Allumé : encre, photos en couleur.
@@ -68,6 +83,13 @@ p.off-text, ul.off-text, .off-text p { color: #6F6B63; }
 .pill { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: var(--plaster); font: 700 15px var(--text); text-decoration: none; border: 0; cursor: pointer; transition: transform .2s var(--ease), background .2s, color .2s; }
 .pill:hover { transform: translateY(-2px); }
 .pill.live { background: var(--live); color: var(--ink); }
+
+.menu-btn { display: none; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--ink); background: transparent; color: var(--ink); font: 700 15px var(--text); align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
+.menu-ico { display: grid; gap: 4px; width: 18px; }
+.menu-ico i { display: block; height: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 /* Héros : la prise */
 .hero { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 32px 48px; align-items: center; padding-top: 90px; padding-bottom: 40px; }
@@ -148,7 +170,7 @@ p.off-text, ul.off-text, .off-text p { color: #6F6B63; }
 
 /* Fin : l'ampoule */
 .end { min-height: 100vh; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px 64px; align-items: start; padding-top: 140px; padding-bottom: 100px; }
-.bulb { width: 100%; max-width: 230px; justify-self: center; margin-top: 60px; transform-origin: 50% 0; }
+.bulb { width: 100%; max-width: 230px; justify-self: center; margin-top: 60px; transform-origin: 50% 0; overflow: visible; }
 .end.on .bulb { animation: sway 3.2s var(--ease) 1; }
 @keyframes sway { 0% { transform: rotate(0); } 25% { transform: rotate(3deg); } 55% { transform: rotate(-2deg); } 80% { transform: rotate(1deg); } 100% { transform: rotate(0); } }
 .bulb .glass { fill: var(--wall); transition: fill .4s; }
@@ -170,6 +192,10 @@ footer { padding: 30px clamp(20px, 3vw, 40px) 100px; display: flex; justify-cont
 
 @media (max-width: 1000px) {
   .top nav { display: none; }
+  .top { gap: 10px; } .menu-btn { display: inline-flex; }
+  .top.menu-ouvert nav { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: var(--plaster); padding: 0 clamp(20px, 3vw, 40px) 10px; border-bottom: 2px solid var(--ink); font-size: 19px; }
+  .top.menu-ouvert nav a { padding: 14px 0; border-top: 2px solid var(--off-line); }
+  .top.menu-ouvert nav a:focus-visible { outline-offset: -2px; }
   .hero, .svc, .end { grid-template-columns: minmax(0, 1fr); }
   .svc.rev .photo { order: 0; }
   #socket { max-width: 280px; }
@@ -198,7 +224,8 @@ footer { padding: 30px clamp(20px, 3vw, 40px) 100px; display: flex; justify-cont
 
 <header class="top" id="top">
   <a class="word" href="#"><i></i>Kessler</a>
-  <nav aria-label="Navigation principale"><a href="#depannage">Dépannage</a><a href="#tableau">Tableaux</a><a href="#borne">Bornes</a><a href="#equipe">L'équipe</a><a href="#questions">Questions</a></nav>
+  <nav id="menu-sections" aria-label="Navigation principale"><a href="#depannage">Dépannage</a><a href="#tableau">Tableaux</a><a href="#borne">Bornes</a><a href="#equipe">L'équipe</a><a href="#questions">Questions</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sections"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button>
   <a class="pill" href="tel:+33353014107">03 53 01 41 07</a>
 </header>
 
@@ -395,8 +422,8 @@ function turnOn(n) {
 function countUp(meter) {
   meter.classList.add('on');
   meter.querySelectorAll('b[data-v]').forEach((b) => {
-    const v = +b.dataset.v, f = b.dataset.f, o = { t: 0 };
-    const fmt = (x) => f === 'h' ? `${Math.floor(x)} h ${String(Math.round((x % 1) * 100)).padStart(2, '0')}` : f === 'note' ? x.toFixed(1).replace('.', ',') : String(Math.round(x)).padStart(String(v).length, '0');
+    const f = b.dataset.f, v = f === 'h' ? Math.floor(+b.dataset.v) * 60 + Math.round((+b.dataset.v % 1) * 100) : +b.dataset.v, o = { t: 0 };
+    const fmt = (x) => f === 'h' ? `${Math.floor(Math.round(x) / 60)} h ${String(Math.round(x) % 60).padStart(2, '0')}` : f === 'note' ? x.toFixed(1).replace('.', ',') : String(Math.round(x)).padStart(String(v).length, '0');
     if (!window.gsap || reduce) { b.textContent = fmt(v); return; }
     gsap.to(o, { t: v, duration: 1.4, ease: 'power2.out', onUpdate: () => { b.textContent = fmt(o.t); } });
   });
@@ -404,7 +431,18 @@ function countUp(meter) {
 addEventListener('scroll', update, { passive: true });
 addEventListener('resize', () => { if (powered) build(); });
 addEventListener('load', () => { if (powered) build(); });
+// la page change de hauteur (FAQ ouverte, images, polices) : le câble suit
+let rbH = 0, rbRaf = 0; new ResizeObserver(() => { const h = document.querySelector('main').offsetHeight; if (h === rbH) return; rbH = h; cancelAnimationFrame(rbRaf); rbRaf = requestAnimationFrame(() => { if (powered) build(); }); }).observe(document.querySelector('main'));
 
+// ---------- menu mobile ----------
+  { const btn = document.querySelector('.menu-btn'), nav = document.getElementById(btn.getAttribute('aria-controls')), hd = btn.closest('header');
+    const ouvert = () => btn.getAttribute('aria-expanded') === 'true';
+    const fermer = (rendreFocus) => { hd.classList.remove('menu-ouvert'); btn.setAttribute('aria-expanded', 'false'); if (rendreFocus) btn.focus(); };
+    btn.addEventListener('click', () => { if (ouvert()) { fermer(false); return; } hd.classList.add('menu-ouvert'); btn.setAttribute('aria-expanded', 'true'); const a = nav.querySelector('a'); if (a) a.focus(); });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a') && ouvert()) fermer(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ouvert()) fermer(true); });
+    document.addEventListener('click', (e) => { if (ouvert() && !hd.contains(e.target)) fermer(false); });
+    addEventListener('resize', () => { if (ouvert() && getComputedStyle(btn).display === 'none') fermer(false); }); }
 // ---------- Formulaire ----------
 const form = document.getElementById('form');
 form.addEventListener('submit', (e) => {

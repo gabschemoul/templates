@@ -197,8 +197,10 @@ document.addEventListener('click', (e) => {
   e.preventDefault(); if (body.classList.contains('textmode')) { if (!ready) return; textMode(false); } stopTour();
   if (b.dataset.item) goItem(b.dataset.item); else goPage(b.dataset.go);
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (current) closePanel(); $('#board').classList.remove('open'); stopTour(); } });
+const closeBoard = (focusBtn) => { const b = $('#board'); if (!b.classList.contains('open')) return; const had = b.contains(document.activeElement); b.classList.remove('open'); $('.menu-btn').setAttribute('aria-expanded', 'false'); if (focusBtn && had) $('.menu-btn').focus(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (current) closePanel(); closeBoard(true); stopTour(); } });
 $('.menu-btn').addEventListener('click', (e) => { const o = $('#board').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(o)); });
+document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#board, .menu-btn')) closeBoard(); });
 // visite guidée
 const TOUR = ['maison', 'plaques', 'clim', 'sdb', 'borne', 'piscine', 'tableau', 'devis']; let tourI = -1, tourT = 0;
 function stopTour() { if (tourI < 0) return; tourI = -1; clearTimeout(tourT); $('#tour').setAttribute('aria-pressed', 'false'); }
@@ -206,7 +208,14 @@ function nextTour() { if (tourI < 0) return; const k = TOUR[tourI % TOUR.length]
 $('#tour').addEventListener('click', (e) => { if (tourI >= 0) { stopTour(); return; } tourI = 0; e.currentTarget.setAttribute('aria-pressed', 'true'); nextTour(); });
 // formulaire
 const form = $('#form'), fmsg = $('#fmsg');
-form.addEventListener('submit', (e) => { e.preventDefault(); const req = $$('[required]', form), bad = req.filter((f) => !f.value.trim()); req.forEach((f) => f.setAttribute('aria-invalid', String(bad.includes(f)))); if (bad.length) { fmsg.textContent = 'Il manque votre nom ou votre téléphone.'; bad[0].focus(); return; } fmsg.textContent = 'Merci ' + form.nom.value.trim().split(' ')[0] + '. Nous vous rappelons dans la journée. (Démonstration : rien n\'est envoyé.)'; form.reset(); });
+function showErr(f) { // premier champ en erreur : focus, et le panneau défile pour montrer le champ et le message
+  f.focus({ preventScroll: true });
+  const box = body.classList.contains('textmode') ? null : f.closest('.panel'), r = box ? box.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+  const vt = r.top + (box ? 50 : 100), vb = r.bottom - 16, ft = f.getBoundingClientRect().top - 30, mb = fmsg.getBoundingClientRect().bottom;
+  let d = mb > vb ? mb - vb : (ft < vt ? ft - vt : 0); if (ft - d < vt) d = ft - vt;
+  if (d) (box || window).scrollBy({ top: d, behavior: reduce ? 'auto' : 'smooth' });
+}
+form.addEventListener('submit', (e) => { e.preventDefault(); const req = $$('[required]', form), bad = req.filter((f) => !f.value.trim()); req.forEach((f) => f.setAttribute('aria-invalid', String(bad.includes(f)))); if (bad.length) { fmsg.textContent = 'Il manque votre nom ou votre téléphone.'; showErr(bad[0]); return; } fmsg.textContent = 'Merci ' + form.nom.value.trim().split(' ')[0] + '. Nous vous rappelons dans la journée. (Démonstration : rien n\'est envoyé.)'; form.reset(); });
 
 // ---------- tableau et repères ----------
 const pins = [], pinBox = $('#pins');
@@ -278,7 +287,7 @@ async function boot() {
     renderer.compile(scene, camera); ready = true; running = true; last = performance.now(); requestAnimationFrame(loop);
     await step(100, 'Tout est sous tension'); $('#load').style.visibility = 'hidden';
     for (const id of ['enter', 'enter-snd']) { const b = $('#' + id); b.disabled = false; b.addEventListener('click', () => enter(id === 'enter-snd')); }
-    $('#enter').focus({ preventScroll: true }); if (location.hash === '#lire') textMode(true);
+    if (window.self === window.top) $('#enter').focus({ preventScroll: true }); if (location.hash === '#lire') textMode(true); // pas de vol de focus dans un aperçu en iframe
   } catch (err) { console.error(err); loadTxt.textContent = "La 3D n'est pas disponible sur cet appareil."; textMode(true); }
 }
 function enter(withSound) {

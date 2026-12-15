@@ -87,7 +87,7 @@ function cotes(v) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3)); lignes.add(new THREE.LineSegments(g, m));
   const lab = (p, t, cls = '') => { const e = document.createElement('span'); e.className = 'cote-l ' + cls; e.textContent = t; cotesBox.appendChild(e); ancres.push({ e, p: new THREE.Vector3(...p), cls }); };
   lab([0, H + o, P], `${fr(L * 100)} cm`); lab([-L / 2 - o, H / 2, P], `${fr(H * 100)} cm`); lab([L / 2 + o, H, P / 2], `${fr(P * 100)} cm`);
-  const col = (L - 2 * E - (v.c - 1) * E) / v.c; lab([-L / 2 + E + col / 2, (v.portes ? .6 : .2) + .2, P], `vide ${fr(col * 100)} cm`, 'petit');
+  const col = (L - 2 * E - (v.c - 1) * E) / v.c; const yv = v.portes ? Math.min(H - .3, (v.socle ? .08 : 0) + .6) : (v.socle ? .08 : 0) + E; lab([-L / 2 + E + col / 2, yv + Math.min(.2, (H - yv) / 2), P], `vide ${fr(col * 100)} cm`, 'petit');
   // étiquettes de la vue éclatée
   lab([-L / 2 - .2, H - .05, P / 2], 'tourillons Ø 8', 'petit eclat'); lab([0, H * .7, -.3], 'fond en rainure de 8 mm', 'petit eclat'); lab([L / 4, H * .45, P + .32], 'tablettes sur taquets en laiton', 'petit eclat'); if (v.portes) lab([0, .3, P + .58], 'charnières invisibles', 'petit eclat');
 }
@@ -99,7 +99,7 @@ function appliquerEclate() { for (const p of PIECES) p.position.copy(p.userData.
 let drag = null;
 canvas?.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, az, el }; canvas.setPointerCapture(e.pointerId); });
 canvas?.addEventListener('pointermove', (e) => { if (!drag) return; az = Math.max(-1.1, Math.min(1.1, drag.az - (e.clientX - drag.x) * .006)); el = Math.max(0, Math.min(.6, drag.el + (e.clientY - drag.y) * .004)); if (face) { face = false; $('#face').setAttribute('aria-pressed', 'false'); } });
-canvas?.addEventListener('pointerup', () => { drag = null; });
+canvas?.addEventListener('pointerup', () => { drag = null; }); canvas?.addEventListener('pointercancel', () => { drag = null; });
 $('#eclate').addEventListener('click', (e) => { cibleE = cibleE ? 0 : 1; e.currentTarget.setAttribute('aria-pressed', String(!!cibleE)); });
 $('#face').addEventListener('click', (e) => { face = !face; e.currentTarget.setAttribute('aria-pressed', String(face)); if (face) { az = 0; el = 0; } else { az = .55; el = .16; } });
 const pv = new THREE.Vector3();
@@ -123,7 +123,7 @@ function chiffrer(v) {
   const quinc = (v.portes ? 45 * c : 0) + 4 * c * t * 1.2, total = bois2 + h * 68 + quinc, kg = m2 * E * v.ess.dens + fond * .008 * 600;
   const sem = 10 + (v.ess.id === 'noyer' ? 1 : 0) + (L > 2.6 || H > 2.5 ? 1 : 0);
   $('#d-bois').textContent = `${fr(m2, 1)} m²`; $('#d-heures').textContent = `${Math.round(h)} h`; $('#d-delai').textContent = `${sem} à ${sem + 2} semaines`;
-  $('#d-prix').textContent = `${fr(Math.round(total * .94 / 100) * 100)} à ${fr(Math.round(total * 1.06 / 100) * 100)} €`;
+  $('#d-prix').textContent = `${fr(Math.round(total * .94 / 100) * 100)} à ${fr(Math.round(total * 1.06 / 100) * 100)}\u00a0€`;
   $('#d-note').textContent = `${v.ess.nom} massif de ${v.ess.o}, 22 mm. Fond en contreplaqué plaqué ${v.ess.nom.toLowerCase()}, ${c * t} tablettes sur taquets${v.portes ? `, ${c} porte${c > 1 ? 's' : ''}` : ''}. Environ ${Math.round(kg)} kg : il faudra deux personnes pour le poser.`;
   ['l', 'h', 'p'].forEach((k) => { $('#o-' + k).textContent = form[k].value + ' cm'; }); $('#o-c').textContent = c; $('#o-t').textContent = t;
   return { m2, total };
@@ -142,6 +142,14 @@ function maj(mat) { const v = val(); if (ok && mat) materiaux(v.ess); V = ok ? c
 form.addEventListener('input', () => maj(false)); form.addEventListener('change', (e) => maj(e.target.name === 'fin'));
 if (ok) { materiaux(ESS[0]); V = construire(); taille(); addEventListener('resize', taille); requestAnimationFrame(boucle); }
 chiffrer(val());
+
+// ---------- menu ----------
+{ const mb = document.getElementById('menu-b'), mn = document.getElementById('menu');
+  const ouvrir = (o) => { mb.setAttribute('aria-expanded', String(o)); mn.hidden = !o; };
+  mb.addEventListener('click', () => ouvrir(mn.hidden));
+  mn.addEventListener('click', (e) => { if (e.target.closest('a')) ouvrir(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mn.hidden) { ouvrir(false); mb.focus(); } });
+  document.addEventListener('click', (e) => { if (!mn.hidden && !mn.contains(e.target) && !mb.contains(e.target)) ouvrir(false); }); }
 
 // ---------- formulaire ----------
 { const f = $('#form'), m = $('#fmsg'); f.addEventListener('submit', (e) => { e.preventDefault(); const req = $$('[required]', f), bad = req.filter((q) => !q.value.trim()); req.forEach((q) => q.setAttribute('aria-invalid', String(bad.includes(q)))); if (bad.length) { m.textContent = 'Il nous faut votre nom et un numéro.'; bad[0].focus(); return; }

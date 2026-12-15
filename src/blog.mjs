@@ -109,7 +109,7 @@ export const articles = [
     desc: "Trop court, il vous oblige à rappeler pour tout demander. Trop long, personne ne l'envoie. Les questions qui comptent, métier par métier.",
     date: '2026-11-19',
     minutes: 5,
-    related: ['ferrand-renovation', 'batisseurs'],
+    related: ['ferrand-renovation', 'maconnerie-fourcade'],
     lead: "Un formulaire de devis a deux lecteurs : le client, qui veut l'envoyer vite, et vous, qui voulez rappeler avec une réponse utile. Le bon formulaire tient compte des deux.",
     body: `
 <h2>Le minimum</h2>
@@ -139,7 +139,7 @@ export const articles = [
     desc: "Lumière, cadrage, avant et après, ce qu'il faut éviter de montrer : des conseils simples pour des photos qui donnent envie d'appeler.",
     date: '2026-11-12',
     minutes: 4,
-    related: ['atelier-maconnerie', 'verde-jardins'],
+    related: ['le-bras-maconnerie', 'verde-jardins'],
     lead: "Les photos de vos chantiers sont la meilleure preuve de votre travail. Pas besoin d'un photographe : un téléphone récent et quelques habitudes suffisent.",
     body: `
 <h2>Penser à prendre l'avant</h2>

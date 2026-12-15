@@ -4,21 +4,38 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230A1322%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=none stroke=%22%23A9D2F5%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#111412">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23111412%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=none stroke=%22%23E8572F%22 stroke-width=%223%22/%3E%3C/svg%3E">
 <title>Électricien à Tours : on voit derrière vos murs | Hervé Électricité</title>
 <meta name="description" content="Relevé gratuit de votre installation, mise aux normes et rénovation électrique des maisons anciennes à Tours. Mathieu Hervé et son équipe, depuis 2011.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Electrician","@id":"https://www.herve-electricite.fr/#entreprise","name":"Hervé Électricité","description":"Électricien à Tours depuis 2011 : relevé gratuit de l'installation, mise en sécurité, tableaux, rénovation électrique des maisons anciennes, bornes de recharge.","url":"https://www.herve-electricite.fr/","telephone":"+33261915208","foundingDate":"2011","founder":{"@type":"Person","name":"Mathieu Hervé"},"numberOfEmployees":{"@type":"QuantitativeValue","value":3},"priceRange":"65 € à 1 390 €",
+"address":{"@type":"PostalAddress","streetAddress":"41 rue Michelet","postalCode":"37000","addressLocality":"Tours","addressCountry":"FR"},
+"geo":{"@type":"GeoCoordinates","latitude":47.3858,"longitude":0.6905},
+"areaServed":[{"@type":"City","name":"Tours"},{"@type":"City","name":"Saint-Cyr-sur-Loire"},{"@type":"City","name":"Fondettes"},{"@type":"City","name":"La Riche"},{"@type":"City","name":"Saint-Pierre-des-Corps"},{"@type":"City","name":"Montlouis-sur-Loire"},{"@type":"City","name":"Joué-lès-Tours"},{"@type":"City","name":"Saint-Avertin"},{"@type":"City","name":"Chambray-lès-Tours"},{"@type":"City","name":"Ballan-Miré"}],
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"12:00"}],
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"87","bestRating":"5"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Le relevé est-il vraiment gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, dans un rayon de 20 km autour de Tours. Il dure une heure et vous gardez le plan, même si vous ne faites pas les travaux avec nous."}},
+{"@type":"Question","name":"Faut-il tout refaire si la maison a encore des fusibles ?","acceptedAnswer":{"@type":"Answer","text":"Pas forcément. Si les câbles sont sains, un tableau neuf et la terre peuvent suffire. Le devis sépare les deux."}},
+{"@type":"Question","name":"Les saignées abîment-elles le tuffeau ?","acceptedAnswer":{"@type":"Answer","text":"On passe d'abord par les doublages, les plinthes et les combles. La pierre, en dernier recours."}},
+{"@type":"Question","name":"Peut-on rester dans la maison pendant les travaux ?","acceptedAnswer":{"@type":"Answer","text":"Oui. On avance pièce par pièce et le courant revient chaque soir."}}
+]}]}
+</script>
 <style>
 /* Système « Rayons X »
    Surface : la pièce telle qu'on la voit (plâtre, encre).
-   Dedans : ce qu'il y a derrière (film radio bleu nuit, traits cyan).
-   Courant : ce qu'on révèle ou ce qu'on pose (ambre). C'est la seule couleur vive, rien d'autre ne la porte. */
+   Dedans : ce qu'il y a derrière (film radio noir neutre, gris-verts).
+   Tuffeau : le blanc crème de la pierre de Tours, pour les textes et les fonds clairs.
+   Tension : le rouge-orangé d'un témoin de tension, seule couleur vive, réservée à ce qu'on pose ou qu'on actionne. */
 :root {
-  --paper: #F4F2EE; --stone: #E6E1D8; --ink: #10141C; --grey: #5C6370;
-  --film: #0A1322; --film-2: #112138; --ray: #A9D2F5; --ray-2: #6E93BB; --line-film: #1F3352;
-  --live: #FFB23E;
+  --paper: #F3EEE3; --stone: #E4DDCE; --ink: #141614; --grey: #5F625C;
+  --film: #111412; --film-2: #1B201D; --ray: #C9D3CC; --ray-2: #9AA79E; --line-film: #2E3631;
+  --live: #E8572F;
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --ease: cubic-bezier(.22, .8, .2, 1);
@@ -32,9 +49,9 @@ h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 :focus-visible { outline: 2px solid var(--live); outline-offset: 3px; }
 .wrap { max-width: 1320px; margin: 0 auto; padding-left: clamp(20px, 4vw, 48px); padding-right: clamp(20px, 4vw, 48px); }
-.film { background: var(--film); color: #E8F1FB; }
+.film { background: var(--film); color: #EEF0EA; }
 .mono { font-family: var(--mono); font-size: 13px; letter-spacing: 0; }
-h2.t { font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: -.035em; max-width: 15ch; }
+h2.t { font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 5vw, 72px); line-height: 1; letter-spacing: -.035em; max-width: 15ch; text-wrap: balance; }
 .lede { font-size: 19px; color: var(--grey); max-width: 48ch; margin-top: 18px; }
 .film .lede { color: var(--ray-2); }
 .mask { overflow: hidden; display: block; padding-bottom: .08em; margin-bottom: -.08em; }
@@ -47,7 +64,7 @@ h2.t { font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 5vw, 72px); 
 /* Barre */
 .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s, color .3s; color: #fff; }
 .bar .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
-.bar.solid { background: rgba(244, 242, 238, .96); color: var(--ink); box-shadow: 0 1px 0 rgba(16, 20, 28, .08); }
+.bar.solid { background: #F3EEE3; color: var(--ink); box-shadow: 0 1px 0 rgba(20, 22, 20, .08); }
 .logo { display: flex; align-items: baseline; gap: 8px; text-decoration: none; margin-right: auto; }
 .logo b { font-weight: 900; font-stretch: 112%; font-size: 23px; letter-spacing: -.03em; }
 .logo span { font-size: 14px; opacity: .7; }
@@ -55,23 +72,30 @@ h2.t { font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 5vw, 72px); 
 .nav a { text-decoration: none; opacity: .85; }
 .nav a:hover { opacity: 1; }
 
+.menu-btn { display: none; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid currentColor; background: transparent; color: inherit; font: 600 15px var(--sans); align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
+.menu-ico { display: grid; gap: 4px; width: 18px; }
+.menu-ico i { display: block; height: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
 /* Héros : la loupe */
 .hero { position: relative; height: 100vh; min-height: 620px; overflow: hidden; background: var(--film); cursor: none; touch-action: pan-y; }
 #lens-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .cable { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .box { fill: var(--film); stroke: var(--live); stroke-width: 2.5; }
-.lab { font: 500 12.5px var(--mono); fill: var(--live); opacity: 0; transition: opacity .25s; }
+.lab { font: 500 12.5px var(--mono); fill: var(--paper); opacity: 0; transition: opacity .25s; }
 .lab.on { opacity: 1; }
 .ring { fill: none; stroke: #fff; stroke-width: 2; }
 .ring2 { fill: none; stroke: rgba(255,255,255,.4); stroke-width: 1; stroke-dasharray: 2 6; }
-.hero-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(10,19,34,.82) 0%, rgba(10,19,34,.5) 36%, rgba(10,19,34,0) 62%), linear-gradient(180deg, rgba(10,19,34,.35), transparent 22%); }
+.hero-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(17,20,18,.82) 0%, rgba(17,20,18,.5) 36%, rgba(17,20,18,0) 62%), linear-gradient(180deg, rgba(17,20,18,.35), transparent 22%); }
 .hero-ui { position: absolute; left: 0; right: 0; bottom: 0; color: #fff; pointer-events: none; padding-bottom: clamp(32px, 7vh, 72px); }
-.hero h1 { font-weight: 800; font-stretch: 112%; font-size: clamp(46px, 6.6vw, 104px); line-height: .96; letter-spacing: -.045em; max-width: 11.5ch; }
-.hero .hint { font-size: 19px; color: #C9D8EA; max-width: 40ch; margin-top: 18px; }
+.hero h1 { font-weight: 800; font-stretch: 112%; font-size: clamp(46px, 6.6vw, 104px); line-height: .96; letter-spacing: -.045em; max-width: 11.5ch; text-wrap: balance; }
+.hero .hint { font-size: 19px; color: #D6DCD5; max-width: 40ch; margin-top: 18px; }
 .hero .row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 26px; pointer-events: auto; }
-.count { display: inline-flex; align-items: center; gap: 10px; background: rgba(10,19,34,.75); border: 1px solid var(--line-film); padding: 12px 16px; border-radius: 999px; color: var(--ray); }
+.count { display: inline-flex; align-items: center; gap: 10px; background: rgba(17,20,18,.78); border: 1px solid var(--line-film); padding: 12px 16px; border-radius: 999px; color: var(--ray); }
 .count i { display: inline-flex; gap: 5px; }
-.count i b { width: 9px; height: 9px; border-radius: 50%; background: #2A3D5C; transition: background .3s, transform .3s var(--ease); }
+.count i b { width: 9px; height: 9px; border-radius: 50%; background: #3A443E; transition: background .3s, transform .3s var(--ease); }
 .count i b.on { background: var(--live); transform: scale(1.25); }
 .found-msg { margin-top: 14px; color: var(--live); font-weight: 600; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; }
 .found-msg.on { opacity: 1; transform: none; }
@@ -96,14 +120,14 @@ h2.t { font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 5vw, 72px); 
 .plate .xr { position: absolute; inset: 0; clip-path: inset(0 0 100% 0); }
 .plate .xr img { width: 100%; height: 100%; object-fit: cover; filter: url(#xray); }
 .plate .xr svg, .scan-x svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.plate .scanline { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--live); box-shadow: 0 0 0 1px rgba(255,178,62,.25); opacity: 0; }
+.plate .scanline { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--live); box-shadow: 0 0 0 1px rgba(232,87,47,.25); opacity: 0; }
 .plate figcaption { margin-top: 20px; }
 .plate .tag { color: var(--ray-2); }
 .plate h3 { font-weight: 700; font-size: 23px; line-height: 1.2; margin-top: 6px; color: #fff; }
-.plate p { color: #B6C8DD; font-size: 16px; margin-top: 8px; }
-.plate .pr { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--live); }
+.plate p { color: #B9C3BC; font-size: 16px; margin-top: 8px; }
+.plate .pr { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--paper); }
 .xl { fill: none; stroke: var(--live); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.xz { fill: rgba(169, 210, 245, .14); stroke: var(--ray); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.xz { fill: rgba(201, 211, 204, .14); stroke: var(--ray); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .xt { font: 500 11px var(--mono); fill: #fff; }
 .xt-bg { fill: var(--film); opacity: .85; }
 
@@ -118,7 +142,7 @@ h2.t { font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 5vw, 72px); 
 .scan .knob svg { width: 26px; height: 26px; }
 .scan input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; }
 .scan .side { position: absolute; top: 18px; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px; }
-.scan .side.l { left: 18px; background: rgba(244,242,238,.92); color: var(--ink); }
+.scan .side.l { left: 18px; background: rgba(243,238,227,.92); color: var(--ink); }
 .scan .side.r { right: 18px; background: var(--film); color: var(--ray); }
 .scan .sl { fill: none; stroke: var(--live); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 .scan .st { font: 500 5px var(--mono); fill: #fff; }
@@ -132,13 +156,13 @@ h2.t { font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 5vw, 72px); 
 .steps.on li:nth-child(2)::before { transition-delay: .25s; } .steps.on li:nth-child(3)::before { transition-delay: .5s; } .steps.on li:nth-child(4)::before { transition-delay: .75s; }
 .steps .n { color: var(--ray-2); }
 .steps h3 { font-weight: 700; font-stretch: 105%; font-size: 26px; line-height: 1.15; margin-top: 10px; color: #fff; letter-spacing: -.02em; }
-.steps p { color: #B6C8DD; font-size: 16px; margin-top: 10px; max-width: 26ch; }
+.steps p { color: #B9C3BC; font-size: 16px; margin-top: 10px; max-width: 26ch; }
 .relev { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 56px; }
 .relev p { color: var(--ray); }
 
 /* Tarifs */
 .prices { margin-top: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; }
-.prices li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 22px 0; border-top: 1px solid #D5CFC4; position: relative; }
+.prices li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 22px 0; border-top: 1px solid #D8D0BF; position: relative; }
 .prices li::after { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--live); transition: width .5s var(--ease); }
 .prices li:hover::after { width: 100%; }
 .prices b { font-weight: 700; font-size: 20px; }
@@ -159,7 +183,7 @@ h2.t { font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 5vw, 72px); 
 .team figure { border-radius: 6px; overflow: hidden; }
 .team img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .people { margin-top: 28px; }
-.people li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #D5CFC4; }
+.people li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #D8D0BF; }
 .people li span { color: var(--grey); }
 
 /* Secteur */
@@ -171,7 +195,7 @@ h2.t { font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 5vw, 72px); 
 #map .town { cursor: pointer; }
 #map .town circle { fill: var(--film); stroke: var(--live); stroke-width: 3; transition: fill .2s; }
 #map .town.on circle, #map .town:hover circle { fill: var(--live); }
-#map .town text { font: 500 15px var(--mono); fill: #DCE8F5; }
+#map .town text { font: 500 15px var(--mono); fill: #DDE3DC; }
 #map .town:focus-visible { outline: none; }
 #map .town:focus-visible circle { stroke-width: 6; }
 .townbox b { display: block; font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 4vw, 54px); letter-spacing: -.035em; line-height: 1; color: #fff; }
@@ -179,8 +203,8 @@ h2.t { font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 5vw, 72px); 
 
 /* FAQ */
 .faq-g { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px 64px; }
-.faq details { border-top: 1px solid #D5CFC4; }
-.faq details:last-child { border-bottom: 1px solid #D5CFC4; }
+.faq details { border-top: 1px solid #D8D0BF; }
+.faq details:last-child { border-bottom: 1px solid #D8D0BF; }
 .faq summary { list-style: none; cursor: pointer; padding: 22px 48px 22px 0; position: relative; font-weight: 700; font-size: 19px; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 6px; border: 2.5px solid var(--ink); background: linear-gradient(var(--ink), var(--ink)) center / 10px 2.5px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2.5px 10px no-repeat; transition: background-color .2s; }
@@ -189,7 +213,7 @@ h2.t { font-weight: 800; font-stretch: 112%; font-size: clamp(36px, 5vw, 72px); 
 
 /* Réservation */
 .book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; align-items: start; }
-.book .tel { display: inline-block; margin-top: 26px; font-weight: 800; font-stretch: 112%; font-size: clamp(34px, 4vw, 54px); letter-spacing: -.03em; text-decoration: none; color: var(--live); }
+.book .tel { display: inline-block; margin-top: 26px; font-weight: 800; font-stretch: 112%; font-size: clamp(34px, 4vw, 54px); letter-spacing: -.03em; text-decoration: none; color: var(--paper); }
 .book .hours { color: var(--ray); margin-top: 10px; }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .f { display: grid; gap: 6px; grid-column: 1 / -1; }
@@ -199,7 +223,7 @@ form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--live); }
 .f textarea { resize: vertical; }
 form .btn { justify-self: start; margin-top: 4px; }
-.sent { grid-column: 1 / -1; color: var(--live); font-weight: 600; }
+.sent { grid-column: 1 / -1; color: var(--ray); font-weight: 600; }
 
 footer { border-top: 1px solid var(--line-film); padding: 36px 0 100px; font-size: 14.5px; color: var(--ray-2); }
 footer .wrap { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 24px 40px; }
@@ -207,18 +231,31 @@ footer b { display: block; color: #fff; margin-bottom: 8px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--live); }
 footer li { padding: 3px 0; }
+footer .legal { margin-top: 40px; grid-template-columns: 1fr 1fr; font-size: 13.5px; }
+footer .legal p { max-width: 60ch; }
+footer .legal > div { scroll-margin-top: 90px; }
 .callbar { display: none; }
 
 @media (max-width: 1080px) {
   .nav { display: none; }
+  .menu-btn { display: inline-flex; }
+  .bar.menu-ouvert { background: #F3EEE3; color: var(--ink); }
+  .bar.menu-ouvert .nav { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); color: var(--ink); padding: 0 clamp(20px, 4vw, 48px) 12px; box-shadow: 0 14px 30px rgba(17, 20, 18, .18); font-size: 18px; }
+  .bar.menu-ouvert .nav a { opacity: 1; padding: 14px 0; border-top: 1px solid #D8D0BF; }
   .plates { grid-template-columns: minmax(0, 1fr); max-width: 640px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
   .quotes { grid-template-columns: minmax(0, 1fr); }
   .eras-head, .team, .zone, .faq-g, .book { grid-template-columns: minmax(0, 1fr); }
   footer .wrap { grid-template-columns: 1fr 1fr; }
+  footer .legal { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
   .bar .btn { display: none; }
+  .lab { font-size: 20px; }
+  .lab:nth-of-type(4) { transform: translateY(12px); }
+  #map .town text { display: none; font-size: 28px; }
+  #map .town.on text { display: inline; }
+  #map .town.droite text { text-anchor: end; transform: translateX(-40px); }
   .eras { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   #era-wire { display: none; }
   .steps { grid-template-columns: minmax(0, 1fr); }
@@ -226,21 +263,28 @@ footer li { padding: 3px 0; }
   form { grid-template-columns: minmax(0, 1fr); }
   .f.h { grid-column: 1 / -1; }
   .callbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 60; }
-  .callbar a { min-height: 54px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: none; background: var(--ink); color: #fff; }
-  .callbar a + a { background: var(--live); color: var(--film); }
+  .callbar a { min-height: 54px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 700; text-decoration: none; background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px rgba(243, 238, 227, .28); }
+  .callbar a + a { background: var(--live); color: var(--film); box-shadow: none; }
+}
+@media (max-width: 700px), (orientation: portrait) {
+  .hero { height: auto; min-height: 0; padding-top: 68px; }
+  #lens-scene { position: relative; inset: auto; height: auto; aspect-ratio: 3 / 2; }
+  .hero-shade { display: none; }
+  .hero-ui { position: relative; padding-top: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } .plate .xr { clip-path: none; } #era-wire i { transform: none; } }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <filter id="xray" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.80 0.06"/><feFuncG type="table" tableValues="0.92 0.12"/><feFuncB type="table" tableValues="1 0.28"/></feComponentTransfer></filter>
+  <filter id="xray" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.84 0.07"/><feFuncG type="table" tableValues="0.89 0.08"/><feFuncB type="table" tableValues="0.84 0.07"/></feComponentTransfer></filter>
 </defs></svg>
 
 <header class="bar" id="bar">
   <div class="wrap">
     <a class="logo" href="#"><b>Hervé</b><span>électricité, Tours</span></a>
-    <nav class="nav" aria-label="Navigation principale"><a href="#derriere">Derrière vos murs</a><a href="#releve">Le relevé</a><a href="#tarifs">Tarifs</a><a href="#avis">Avis</a><a href="#secteur">Secteur</a></nav>
+    <nav class="nav" id="menu-sections" aria-label="Navigation principale"><a href="#derriere">Derrière vos murs</a><a href="#releve">Le relevé</a><a href="#tarifs">Tarifs</a><a href="#avis">Avis</a><a href="#secteur">Secteur</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sections"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button>
     <a class="btn" href="#reserver">Réserver un relevé</a>
   </div>
 </header>
@@ -252,11 +296,11 @@ footer li { padding: 3px 0; }
       <image href="img/cuisine-2400.webp" width="900" height="600" preserveAspectRatio="xMidYMid slice"/>
       <g clip-path="url(#lens)">
         <image href="img/cuisine-1200.webp" width="900" height="600" preserveAspectRatio="xMidYMid slice" filter="url(#xray)"/>
-        <path class="cable" stroke="#FFB23E" d="M-10 30 H600 M350 30 V44 M440 30 V44 M508 30 V44 M585 30 V44"/>
-        <path class="cable" stroke="#FF8A3D" d="M-10 262 H637 M338 262 V295 M492 262 V295 M637 262 V295"/>
-        <path class="cable" stroke="#FF6B5A" stroke-width="7" d="M-10 282 H600 C640 282 670 286 670 316"/>
-        <path class="cable" stroke="#A9D2F5" d="M910 300 H770 C756 300 750 310 750 330"/>
-        <path class="cable" stroke="#B9E58C" d="M-10 200 H20 V305"/>
+        <path class="cable" stroke="#E9E2D0" d="M-10 30 H600 M350 30 V44 M440 30 V44 M508 30 V44 M585 30 V44"/>
+        <path class="cable" stroke="#C9D3CC" d="M-10 262 H637 M338 262 V295 M492 262 V295 M637 262 V295"/>
+        <path class="cable" stroke="#E8572F" stroke-width="7" d="M-10 282 H600 C640 282 670 286 670 316"/>
+        <path class="cable" stroke="#9AA79E" d="M910 300 H770 C756 300 750 310 750 330"/>
+        <path class="cable" stroke="#B9C77A" d="M-10 200 H20 V305"/>
         <g><rect class="box" x="341" y="40" width="18" height="12" rx="2"/><rect class="box" x="431" y="40" width="18" height="12" rx="2"/><rect class="box" x="499" y="40" width="18" height="12" rx="2"/><rect class="box" x="576" y="40" width="18" height="12" rx="2"/><rect class="box" x="329" y="292" width="18" height="18" rx="3"/><rect class="box" x="483" y="292" width="18" height="18" rx="3"/><rect class="box" x="628" y="292" width="18" height="18" rx="3"/><rect class="box" x="11" y="304" width="18" height="18" rx="3"/><rect class="box" x="660" y="312" width="20" height="14" rx="3"/><rect class="box" x="741" y="326" width="18" height="18" rx="3"/></g>
         <text class="lab" x="360" y="74">Spots, circuit éclairage 10 A</text>
         <text class="lab" x="350" y="250">Prises du plan de travail, 20 A</text>
@@ -301,13 +345,13 @@ footer li { padding: 3px 0; }
         </figure>
         <figure class="plate">
           <div class="ph"><img src="img/vieux-800.webp" srcset="img/vieux-800.webp 800w, img/vieux-1600.webp 1600w" sizes="(max-width: 1080px) 92vw, 410px" alt="Vieil interrupteur sur un mur bleu, câbles apparents" width="800" height="600" loading="lazy">
-            <div class="xr"><img src="img/vieux-800.webp" alt="" width="800" height="600" loading="lazy"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="xl" d="M175 0 C172 40 190 60 190 140"/><path class="xl" d="M215 0 C220 50 205 80 205 140" stroke-dasharray="6 5"/><circle cx="60" cy="160" r="18" fill="none" stroke="#FF6B5A" stroke-width="3"/><path d="M47 147 L73 173" stroke="#FF6B5A" stroke-width="3"/><rect class="xt-bg" x="226" y="30" width="160" height="20" rx="3"/><text class="xt" x="232" y="44">Câbles en tissu, vers 1955</text><rect class="xt-bg" x="20" y="190" width="104" height="34" rx="3"/><text class="xt" x="26" y="204">Pas de fil</text><text class="xt" x="26" y="218">de terre</text><rect class="xt-bg" x="140" y="236" width="190" height="20" rx="3"/><text class="xt" x="146" y="250">Interrupteur sans boîte</text></svg></div>
+            <div class="xr"><img src="img/vieux-800.webp" alt="" width="800" height="600" loading="lazy"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="xl" d="M175 0 C172 40 190 60 190 140"/><path class="xl" d="M215 0 C220 50 205 80 205 140" stroke-dasharray="6 5"/><circle cx="60" cy="160" r="18" fill="none" stroke="#E8572F" stroke-width="3"/><path d="M47 147 L73 173" stroke="#E8572F" stroke-width="3"/><rect class="xt-bg" x="226" y="30" width="160" height="20" rx="3"/><text class="xt" x="232" y="44">Câbles en tissu, vers 1955</text><rect class="xt-bg" x="20" y="190" width="104" height="34" rx="3"/><text class="xt" x="26" y="204">Pas de fil</text><text class="xt" x="26" y="218">de terre</text><rect class="xt-bg" x="140" y="236" width="190" height="20" rx="3"/><text class="xt" x="146" y="250">Interrupteur sans boîte</text></svg></div>
             <span class="scanline"></span></div>
           <figcaption><span class="tag mono">Couloir, maison de 1932</span><h3>Une installation d'origine</h3><p>Ça fonctionne encore, mais rien ne vous protège. On remplace tout, en gardant les murs.</p><span class="pr">Rénovation dès 90 € le m²</span></figcaption>
         </figure>
         <figure class="plate">
           <div class="ph"><img src="img/borne-800.webp" srcset="img/borne-800.webp 800w, img/borne-1600.webp 1600w" sizes="(max-width: 1080px) 92vw, 410px" alt="Électricien branchant une voiture électrique dans un garage" width="800" height="600" loading="lazy">
-            <div class="xr"><img src="img/borne-800.webp" alt="" width="800" height="600" loading="lazy"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="xl" d="M0 42 H100 V104"/><rect x="88" y="104" width="26" height="34" rx="4" fill="none" stroke="#FFB23E" stroke-width="2.5"/><rect class="xt-bg" x="20" y="10" width="170" height="20" rx="3"/><text class="xt" x="26" y="24">Ligne dédiée 6 mm², 18 m</text><rect class="xt-bg" x="126" y="110" width="110" height="20" rx="3"/><text class="xt" x="132" y="124">Borne 7 kW</text><rect class="xt-bg" x="20" y="250" width="200" height="20" rx="3"/><text class="xt" x="26" y="264">Différentiel 30 mA au tableau</text></svg></div>
+            <div class="xr"><img src="img/borne-800.webp" alt="" width="800" height="600" loading="lazy"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="xl" d="M0 42 H100 V104"/><rect x="88" y="104" width="26" height="34" rx="4" fill="none" stroke="#E8572F" stroke-width="2.5"/><rect class="xt-bg" x="20" y="10" width="170" height="20" rx="3"/><text class="xt" x="26" y="24">Ligne dédiée 6 mm², 18 m</text><rect class="xt-bg" x="126" y="110" width="110" height="20" rx="3"/><text class="xt" x="132" y="124">Borne 7 kW</text><rect class="xt-bg" x="20" y="250" width="200" height="20" rx="3"/><text class="xt" x="26" y="264">Différentiel 30 mA au tableau</text></svg></div>
             <span class="scanline"></span></div>
           <figcaption><span class="tag mono">Garage, Saint-Avertin</span><h3>Une ligne pour la voiture</h3><p>On vérifie d'abord l'abonnement et la place dans le tableau. La ligne passe en goulotte, sans percer partout.</p><span class="pr">Borne posée dès 1 390 €</span></figcaption>
         </figure>
@@ -324,14 +368,14 @@ footer li { padding: 3px 0; }
         <div class="scan-x"><img src="img/salon-1600.webp" alt="" width="1600" height="1200" loading="lazy"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <path class="sl" d="M0 22 H390 M255 22 V8 M226 22 V58 M300 22 V58"/>
           <path class="sl" d="M130 22 V196 H395 M60 196 H130 M180 196 V202 M330 196 V202 M60 196 V202"/>
-          <rect x="176" y="201" width="8" height="7" rx="1" fill="#0A1322" stroke="#FFB23E" stroke-width=".9"/><rect x="326" y="201" width="8" height="7" rx="1" fill="#0A1322" stroke="#FFB23E" stroke-width=".9"/><rect x="56" y="201" width="8" height="7" rx="1" fill="#0A1322" stroke="#FFB23E" stroke-width=".9"/>
+          <rect x="176" y="201" width="8" height="7" rx="1" fill="#111412" stroke="#E8572F" stroke-width=".9"/><rect x="326" y="201" width="8" height="7" rx="1" fill="#111412" stroke="#E8572F" stroke-width=".9"/><rect x="56" y="201" width="8" height="7" rx="1" fill="#111412" stroke="#E8572F" stroke-width=".9"/>
           <rect class="xt-bg" x="262" y="28" width="46" height="9" rx="1.5"/><text class="st" x="265" y="34.4">Appliques, 10 A</text>
           <rect class="xt-bg" x="284" y="212" width="90" height="9" rx="1.5"/><text class="st" x="287" y="218.4">8 prises, toutes à la terre</text>
           <rect class="xt-bg" x="134" y="96" width="56" height="9" rx="1.5"/><text class="st" x="137" y="102.4">Passage en doublage</text>
           <rect class="xt-bg" x="258" y="2" width="50" height="9" rx="1.5"/><text class="st" x="261" y="8.4">Plafonnier, 10 A</text>
         </svg></div>
         <span class="bar-x" aria-hidden="true"></span>
-        <span class="knob" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M9 6 L3 13 L9 20 M17 6 L23 13 L17 20" fill="none" stroke="#0A1322" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="knob" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M9 6 L3 13 L9 20 M17 6 L23 13 L17 20" fill="none" stroke="#111412" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="side l">Ce que vous voyez</span><span class="side r mono">Ce qu'on a posé</span>
         <input type="range" min="0" max="100" value="55" aria-label="Déplacer le scanner">
       </div>
@@ -433,7 +477,11 @@ footer li { padding: 3px 0; }
         <div><b>Hervé Électricité</b><p>41 rue Michelet, 37000 Tours<br>02 61 91 52 08<br>IRVE, assurance décennale</p></div>
         <div><b>Travaux</b><ul><li><a href="#derriere">Mise en sécurité</a></li><li><a href="#tarifs">Rénovation</a></li><li><a href="#tarifs">Tableaux</a></li><li><a href="#tarifs">Bornes</a></li></ul></div>
         <div><b>L'entreprise</b><ul><li><a href="#releve">Le relevé</a></li><li><a href="#avis">Avis</a></li><li><a href="#secteur">Secteur</a></li></ul></div>
-        <div><b>Légal</b><ul><li><a href="#">Mentions légales</a></li><li><a href="#">Confidentialité</a></li></ul></div>
+        <div><b>Légal</b><ul><li><a href="#mentions">Mentions légales</a></li><li><a href="#confidentialite">Confidentialité</a></li></ul></div>
+      </div>
+      <div class="wrap legal">
+        <div id="mentions"><b>Mentions légales</b><p>Site de démonstration&nbsp;: Hervé Électricité est une entreprise fictive, comme son adresse, ses numéros et son assureur. Raison sociale Hervé Électricité SARL, 41 rue Michelet, 37000 Tours. Gérant et directeur de la publication&nbsp;: Mathieu Hervé. Assurance décennale et responsabilité civile professionnelle auprès d'un assureur fictif. Photographies&nbsp;: banque Pexels.</p></div>
+        <div id="confidentialite"><b>Confidentialité</b><p>Le formulaire recueille votre nom, votre téléphone, votre commune, l'année de la maison et votre message, pour vous rappeler et préparer le relevé. Rien n'est revendu ni envoyé ailleurs. Les demandes sans suite sont effacées au bout de trois ans. Pour consulter ou effacer vos données, appelez le 02&nbsp;61&nbsp;91&nbsp;52&nbsp;08.</p></div>
       </div>
     </footer>
   </section>
@@ -447,7 +495,8 @@ footer li { padding: 3px 0; }
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const bar = document.getElementById('bar'), hero = document.getElementById('hero');
-const onScroll = () => bar.classList.toggle('solid', scrollY > hero.offsetHeight - 70);
+const heroUi = hero.querySelector('.hero-ui');
+const onScroll = () => bar.classList.toggle('solid', scrollY > heroUi.offsetTop - 80);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 // ---------- La loupe ----------
@@ -462,7 +511,7 @@ function frame(now) {
   if (visible) {
     if (auto) { const t = (now - t0) / 1000; goal = [560 + Math.sin(t * .55) * 260, 220 + Math.sin(t * 1.05) * 110]; }
     pos[0] += (goal[0] - pos[0]) * .16; pos[1] += (goal[1] - pos[1]) * .16;
-    const m = svg.getScreenCTM(); const r = (innerWidth < 700 ? 90 : 135) / (m ? m.a : 1);
+    const m = svg.getScreenCTM(); const r = (innerWidth < 700 ? 64 : 135) / (m ? m.a : 1);
     for (const c of [lc, ring]) { c.setAttribute('cx', pos[0]); c.setAttribute('cy', pos[1]); c.setAttribute('r', r); }
     ring2.setAttribute('cx', pos[0]); ring2.setAttribute('cy', pos[1]); ring2.setAttribute('r', r + 12);
     targets.forEach(([x, y], i) => {
@@ -491,18 +540,27 @@ for (let x = 0; x <= 1000; x += 100) m('line', { class: 'grid', x1: x, y1: 0, x2
 for (let y = 0; y <= 600; y += 100) m('line', { class: 'grid', x1: 0, y1: y, x2: 1000, y2: y });
 m('path', { class: 'river', d: 'M-20 262 C120 250 220 230 340 238 C460 246 560 262 680 252 C800 242 900 226 1020 232' });
 m('path', { class: 'river thin', d: 'M-20 300 C100 330 200 390 330 392 C470 394 580 380 700 396 C820 410 920 420 1020 412' });
-const lab = (x, y, t) => { const e = m('text', { x, y, 'font-family': 'JetBrains Mono, monospace', 'font-size': 14, fill: '#6E93BB' }); e.textContent = t; };
+const lab = (x, y, t) => { const e = m('text', { x, y, 'font-family': 'JetBrains Mono, monospace', 'font-size': 14, fill: '#9AA79E' }); e.textContent = t; };
 lab(860, 216, 'la Loire'); lab(860, 446, 'le Cher');
 const TOWNS = [['Tours', 520, 320, 'Atelier rue Michelet. Dépannage dans la journée, relevé sous une semaine.'], ['Saint-Cyr-sur-Loire', 400, 170, '5 km. Dépannage dans la journée.'], ['Fondettes', 170, 150, '9 km. Dépannage sous 24 h.'], ['La Riche', 330, 330, '4 km. Dépannage dans la journée.'], ['Saint-Pierre-des-Corps', 690, 320, '4 km. Dépannage dans la journée.'], ['Montlouis', 870, 300, '13 km. Dépannage sous 24 h.'], ['Joué-lès-Tours', 420, 480, '6 km. Dépannage dans la journée.'], ['Saint-Avertin', 640, 480, '6 km. Dépannage dans la journée.'], ['Chambray-lès-Tours', 600, 560, '9 km. Dépannage sous 24 h.'], ['Ballan-Miré', 220, 520, '12 km. Dépannage sous 24 h.']];
 const box = document.getElementById('townbox');
 const tEls = TOWNS.map(([name, x, y, txt], i) => {
-  const g = m('g', { class: 'town' + (i === 0 ? ' on' : ''), tabindex: 0, role: 'button', 'aria-label': name });
+  const g = m('g', { class: 'town' + (i === 0 ? ' on' : '') + (x > 600 ? ' droite' : ''), tabindex: 0, role: 'button', 'aria-label': name });
   m('circle', { cx: x, cy: y, r: i === 0 ? 14 : 10 }, g); const t = m('text', { x: x + 20, y: y + 5 }, g); t.textContent = name;
   const pick = () => { tEls.forEach((e) => e.classList.remove('on')); g.classList.add('on'); box.innerHTML = `<b>${name}</b><p>${txt}</p>`; };
   g.addEventListener('click', pick); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
   return g;
 });
 
+// ---------- menu mobile ----------
+  { const btn = document.querySelector('.menu-btn'), nav = document.getElementById(btn.getAttribute('aria-controls')), hd = btn.closest('header');
+    const ouvert = () => btn.getAttribute('aria-expanded') === 'true';
+    const fermer = (rendreFocus) => { hd.classList.remove('menu-ouvert'); btn.setAttribute('aria-expanded', 'false'); if (rendreFocus) btn.focus(); };
+    btn.addEventListener('click', () => { if (ouvert()) { fermer(false); return; } hd.classList.add('menu-ouvert'); btn.setAttribute('aria-expanded', 'true'); const a = nav.querySelector('a'); if (a) a.focus(); });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a') && ouvert()) fermer(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ouvert()) fermer(true); });
+    document.addEventListener('click', (e) => { if (ouvert() && !hd.contains(e.target)) fermer(false); });
+    addEventListener('resize', () => { if (ouvert() && getComputedStyle(btn).display === 'none') fermer(false); }); }
 // ---------- Formulaire ----------
 const form = document.getElementById('form');
 form.addEventListener('submit', (e) => {

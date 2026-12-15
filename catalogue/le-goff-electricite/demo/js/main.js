@@ -54,18 +54,43 @@
   var menu = doc.getElementById('menu');
   if (toggle && menu) {
     var label = toggle.querySelector('[data-nav-label]');
+    var veil = doc.createElement('div');
+    veil.className = 'nav-veil';
+    veil.hidden = true;
+    doc.body.appendChild(veil);
     var setOpen = function (open) {
       toggle.setAttribute('aria-expanded', String(open));
       menu.classList.toggle('is-open', open);
+      veil.hidden = !open;
+      doc.documentElement.classList.toggle('is-nav-open', open);
       if (label) label.textContent = open ? 'Fermer' : 'Menu';
       toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     };
     setOpen(false);
     toggle.addEventListener('click', function () { setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
+    veil.addEventListener('click', function () { setOpen(false); });
+    if (window.matchMedia) {
+      var wide = window.matchMedia('(min-width: 1180px)');
+      var onWide = function () { if (wide.matches) setOpen(false); };
+      if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
+    }
     doc.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
     });
   }
+
+  /* Tableaux à trois colonnes ou plus : chaque cellule reçoit l'intitulé de sa colonne pour l'affichage en blocs */
+  doc.querySelectorAll('table.zone-table').forEach(function (t) {
+    var heads = t.querySelectorAll('thead th');
+    if (heads.length < 3) return;
+    t.querySelectorAll('tbody tr').forEach(function (tr) {
+      Array.prototype.forEach.call(tr.children, function (cell, i) {
+        if (cell.tagName === 'TD' && heads[i]) cell.setAttribute('data-label', heads[i].textContent);
+      });
+    });
+    t.classList.add('is-stackable');
+    if (/^Commune/.test(heads[0].textContent)) t.classList.add('is-communes');
+  });
 
   /* Ouvert maintenant : data-open-now, calculé à l'heure de Paris d'après les horaires de data-hours */
   var hoursEl = doc.querySelector('[data-hours]');
@@ -150,18 +175,34 @@
   /* Formulaires de démonstration (contact, candidature) : validation simple puis redirection vers /merci */
   doc.querySelectorAll('form[data-demo-form]').forEach(function (form) {
     form.setAttribute('novalidate', '');
+    var verify = function (f) {
+      var ok = f.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value) : f.type === 'tel' ? f.value.replace(/\D/g, '').length >= 10 : f.value.trim() !== '';
+      var err = doc.getElementById(f.id + '-erreur');
+      f.setAttribute('aria-invalid', String(!ok));
+      if (err) err.textContent = ok ? '' : err.getAttribute('data-message');
+      return ok;
+    };
+    /* Un champ signalé se revérifie dès qu'on le corrige */
+    form.addEventListener('input', function (e) {
+      if (e.target.getAttribute && e.target.getAttribute('aria-invalid') === 'true') verify(e.target);
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var firstBad = null;
       form.querySelectorAll('[required]').forEach(function (f) {
-        var ok = f.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value) : f.type === 'tel' ? f.value.replace(/\D/g, '').length >= 10 : f.value.trim() !== '';
-        var err = doc.getElementById(f.id + '-erreur');
-        f.setAttribute('aria-invalid', String(!ok));
-        if (err) err.textContent = ok ? '' : err.getAttribute('data-message');
-        if (!ok && !firstBad) firstBad = f;
+        if (!verify(f) && !firstBad) firstBad = f;
       });
       if (firstBad) { firstBad.focus(); return; }
       window.location.href = 'merci.html';
     });
   });
+
+  /* Bouton WhatsApp flottant : masqué quand le pied de page est à l'écran, pour ne cacher aucun de ses liens */
+  var wa = doc.querySelector('.whatsapp');
+  var foot = doc.querySelector('.footer');
+  if (wa && foot && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      wa.classList.toggle('is-hidden', entries[0].isIntersecting);
+    }).observe(foot);
+  }
 })();

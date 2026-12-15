@@ -42,6 +42,11 @@
     return !bad;
   }
 
+  /* Un champ signalé se revérifie dès qu'on le corrige, le message disparaît aussitôt */
+  form.addEventListener('input', function (e) {
+    if (e.target.getAttribute && e.target.getAttribute('aria-invalid') === 'true') check(e.target);
+  });
+
   form.addEventListener('click', function (e) {
     var t = e.target.closest('button');
     if (!t) return;

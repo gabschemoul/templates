@@ -66,18 +66,34 @@
   /* Formulaires de démonstration : validation puis /merci */
   doc.querySelectorAll('form[data-demo-form]').forEach(function (form) {
     form.setAttribute('novalidate', '');
+    var verify = function (f) {
+      var ok = f.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value) : f.type === 'tel' ? f.value.replace(/\D/g, '').length >= 10 : f.value.trim() !== '';
+      var err = doc.getElementById(f.id + '-erreur');
+      f.setAttribute('aria-invalid', String(!ok));
+      if (err) err.textContent = ok ? '' : err.getAttribute('data-message');
+      return ok;
+    };
+    /* Un champ signalé se revérifie dès qu'on le corrige */
+    form.addEventListener('input', function (e) {
+      if (e.target.getAttribute && e.target.getAttribute('aria-invalid') === 'true') verify(e.target);
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = null;
       form.querySelectorAll('[required]').forEach(function (f) {
-        var ok = f.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value) : f.type === 'tel' ? f.value.replace(/\D/g, '').length >= 10 : f.value.trim() !== '';
-        var err = doc.getElementById(f.id + '-erreur');
-        f.setAttribute('aria-invalid', String(!ok));
-        if (err) err.textContent = ok ? '' : err.getAttribute('data-message');
-        if (!ok && !bad) bad = f;
+        if (!verify(f) && !bad) bad = f;
       });
       if (bad) { bad.focus(); return; }
       window.location.href = 'merci.html';
     });
   });
+
+  /* Bouton WhatsApp flottant : masqué quand le pied de page est à l'écran, pour ne cacher aucun de ses liens */
+  var wa = doc.querySelector('.whatsapp');
+  var foot = doc.querySelector('.footer');
+  if (wa && foot && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      wa.classList.toggle('is-hidden', entries[0].isIntersecting);
+    }).observe(foot);
+  }
 })();

@@ -34,7 +34,8 @@
 <body>
 <header class="tete">
   <a class="marque" href="#haut"><span class="m-tag">LARRIEU</span><span>électricité, Bordeaux</span></a>
-  <nav aria-label="Sommaire"><a href="#trace">Le tracé</a><a href="#echoppes">Échoppes</a><a href="#services">Services</a><a href="#equipe">L'équipe</a><a href="#contact">Contact</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sommaire">Menu</button>
+  <nav id="sommaire" aria-label="Sommaire"><a href="#trace">Le tracé</a><a href="#echoppes">Échoppes</a><a href="#services">Services</a><a href="#equipe">L'équipe</a><a href="#contact">Contact</a></nav>
   <a class="tbtn" href="tel:+33536496307">05 36 49 63 07</a>
 </header>
 
@@ -71,7 +72,7 @@
         <text x="1040" y="440">inter</text>
         <text x="1152" y="580" class="petit">1,10</text>
         <text x="990" y="518" class="petit">Mme Ducos</text><text x="1010" y="548" class="petit">ok ici</text>
-        <text x="566" y="642" class="rouge">pierre, on ne saigne pas</text>
+        <text x="596" y="642" class="rouge">pierre, on ne saigne pas</text>
       </g>
     </svg>
     <div class="o-texte">
@@ -99,8 +100,8 @@
       <p class="gros" data-monte>Une façade en pierre blonde, un couloir central, des plafonds à 3,50&nbsp;m et un jardin derrière. La moitié de nos chantiers sont des échoppes, à Caudéran, Saint-Augustin, Nansouty ou à la Bastide.</p>
       <p data-monte>La pierre calcaire se fend quand on la saigne&nbsp;: on passe par les combles, le vide sanitaire et les cloisons. Les grands plafonds permettent des suspensions qu'on ne pourrait pas mettre ailleurs, et les murs de pierre apparente restent intacts.</p>
       <table class="prix" data-monte><tbody>
-        <tr><th scope="row">Rénovation complète, au m²</th><td>100 à 140&nbsp;€</td></tr>
-        <tr><th scope="row">Échoppe simple de 90 m²</th><td>9 000 à 12 500&nbsp;€</td></tr>
+        <tr><th scope="row">Rénovation complète, au&nbsp;m²</th><td>100 à 140&nbsp;€</td></tr>
+        <tr><th scope="row">Échoppe simple de 90&nbsp;m²</th><td>9&nbsp;000 à 12&nbsp;500&nbsp;€</td></tr>
         <tr><th scope="row">Durée</th><td>deux à trois semaines</td></tr>
         <tr><th scope="row">Tracé sur les murs avec vous</th><td>compris</td></tr>
       </tbody></table>
@@ -123,11 +124,11 @@
     <h2 id="t-se" data-mots>Ce qu'on écrit le plus souvent sur les murs</h2>
     <ul class="tags">
       <li data-monte><p class="tag">DÉP</p><div><h3>Dépannage</h3><p>Bordeaux et la métropole, dans la journée en semaine. On cherche la cause, pas seulement le disjoncteur qui saute.</p><p class="tarif">59&nbsp;€ de déplacement, 60&nbsp;€ de l'heure</p></div></li>
-      <li data-monte><p class="tag">TAB</p><div><h3>Tableau électrique</h3><p>Tableau neuf ou mise en sécurité, étiquettes écrites à la main, schéma laissé dans la porte.</p><p class="tarif">1 200 à 1 700&nbsp;€ le tableau neuf</p></div></li>
+      <li data-monte><p class="tag">TAB</p><div><h3>Tableau électrique</h3><p>Tableau neuf ou mise en sécurité, étiquettes écrites à la main, schéma laissé dans la porte.</p><p class="tarif">1&nbsp;200 à 1&nbsp;700&nbsp;€ le tableau neuf</p></div></li>
       <li data-monte><p class="tag">RÉNO</p><div><h3>Rénovation complète</h3><p>Échoppes, chartreuses, appartements des Chartrons. Toujours avec le tracé sur les murs.</p><p class="tarif">100 à 140&nbsp;€ le m²</p></div></li>
       <li data-monte><p class="tag">PC</p><div><h3>Prises et lumières en plus</h3><p>Une prise près du lit, une applique, un va-et-vient dans un couloir. Sans tout refaire.</p><p class="tarif">dès 110&nbsp;€ le point</p></div></li>
-      <li data-monte><p class="tag">IRVE</p><div><h3>Borne de recharge</h3><p>Dans le garage, la cour ou le parking de la résidence. Qualifiés IRVE pour les bornes de plus de 3,7&nbsp;kW.</p><p class="tarif">1 400 à 1 800&nbsp;€ posée</p></div></li>
-      <li data-monte><p class="tag">VMC</p><div><h3>Ventilation</h3><p>Les échoppes humides respirent mieux avec une VMC hygroréglable. Bouches dans les pièces d'eau, moteur dans les combles.</p><p class="tarif">850 à 1 300&nbsp;€ posée</p></div></li>
+      <li data-monte><p class="tag">IRVE</p><div><h3>Borne de recharge</h3><p>Dans le garage, la cour ou le parking de la résidence. Qualifiés IRVE pour les bornes de plus de 3,7&nbsp;kW.</p><p class="tarif">1&nbsp;400 à 1&nbsp;800&nbsp;€ posée</p></div></li>
+      <li data-monte><p class="tag">VMC</p><div><h3>Ventilation</h3><p>Les échoppes humides respirent mieux avec une VMC hygroréglable. Bouches dans les pièces d'eau, moteur dans les combles.</p><p class="tarif">850 à 1&nbsp;300&nbsp;€ posée</p></div></li>
     </ul>
   </section>
 
@@ -162,7 +163,7 @@
   <section class="faq-s" aria-labelledby="t-faq">
     <h2 id="t-faq" data-mots>Questions</h2>
     <div class="faq">
-      <details><summary>Combien coûte la rénovation d'une échoppe&nbsp;?</summary><p>Entre 100 et 140&nbsp;€ TTC le m² pour une rénovation complète, selon l'accès par les combles ou le vide sanitaire. Une échoppe de 90&nbsp;m² revient en général entre 9 000 et 12 500&nbsp;€.</p></details>
+      <details><summary>Combien coûte la rénovation d'une échoppe&nbsp;?</summary><p>Entre 100 et 140&nbsp;€ TTC le m² pour une rénovation complète, selon l'accès par les combles ou le vide sanitaire. Une échoppe de 90&nbsp;m² revient en général entre 9&nbsp;000 et 12&nbsp;500&nbsp;€.</p></details>
       <details><summary>Pourquoi faire le tracé sur les murs avec vous&nbsp;?</summary><p>Parce qu'un plan ne montre pas où tombera le canapé ou la tête de lit. Sur le mur, à la bonne hauteur, on voit tout de suite qu'une prise est derrière la porte ou qu'il en manque une près du bureau. Changer un trait au feutre ne coûte rien, déplacer une prise après le plâtre coûte cher.</p></details>
       <details><summary>Peut-on saigner un mur en pierre de Bordeaux&nbsp;?</summary><p>On l'évite. La pierre calcaire des échoppes se fend et s'abîme. On passe par le plafond, le plancher, les cloisons ou un doublage, et on garde les murs en pierre apparente intacts.</p></details>
       <details><summary>Faut-il être présent pendant les travaux&nbsp;?</summary><p>Pour le tracé, oui, c'est le moment le plus important. Ensuite, non&nbsp;: on vous envoie une photo chaque soir.</p></details>

@@ -118,11 +118,11 @@
     const arc = (h0, h1, r, col, w) => { const [x0, y0] = pt(h0, r), [x1, y1] = pt(h1, r), big = ((h1 - h0 + 24) % 24) > 12 ? 1 : 0; return el('path', { d: `M${x0} ${y0}A${r} ${r} 0 ${big} 1 ${x1} ${y1}`, fill: 'none', stroke: col, 'stroke-width': w }, s); };
     el('circle', { cx: C, cy: C, r: R + 30, fill: 'var(--bloc)', stroke: 'var(--filet)' }, s);
     const arcs = [arc(7, 19, R, '#E8E2CC', 26), arc(19, 22, R, '#D9B33A', 26), arc(22, 7, R, '#2B2D31', 26)];
-    for (let k = 0; k < 24; k++) { const [a, b] = pt(k, R - 22), [c, d] = pt(k, R - (k % 3 ? 28 : 34)); el('line', { x1: a, y1: b, x2: c, y2: d, stroke: 'var(--encre)', 'stroke-width': k % 3 ? 1 : 2.5 }, s); if (k % 3 === 0) { const [tx, ty] = pt(k, R - 52); const t = el('text', { x: tx, y: ty + 5, 'text-anchor': 'middle' }, s); t.textContent = k + ' h'; } }
-    [[13, 'jour'], [20.5, 'soirée'], [2.5, 'nuit']].forEach(([k, t]) => { const [x, y] = pt(k, R); const e = el('text', { x, y: y + 4, 'text-anchor': 'middle', class: 'tr-lab' }, s); e.textContent = t; e.setAttribute('fill', k === 2.5 ? '#E9EBEC' : '#111214'); });
+    for (let k = 0; k < 24; k++) { const [a, b] = pt(k, R - 22), [c, d] = pt(k, R - (k % 3 ? 28 : 34)); el('line', { x1: a, y1: b, x2: c, y2: d, stroke: 'var(--encre)', 'stroke-width': k % 3 ? 1 : 2.5 }, s); if (k % 3 === 0) { const [tx, ty] = pt(k, R - 60); const t = el('text', { x: tx, y: ty + 5, 'text-anchor': 'middle' }, s); t.textContent = k + ' h'; } }
+    [[13, 'jour'], [20.5, 'soirée'], [2.5, 'nuit']].forEach(([k, t]) => { const [x, y] = pt(k, R); const e = el('text', { x, y: y + 4, 'text-anchor': 'middle', class: 'tr-lab' }, s); e.textContent = t; e.style.fill = k === 2.5 ? '#E9EBEC' : '#111214'; e.style.stroke = k === 2.5 ? '#2B2D31' : k === 13 ? '#E8E2CC' : '#D9B33A'; e.style.strokeWidth = '6px'; e.style.strokeLinejoin = 'round'; e.style.paintOrder = 'stroke'; });
     const aig = el('line', { x1: C, y1: C, stroke: 'var(--encre)', 'stroke-width': 6, 'stroke-linecap': 'round' }, s); el('circle', { cx: C, cy: C, r: 12, fill: '#C9A227' }, s);
     const PR = [['Porte claquée', 89], ['Porte fermée à clé, cylindre changé', 189], ['Fermeture provisoire', 120]];
-    const maj = () => { const [x, y] = pt(h, R - 70); aig.setAttribute('x2', x); aig.setAttribute('y2', y); s.setAttribute('aria-valuenow', h); s.setAttribute('aria-valuetext', `${h} h`);
+    const maj = () => { const [x, y] = pt(h, R - 98); aig.setAttribute('x2', x); aig.setAttribute('y2', y); s.setAttribute('aria-valuenow', h); s.setAttribute('aria-valuetext', `${h} h`);
       arcs[0].setAttribute('stroke', dim ? '#D9B33A' : '#E8E2CC'); $('#h-heure').textContent = `${h} h`; $('#h-tranche').textContent = TRANCHE(h, dim); const m = MAJ(h, dim);
       $('#h-prix').innerHTML = PR.map(([n, b]) => `<tr><th scope="row">${n}</th><td${m ? ' class="maj"' : ''}>${eur(b * (1 + m))}</td></tr>`).join(''); };
     const fromEv = (e) => { const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 420 - C, y = (e.clientY - r.top) / r.height * 420 - C; let a = Math.atan2(y, x) + Math.PI / 2; if (a < 0) a += Math.PI * 2; h = Math.round((a / (Math.PI * 2)) * 24) % 24; maj(); };
@@ -133,5 +133,14 @@
 
   // ---------- formulaire ----------
   { const f = $('#form'), m = $('#fmsg'); f.addEventListener('submit', (e) => { e.preventDefault(); const req = $$('[required]', f), bad = req.filter((x) => !x.value.trim()); req.forEach((x) => x.setAttribute('aria-invalid', String(bad.includes(x)))); if (bad.length) { m.textContent = 'Il nous faut votre nom et un numéro.'; bad[0].focus(); return; } m.textContent = `Merci ${f.nom.value.trim().split(' ')[0]}. Martine vous rappelle dans la journée. (Démonstration : rien n'est envoyé.)`; f.reset(); }); }
+  // ---------- menu mobile ----------
+  { const btn = document.querySelector('.menu-btn'), nav = document.getElementById(btn.getAttribute('aria-controls')), hd = btn.closest('header');
+    const ouvert = () => btn.getAttribute('aria-expanded') === 'true';
+    const fermer = (rendreFocus) => { hd.classList.remove('menu-ouvert'); btn.setAttribute('aria-expanded', 'false'); if (rendreFocus) btn.focus(); };
+    btn.addEventListener('click', () => { if (ouvert()) { fermer(false); return; } hd.classList.add('menu-ouvert'); btn.setAttribute('aria-expanded', 'true'); const a = nav.querySelector('a'); if (a) a.focus(); });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a') && ouvert()) fermer(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ouvert()) fermer(true); });
+    document.addEventListener('click', (e) => { if (ouvert() && !hd.contains(e.target)) fermer(false); });
+    addEventListener('resize', () => { if (ouvert() && getComputedStyle(btn).display === 'none') fermer(false); }); }
   window.__serrure = { setMode, glisse: (v) => { glisse.value = v; majCle(); }, pins, ordre: () => ordre };
 })();

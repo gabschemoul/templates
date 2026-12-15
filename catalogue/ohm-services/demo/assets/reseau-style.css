@@ -16,7 +16,6 @@
 .design-reseau .stat p{color:var(--ink-2)}
 .design-reseau .card.featured{background:linear-gradient(150deg,var(--accent),#1338b8);border-color:transparent}
 .design-reseau .card.featured .ic{background:var(--volt);border-color:var(--volt);color:var(--g-950)}
-.design-reseau .card.featured::after{background:radial-gradient(circle,rgba(255,214,10,.35),transparent 65%)}
 .design-reseau .card.featured .pill{background:var(--volt);color:var(--g-950)}
 .design-reseau .card.featured .pill::before{background:var(--g-950)}
 .design-reseau .btn{border-radius:12px}
@@ -130,3 +129,6 @@
 .r-net-legend{position:absolute;right:14px;top:14px;z-index:3;display:flex;gap:12px;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:8px;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .r-net-legend i{display:inline-block;width:14px;height:3px;background:var(--accent);margin-right:6px;vertical-align:middle;border-radius:2px}
 @media (max-width:960px){.r-net-grid{grid-template-columns:1fr}.r-netmap{min-height:420px}.r-board{max-height:440px}}
+
+/* Focus clavier visible sur le sélecteur et la recherche */
+.r-sel:focus-within,.r-board-search:focus-within{outline:2px solid var(--accent);outline-offset:2px}

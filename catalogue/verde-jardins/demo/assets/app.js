@@ -6,13 +6,23 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const D = JSON.parse(($("#site-data") || {}).textContent || "{}");
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const eur = n => Math.round(n).toLocaleString("fr-FR") + " €";
+// espace insécable normale : l'espace fine (U+202F) de toLocaleString est invisible dans certaines polices de titre
+const nf = n => n.toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0");
+const eur = n => nf(Math.round(n)) + "\u00a0€";
 
 /* Menu mobile */
 const burger = $(".burger"), mm = $(".mobile-menu");
-if (burger && mm) burger.addEventListener("click", () => {
-  const o = mm.classList.toggle("open"); burger.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : "";
-});
+if (burger && mm) {
+  const setMenu = o => {
+    if (o) { const hd = burger.closest(".nav"); if (hd) mm.style.top = Math.max(0, Math.round(hd.getBoundingClientRect().bottom)) + "px"; }
+    mm.classList.toggle("open", o); burger.setAttribute("aria-expanded", o); document.body.style.overflow = o ? "hidden" : "";
+  };
+  burger.addEventListener("click", () => setMenu(!mm.classList.contains("open")));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && mm.classList.contains("open")) { setMenu(false); burger.focus(); } });
+  const wide = matchMedia("(min-width: 981px)");
+  const onWide = () => { if (wide.matches && mm.classList.contains("open")) setMenu(false); };
+  wide.addEventListener ? wide.addEventListener("change", onWide) : wide.addListener(onWide);
+}
 
 /* Statut ouvert / fermé */
 const st = $("#live-status");
@@ -120,7 +130,7 @@ if (zmap && D.geo) {
     };
     const B = D.geo.bounds;
     const map = window.__zvMap = new ml.Map({ container: glHost, style: "https://tiles.openfreemap.org/styles/dark", bounds: B, fitBoundsOptions: { padding: padFor(0) },
-      pitch: 0, bearing: 0, maxPitch: 70, attributionControl: { compact: true }, cooperativeGestures: true, fadeDuration: 0 });
+      pitch: 0, bearing: 0, maxPitch: 70, attributionControl: { compact: true }, cooperativeGestures: true, locale: { 'CooperativeGesturesHandler.WindowsHelpText': 'Ctrl + molette pour zoomer sur la carte', 'CooperativeGesturesHandler.MacHelpText': '⌘ + molette pour zoomer sur la carte', 'CooperativeGesturesHandler.MobileHelpText': 'Deux doigts pour déplacer la carte', 'ScrollZoomBlocker.CtrlMessage': 'Ctrl + molette pour zoomer sur la carte', 'ScrollZoomBlocker.CmdMessage': '⌘ + molette pour zoomer sur la carte', 'TouchPanBlocker.Message': 'Deux doigts pour déplacer la carte', 'AttributionControl.ToggleAttribution': 'Afficher les crédits', 'NavigationControl.ZoomIn': 'Zoomer', 'NavigationControl.ZoomOut': 'Dézoomer', 'NavigationControl.ResetBearing': 'Remettre le nord en haut' }, fadeDuration: 0 });
     map.addControl(new ml.NavigationControl({ showCompass: true, visualizePitch: true }), "top-right");
     let hovered = null, selected = null, idleSpin = false;
     const ids = {}; D.geo.fc.features.forEach(f => { ids[f.properties.name] = f.id; });
@@ -143,7 +153,7 @@ if (zmap && D.geo) {
       map.addLayer({ id: "z-glow", type: "line", source: "zones", paint: { "line-color": ACC, "line-width": 6, "line-blur": 6, "line-opacity": .55 } });
       map.addLayer({ id: "z-line", type: "line", source: "zones", paint: { "line-color": "#f0d6c8", "line-width": 1.2, "line-opacity": .9 } });
       map.addSource("lab", { type: "geojson", data: D.geo.labels });
-      map.addLayer({ id: "lab", type: "symbol", source: "lab", layout: { "text-field": ["get", "name"], "text-font": ["case", ["==", ["get", "main"], 1], ["literal", ["Noto Sans Bold"]], ["literal", ["Noto Sans Regular"]]], "text-size": ["interpolate", ["linear"], ["zoom"], 9.5, ["case", ["==", ["get", "main"], 1], 14, 11], 12, ["case", ["==", ["get", "main"], 1], 18, 14]], "text-allow-overlap": false, "text-padding": 2 },
+      map.addLayer({ id: "lab", type: "symbol", source: "lab", layout: { "text-offset": ["case", ["==", ["get", "main"], 1], ["literal", [0, 1.4]], ["literal", [0, 0]]], "text-field": ["get", "name"], "text-font": ["case", ["==", ["get", "main"], 1], ["literal", ["Noto Sans Bold"]], ["literal", ["Noto Sans Regular"]]], "text-size": ["interpolate", ["linear"], ["zoom"], 9.5, ["case", ["==", ["get", "main"], 1], 14, 11], 12, ["case", ["==", ["get", "main"], 1], 18, 14]], "text-allow-overlap": false, "text-padding": 2 },
         paint: { "text-color": "#ffffff", "text-halo-color": "rgba(10,10,9,.9)", "text-halo-width": 1.6 } });
       const H0 = ["case", ["boolean", ["feature-state", "sel"], false], 3000, ["boolean", ["feature-state", "hover"], false], 2400, ["==", ["get", "main"], 1], 2000, 1100];
       const HEIGHT = ["interpolate", ["linear"], ["zoom"], 9.5, H0, 12.5, ["*", .22, H0]];
@@ -279,7 +289,7 @@ function tableau(root, M) {
     state.main = true; state.diff = rows.map(() => true); state.c = rows.map(r => r.circuits.map(() => true));
     if (sc && sc.diff != null) { state.diff[sc.diff] = false; trip($(`.brk[data-k="d-${sc.diff}"]`, root)); }
     if (sc && sc.circuit) { const [r, c] = sc.circuit; state.c[r][c] = false; trip($(`.brk[data-k="c-${r}-${c}"]`, root)); }
-    if (sc) say(sc.titre, sc.texte, true); else say("Tout fonctionne.", "Cliquez sur un disjoncteur pour le couper, ou provoquez une panne.");
+    if (sc) say(sc.titre, sc.texte, true); else say("Tout fonctionne.", "Appuyez sur un disjoncteur pour le couper, ou provoquez une panne.");
     render();
   });
   render();
@@ -313,7 +323,7 @@ function serrure(root, M) {
 function credit(root, M) {
   const range = $("#m-surf", root), out = $("#m-out", root), val = $("#m-surf-v", root);
   const upd = () => {
-    const s = +range.value; val.textContent = s.toLocaleString("fr-FR") + " m²";
+    const s = +range.value; val.textContent = nf(s) + "\u00a0m²";
     let tot = 0;
     $$("input[data-i]", root).forEach(c => { if (c.checked) { const p = M.presta[+c.dataset.i]; tot += p.fixe + p.parM2 * s; } });
     const base = Math.min(tot, M.plafond), cr = base * .5, net = tot - cr;
@@ -336,7 +346,7 @@ function estimateur(root, M) {
   };
   const upd = () => {
     const t = M.types[sel.type], f = M.finitions[sel.fin], q = +range.value;
-    val.textContent = q.toLocaleString("fr-FR") + " " + t.unite;
+    val.textContent = nf(q) + "\u00a0" + t.unite;
     const lo = (t.fixe + t.bas * q) * f.coef, hi = (t.fixe + t.haut * q) * f.coef;
     const sem = Math.max(1, Math.round(t.semaines[0] + t.semaines[1] * q));
     out.innerHTML = `<small class="mono" style="color:var(--g-400);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase">Budget estimatif TTC</small>

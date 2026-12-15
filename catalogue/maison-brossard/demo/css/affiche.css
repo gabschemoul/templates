@@ -22,7 +22,8 @@ p { margin: 0 0 1rem; }
 .tbtn:hover { background: var(--jaune); color: var(--noir); }
 
 /* l'affiche d'ouverture */
-.ouverture { position: relative; min-height: calc(100vh - 56px); overflow: hidden; background: var(--papier); }
+/* la hauteur minimale garde les enseignes des boutiques sous le bloc de texte sur les écrans larges et bas */
+.ouverture { position: relative; min-height: max(calc(100vh - 56px), calc(625px + 15vw)); overflow: hidden; background: var(--papier); }
 .poster { position: absolute; inset: 0; width: 100%; height: 100%; }
 .poster .rayon { fill: var(--jaune); opacity: .55; }
 .poster .rayons { transform-box: view-box; transform-origin: 880px 220px; animation: tourne 90s linear infinite; }
@@ -42,7 +43,7 @@ p { margin: 0 0 1rem; }
 .o-texte { position: relative; margin: clamp(1.5rem, 4vw, 3.2rem) var(--bord) 3rem; padding: clamp(1.4rem, 2.5vw, 2.2rem); max-width: 700px; background: rgba(238,237,231,.84); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .annee { display: inline-block; font: 1.3rem var(--titre); background: var(--noir); color: var(--jaune); padding: .3rem .9rem; margin-bottom: 1.4rem; }
 .ouverture h1 { display: grid; gap: .6rem; margin-bottom: 1.8rem; }
-.nom { font-size: clamp(4.4rem, 11vw, 10rem); line-height: .85; color: var(--rouge); text-shadow: 5px 5px 0 var(--noir); }
+.nom { font-size: clamp(3.6rem, 18vw, 8rem); line-height: .85; color: var(--rouge); text-shadow: 5px 5px 0 var(--noir); }
 .metier { font: 600 clamp(1.1rem, 2vw, 1.6rem)/1.2 var(--texte); text-transform: uppercase; letter-spacing: .14em; }
 .chapo { font-size: clamp(1.1rem, 1.4vw, 1.25rem); line-height: 1.55; max-width: 30em; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; margin-top: 1.8rem; }
@@ -157,7 +158,8 @@ main > section.equipe { background: var(--noir); color: var(--papier); }
 .c-affiche { background: var(--rouge); color: var(--papier-c); padding: clamp(2rem, 4vw, 3rem); position: relative; overflow: hidden; }
 .c-affiche::after { content: ""; position: absolute; inset: 0; background: var(--trame); pointer-events: none; }
 .c-affiche h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); margin-bottom: 1.2rem; color: var(--jaune); }
-.tel a { font: clamp(2.6rem, 5vw, 4.4rem)/1 var(--titre); text-decoration: none; }
+.tel a { font: clamp(2.6rem, 4.6vw, 4.4rem)/1 var(--titre); text-decoration: none; white-space: nowrap; }
+.c-affiche :focus-visible { outline-color: var(--jaune); }
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.2rem; }
 .form label { display: grid; gap: .3rem; font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
 .form .large { grid-column: 1 / -1; }
@@ -170,21 +172,32 @@ main > section.equipe { background: var(--noir); color: var(--papier); }
 
 /* animations communes */
 .anim [data-mots] .mot { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .28em .06em .12em 0; margin: -.28em -.06em -.12em 0; }
-.anim [data-mots] .mot > span { display: inline-block; transform: translateY(112%); transition: transform .9s var(--doux); }
+.anim [data-mots] .mot > span { display: inline-block; transform: translateY(150%); transition: transform .9s var(--doux); }
 .anim [data-mots].vu .mot > span { transform: none; }
 .anim [data-monte] { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--doux), transform .8s var(--doux); }
 .anim [data-monte].vu { opacity: 1; transform: none; }
 
-@media (max-width: 1000px) {
-  .tete { grid-template-columns: 1fr auto; } .tete nav { display: none; }
+/* bouton du menu des petits écrans : une pastille jaune en lettres d'affiche */
+.menu-btn { display: none; font: 1.05rem/1 var(--titre); color: var(--noir); background: var(--jaune); border: 0; border-radius: 999px; padding: .55rem .95rem .5rem; cursor: pointer; }
+.menu-btn[aria-expanded="true"] { background: var(--papier); }
+
+@media (max-width: 1280px) {
   .ouverture { min-height: 0; display: flex; flex-direction: column; }
-  .poster { position: relative; order: 2; height: 380px; }
+  .poster { position: relative; order: 2; height: max(380px, 38vw); }
   .o-texte { margin: 0; padding: clamp(2rem, 5vw, 3rem) var(--bord) 2rem; max-width: none; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (max-width: 1000px) {
+  .tete { grid-template-columns: 1fr auto auto; column-gap: .8rem; } .tete nav { display: none; }
+  .menu-btn { display: inline-block; }
+  .tete.ouvert nav { display: flex; flex-direction: column; gap: 0; position: absolute; left: 0; right: 0; top: 100%; padding: .3rem var(--bord) 1.4rem; background: var(--noir); border-bottom: 6px solid var(--rouge); text-transform: none; letter-spacing: 0; }
+  .tete.ouvert nav a { font: 1.9rem/1.1 var(--titre); color: var(--jaune); padding: .7rem 0; border-bottom: 2px solid #3A3936; }
+  .tete.ouvert nav a:hover { color: var(--papier); }
   .frise, .mur, .avis { grid-template-columns: 1fr 1fr; }
   main > section.canuts, .contact { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
   .marque span:last-child { display: none; } .tbtn { font-size: .88rem; padding: .45rem .7rem; }
+  .tete { column-gap: .6rem; }
   .tel a { font-size: 2.1rem; white-space: nowrap; }
   .poster { height: 300px; }
   .frise, .mur, .avis { grid-template-columns: 1fr; }
@@ -192,4 +205,5 @@ main > section.equipe { background: var(--noir); color: var(--papier); }
   .peints div:nth-child(n) { margin-left: 0; margin-right: 0; }
   .form { grid-template-columns: 1fr; }
 }
+@media (max-width: 350px) { main > section > h2, .c-texte h2 { font-size: 2.6rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }

@@ -35,6 +35,8 @@
 <header class="tete">
   <a class="marque" href="#haut"><svg viewBox="0 0 48 20" aria-hidden="true"><circle cx="9" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 8h29v4h-3l-2 3-2-3-2 3-2-3-2 3-2-3h-14z" fill="currentColor"/></svg><span><b>Bonnafous</b> Serrurerie</span></a>
   <p class="etat" id="etat"><i></i><span>Jour et nuit, 7 jours sur 7</span></p>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sections"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button>
+  <nav class="menu" id="menu-sections" aria-label="Sections"><a href="#portes">Porte claquée ou fermée</a><a href="#prix">Le prix selon l'heure</a><a href="#cylindres">Les cylindres</a><a href="#cambriolage">Après un cambriolage</a><a href="#avis">Avis</a><a href="#questions">Questions</a><a href="#contact">Devis</a></nav>
   <a class="appel" href="tel:+33536492580">Appeler le 05 36 49 25 80</a>
 </header>
 
@@ -54,7 +56,7 @@
       <a class="appel grand" href="tel:+33536492580">Appeler le 05 36 49 25 80</a>
       <form class="cp" id="cp" role="search" aria-label="Délai selon votre code postal">
         <label for="cp-in">Votre code postal</label>
-        <input id="cp-in" inputmode="numeric" maxlength="5" placeholder="31000" autocomplete="postal-code">
+        <input id="cp-in" inputmode="numeric" maxlength="5" placeholder="ex. 31500" autocomplete="postal-code">
         <output id="cp-out" for="cp-in">Sur place en 30 minutes en moyenne dans Toulouse.</output>
       </form>
     </div>
@@ -83,7 +85,7 @@
     </figure>
   </section>
 
-  <section class="cles" aria-labelledby="t-cles">
+  <section class="cles" id="portes" aria-labelledby="t-cles">
     <div class="sec-tete"><h2 id="t-cles">Porte claquée ou fermée à clé&nbsp;: ce n'est pas le même travail, ni le même prix</h2></div>
     <div class="deux">
       <article>
@@ -103,7 +105,7 @@
   </section>
 
   <section class="horloge-sec" id="prix" aria-labelledby="t-horloge">
-    <div class="sec-tete"><h2 id="t-horloge">Combien à cette heure-ci&nbsp;?</h2><p>Les majorations du soir, de la nuit, du dimanche et des jours fériés. Tournez l'aiguille ou choisissez le jour. Le prix affiché en haut de la page suit l'heure qu'il est à Toulouse.</p></div>
+    <div class="sec-tete"><h2 id="t-horloge">Combien à cette <span class="nw">heure-ci&nbsp;?</span></h2><p>Les majorations du soir, de la nuit, du dimanche et des jours fériés. Tournez l'aiguille ou choisissez le jour. Le prix affiché en haut de la page suit l'heure qu'il est à Toulouse.</p></div>
     <div class="horloge">
       <svg id="cadran" viewBox="0 0 420 420" role="slider" tabindex="0" aria-label="Heure de l'intervention" aria-valuemin="0" aria-valuemax="23" aria-valuenow="14"></svg>
       <div class="h-res" aria-live="polite">
@@ -115,8 +117,9 @@
     </div>
   </section>
 
-  <section class="cyls" aria-labelledby="t-cyl">
+  <section class="cyls" id="cylindres" aria-labelledby="t-cyl">
     <div class="sec-tete"><h2 id="t-cyl">Changer de cylindre&nbsp;: ce que vous achetez vraiment</h2><p>Les étoiles A2P sont délivrées par le CNPP après des essais d'effraction chronométrés. C'est souvent ce que demande votre assureur.</p></div>
+    <p class="glisse" aria-hidden="true">Faites glisser le tableau pour voir les quatre cylindres&nbsp;→</p>
     <table class="comp">
       <thead><tr><th scope="col"></th><th scope="col">Cylindre de base</th><th scope="col">A2P 1 étoile</th><th scope="col">A2P 2 étoiles</th><th scope="col">A2P 3 étoiles</th></tr></thead>
       <tbody>
@@ -130,7 +133,7 @@
     <p class="note">Un cylindre ne vaut que par sa porte&nbsp;: sur une porte en bois creux, un A2P 3 étoiles ne sert à rien. Serrure 3 points A2P posée&nbsp;: 690 à 1 100&nbsp;€. Blindage de porte palière&nbsp;: 1 400 à 2 200&nbsp;€.</p>
   </section>
 
-  <section class="cambriolage" aria-labelledby="t-camb">
+  <section class="cambriolage" id="cambriolage" aria-labelledby="t-camb">
     <div class="sec-tete"><h2 id="t-camb">Après un cambriolage, dans l'ordre</h2></div>
     <ol class="ordre">
       <li><b>Ne touchez à rien et appelez le 17</b><p>La police ou la gendarmerie constate et relève les traces. Ensuite, déposez plainte&nbsp;: le récépissé est demandé par l'assureur.</p></li>
@@ -153,7 +156,7 @@
     </div>
   </section>
 
-  <section class="avis" aria-labelledby="t-avis">
+  <section class="avis" id="avis" aria-labelledby="t-avis">
     <div class="sec-tete"><h2 id="t-avis">4,8 sur 5, 312 avis</h2></div>
     <ul>
       <li><blockquote>Clés oubliées à l'intérieur à 23 h 40, un dimanche. Prix annoncé au téléphone 142&nbsp;€, payé 142&nbsp;€. Laure a ouvert avec une radio en six minutes.</blockquote><cite>Thibault, Saint-Cyprien, novembre 2026</cite></li>
@@ -163,7 +166,7 @@
     </ul>
   </section>
 
-  <section class="faq" aria-labelledby="t-faq">
+  <section class="faq" id="questions" aria-labelledby="t-faq">
     <div class="sec-tete"><h2 id="t-faq">Les questions qu'on nous pose devant la porte</h2></div>
     <details><summary>Comment éviter une arnaque au serrurier&nbsp;?</summary><p>Demandez le prix au téléphone et un devis écrit avant toute intervention, obligatoire au-delà de 150&nbsp;€ TTC. Méfiez-vous d'un serrurier qui veut percer une porte simplement claquée. Ne signez rien avant de connaître le total, déplacement et majorations compris.</p></details>
     <details><summary>Vous ouvrez sans preuve que j'habite là&nbsp;?</summary><p>Non. On vous demande une pièce d'identité avec l'adresse, un bail, une facture, ou le témoignage d'un voisin ou du gardien. Si les papiers sont à l'intérieur, on les vérifie une fois la porte ouverte, devant vous.</p></details>
@@ -172,7 +175,7 @@
     <details><summary>Vous refaites les clés de sécurité&nbsp;?</summary><p>Oui, à l'atelier, sur présentation de la carte de propriété pour les clés protégées. Comptez de 3 à 8 jours pour les clés commandées chez le fabricant.</p></details>
   </section>
 
-  <section class="contact" aria-labelledby="t-contact">
+  <section class="contact" id="contact" aria-labelledby="t-contact">
     <div>
       <h2 id="t-contact">Devant la porte&nbsp;? Appelez. Pour un devis, écrivez.</h2>
       <a class="appel grand" href="tel:+33536492580">Appeler le 05 36 49 25 80</a>

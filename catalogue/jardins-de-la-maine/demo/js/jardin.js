@@ -68,7 +68,7 @@ function lumiere(st) {
 // ---------- plaques posées sur la scène ----------
 const plaqueBox = $('#plaques'), plaques = PLAQUES.map(([k, html, s]) => { const el = document.createElement('span'); el.className = 'plaque'; el.innerHTML = html; plaqueBox.appendChild(el); return { el, k, s }; });
 const pv = new THREE.Vector3();
-function placer(q) { for (const p of plaques) { const on = q > p.s - .08 && q < p.s + .55; p.el.classList.toggle('on', on); if (!on) continue; pv.copy(G.anchors[p.k]).project(camera); if (pv.z > 1) { p.el.classList.remove('on'); continue; } p.el.style.transform = `translate3d(${((pv.x * .5 + .5) * innerWidth + 10).toFixed(1)}px,${((-pv.y * .5 + .5) * innerHeight - 14).toFixed(1)}px,0)`; } }
+function placer(q) { for (const p of plaques) { const on = q > p.s - .08 && q < p.s + .55; p.el.classList.toggle('on', on); if (!on) continue; pv.copy(G.anchors[p.k]).project(camera); if (pv.z > 1 || Math.abs(pv.x) > 1 || Math.abs(pv.y) > 1) { p.el.classList.remove('on'); continue; } p.el.style.transform = `translate3d(${Math.min((pv.x * .5 + .5) * innerWidth + 10, innerWidth - p.el.offsetWidth - 8).toFixed(1)}px,${((-pv.y * .5 + .5) * innerHeight - 14).toFixed(1)}px,0)`; } }
 
 // ---------- boucle ----------
 const frise = $$('#frise li'), dateEl = $('#date');
@@ -95,6 +95,11 @@ function frame(now) {
   const dehors = scrollY > anchors[anchors.length - 1][1] + innerHeight * .4; if (dehors !== body.classList.contains('dehors')) { body.classList.toggle('dehors', dehors); if (dehors) { root.dataset.season = saisonDe(new Date().getMonth()); lastSea = ''; } }
 }
 addEventListener('resize', () => { if (!renderer) return; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = small() ? 58 : 42; offset(); measure(); });
+
+// ---------- l'en-tête sur les sections sombres : le bouton d'appel passe à la couleur de saison ----------
+{ const sombres = $$('.calendrier, .avis, .pied'), tb = $('.tete .tbtn.plein');
+  const teinte = () => { const r = tb.getBoundingClientRect(), y = (r.top + r.bottom) / 2; body.classList.toggle('tete-sombre', sombres.some((s) => { const b = s.getBoundingClientRect(); return b.top <= y && b.bottom >= y; })); };
+  addEventListener('scroll', teinte, { passive: true }); addEventListener('resize', teinte); teinte(); }
 
 // ---------- le calendrier ----------
 const CAL = [
@@ -124,6 +129,14 @@ const CAL = [
 // ---------- formulaire ----------
 { const f = $('#form'), m = $('#fmsg');
   f.addEventListener('submit', (e) => { e.preventDefault(); const req = $$('[required]', f), bad = req.filter((x) => !x.value.trim()); req.forEach((x) => x.setAttribute('aria-invalid', String(bad.includes(x)))); if (bad.length) { m.textContent = 'Il nous faut votre nom et un numéro de téléphone.'; bad[0].focus(); return; } m.textContent = `Merci ${f.nom.value.trim().split(' ')[0]}. Étienne vous appelle cette semaine pour fixer la visite. (Démonstration : rien n'est envoyé.)`; f.reset(); }); }
+
+// ---------- menu ----------
+{ const mb = document.getElementById('menu-b'), mn = document.getElementById('menu');
+  const ouvrir = (o) => { mb.setAttribute('aria-expanded', String(o)); mn.hidden = !o; };
+  mb.addEventListener('click', () => ouvrir(mn.hidden));
+  mn.addEventListener('click', (e) => { if (e.target.closest('a')) ouvrir(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mn.hidden) { ouvrir(false); mb.focus(); } });
+  document.addEventListener('click', (e) => { if (!mn.hidden && !mn.contains(e.target) && !mb.contains(e.target)) ouvrir(false); }); }
 
 // ---------- démarrage ----------
 const bar = $('#charge-barre'), btxt = $('#charge-txt'), tick = () => new Promise((r) => requestAnimationFrame(() => r()));

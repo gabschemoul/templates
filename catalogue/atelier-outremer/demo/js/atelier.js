@@ -99,27 +99,37 @@
   function couverture() { let n2 = 0; for (const k of murs) if (couches[k] >= 2) n2++; const pct = Math.round((n2 / murs.length) * 100); cov.style.width = pct + '%'; covTxt.textContent = `Murs repeints en deux couches : ${pct} %`; return pct; }
   function apresTrait() {
     const pct = couverture(), nonFaits = defauts.filter((d) => !d.rebouche).length;
-    if (passeSurTrou && nonFaits) dire('Vous avez peint sur un trou sans le reboucher : il restera visible sous toutes les couches. Reprenez le couteau à enduire.');
+    if (nonFaits && (passeSurTrou || pct > 92)) dire('Vous avez peint sur un trou sans le reboucher : il restera visible sous toutes les couches. Reprenez le couteau à enduire.');
     else if (pct > 92) dire('Fini, deux couches partout. 33 m² de murs comme ça, c\'est une journée de peintre, sans compter la préparation de la veille.');
     else if (pct > 40) dire('Deuxième couche : la couleur devient franche et les rebouchages disparaissent. Croisez les passes.');
     else dire('Première couche : le fond se voit encore, surtout sur les rebouchages qui boivent la peinture. Repassez quand c\'est fait partout.');
   }
+  let attente = null; // au doigt : on attend de savoir si le geste est horizontal (peindre) ou vertical (défiler)
   cv.addEventListener('pointerdown', (e) => { const q = point(e); survol = q;
+    if (e.pointerType === 'touch') { attente = { id: e.pointerId, q, x: e.clientX, y: e.clientY }; return; }
+    agir(q, e); });
+  function agir(q, e) {
     if (outil === 'enduit') { let touche = false; for (const d of defauts) { if (d.rebouche) continue; const near = d.k === 'fissure' ? d.path.some(([a, b2]) => Math.hypot(a - q.x, b2 - q.y) < 40) : Math.hypot(d.x - q.x, d.y - q.y) < 46; if (near) { d.rebouche = true; touche = true; const t0 = performance.now(); const an = (n) => { d.anim = Math.min(1, (n - t0) / 400); redraw(); if (d.anim < 1) requestAnimationFrame(an); }; requestAnimationFrame(an); } }
       const reste = defauts.filter((d) => !d.rebouche).length; if (touche) dire(reste ? `Rebouché à l'enduit. Encore ${reste} à faire.` : 'Tout est rebouché. En vrai, on laisse sécher une nuit et on ponce. Prenez le rouleau et choisissez une teinte.'); else dire('Les trous sont sur le mur du fond, l\'éclat près de la plinthe, la fissure sur le mur de gauche.'); if (!reste) setOutil('rouleau'); return; }
-    if (!surMur(q.x, q.y)) return; down = true; trait++; passeSurTrou = false; prev = q; tampon(q.x, q.y); cv.setPointerCapture(e.pointerId); redraw(); });
-  cv.addEventListener('pointermove', (e) => { const q = point(e); survol = q; if (down) { const d = Math.hypot(q.x - prev.x, q.y - prev.y), n = Math.max(1, Math.ceil(d / 7)); for (let k = 1; k <= n; k++) tampon(prev.x + (q.x - prev.x) * (k / n), prev.y + (q.y - prev.y) * (k / n)); prev = q; } redraw(); });
+    if (!surMur(q.x, q.y)) return; down = true; trait++; passeSurTrou = false; prev = q; tampon(q.x, q.y); try { cv.setPointerCapture(e.pointerId); } catch (er) {} redraw(); }
+  cv.addEventListener('pointermove', (e) => {
+    if (attente && e.pointerId === attente.id) { const dx = e.clientX - attente.x, dy = e.clientY - attente.y;
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { const a = attente; attente = null; if (outil === 'rouleau') agir(a.q, e); }
+      else if (Math.abs(dy) > 8) attente = null;
+      if (attente || !down) return; }
+    const q = point(e); survol = q; if (down) { const d = Math.hypot(q.x - prev.x, q.y - prev.y), n = Math.max(1, Math.ceil(d / 7)); for (let k = 1; k <= n; k++) tampon(prev.x + (q.x - prev.x) * (k / n), prev.y + (q.y - prev.y) * (k / n)); prev = q; } redraw(); });
   const fin = () => { if (down) { down = false; apresTrait(); } };
-  cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', fin); cv.addEventListener('pointerleave', () => { survol = null; redraw(); });
+  cv.addEventListener('pointerup', (e) => { if (attente && e.pointerId === attente.id) { const a = attente; attente = null; agir(a.q, e); fin(); return; } fin(); });
+  cv.addEventListener('pointercancel', () => { attente = null; fin(); }); cv.addEventListener('pointerleave', () => { survol = null; redraw(); });
   function setOutil(o) { outil = o; $$('.outil').forEach((b2) => b2.setAttribute('aria-pressed', String(b2.dataset.o === o))); cv.style.cursor = o === 'rouleau' ? 'none' : 'pointer'; if (o === 'rouleau' && defauts.some((d) => !d.rebouche)) dire('Vous pouvez peindre tout de suite, mais regardez ce que deviennent les trous non rebouchés.'); else if (o === 'rouleau') dire('Glissez sur les murs, de haut en bas. Une passe, c\'est une couche.'); redraw(); }
   $$('.outil').forEach((b2) => b2.addEventListener('click', () => setOutil(b2.dataset.o)));
-  $$('[name=fin]').forEach((i) => i.addEventListener('change', () => { finition = +i.value; dire(['Mat : il cache les petits défauts du mur, mais se lave mal.', 'Velours : un léger reflet près de la fenêtre. Le plus posé dans les pièces de vie.', 'Satin : il se lave, mais en lumière rasante il montre chaque bosse.'][finition]); redraw(); }));
+  $$('[name=fin]').forEach((i) => i.addEventListener('change', () => { finition = +i.value; dire(['Mat : il cache les petits défauts du mur, mais se lave mal.', 'Velours : un léger reflet près de la fenêtre. Le plus posé au séjour et dans les couloirs.', 'Satin : il se lave, mais en lumière rasante il montre chaque bosse.'][finition]); redraw(); }));
   $$('.lum').forEach((b2) => b2.addEventListener('click', () => { soir = b2.dataset.l === '1'; $$('.lum').forEach((x2) => x2.setAttribute('aria-pressed', String(x2 === b2))); dire(soir ? 'Le soir, la lumière jaune réchauffe tout. Les bleus virent au gris, les blancs crèment. On regarde toujours un échantillon aux deux heures.' : 'À midi, la lumière de Marseille écrase les teintes claires.'); redraw(); }));
   $('#reset').addEventListener('click', () => { p.clearRect(0, 0, W, H); couches.fill(0); dernier.fill(-1); defauts.forEach((d) => { d.rebouche = false; d.anim = 0; }); couverture(); setOutil('enduit'); dire('Touchez les trous et la fissure pour les reboucher. Peindre par-dessus sans reboucher, c\'est les garder.'); });
 
   // ---------- nuancier, et la page qui se repeint ----------
   const root = document.documentElement, tBox = $('#teintes'), puces = $('#puces');
-  function choisir(i, depuis) { teinte = i; const [nom, hex] = TEINTES[i]; root.style.setProperty('--peinture', hex); root.style.setProperty('--peinture-t', texteSur(hex)); $('#nom-calcul').textContent = nom; $('meta[name=theme-color]').setAttribute('content', hex);
+  function choisir(i, depuis) { teinte = i; const [nom, hex] = TEINTES[i]; root.style.setProperty('--peinture', hex); root.style.setProperty('--peinture-t', texteSur(hex)); const clair = lum(hex) > .6; root.style.setProperty('--peinture-trait', clair ? '#8E8B82' : hex); root.style.setProperty('--peinture-contour', clair ? 'rgba(22,24,29,.3)' : 'transparent'); $('#nom-calcul').textContent = nom; $('meta[name=theme-color]').setAttribute('content', hex);
     $$('.teinte').forEach((b2, k) => b2.setAttribute('aria-pressed', String(k === i))); $$('.puce button').forEach((b2, k) => b2.setAttribute('aria-pressed', String(k === i))); nouveauMotif(); redraw();
     if (depuis === 'puce') dire(`${nom} chargé sur le rouleau. Remontez à la chambre pour l'essayer.`); }
   TEINTES.forEach(([nom, hex, pourquoi], i) => {
@@ -131,6 +141,8 @@
   // ---------- le calcul au m² ----------
   { const f = $('#calc'), fmt = (n) => n.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), eur = (n) => (Math.round(n / 10) * 10).toLocaleString('fr-FR') + ' €';
     const run = () => { const lo = +f.lo.value || 0, la = +f.la.value || 0, h = +f.h.value || 0, fe = +f.f.value || 0, etat = +f.etat.value, pl = f.plafond.checked, mo = f.moulures.checked;
+      const tot = $('#r-total'); tot.classList.toggle('vide', !(lo > 0 && la > 0 && h > 0));
+      if (!(lo > 0 && la > 0 && h > 0)) { ['#r-murs', '#r-plaf', '#r-litres', '#r-jours'].forEach((s) => { $(s).textContent = '?'; }); tot.textContent = 'Indiquez la longueur, la largeur et la hauteur.'; return; }
       const murs2 = Math.max(0, 2 * (lo + la) * h - 1.6 - fe * 2.2), plaf = pl ? lo * la : 0, PX = [[28, 33], [32, 38], [38, 46]][etat], PP = mo ? [36, 46] : [30, 38];
       const min = murs2 * PX[0] + plaf * PP[0], max = murs2 * PX[1] + plaf * PP[1], litres = Math.ceil(((murs2 + plaf) * 2) / 10), jours = Math.max(1, Math.round(((murs2 + plaf) / (etat === 2 ? 14 : 18)) * 2) / 2);
       $('#r-murs').textContent = fmt(murs2) + ' m²'; $('#r-plaf').textContent = pl ? fmt(plaf) + ' m²' : 'non'; $('#r-litres').textContent = `${litres} litres`; $('#r-jours').textContent = `${fmt(jours)} jour${jours > 1 ? 's' : ''}`; $('#r-total').textContent = `${eur(min)} à ${eur(max)}`; };
@@ -138,5 +150,14 @@
 
   // ---------- formulaire ----------
   { const f = $('#form'), m = $('#fmsg'); f.addEventListener('submit', (e) => { e.preventDefault(); const req = $$('[required]', f), bad = req.filter((q) => !q.value.trim()); req.forEach((q) => q.setAttribute('aria-invalid', String(bad.includes(q)))); if (bad.length) { m.textContent = 'Il nous faut votre nom et un numéro.'; bad[0].focus(); return; } m.textContent = `Merci ${f.nom.value.trim().split(' ')[0]}. Rémi vous appelle pour fixer la visite. (Démonstration : rien n'est envoyé.)`; f.reset(); }); }
+  // ---------- menu mobile ----------
+  { const btn = document.querySelector('.menu-btn'), nav = document.getElementById(btn.getAttribute('aria-controls')), hd = btn.closest('header');
+    const ouvert = () => btn.getAttribute('aria-expanded') === 'true';
+    const fermer = (rendreFocus) => { hd.classList.remove('menu-ouvert'); btn.setAttribute('aria-expanded', 'false'); if (rendreFocus) btn.focus(); };
+    btn.addEventListener('click', () => { if (ouvert()) { fermer(false); return; } hd.classList.add('menu-ouvert'); btn.setAttribute('aria-expanded', 'true'); const a = nav.querySelector('a'); if (a) a.focus(); });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a') && ouvert()) fermer(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ouvert()) fermer(true); });
+    document.addEventListener('click', (e) => { if (ouvert() && !hd.contains(e.target)) fermer(false); });
+    addEventListener('resize', () => { if (ouvert() && getComputedStyle(btn).display === 'none') fermer(false); }); }
   window.__atelier = { choisir, setOutil, peindre: (pts) => { trait++; pts.forEach(([a, b2]) => tampon(a, b2)); apresTrait(); redraw(); }, defauts };
 })();

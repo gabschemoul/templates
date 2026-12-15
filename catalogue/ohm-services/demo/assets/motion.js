@@ -76,6 +76,7 @@
 
   var gsap = window.gsap, ST = window.ScrollTrigger;
   gsap.registerPlugin(ST);
+  gsap.config({ nullTargetWarn: false }); // gabarits sans 3D ni cartes flottantes : cibles absentes normales
   var lite = !window.matchMedia("(pointer: fine)").matches || window.innerWidth < 1024;
   var fine = window.matchMedia("(pointer: fine)").matches;
   gsap.defaults({ ease: "expo.out", duration: 1.2 });
@@ -117,9 +118,9 @@
     Array.prototype.slice.call(el.childNodes).forEach(function (n) {
       if (n.nodeType === 3) {
         var frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(function (part) {
+        n.textContent.split(/([ \t\n\r]+)/).forEach(function (part) {
           if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+          if (/^[ \t\n\r]+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
           var w = document.createElement("span"); w.className = "split-w";
           var i = document.createElement("span"); i.textContent = part; w.appendChild(i); frag.appendChild(w);
         });
@@ -156,6 +157,7 @@
   /* Compteurs */
   $$("[data-count]").forEach(function (el) {
     var end = parseFloat(el.getAttribute("data-count")), dec = (el.getAttribute("data-count").split(".")[1] || "").length, obj = { v: 0 };
+    if (!dec && end >= 1900 && end <= 2100) return; // une année s'affiche telle quelle, sans défiler depuis 0
     ST.create({ trigger: el, start: "top 92%", once: true, onEnter: function () {
       gsap.fromTo(obj, { v: 0 }, { v: end, duration: 2, ease: "power3.out", onUpdate: function () { el.textContent = obj.v.toFixed(dec).replace(".", ","); } });
     } });
@@ -184,9 +186,10 @@
     var cur = document.createElement("div"); cur.className = "cursor"; cur.innerHTML = '<span class="cursor-label"></span>';
     var dot = document.createElement("div"); dot.className = "cursor-dot";
     document.body.appendChild(cur); document.body.appendChild(dot);
+    cur.style.opacity = 0; dot.style.opacity = 0; var curShown = false;
     var cx = gsap.quickTo(cur, "x", { duration: 0.55, ease: "power3.out" }), cy = gsap.quickTo(cur, "y", { duration: 0.55, ease: "power3.out" });
     var dx = gsap.quickTo(dot, "x", { duration: 0.12 }), dy = gsap.quickTo(dot, "y", { duration: 0.12 });
-    window.addEventListener("pointermove", function (e) { cx(e.clientX); cy(e.clientY); dx(e.clientX); dy(e.clientY); }, { passive: true });
+    window.addEventListener("pointermove", function (e) { if (!curShown) { curShown = true; gsap.set([cur, dot], { x: e.clientX, y: e.clientY }); cur.style.opacity = ""; dot.style.opacity = ""; } cx(e.clientX); cy(e.clientY); dx(e.clientX); dy(e.clientY); }, { passive: true });
     var label = cur.querySelector(".cursor-label");
     document.addEventListener("pointerover", function (e) {
       var t = e.target.closest("a, button, .ba, summary, label, .cm, .gallery .ph");

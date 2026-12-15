@@ -22,6 +22,13 @@ button { font: inherit; color: inherit; }
 .tete nav a { text-decoration: none; font-weight: 500; }
 .tbtn { text-decoration: none; border: 1.5px solid var(--graphite); padding: 9px 15px; font-weight: 600; white-space: nowrap; }
 
+.menu-b { display: none; align-items: center; gap: 7px; border: 1.5px solid var(--graphite); background: var(--blanc); padding: 7px 12px 7px 9px; font-weight: 600; cursor: pointer; }
+.menu-b svg { width: 22px; height: 22px; }
+.menu-b[aria-expanded="true"] { background: var(--graphite); color: var(--blanc); }
+.menu { position: absolute; top: 100%; right: var(--pad); width: 260px; display: none; flex-direction: column; background: var(--blanc); border: 1px solid var(--graphite); border-top: 0; padding: 4px 18px 10px; box-shadow: 6px 8px 0 -2px rgba(46, 49, 54, .08); }
+.menu a { display: flex; align-items: baseline; gap: 12px; text-decoration: none; font: 500 26px/1.1 var(--titre); padding: 10px 0; border-bottom: 1px dashed var(--trait); }
+.menu a:last-child { border-bottom: 0; }
+.menu a span { font: italic 500 17px var(--titre); color: var(--bois); width: 14px; }
 .planche { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: 30px 50px; padding: 34px var(--pad) 70px; max-width: 1560px; margin: 0 auto; align-items: start; }
 .cartouche { display: flex; border: 1px solid var(--graphite); font-size: 13px; margin: 0 0 22px; width: max-content; max-width: 100%; }
 .cartouche span { padding: 5px 10px; border-right: 1px solid var(--graphite); }
@@ -127,15 +134,16 @@ section { padding: clamp(70px, 9vw, 120px) var(--pad); }
 .form input:not([type=checkbox]), .form textarea { font: 400 16.5px var(--texte); padding: 10px 12px; border: 1px solid var(--graphite); background: #fff; color: var(--graphite); }
 .form [aria-invalid="true"] { border-color: #B23A2E; }
 .btn { justify-self: start; border: 0; background: var(--graphite); color: var(--blanc); padding: 13px 20px; font-weight: 600; cursor: pointer; }
+.nw { white-space: nowrap; }
 .fmsg { grid-column: 1 / -1; margin: 0; }
 .pied { padding: 26px var(--pad) 40px; font-size: 14px; color: var(--gris); border-top: 1px solid var(--graphite); }
 .pied p { max-width: var(--w); margin: 0 auto; }
 
 @media (max-width: 1050px) {
-  .planche { grid-template-columns: 1fr; } .p-tete { grid-template-columns: 1fr; gap: 14px; } .p-vue { position: sticky; top: 64px; z-index: 5; order: 1; box-shadow: 0 10px 24px -14px rgba(46, 49, 54, .5); } .p-texte { order: 2; } .vue { aspect-ratio: 4 / 2.9; } .p-vue .devis-ligne dl { display: none; } .p-vue .d-note { display: none; } .p-vue .d-prix { margin: 0; border: 0; padding: 0; }
+  .planche { grid-template-columns: minmax(0, 1fr); } .p-tete { grid-template-columns: minmax(0, 1fr); gap: 14px; } .p-vue { position: sticky; top: 76px; z-index: 5; order: 1; box-shadow: 0 10px 24px -14px rgba(46, 49, 54, .5); } .p-texte { order: 2; } .vue { aspect-ratio: auto; height: min(calc((100vw - 2 * var(--pad)) * .725), 46vh); } .p-vue .devis-ligne dl { display: none; } .p-vue .d-note { display: none; } .p-vue .d-prix { margin: 0; border: 0; padding: 0; }
   .sec-tete, .eq, .devis, .avis ul { grid-template-columns: 1fr; }
   .echantillons { grid-template-columns: repeat(3, 1fr); } .frise { grid-template-columns: 1fr; gap: 20px; }
-  .tete nav { display: none; } .tbtn { margin-left: auto; }
+  .tete nav { display: none; } .tbtn { margin-left: auto; } .menu-b { display: flex; } .menu:not([hidden]) { display: flex; }
 }
 @media (max-width: 640px) {
   .cote { grid-template-columns: 110px 1fr 62px; } .cote output { font-size: 19px; } .d-prix b { font-size: 27px; } .d-prix span { font-size: 14px; } .devis-ligne { padding: 10px 14px; }
@@ -143,7 +151,8 @@ section { padding: clamp(70px, 9vw, 120px) var(--pad); }
   .echantillons { grid-template-columns: 1fr 1fr; }
   .projets li { grid-template-columns: 1fr; } .projets svg { max-width: 220px; }
   .form { grid-template-columns: 1fr; }
-  .marque small { display: none; }
+  .marque small { display: none; } .tete { gap: 8px; } .p-vue { top: 72px; } .marque { gap: 8px; } .marque svg { width: 32px; } .marque b { font-size: 20px; white-space: nowrap; } .tbtn { padding: 8px 9px; font-size: 15px; } .menu-b { padding: 8px; } .menu-b span { display: none; } .menu { left: 10px; right: 10px; width: auto; }
   .tarifs tr { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--trait); } .tarifs th, .tarifs td { border: 0; } .tarifs td { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#menu[hidden] { display: none !important; }

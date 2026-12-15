@@ -19,7 +19,11 @@
   const hero = $('#fuite'), cv = $('#eau'), cx = cv.getContext('2d'), pipe = $('.tuyau-casse');
   let W = 0, H = 0, dpr = 1, cols = [], N = 0, level = 0, leaking = true, litres = 0, drops = [], bubbles = [], visible = true, last = 0;
   const litresEl = $('#litres'), cptEl = $('.compteur');
+  // sur téléphone, le tuyau se place juste au-dessus de la vanne, à droite : le jet tombe à côté du dessin
+  const vBloc = $('.vanne-bloc');
+  function placerTuyau() { if (innerWidth <= 640) { pipe.style.bottom = 'auto'; pipe.style.top = Math.max(0, vBloc.offsetTop - pipe.getBoundingClientRect().height * .85 - 4) + 'px'; } else { pipe.style.top = pipe.style.bottom = ''; } }
   function size() {
+    placerTuyau();
     const r = hero.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     N = Math.max(40, Math.round(W / 7)); cols = Array.from({ length: N }, () => ({ h: 0, v: 0 }));
@@ -79,6 +83,7 @@
     step(dt); draw(); litresEl.textContent = fr(litres, 1);
   }
   size(); addEventListener('resize', () => { const l = level / H; size(); level = l * H; });
+  if (document.fonts) document.fonts.ready.then(placerTuyau); addEventListener('load', placerTuyau);
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(hero);
   if (reduce) { leaking = true; level = maxLevel() * .6; draw(); setInterval(() => { if (leaking) { litres += 0.2; litresEl.textContent = fr(litres, 1); } }, 1000); }
   else requestAnimationFrame(loop);
@@ -236,6 +241,14 @@
     const sel = (g) => { villes.forEach((x) => x.classList.toggle('sel', x === g)); const v = g._v; $('#delai-ville').textContent = v[0]; $('#delai-min').textContent = v[3]; $('#delai-txt').textContent = v[4]; trajet.setAttribute('d', `M${dx} ${dy}L${X(v[2])} ${Y(v[1])}`); };
     villes.forEach((g) => { g.addEventListener('click', () => sel(g)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel(g); } }); });
     sel(villes[0]); }
+
+// ---------- menu ----------
+  { const mb = document.getElementById('menu-b'), mn = document.getElementById('menu');
+    const ouvrir = (o) => { mb.setAttribute('aria-expanded', String(o)); mn.hidden = !o; };
+    mb.addEventListener('click', () => ouvrir(mn.hidden));
+    mn.addEventListener('click', (e) => { if (e.target.closest('a')) ouvrir(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mn.hidden) { ouvrir(false); mb.focus(); } });
+    document.addEventListener('click', (e) => { if (!mn.hidden && !mn.contains(e.target) && !mb.contains(e.target)) ouvrir(false); }); }
 
   // ---------- formulaire ----------
   { const f = $('#form'), m = $('#fmsg');

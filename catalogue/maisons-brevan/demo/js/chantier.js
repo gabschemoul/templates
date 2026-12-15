@@ -210,15 +210,23 @@ document.addEventListener('click', (e) => {
   e.preventDefault(); if (body.classList.contains('textmode')) { if (!ready) return; textMode(false); }
   if (b.dataset.place) goPlace(b.dataset.place); else goPhase(b.dataset.phase);
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (current) closePanel(); $('#rail').classList.remove('open'); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (current) closePanel(); if ($('#rail').classList.contains('open')) { $('#rail').classList.remove('open'); $('.menu-btn').setAttribute('aria-expanded', 'false'); if ($('#rail').contains(document.activeElement)) $('.menu-btn').focus(); } } });
 $('.menu-btn').addEventListener('click', (e) => { const o = $('#rail').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(o)); });
+document.addEventListener('pointerdown', (e) => { if ($('#rail').classList.contains('open') && !e.target.closest('#rail, .menu-btn')) { $('#rail').classList.remove('open'); $('.menu-btn').setAttribute('aria-expanded', 'false'); } });
 
 // ---------- formulaire ----------
 const form = $('#form'), fmsg = $('#fmsg');
+function showErr(f) { // premier champ en erreur : focus, et le panneau défile pour montrer le champ et le message
+  f.focus({ preventScroll: true });
+  const box = body.classList.contains('textmode') ? null : f.closest('.panel'), r = box ? box.getBoundingClientRect() : { top: 0, bottom: innerHeight };
+  const vt = r.top + (box ? 50 : 100), vb = r.bottom - 16, ft = f.getBoundingClientRect().top - 30, mb = fmsg.getBoundingClientRect().bottom;
+  let d = mb > vb ? mb - vb : (ft < vt ? ft - vt : 0); if (ft - d < vt) d = ft - vt;
+  if (d) (box || window).scrollBy({ top: d, behavior: reduce ? 'auto' : 'smooth' });
+}
 form.addEventListener('submit', (e) => {
   e.preventDefault(); const req = $$('[required]', form), bad = req.filter((f) => !f.value.trim());
   req.forEach((f) => f.setAttribute('aria-invalid', String(bad.includes(f))));
-  if (bad.length) { fmsg.textContent = 'Il manque votre nom ou votre téléphone.'; bad[0].focus(); return; }
+  if (bad.length) { fmsg.textContent = 'Il manque votre nom ou votre téléphone.'; showErr(bad[0]); return; }
   fmsg.textContent = 'Merci ' + form.nom.value.trim().split(' ')[0] + '. Demande enregistrée, nous vous rappelons sous 48 heures ouvrées. (Démonstration : rien n\'est envoyé.)'; form.reset();
 });
 
@@ -236,6 +244,16 @@ function placePins() {
     pv.copy(p.pos).project(camera); const x = (pv.x * 0.5 + 0.5) * W, y = (-pv.y * 0.5 + 0.5) * H, vis = pv.z < 1 && x > -40 && x < W + 40 && y > -40 && y < H + 40;
     if (!vis) { if (p.x !== -9999) { p.el.style.visibility = 'hidden'; p.x = -9999; } continue; }
     if (Math.abs(x - p.x) > 0.3 || Math.abs(y - p.y) > 0.3) { if (p.x === -9999) p.el.style.visibility = ''; p.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; p.x = x; p.y = y; }
+    p.z = pv.z;
+  }
+  // deux étiquettes de lieux qui se recouvrent : on garde celle de devant, l'autre ne montre que son repère
+  const vis = pins.filter((p) => !p.phase && p.x !== -9999).sort((a, b) => a.z - b.z), kept = [];
+  for (const p of vis) {
+    p.lw = p.lw || p.el.querySelector('.lbl').offsetWidth || 90;
+    const r = [p.x - 16, p.y - 18, p.x + 24 + p.lw, p.y + 14];
+    const hit = kept.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
+    if (hit !== !!p.tuck) { p.tuck = hit; p.el.classList.toggle('tuck', hit); }
+    if (!hit) kept.push(r);
   }
 }
 
@@ -294,7 +312,7 @@ async function boot() {
     renderer.compile(scene, camera); ready = true; running = true; last = performance.now(); requestAnimationFrame(loop);
     await step(100, 'La maison est prête'); $('#load').style.visibility = 'hidden';
     for (const id of ['enter', 'enter-snd']) { const b = $('#' + id); b.disabled = false; b.addEventListener('click', () => enter(id === 'enter-snd')); }
-    $('#enter').focus({ preventScroll: true });
+    if (window.self === window.top) $('#enter').focus({ preventScroll: true }); // pas de vol de focus dans un aperçu en iframe
     if (location.hash === '#lire') textMode(true);
   } catch (err) { console.error(err); loadTxt.textContent = "La 3D n'est pas disponible sur cet appareil."; textMode(true); }
 }

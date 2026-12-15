@@ -35,6 +35,14 @@ button { font: inherit; color: inherit; }
 .tete nav a:hover { color: var(--bleu); }
 .appel { background: var(--encre); color: #fff; text-decoration: none; font: 700 17px var(--cond); padding: 10px 16px; border-radius: 4px; white-space: nowrap; }
 
+.menu-b { display: none; align-items: center; gap: 7px; border: 2px solid var(--encre); background: #fff; color: var(--encre); padding: 7px 12px 7px 9px; border-radius: 4px; font: 600 16px var(--cond); cursor: pointer; }
+.menu-b svg { width: 22px; height: 22px; }
+.menu-b[aria-expanded="true"] { background: var(--brume); }
+.menu { position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; background: #fff; border-bottom: 2px solid var(--encre); box-shadow: 0 16px 30px -18px rgba(15, 34, 51, .5); padding: 6px var(--pad) 12px; }
+.menu a { color: var(--encre); text-decoration: none; font: 700 20px var(--cond); padding: 11px 0 11px 16px; border-bottom: 1px solid var(--filet); position: relative; }
+.menu a::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 2px; background: var(--bleu); }
+.menu a:last-child { border-bottom: 0; }
+.menu a:last-child::before { background: var(--rouge); }
 .btn { display: inline-block; text-decoration: none; font: 700 18px/1 var(--cond); padding: 16px 22px; border-radius: 4px; border: 0; cursor: pointer; }
 .btn.rouge { background: var(--rouge); color: #fff; }
 .btn.bleu { background: var(--bleu); color: #fff; }
@@ -224,19 +232,19 @@ section { padding: clamp(70px, 9vw, 120px) var(--pad); }
 .faq details p { padding-bottom: 12px; max-width: 72ch; }
 
 /* devis */
-.devis { background: var(--brume); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 50px; max-width: none; }
+.devis { background: var(--brume); display: grid; grid-template-columns: repeat(2, minmax(0, calc((var(--w) - 50px) / 2))); justify-content: center; gap: 50px; max-width: none; }
 .devis > * { max-width: 620px; }
 .devis-texte { justify-self: end; }
 .devis-texte h2 { margin-bottom: 18px; font-size: clamp(30px, 3.6vw, 46px); }
 .devis-tel a { font: 700 clamp(34px, 4vw, 52px)/1.1 var(--cond); color: var(--rouge); text-decoration: none; display: block; }
 .devis-tel span { color: var(--gris); }
 .adresse { margin-top: 20px; color: var(--gris); }
-.formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: #fff; padding: 28px; border: 1px solid var(--filet); }
+.formulaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; background: #fff; padding: 28px; border: 1px solid var(--filet); }
 .formulaire label { display: flex; flex-direction: column; gap: 6px; font: 600 15.5px var(--cond); }
 .formulaire .large { grid-column: 1 / -1; }
-.formulaire input, .formulaire select, .formulaire textarea { font: 400 16.5px var(--sans); padding: 11px 12px; border: 1.5px solid #9AA9B8; border-radius: 4px; background: #fff; color: var(--encre); }
+.formulaire input, .formulaire select, .formulaire textarea { min-width: 0; font: 400 16.5px var(--sans); padding: 11px 12px; border: 1.5px solid #9AA9B8; border-radius: 4px; background: #fff; color: var(--encre); }
 .formulaire [aria-invalid="true"] { border-color: var(--rouge); }
-.formulaire button { justify-self: start; }
+.formulaire button { justify-self: start; grid-column: 1 / -1; }
 .fmsg { grid-column: 1 / -1; margin: 0; font-weight: 600; }
 
 .pied { background: var(--encre); color: #B8C6D4; padding: 0 var(--pad) 90px; font-size: 14.5px; }
@@ -245,13 +253,14 @@ section { padding: clamp(70px, 9vw, 120px) var(--pad); }
 .pied b { color: #fff; }
 .pied a { color: #fff; }
 .barre-mobile { display: none; }
+.nw { white-space: nowrap; }
 
 @media (max-width: 980px) {
-  .tete nav { display: none; }
+  .tete nav { display: none; } .menu-b { display: flex; margin-left: auto; } .menu:not([hidden]) { display: flex; }
   .fuite { grid-template-columns: 1fr; padding-top: 40px; padding-bottom: 150px; }
   .fuite::after { background: linear-gradient(180deg, rgba(243, 246, 249, .95) 0 55%, rgba(243, 246, 249, .3)); }
   .vanne-bloc { width: min(440px, 100%); }
-  .sec-tete, .panneau, .bon-zone, .age, .contrat, .equipe-grille, .carte-zone, .devis { grid-template-columns: 1fr; }
+  .sec-tete, .panneau, .bon-zone, .age, .contrat, .equipe-grille, .carte-zone { grid-template-columns: 1fr; } .devis { grid-template-columns: minmax(0, 1fr); justify-content: stretch; }
   .essai { border-right: 0; border-bottom: 1px solid var(--filet); }
   .cas { grid-template-columns: 1fr; }
   .cas li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--filet); }
@@ -261,8 +270,8 @@ section { padding: clamp(70px, 9vw, 120px) var(--pad); }
 @media (max-width: 640px) {
   body { font-size: 16.5px; }
   .alerte { font-size: 13px; padding: 6px 14px; } .alerte .etat b { display: none; } .alerte .etat::after { content: "7 h à 23 h"; }
-  .tete { gap: 10px; padding: 10px 14px; } .marque { font-size: 16px; } .marque span { max-width: 150px; line-height: 1.1; } .appel { font-size: 15px; padding: 9px 11px; }
-  .tuyau-casse { width: 58vw; top: auto; bottom: 470px; }
+  .tete { gap: 10px; padding: 10px 14px; } .marque { font-size: 16px; } .marque span { max-width: 150px; line-height: 1.1; } .appel { font-size: 15px; padding: 9px 9px; } .tete { gap: 8px; } .menu-b { padding: 7px; } .menu-b span { display: none; }
+  .tuyau-casse { width: 58vw; top: auto; bottom: 470px; right: -24px; } .vanne-bloc { width: 74%; justify-self: start; margin-top: 50px; } /* le jet tombe à droite de la vanne, pas dessus */
   .tarifs tr { display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--filet); } .tarifs th, .tarifs td { border: 0; } .tarifs td { white-space: normal; text-align: right; }
   .bon tfoot td { font-size: 27px; white-space: nowrap; }
   .carte .ville text { font-size: 21px; } .carte .ville circle { r: 11; } .carte .depot rect, .carte .depot text { display: none; }
@@ -274,7 +283,8 @@ section { padding: clamp(70px, 9vw, 120px) var(--pad); }
   .bon-feuille { padding: 18px 16px; }
   .bon thead th:last-child, .bon td.m, .bon tfoot td { width: 96px; }
   .bon tbody td { font-size: 21px; }
-  .formulaire { grid-template-columns: 1fr; padding: 20px; }
+  .formulaire { grid-template-columns: minmax(0, 1fr); padding: 20px; }
   .barre-mobile { display: block; position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 60; background: var(--rouge); color: #fff; text-align: center; text-decoration: none; font: 700 18px var(--cond); padding: 15px; border-radius: 6px; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition-duration: .01s !important; } }
+#menu[hidden] { display: none !important; }

@@ -134,7 +134,7 @@ a.row:hover .k { color: var(--blue); }
 .points .n { font: 500 13px/1 var(--mono); color: var(--blue); }
 .points h3 { font-size: 19px; font-weight: 600; line-height: 1.25; margin-bottom: 8px; }
 .points p { color: var(--soft); font-size: 16px; }
-ol.points:has(li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1101px) { ol.points:has(li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Cartes simples */
 .plain-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -269,3 +269,4 @@ main > :last-child:not(.statement) { margin-bottom: clamp(88px, 10vw, 140px); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .js .rise { opacity: 1; transform: none; }
 }
+.foot li .n { font: 500 12px/1 var(--mono); color: var(--ods); margin-left: 4px; }

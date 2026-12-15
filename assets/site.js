@@ -6,7 +6,8 @@
     const io = new IntersectionObserver((entries) => {
       let k = 0;
       for (const e of entries) {
-        if (!e.isIntersecting) continue;
+        // Déjà dépassé (défilement rapide, page chargée plus bas) : on l'affiche aussi.
+        if (!e.isIntersecting && e.boundingClientRect.top > 0) continue;
         e.target.style.setProperty('--d', `${Math.min(k++, 6) * 0.07}s`);
         e.target.classList.add('in');
         io.unobserve(e.target);

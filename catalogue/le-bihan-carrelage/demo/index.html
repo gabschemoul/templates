@@ -34,7 +34,8 @@
 <body>
 <header class="tete">
   <a class="marque" href="#haut"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>Le Bihan</b> Carrelage</span></a>
-  <nav aria-label="Sections"><a href="#calepinage">Calepinage</a><a href="#bains">Salle de bains</a><a href="#prix">Prix</a><a href="#devis">Devis</a></nav>
+  <nav id="menu-sections" aria-label="Sections"><a href="#calepinage">Calepinage</a><a href="#bains">Salle de bains</a><a href="#prix">Prix</a><a href="#devis">Devis</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sections"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span></button>
   <a class="tbtn" href="tel:+33261914470">02 61 91 44 70</a>
 </header>
 
@@ -89,6 +90,7 @@
         <g class="cd" data-c="4"><g id="dc-carreaux"></g></g>
         <g class="cd" data-c="5"><rect x="420" y="268" width="60" height="70" fill="#C9CED4" stroke="#1E2638"/><path d="M432 268h36" stroke="#1E2638" stroke-width="4"/><text x="450" y="355" text-anchor="middle">siphon</text></g>
       </svg>
+      <div class="cd-liste" id="cd-liste" role="group" aria-label="Les couches, de bas en haut"></div>
       <div class="cd-texte" id="cd-texte" aria-live="polite"></div>
     </div>
   </section>

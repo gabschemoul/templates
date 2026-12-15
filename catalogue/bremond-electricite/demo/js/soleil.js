@@ -15,13 +15,15 @@ const JOUR = simuler();
 const CAM = [
   [[-15, 4.2, 21], [1.5, 3.4, 0]],
   [[-5.5, 2.3, 14.5], [1.6, 2.6, 2]],
-  [[-3.4, 11.4, 12], [.6, 6.6, 1.4]],
+  [[1.5, 10, 19], [3.5, 4.2, 1.5]],
   [[13, 3, 11.5], [4.5, 2, 2]],
   [[2.6, 2.1, 12.2], [7.2, 1.1, 5.4]],
   [[15, 3.6, 13.5], [9.5, 1.4, 5.5]],
   [[-17, 6.5, 17], [2, 3.4, 0]],
   [[-10, 3.4, 19], [2, 3.4, 0]],
 ];
+// écran en portrait : l'arrêt de 10 h recule pour garder le toit et le mur du garage (onduleur, batterie) dans le cadre
+const CAM2M = [[15, 17, 17], [5.5, 5.5, 2]], cam = (k) => (k === 2 && innerWidth < innerHeight ? CAM2M : CAM[k]);
 const ETQ = [['panneaux', '16 panneaux, 6,4 kWc', 'sol', 2], ['onduleur', 'Onduleur', 'sol', 2], ['batterie', 'Batterie 5 kWh', 'bat', 2], ['clim', 'Climatisation', 'mai', 3], ['borne', 'Borne pilotée', 'sol', 4], ['reseau', 'Coffret, revente du surplus', 'res', 5], ['onduleur', 'Onduleur', 'sol', 5], ['batterie', 'La batterie se vide', 'bat', 6]];
 
 // ---------- défilement ----------
@@ -96,7 +98,7 @@ function tableau(h) {
 // ---------- étiquettes ----------
 const etqBox = $('#etiquettes'), etqs = ETQ.map(([k, t, c, s]) => { const el = document.createElement('span'); el.className = 'etq ' + c; el.innerHTML = `<i style="background:var(--${c === 'mai' ? 'encre' : c})"></i>${t}`; etqBox.appendChild(el); return { el, k, s }; });
 const pv = new THREE.Vector3();
-function placer(q) { for (const e of etqs) { const on = q > e.s - .06 && q < e.s + .55; e.el.classList.toggle('on', on); if (!on) continue; pv.copy(G.anchors[e.k]).project(camera); if (pv.z > 1) { e.el.classList.remove('on'); continue; } e.el.style.transform = `translate3d(${((pv.x * .5 + .5) * innerWidth + 10).toFixed(1)}px,${((-pv.y * .5 + .5) * innerHeight - 14).toFixed(1)}px,0)`; } }
+function placer(q) { for (const e of etqs) { const on = q > e.s - .06 && q < e.s + .55; e.el.classList.toggle('on', on); if (!on) continue; pv.copy(G.anchors[e.k]).project(camera); if (pv.z > 1 || Math.abs(pv.x) > 1 || Math.abs(pv.y) > 1) { e.el.classList.remove('on'); continue; } e.el.style.transform = `translate3d(${Math.min((pv.x * .5 + .5) * innerWidth + 10, innerWidth - e.el.offsetWidth - 8).toFixed(1)}px,${((-pv.y * .5 + .5) * innerHeight - 14).toFixed(1)}px,0)`; } }
 
 // ---------- boucle ----------
 const cpS = new THREE.Vector3(), ctS = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3();
@@ -108,12 +110,12 @@ function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000 || .016), t = now / 1000; last = now;
   const q = storyAt(scrollY), [i, j, f] = travel(q), hg = lerp(HS[i], HS[j], f);
   hS = first || reduce ? hg : hS + (hg - hS) * (1 - Math.exp(-dt * 4));
-  a.set(...CAM[i][0]).lerp(b.set(...CAM[j][0]), f); const tg = new THREE.Vector3(...CAM[i][1]).lerp(new THREE.Vector3(...CAM[j][1]), f);
+  a.set(...cam(i)[0]).lerp(b.set(...cam(j)[0]), f); if (i === 4 && j === 5) a.y += 2.6 * Math.sin(Math.PI * f); /* on passe au-dessus de la voiture, pas à travers */ const tg = new THREE.Vector3(...cam(i)[1]).lerp(new THREE.Vector3(...cam(j)[1]), f);
   if (first || reduce) { cpS.copy(a); ctS.copy(tg); } else { const k = 1 - Math.exp(-dt * 3); cpS.lerp(a, k); ctS.lerp(tg, k); }
   ox += (mx - ox) * (1 - Math.exp(-dt * 3)); camera.position.copy(cpS); camera.position.x += ox * 1.2; camera.lookAt(ctS); first = false;
   ciel(hS); const e = tableau(hS); e.clim = hS >= 14 && hS < 18.5; G.update(e, t);
   renderer.render(scene, camera); placer(q);
-  body.classList.toggle('haut', q < .35);
+  body.classList.toggle('haut', scrollY < anchors[0][1] + innerHeight * .2);
   const dehors = scrollY > anchors[anchors.length - 1][1] + innerHeight * .3; if (dehors !== body.classList.contains('dehors')) body.classList.toggle('dehors', dehors);
 }
 addEventListener('resize', () => { if (!renderer) return; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.fov = small() ? 60 : 42; offset(); measure(); });
@@ -133,14 +135,22 @@ addEventListener('resize', () => { if (!renderer) return; renderer.setSize(inner
   const run = () => {
     const kwc = +form.kwc.value, bat = +form.bat.value, o = { kwc, bat, midi: form.midi.checked, routeur: form.routeur.checked, voiture: form.voiture.checked };
     draw(simuler({ ...o, juin: form.jour.value === 'juin' })); const y = annee(o), prix = PRIX[kwc] + PB[bat];
-    $('#s-prod').textContent = (Math.round(y.prodA / 10) * 10).toLocaleString('fr-FR') + ' kWh'; $('#s-auto').textContent = Math.round(y.autoR * 100) + ' %'; $('#s-couv').textContent = Math.round(y.couv * 100) + ' %';
-    $('#s-eco').textContent = (Math.round(y.eco / 10) * 10).toLocaleString('fr-FR') + ' €'; $('#s-prix').textContent = 'environ ' + (Math.round(prix / 100) * 100).toLocaleString('fr-FR') + ' €'; $('#s-retour').textContent = Math.round(prix / y.eco) + ' ans';
+    $('#s-prod').textContent = (Math.round(y.prodA / 10) * 10).toLocaleString('fr-FR') + '\u00a0kWh'; $('#s-auto').textContent = Math.round(y.autoR * 100) + ' %'; $('#s-couv').textContent = Math.round(y.couv * 100) + ' %';
+    $('#s-eco').textContent = (Math.round(y.eco / 10) * 10).toLocaleString('fr-FR') + '\u00a0€'; $('#s-prix').textContent = 'environ ' + (Math.round(prix / 100) * 100).toLocaleString('fr-FR') + '\u00a0€'; $('#s-retour').textContent = Math.round(prix / y.eco) + '\u00a0ans';
   };
   form.addEventListener('change', run); run(); }
 
 // ---------- formulaire ----------
 { const f = $('#form'), m = $('#fmsg');
   f.addEventListener('submit', (e) => { e.preventDefault(); const req = $$('[required]', f), bad = req.filter((x) => !x.value.trim()); req.forEach((x) => x.setAttribute('aria-invalid', String(bad.includes(x)))); if (bad.length) { m.textContent = 'Il nous faut votre nom et un numéro de téléphone.'; bad[0].focus(); return; } m.textContent = `Merci ${f.nom.value.trim().split(' ')[0]}. Coralie vous appelle pour fixer la visite du toit. (Démonstration : rien n'est envoyé.)`; f.reset(); }); }
+
+// ---------- menu ----------
+{ const mb = document.getElementById('menu-b'), mn = document.getElementById('menu');
+  const ouvrir = (o) => { mb.setAttribute('aria-expanded', String(o)); mn.hidden = !o; };
+  mb.addEventListener('click', () => ouvrir(mn.hidden));
+  mn.addEventListener('click', (e) => { if (e.target.closest('a')) ouvrir(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mn.hidden) { ouvrir(false); mb.focus(); } });
+  document.addEventListener('click', (e) => { if (!mn.hidden && !mn.contains(e.target) && !mb.contains(e.target)) ouvrir(false); }); }
 
 // ---------- démarrage ----------
 const bar = $('#charge'), btxt = $('#charge-txt'), tick = () => new Promise((r) => requestAnimationFrame(() => r()));

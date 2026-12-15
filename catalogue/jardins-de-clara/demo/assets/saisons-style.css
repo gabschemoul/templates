@@ -64,7 +64,7 @@
 .s-task[hidden]{display:none}
 .s-task small{font-family:var(--f-display);font-style:italic;color:var(--terra);font-size:1rem}
 .s-task ul{list-style:none;margin-top:8px;display:grid;gap:6px;font-size:.92rem}
-.s-task li::before{content:"✿";color:var(--accent);margin-right:8px}
+.s-task li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:0 60%;background:var(--accent);margin-right:10px;vertical-align:.08em}
 @media (max-width:960px){.s-hero-grid{grid-template-columns:1fr}}
 
 /* ---------- Tournée ---------- */

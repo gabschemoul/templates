@@ -69,8 +69,8 @@
     x.fillStyle = '#FFFFFF'; x.fillRect(...P(PORTE.x, RH - 1), PORTE.w * S, 16); x.strokeStyle = '#1E2638'; x.lineWidth = 2; x.beginPath(); const [px, py] = P(PORTE.x, RH); x.moveTo(px, py + 8); x.arc(px, py + 8, PORTE.w * S, -Math.PI / 2, 0); x.stroke();
     x.fillStyle = '#FFFFFF'; x.fillRect(OX - 9, OY + 100 * S, 18, 130 * S); x.strokeStyle = '#1E2638'; x.lineWidth = 2; x.strokeRect(OX - 9, OY + 100 * S, 18, 130 * S); x.beginPath(); x.moveTo(OX, OY + 100 * S); x.lineTo(OX, OY + 230 * S); x.stroke();
     x.fillStyle = '#C9C7BE'; x.fillRect(...P(NOTCH.x + 4, 4), NOTCH.w * S - 8, NOTCH.h * S - 8);
-    x.fillStyle = '#1E2638'; x.font = '600 22px "Albert Sans", sans-serif'; x.textAlign = 'center'; x.fillText('placard', ...P(NOTCH.x + NOTCH.w / 2, NOTCH.h / 2 + 3)); x.fillText('porte', ...P(PORTE.x + PORTE.w / 2, RH + 22)); x.save(); x.translate(...P(-16, 165)); x.rotate(-Math.PI / 2); x.fillText('fenêtre', 0, 0); x.restore();
-    x.font = 'italic 22px "Young Serif", serif'; x.fillText('4,04 m', ...P(RW / 2, -14)); x.save(); x.translate(...P(RW + 26, RH / 2)); x.rotate(Math.PI / 2); x.fillText('3,12 m', 0, 0); x.restore();
+    const fs = Math.max(22, Math.round(11 * CW / (cv.clientWidth || CW))); x.fillStyle = '#1E2638'; x.font = `600 ${fs}px "Albert Sans", sans-serif`; x.textAlign = 'center'; x.fillText('placard', ...P(NOTCH.x + NOTCH.w / 2, NOTCH.h / 2 + 3)); x.fillText('porte', ...P(PORTE.x + PORTE.w / 2, RH + 12 + fs / S)); x.save(); x.translate(...P(-16, 165)); x.rotate(-Math.PI / 2); x.fillText('fenêtre', 0, 0); x.restore();
+    x.font = `italic ${fs}px "Young Serif", serif`; x.fillText('4,04 m', ...P(RW / 2, -14)); x.save(); x.translate(...P(RW + 26, RH / 2)); x.rotate(Math.PI / 2); x.fillText('3,12 m', 0, 0); x.restore();
   }
   function rendu(n) {
     fond(); x.save(); salle(x); x.clip(); x.fillStyle = jointC; salle(x); x.fill();
@@ -94,8 +94,8 @@
     const aireC = cur.id === 'hex' ? (3 * Math.sqrt(3) / 2) * (cur.L / Math.sqrt(3)) ** 2 : cur.L * cur.W, aCmd = SURF * (1 + chute), nCmd = Math.ceil((aCmd * 10000) / aireC);
     const jkg = cur.id === 'hex' ? 1.2 * jointW / 3 : ((cur.L * 10 + cur.W * 10) / (cur.L * 10 * cur.W * 10)) * jointW * cur.ep * 1.6, colle = Math.ceil((SURF * cur.colle) / 25), joint = Math.max(1, Math.ceil((SURF * jkg) / 5));
     const poseM2 = cur.pose + MOTIFS[motif][2], prix = aCmd * cur.four + SURF * poseM2 + colle * 28 + joint * 22, jours = Math.ceil(SURF / (cur.prod * (motif === 'diag' ? .75 : motif === 'chevron' ? .7 : 1))) + 1;
-    $('#q-surf').textContent = fr(SURF, 1) + ' m²'; $('#q-n').textContent = fr(n); $('#q-coupes').textContent = `${coupes}${minces ? `, dont ${minces} trop fines` : ''}`; $('#q-cmd').textContent = `${fr(nCmd)} carreaux, ${fr(aCmd, 1)} m² (+${Math.round(chute * 100)} %)`;
-    $('#q-colle').textContent = `${colle} sac${colle > 1 ? 's' : ''} de 25 kg, ${joint} sac${joint > 1 ? 's' : ''} de joint`; $('#q-jours').textContent = `${jours} jours`;
+    $('#q-surf').textContent = fr(SURF, 1) + ' m²'; $('#q-n').textContent = fr(n); $('#q-coupes').textContent = `${coupes}${minces ? `, dont ${minces} trop fines` : ''}`; $('#q-cmd').textContent = `${fr(nCmd)} carreaux, ${fr(aCmd, 1)}\u00a0m² (+${Math.round(chute * 100)}\u00a0%)`;
+    $('#q-colle').textContent = `${colle} sac${colle > 1 ? 's' : ''} de 25\u00a0kg, ${joint} sac${joint > 1 ? 's' : ''} de joint`; $('#q-jours').textContent = `${jours} jours`;
     $('#q-prix').textContent = `${fr(Math.round(prix * .95 / 10) * 10)} à ${fr(Math.round(prix * 1.08 / 10) * 10)} €`;
     const cons = $('#q-conseil'); cons.classList.toggle('ok', !minces);
     cons.textContent = motif === 'demi' && cur.id === 'grand' ? 'Décalé de moitié, un grand format « tuile » : le milieu bombé du carreau tombe sur le bord du voisin. On reste au tiers.' : minces ? `${minces} coupe${minces > 1 ? 's' : ''} de moins de 5 cm : fragiles, elles se décollent et se voient. ${centre ? 'Même centré, ce motif en laisse : on décalerait d\'une demi-largeur sur place.' : 'Cochez « centrer le calepinage » pour voir la différence.'}` : centre ? 'Calepinage centré : coupes égales des deux côtés, aucune bande fine. C\'est ce qu\'on trace avant de coller le premier carreau.' : 'Pas de coupe trop fine avec ce départ.';
@@ -113,6 +113,7 @@
   $('#reposer').addEventListener('click', () => tout());
   majMotifs();
   const go = () => tout(); if (document.fonts) document.fonts.ready.then(go); else go();
+  let lw = cv.clientWidth; addEventListener('resize', () => { if (pose && cv.clientWidth !== lw) { lw = cv.clientWidth; rendu(1e6); } });
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { animer(); o.disconnect(); } }, { threshold: .3 }).observe(cv);
 
   // ---------- la douche en coupe ----------
@@ -120,11 +121,25 @@
     const pente = (xp) => (xp < 450 ? 246 + (xp - 40) * (26 / 390) : 272 - (xp - 470) * (34 / 390));
     for (let xp = 40; xp < 860; xp += 42) { if (xp > 410 && xp < 480) continue; const x2 = Math.min(xp + 40, 860), y1 = pente(xp), y2 = pente(x2); const p = document.createElementNS(NS, 'path'); p.setAttribute('d', `M${xp} ${y1}L${x2} ${y2}L${x2} ${y2 - 10}L${xp} ${y1 - 10}Z`); p.setAttribute('fill', '#2F6E6A'); p.setAttribute('stroke', '#E8E6DF'); p.setAttribute('stroke-width', 2); g.appendChild(p); }
     const T = [['Le plancher', 'Bois ou béton. Le bois bouge : on y ajoute des plaques de support adaptées avant tout le reste.'], ['La forme de pente', 'Une chape qui descend de 1 à 2 % vers le siphon. Sans pente, l\'eau stagne dans les joints et finit par passer.'], ['L\'étanchéité', 'Une natte ou une résine liquide, remontée de 10 cm sur les murs, avec des bandes d\'angle et une collerette autour du siphon. C\'est elle qui protège le plafond du dessous, pas le carrelage.'], ['La colle', 'Une colle déformable, étalée au peigne, en double encollage pour les formats de plus de 30 cm.'], ['Le carrelage', 'Des petits formats suivent mieux les pentes. Un carreau antidérapant pour pieds nus, et un joint époxy qui ne boit pas l\'eau.'], ['Le siphon', 'Raccordé à l\'étanchéité par sa collerette. C\'est le point qu\'on vérifie deux fois, avec le plombier.']];
-    const show = (i) => { svg.classList.add('focus'); $$('.cd', svg).forEach((c) => c.classList.toggle('on', +c.dataset.c === i)); txt.innerHTML = `<h3>${T[i][0]}</h3><p>${T[i][1]}</p>`; };
+    // sur téléphone : la coupe est agrandie en hauteur et les couches se choisissent dans une liste
+    const liste = $('#cd-liste'), COUL = ['url(#hach)', '#CFC9B7', '#2D4F9E', '#B9B7AF', '#2F6E6A', '#C9CED4'];
+    T.forEach(([nom], i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.innerHTML = `<i aria-hidden="true" style="background:${i ? COUL[i] : 'repeating-linear-gradient(45deg,#9A9C98 0 2px,#fff 2px 6px)'}"></i>${nom}`; b.addEventListener('click', () => show(i)); liste.appendChild(b); });
+    const mq = matchMedia('(max-width: 640px)'), cadre = () => { svg.setAttribute('viewBox', mq.matches ? '30 228 470 118' : '20 196 860 170'); svg.setAttribute('preserveAspectRatio', mq.matches ? 'none' : 'xMidYMid meet'); };
+    mq.addEventListener('change', cadre); cadre();
+    const show = (i) => { svg.classList.add('focus'); $$('.cd', svg).forEach((c) => c.classList.toggle('on', +c.dataset.c === i)); $$('button', liste).forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); txt.innerHTML = `<h3>${T[i][0]}</h3><p>${T[i][1]}</p>`; };
     $$('.cd', svg).forEach((c) => { c.setAttribute('tabindex', 0); c.setAttribute('role', 'button'); c.setAttribute('aria-label', T[+c.dataset.c][0]); c.addEventListener('click', () => show(+c.dataset.c)); c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(+c.dataset.c); } }); });
     show(2); }
 
   // ---------- formulaire ----------
   { const f = $('#form'), m = $('#fmsg'); f.addEventListener('submit', (e) => { e.preventDefault(); const req = $$('[required]', f), bad = req.filter((q) => !q.value.trim()); req.forEach((q) => q.setAttribute('aria-invalid', String(bad.includes(q)))); if (bad.length) { m.textContent = 'Il nous faut votre nom et un numéro.'; bad[0].focus(); return; } const joint = f.joindre.checked ? ` Votre choix est joint : ${cur.nom.toLowerCase()} ${cur.dim}, pose ${MOTIFS[motif][0].toLowerCase()}.` : ''; m.textContent = `Merci ${f.nom.value.trim().split(' ')[0]}. Yann vous rappelle pour fixer la visite.${joint} (Démonstration : rien n'est envoyé.)`; f.reset(); }); }
+  // ---------- menu mobile ----------
+  { const btn = document.querySelector('.menu-btn'), nav = document.getElementById(btn.getAttribute('aria-controls')), hd = btn.closest('header');
+    const ouvert = () => btn.getAttribute('aria-expanded') === 'true';
+    const fermer = (rendreFocus) => { hd.classList.remove('menu-ouvert'); btn.setAttribute('aria-expanded', 'false'); if (rendreFocus) btn.focus(); };
+    btn.addEventListener('click', () => { if (ouvert()) { fermer(false); return; } hd.classList.add('menu-ouvert'); btn.setAttribute('aria-expanded', 'true'); const a = nav.querySelector('a'); if (a) a.focus(); });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a') && ouvert()) fermer(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ouvert()) fermer(true); });
+    document.addEventListener('click', (e) => { if (ouvert() && !hd.contains(e.target)) fermer(false); });
+    addEventListener('resize', () => { if (ouvert() && getComputedStyle(btn).display === 'none') fermer(false); }); }
   window.__carreau = { choisir: (i) => $$('.car')[i].click(), motif: (m) => $(`.mot[data-m="${m}"]`).click(), centrer: (v) => { form.centre.checked = v; form.centre.dispatchEvent(new Event('change')); } };
 })();

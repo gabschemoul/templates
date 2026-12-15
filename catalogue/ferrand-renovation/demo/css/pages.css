@@ -90,7 +90,16 @@
 .table th, .table td { text-align: left; vertical-align: top; padding: var(--space-4) var(--space-4) var(--space-4) 0; border-bottom: 1px solid var(--line); }
 .table thead th { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: 1.1rem; color: var(--ink-soft); }
 .table tbody th { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; font-size: 1.3rem; line-height: 1.05; min-width: 10rem; }
-.table td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table td:nth-child(2):not(:last-child) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Mobile : chaque ligne devient un bloc, plus de colonne écrasée ni de défilement horizontal */
+@media (max-width: 639px) {
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .table, .table tbody, .table tr, .table tbody th, .table td { display: block; }
+  .table tr { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .table tbody th, .table td { padding: 0; border-bottom: 0; min-width: 0; }
+  .table tbody th + td { margin-top: var(--space-2); }
+  .table td + td { margin-top: var(--space-1); }
+}
 .plain-list { list-style: none; display: grid; gap: var(--space-4); }
 .plain-list li { padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
 
