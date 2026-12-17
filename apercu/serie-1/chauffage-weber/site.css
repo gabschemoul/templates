@@ -92,3 +92,12 @@ h2 { font-size: clamp(32px, 4vw, 56px); }
 .cta p { color: var(--surface); opacity: .85; } .cta .btn { background: var(--chaud); color: var(--ink); border-color: var(--chaud); } .cta .btn-o { color: var(--surface); }
 .site-f { background: var(--ink); }
 .call-bar { background: var(--ink); color: var(--chaud); }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --brand: #d1456a; --brand-ink: #2a0f1d; --brand-muted: #4f1830; --brand-line: #a92f52; --bg: #fdf6f8; --surface: #fff; --ink: #2a0f1d; --muted: #6b3a50; --line: #2a0f1d; }
+.wh { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.bande-w { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.site-h { background: var(--brand); }
+.bande-w { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
+.lien { text-decoration-color: var(--brand); }
+.ph:is(.wh, .bande-w, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

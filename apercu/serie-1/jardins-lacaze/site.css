@@ -122,3 +122,13 @@ h2 { font-size: clamp(32px, 4vw, 58px); }
 .gg-grille svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .gg-grille polyline { fill: none; stroke: #111; stroke-width: .16; stroke-linejoin: round; stroke-linecap: round; vector-effect: none; }
 .cell.tuyau::after { display: none; }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --brand: #6fa634; --brand-ink: #1f2a10; --brand-muted: #2f4314; --brand-line: #4f7d22; --bg: #f7f9f1; --surface: #fff; --ink: #1f2a10; --muted: #4c5a3a; --line: #dce6c9; }
+.jh { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.mosa { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.site-h { background: var(--brand); }
+h1 em { color: #f4f8ea; }
+.mosa { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
+.card a { box-shadow: 0 0 0 1px var(--line); }
+.ph:is(.jh, .mosa, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

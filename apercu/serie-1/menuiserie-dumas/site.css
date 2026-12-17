@@ -102,3 +102,20 @@ h2 { font-size: clamp(32px, 4vw, 58px); }
 .cta p { color: var(--bistre); opacity: .8; } .cta .btn { background: #2747a8; color: #fff; border-color: #2747a8; } .cta .btn-o { color: #2747a8; border-color: #2747a8; }
 .site-f { background: #1b2f6e; }
 .devis-d .devis { border-color: var(--line); }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --band-accent: #f4c77a; --band-accent-ink: #1d2a55; --brand: #2747a8; --brand-ink: #fbf8f1; --brand-muted: #d6def5; --brand-line: #6f86cf; --bg: #f6f4ef; --surface: #fff; --ink: #2a2018; --muted: #5e5248; --line: #ddd4c6; --accent: #2747a8; --accent-ink: #fff; --surface-ink: #2a2018; --surface-muted: #5e5248; }
+.dh { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.restau { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.site-h { border-bottom-color: var(--ink); }
+.logo-s, .h-tel, .lien { color: var(--brand); }
+:is(.dh, .restau, .ph.band, .band) .dh-k, :is(.dh, .restau, .ph.band, .band) .lien, :is(.dh, .restau, .ph.band, .band) .r-l strong { color: #f4c77a; }
+.dh-k { color: #f4c77a; }
+.restau { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
+.restau p { color: var(--brand-muted); }
+.r-l { border-color: var(--brand-line); } .r-l li { border-color: var(--brand-line); }
+.card a { border-color: var(--ink); background: var(--surface); } .card a:hover { background: var(--surface); box-shadow: inset 0 -5px 0 var(--bois); }
+.carte--cobalt .carte-vue { background-color: #fff; border-color: var(--ink); }
+.carte-fiche { background: var(--surface); color: var(--ink); }
+.cta { background: var(--brand); color: #fff; } .cta p { color: var(--brand-muted); opacity: 1; } .cta .btn { background: #fff; color: var(--brand); border-color: #fff; } .cta .btn-o { color: #fff; border-color: #fff; }
+.ph:is(.dh, .restau, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

@@ -163,3 +163,22 @@ body { background-image: none; }
 .cta { background: var(--graphite); }
 .zone-faits li, .communes a { border-color: var(--graphite); color: var(--graphite); }
 :root { --surface-ink: #2b2a28; --surface-muted: #63594a; }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --band-accent: #2b2a28; --band-accent-ink: #fbf3e6; --brand: #b3392a; --brand-ink: #fbf3e6; --brand-muted: #f6d6cb; --brand-line: #d9786a; --bg: #f1ebe2; --surface: #fffaf3; --ink: #2b2a28; --muted: #5f5547; --line: #cdbb9b; --accent: #b3392a; --accent-ink: #fff; --surface-ink: #2b2a28; --surface-muted: #63594a; }
+.epure-hero { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.etapes-home { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.site-h { border-bottom-color: var(--ink); }
+.logo-s { color: var(--brand); }
+.lien { color: var(--brand); }
+:is(.epure-hero, .etapes-home, .ph.band, .band) .lien { color: #ffe2d6; }
+.eh-k { color: #ffd9c9; }
+.etapes-home { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
+.etapes-home .eta p { color: var(--brand-muted); }
+.faq-i summary::after { color: var(--brand); }
+.btn-o { color: var(--ink); }
+:is(.epure-hero, .etapes-home, .ph.band, .band) .btn-o { color: var(--brand-ink); }
+.carte-fiche { box-shadow: 6px 6px 0 var(--brand); }
+:is(.epure-hero, .etapes-home, .ph.band, .band) .btn { background: var(--graphite); border-color: var(--graphite); color: #fbf3e6; } :is(.epure-hero, .etapes-home, .ph.band, .band) .btn-o { background: transparent; border-color: var(--brand-ink); color: var(--brand-ink); }
+.cta { background: var(--graphite); color: #fbf3e6; } .cta p { color: #e6d9c6; opacity: 1; }
+.ph:is(.epure-hero, .etapes-home, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

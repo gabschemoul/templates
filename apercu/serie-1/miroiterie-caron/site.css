@@ -138,3 +138,23 @@ h1 em, h2 em { font-style: italic; color: var(--chant); }
 .devis-v .devis .f-note { color: #52615a; }
 .cta { background: #1c4a3a; }
 :root { --surface-ink: #142019; --surface-muted: #52615a; }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --brand: #2f6b57; --brand-ink: #f2f7f4; --brand-muted: #cfe3da; --brand-line: #4f8a74; --bg: #ffffff; --surface: #eef5f1; --ink: #142019; --muted: #4c5a53; --line: #cfdcd5; --accent: #c8553b; --accent-ink: #fff; --surface-ink: #142019; --surface-muted: #52615a; }
+.vh { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.cadre { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.site-h { background: rgba(255, 255, 255, .94); border-bottom-color: var(--brand); }
+.logo-s, .lien { color: var(--brand); }
+h1 em, h2 em { color: #bfe8d8; }
+.vh-k { color: #bfe8d8; }
+:is(.vh, .cadre, .ph.band, .band) .lien { color: #bfe8d8; }
+.chiffres { border-top-color: var(--brand); } .chiffres strong { color: var(--brand); }
+.card a { background: var(--surface); border-right-color: var(--brand); } .card-n { color: var(--brand); }
+.cadre { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
+.cadre p { color: var(--brand-muted); }
+.carte--verre .c-com path { fill: #dcefe6; stroke: var(--brand); }
+.carte--verre .c-com:hover path, .carte--verre .c-com.is-on path { fill: var(--brand); }
+.carte--verre .c-labels text.is-on { fill: #fff; stroke: var(--brand); }
+.carte-fiche { border-left-color: var(--brand); }
+.cta { background: var(--brand); }
+.ph:is(.vh, .cadre, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

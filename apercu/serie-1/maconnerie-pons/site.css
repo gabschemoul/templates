@@ -90,3 +90,10 @@ h2 { font-size: clamp(36px, 4.6vw, 66px); }
 .cta p { color: #fff; } .cta .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); } .cta .btn-o { color: #fff; border-color: #fff; }
 .site-f { background: var(--ink); color: var(--bg); }
 .logo-s { margin-top: 4px; }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --brand: #f6c700; --brand-ink: #1a1209; --brand-muted: #4a3a12; --brand-line: #1a1209; --bg: #fffbf0; --surface: #fff; --ink: #1a1209; --muted: #5a4a2a; --line: #1a1209; }
+.ph-pons { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.cayrous { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.cayrous { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
+.ph:is(.ph-pons, .cayrous, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

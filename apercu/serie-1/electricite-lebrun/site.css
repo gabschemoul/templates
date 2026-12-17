@@ -109,3 +109,16 @@ h2 { font-size: clamp(32px, 4vw, 56px); }
 .svc-prix strong { color: var(--noir); }
 .site-h { background: #121211; color: var(--pierre); }
 .facade { max-width: 470px; justify-self: center; width: 100%; }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --brand: #1e1e1c; --brand-ink: #efe6d0; --brand-muted: #bdb6a4; --brand-line: #4a4843; --bg: #f2ede3; --surface: #fff; --ink: #1e1e1c; --muted: #5a5750; --line: #cfc6b2; --surface-ink: #1e1e1c; --surface-muted: #5a5750; }
+.rc { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.trois { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.trois { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
+.tr { border-color: var(--brand-ink); } .tr > div { border-color: var(--brand-ink); background: #2a2a27; color: var(--brand-ink); } .tr p { color: var(--brand-muted); }
+.sh { border-color: var(--ink); } .card a { border-color: var(--ink); }
+.carte--trame .carte-vue { border-color: var(--ink); }
+.avis figure, .devis-l .devis, .real-img img { border-color: var(--ink); }
+.f input, .f select, .f textarea { border-color: var(--ink); }
+.etapes li::before { border-color: var(--ink); }
+.ph:is(.rc, .trois, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

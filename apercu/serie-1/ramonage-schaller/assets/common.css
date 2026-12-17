@@ -3,7 +3,7 @@
   --bg: #f4f2ee; --surface: #fff; --ink: #1b1b1a; --muted: #5d5b57; --line: #d9d5cd; --accent: #c2410c; --accent-ink: #fff;
   --f-text: system-ui, sans-serif; --f-display: var(--f-text); --display-w: 700; --display-case: none; --display-ls: -.01em; --display-lh: 1.05;
   --radius: 6px; --radius-btn: var(--radius); --wrap: 1200px; --gut: clamp(18px, 4vw, 40px); --sec: clamp(56px, 8vw, 110px);
-  --h-height: 72px; --focus: var(--accent); --surface-ink: var(--ink); --surface-muted: var(--muted);
+  --h-height: 72px; --focus: var(--accent); --surface-ink: var(--ink); --surface-muted: var(--muted); --brand: var(--accent); --brand-ink: var(--accent-ink); --brand-muted: var(--accent-ink); --brand-line: var(--accent-ink);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--h-height) + 16px); }
@@ -215,6 +215,10 @@ p { text-wrap: pretty; }
 .card a, .avis figure, .zone-faits li, .communes a, .carte-fiche, .cta { color: var(--surface-ink); }
 .f input, .f select, .f textarea, .carte-cherche input { color: var(--surface-ink); }
 @media (max-width: 1060px) { .nav { color: var(--surface-ink); } }
+
+/* Bandes de couleur (la couleur forte du site, en pleine largeur) */
+.band { --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.ph.band { margin-bottom: clamp(20px, 3vw, 40px); }
 
 /* Appel final */
 .cta { margin-block: var(--sec); padding: clamp(28px, 5vw, 64px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }

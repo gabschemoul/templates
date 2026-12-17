@@ -118,3 +118,22 @@ h2 { font-size: clamp(30px, 3.6vw, 52px); }
 .site-f { background: var(--bakelite); }
 .call-bar { color: #1d0906; }
 @media (max-width: 520px) { .ra-echelle b { display: none; } }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --brand: #5a1d16; --brand-ink: #f4ead3; --brand-muted: #e2c9b5; --brand-line: #7c3327; --bg: #f7f1e6; --surface: #fff; --ink: #2a0c08; --muted: #6a4a3a; --line: #e5d6c2; --accent: #1f9e4a; --accent-ink: #fff; --surface-ink: #2a0c08; --surface-muted: #6a4a3a; }
+.poste { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.site-h { background: var(--bakelite); color: var(--brand-ink); }
+.poste { padding-bottom: 60px; }
+.poste .lien, .emission a { color: #6cff8e; }
+.po-k, .emission .em-f { color: #6cff8e; }
+.ra-oeil i { background: #6cff8e; box-shadow: 0 0 calc(var(--sig, 0) * 18px) #6cff8e; }
+.ra-stations button[aria-pressed="true"] { background: #6cff8e; border-color: #6cff8e; }
+.lien { color: #a33a2a; }
+.card a { box-shadow: 0 0 0 1px var(--line); }
+.faq, .faq-i, .tarif-g th, .tarif-g td { border-color: var(--line); }
+.devis-le .devis { border: 1px solid var(--line); }
+.svc-prix strong { color: #a33a2a; } :is(.poste, .ph.band, .band) .svc-prix strong { color: #6cff8e; }
+.etapes li::before { border-color: #a33a2a; color: #a33a2a; }
+.carte--cadran-radio .c-com:hover path, .carte--cadran-radio .c-com.is-on path { fill: #6cff8e; }
+.call-bar { background: #1f9e4a; color: #fff; }
+.ph:is(.poste, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

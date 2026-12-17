@@ -75,3 +75,11 @@ h2 { font-size: clamp(30px, 3.8vw, 54px); }
 .cta { background: var(--ink); color: #fff; border: 0; border-radius: var(--radius); }
 .cta p { color: #fff; opacity: .85; } .cta .btn-o { color: #fff; }
 .site-f { background: var(--ink); }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --brand: #8fd0ec; --brand-ink: #0f1a20; --brand-muted: #24414f; --brand-line: #5aaecf; --bg: #ffffff; --surface: #f2f9fc; --ink: #0f1a20; --muted: #3e5560; --line: #cfe3ec; }
+.rh { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.outils { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.site-h { background: var(--brand); }
+.outils { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
+.ph:is(.rh, .outils, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

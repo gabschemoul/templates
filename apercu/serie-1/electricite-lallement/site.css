@@ -103,3 +103,19 @@ h2 { font-size: clamp(34px, 4.2vw, 60px); }
 .cta p { color: var(--nuit); } .cta .btn { background: var(--nuit); color: var(--accent); border-color: var(--nuit); } .cta .btn-o { color: var(--nuit); border-color: var(--nuit); }
 .site-f { background: var(--nuit); }
 .call-bar { color: var(--nuit); }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --brand: #3a2d6b; --brand-ink: #f5f1ff; --brand-muted: #d4cbf0; --brand-line: #5b4c96; --bg: #f6f4fb; --surface: #fff; --ink: #231a45; --muted: #5d5480; --line: #ddd8ec; --accent: #ffd23f; --accent-ink: #231a45; --surface-ink: #231a45; --surface-muted: #5d5480; }
+.lh { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.lh-suite { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.site-h { background: var(--brand); color: var(--brand-ink); }
+.lh { padding-bottom: 60px; }
+.lh-suite { padding-block: var(--sec); }
+.lien { color: #5b4c96; } :is(.lh, .lh-suite, .ph.band, .band) .lien { color: var(--accent); }
+h2 em { color: #6b54c8; }
+.card a { box-shadow: 0 0 0 1px var(--line); }
+.faq, .faq-i, .tarif-g th, .tarif-g td { border-color: var(--line); }
+.devis-la .devis { border: 1px solid var(--line); }
+.svc-prix strong { color: #5b4c96; } :is(.lh, .lh-suite, .ph.band, .band) .svc-prix strong { color: var(--accent); }
+.etapes li::before { border-color: #5b4c96; color: #5b4c96; }
+.ph:is(.lh, .lh-suite, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

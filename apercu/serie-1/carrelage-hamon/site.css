@@ -100,3 +100,10 @@ h2 { font-size: clamp(32px, 4vw, 56px); }
 .cta p { color: var(--surface); opacity: .9; } .cta .btn { background: var(--surface); color: var(--accent); border-color: var(--surface); } .cta .btn-o { color: var(--surface); border-color: var(--surface); }
 .site-f { background: var(--accent); }
 .call-bar { background: var(--accent); }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --brand: #e0957a; --brand-ink: #24150f; --brand-muted: #4d2f24; --brand-line: #b86e55; --bg: #fbf6f2; --surface: #fff; --ink: #24150f; --muted: #6b4a3e; --line: #e6d3ca; }
+.hh { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+body { background-image: none; }
+.hh { background-image: linear-gradient(rgba(36, 21, 15, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(36, 21, 15, .07) 1px, transparent 1px); background-size: 45px 45px; }
+.ph:is(.hh, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
