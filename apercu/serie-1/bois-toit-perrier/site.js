@@ -72,7 +72,7 @@
       prog += (target - prog) * (reduce ? 1 : 1 - Math.pow(.92, dt * 60)); if (target === 1 && 1 - prog < .002) prog = 1;
       const p = prog * 6.4; // 0..6,4
       pieces.forEach((it) => {
-        const local = Math.max(0, Math.min(1, (p - it.step - it.n * .7) / .3));
+        const local = it.step === 0 ? 1 : Math.max(0, Math.min(1, (p - it.step - it.n * .7) / .3)); // la dalle est là dès l’ouverture
         it.m.visible = local > 0; it.m.position.y = it.m.userData.y + (1 - ease(local)) * 4; it.m.scale.setScalar(.6 + .4 * ease(local));
       });
       const ang = -.7 + prog * 1.5, rad = innerWidth < 700 ? 25 : 19;

@@ -1,0 +1,114 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Gloock";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/gloock-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Gloock Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 93.074%;
+  descent-override: 21.4786%;
+  line-gap-override: 0%;
+  size-adjust: 104.7553%;
+}
+@font-face {
+  font-family: "Albert Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/albert-sans-italic-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Albert Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/albert-sans-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Albert Sans Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 91.471%;
+  descent-override: 24.0713%;
+  line-gap-override: 0%;
+  size-adjust: 103.8581%;
+}
+
+/* Plomberie Castagné, Toulouse : la goutte qui coûte. Rose pâle, brique toulousaine, violette. Gloock et Albert Sans. */
+:root {
+  --bg: #fbf2ed; --surface: #fffaf7; --ink: #2b1712; --muted: #6c5047; --line: #eed8cd;
+  --accent: #6b4aa3; --accent-ink: #fff; --eau: #4c8fd6;
+  --brand: #b9573c; --brand-ink: #fff6f1; --brand-muted: #fbd9c9; --brand-line: #d4795f;
+  --f-display: "Gloock", "Gloock Fallback", Georgia, serif; --f-text: "Albert Sans", "Albert Sans Fallback", system-ui, sans-serif;
+  --display-w: 400; --display-ls: -.01em; --display-lh: 1.02; --radius: 14px; --radius-btn: 999px; --h-height: 76px;
+}
+body { font-size: 17.5px; }
+.site-h { background: var(--surface); border-bottom: 1px solid var(--line); }
+.logo-n { font-family: var(--f-display); font-size: 26px; color: var(--brand); }
+.logo-s { font-size: 12.5px; }
+.nav a { font-weight: 600; font-size: 15px; }
+.h-tel { background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; }
+.btn { font-weight: 700; }
+.lien { color: var(--accent); font-weight: 700; text-underline-offset: 4px; }
+.band .lien { color: #fff; }
+.card a { border: 0; background: var(--surface); box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgba(107, 74, 163, .35); }
+.card a:hover { box-shadow: 0 0 0 2px var(--accent); }
+.card-n { color: var(--brand); font-weight: 700; }
+.card-t { font-family: var(--f-display); font-size: 24px; font-weight: 400; }
+.svc-prix strong { color: var(--accent); font-family: var(--f-display); font-size: 32px; font-weight: 400; }
+.ph.band .svc-prix strong { color: #fff; }
+.avis figure { border: 0; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+.cta { background: var(--accent); color: #fff; border: 0; }
+.cta p { color: #ebe2f7; } .cta .btn { background: #fff; color: var(--accent); border-color: #fff; } .cta .btn.btn-o { color: #fff; border-color: #fff; }
+.site-f { background: #2b1712; }
+
+/* Accueil : la goutte */
+.ch { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 5vw, 80px); align-items: center; width: min(100% - 2 * var(--gut), 1280px); margin: 0 auto; padding-block: clamp(30px, 5vw, 80px); }
+.ch-k { color: var(--brand); font-weight: 700; font-size: 14px; margin-bottom: 18px; }
+.ch h1 { font-size: clamp(42px, 5.6vw, 84px); }
+.ch-p { margin-top: 24px; max-width: 44ch; font-size: clamp(17px, 1.3vw, 20px); color: var(--muted); }
+.ch-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.goutte { background: var(--surface); border-radius: 28px; padding: clamp(20px, 3vw, 36px); box-shadow: 0 30px 60px -40px rgba(185, 87, 60, .6); display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: start; }
+.g-robinet { position: relative; height: 260px; }
+.g-robinet svg { width: 150px; height: auto; }
+.g-tube { fill: none; stroke: #a7a1a6; stroke-width: 14; stroke-linecap: round; }
+.g-tete { fill: #8e878d; } .g-bec { fill: #a7a1a6; }
+.g-drop { position: absolute; left: 104px; top: 92px; width: 12px; height: 16px; background: var(--eau); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; transform-origin: 50% 0; animation: drop 1s cubic-bezier(.55, 0, .9, .4) infinite; }
+@keyframes drop { 0% { transform: translateY(0) scale(.2); opacity: 1; } 35% { transform: translateY(0) scale(1); } 100% { transform: translateY(150px) scale(1); opacity: .9; } }
+.g-l { color: var(--muted); font-size: 15.5px; }
+.g-n { font: 400 clamp(48px, 5vw, 72px)/1 var(--f-display); color: var(--eau); margin-top: 8px; font-variant-numeric: tabular-nums; }
+.g-verre { position: relative; width: 84px; height: 110px; margin-top: 18px; border: 3px solid #cfc3c7; border-top: 0; border-radius: 0 0 12px 12px; overflow: hidden; }
+.g-eau { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(#8cbcf0, var(--eau)); transition: height .9s linear; }
+.g-g { position: absolute; right: -60px; top: 0; font-size: 12px; color: var(--muted); }
+.g-an { margin-top: 16px; color: var(--muted); }
+.g-an strong { color: var(--ink); }
+
+.fuites { padding-block: var(--sec); margin-top: calc(var(--sec) / 3); }
+.fuites-in { width: min(100% - 2 * var(--gut), var(--wrap)); margin: 0 auto; }
+.fuites-p { max-width: 60ch; color: var(--brand-muted); }
+.fuites-t { width: 100%; margin-top: 28px; border-collapse: collapse; font-size: 16.5px; }
+.fuites-t th, .fuites-t td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--brand-line); }
+.fuites-t thead th { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-muted); font-weight: 600; }
+.fuites-t tbody th { font-weight: 700; }
+.fuites-t td:nth-child(3) { font-family: var(--f-display); font-size: 22px; white-space: nowrap; }
+.fuites-n { margin-top: 22px; color: var(--brand-muted); max-width: 70ch; }
+
+.carte--canal .carte-vue { border-radius: 20px; }
+
+@media (max-width: 900px) {
+  .ch { grid-template-columns: minmax(0, 1fr); }
+  .goutte { grid-template-columns: 110px minmax(0, 1fr); }
+  .g-robinet svg { width: 110px; } .g-drop { left: 76px; top: 66px; }
+  .fuites-t thead { display: none; }
+  .fuites-t tr { display: grid; grid-template-columns: 1fr auto; padding: 12px 0; border-bottom: 1px solid var(--brand-line); }
+  .fuites-t th, .fuites-t td { border: 0; padding: 2px 0; }
+  .fuites-t tbody th { grid-column: 1 / -1; }
+  .fuites-t td:nth-child(4) { grid-column: 1 / -1; color: var(--brand-muted); font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .g-drop { animation: none; transform: translateY(40px); } }

@@ -143,7 +143,7 @@ p { text-wrap: pretty; }
 /* Horaires */
 .horaires { display: grid; gap: 4px; font-size: 15px; }
 .horaires div { display: flex; justify-content: space-between; gap: 16px; }
-.horaires dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.horaires dd { margin: 0; font-weight: 600; text-align: right; min-width: 0; }
 
 /* Tarifs */
 .tarifs { display: grid; gap: 28px; }
@@ -211,7 +211,9 @@ p { text-wrap: pretty; }
 .c-routes path.is-on { opacity: 1; stroke-dasharray: none; }
 .carte-fiche { grid-area: fiche; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .cf-nom { font: var(--display-w) 26px/1.1 var(--f-display); text-transform: var(--display-case); }
-.cf-info { margin: 8px 0 12px; color: var(--muted); }
+.cf-info { margin: 8px 0 12px; color: var(--muted); min-height: 3.2em; }
+/* hauteur stable : un nom long sur deux lignes ne doit pas décaler la liste des communes (sinon le survol boucle) */
+.cf-nom { min-height: 2.2em; display: flex; align-items: flex-end; }
 .cf-lien { font-weight: 600; }
 .carte-cherche { grid-area: cherche; }
 .carte-cherche label { display: grid; gap: 6px; font-weight: 600; font-size: 14.5px; }

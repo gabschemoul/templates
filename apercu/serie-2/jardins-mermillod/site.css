@@ -1,0 +1,110 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Literata";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/literata-italic-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/literata-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Literata Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 109.0868%;
+  descent-override: 28.5461%;
+  line-gap-override: 0%;
+  size-adjust: 107.8957%;
+}
+@font-face {
+  font-family: "Rethink Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/rethink-sans-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Rethink Sans Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 94.6969%;
+  descent-override: 29.5928%;
+  line-gap-override: 0%;
+  size-adjust: 104.7553%;
+}
+
+/* Jardins Mermillod, Annecy : les courbes de niveau et les jardins en pente. Sauge pâle, bleu profond du lac, orange de sorbier. */
+:root {
+  --bg: #f2f5ee; --surface: #fbfcf8; --ink: #17282a; --muted: #536360; --line: #d5ddd0;
+  --accent: #c8612a; --accent-ink: #fff;
+  --brand: #13434b; --brand-ink: #eef6f3; --brand-muted: #b8d3cd; --brand-line: #2e636a;
+  --f-display: "Literata", "Literata Fallback", Georgia, serif; --f-text: "Rethink Sans", "Rethink Sans Fallback", system-ui, sans-serif;
+  --display-w: 500; --display-ls: -.02em; --display-lh: 1.04; --radius: 10px; --radius-btn: 10px; --h-height: 76px;
+}
+h1 em, h2 em { font-style: italic; font-weight: 400; color: #f2a36f; }
+.site-h { background: var(--brand); color: var(--brand-ink); --ink: var(--brand-ink); }
+.logo-n { font-family: var(--f-display); font-size: 25px; font-weight: 600; }
+.logo-s { color: var(--brand-muted); font-size: 12.5px; }
+.nav a { font-weight: 500; }
+.menu-btn { color: var(--brand-ink); border-color: var(--brand-ink); }
+.h-tel { background: var(--accent); color: #fff; padding: 9px 14px; border-radius: 10px; font-weight: 600; }
+@media (max-width: 1060px) { .nav { --ink: var(--surface-ink); } }
+.btn { font-weight: 600; }
+.lien { color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
+.band .lien { color: #f2a36f; }
+.card a { background: var(--surface); border: 1px solid var(--line); }
+.card a:hover { border-color: var(--brand); }
+.card-n { color: var(--accent); }
+.card-t { font-family: var(--f-display); font-size: 23px; font-weight: 500; }
+.svc-prix strong { color: var(--brand); font-family: var(--f-display); font-size: 30px; }
+.ph.band .svc-prix strong { color: #f2a36f; }
+.cta { background: var(--brand); color: var(--brand-ink); border: 0; }
+.cta p { color: var(--brand-muted); } .cta .btn { background: var(--accent); border-color: var(--accent); color: #fff; } .cta .btn.btn-o { color: #fff; border-color: #fff; }
+.site-f { background: #0d2c31; }
+
+/* Accueil : courbes de niveau */
+.mh { position: relative; overflow: hidden; min-height: min(86vh, 760px); display: flex; align-items: center; }
+.mh-topo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mh-topo path { fill: none; stroke: #2f6a71; stroke-width: 1.3; }
+.mh-topo path.maj { stroke: #4b8a8f; stroke-width: 2; }
+.mh-in { position: relative; width: min(100% - 2 * var(--gut), 1200px); margin: 0 auto; padding-block: 70px; }
+.mh-k { font-size: 14px; letter-spacing: .04em; color: var(--brand-muted); margin-bottom: 18px; }
+.mh h1 { font-size: clamp(44px, 6.4vw, 96px); max-width: 14ch; }
+.mh-p { margin-top: 24px; max-width: 46ch; font-size: clamp(17px, 1.35vw, 20px); color: var(--brand-muted); }
+.mh-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.mh .btn { background: var(--accent); border-color: var(--accent); color: #fff; }
+.mh .btn.btn-o { background: rgba(19, 67, 75, .6); color: #fff; border-color: #fff; }
+
+.pente { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.pente-txt > p { color: var(--muted); margin-top: 8px; }
+.pente-ctl { display: grid; gap: 18px; margin-top: 26px; }
+.pente-ctl label { display: grid; gap: 8px; font-weight: 600; }
+.pente-ctl label span { display: flex; justify-content: space-between; }
+.pente-ctl output { color: var(--accent); font-family: var(--f-display); font-size: 22px; }
+.pente-ctl input { width: 100%; accent-color: var(--brand); height: 28px; }
+.pente-r { margin-top: 22px; padding: 16px 18px; background: var(--surface); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; min-height: 3.5em; }
+.pente-fig { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.pente-fig svg { width: 100%; height: auto; }
+.pf-grid line { stroke: #e3e9df; }
+.pf-sol { fill: none; stroke: #9aa79f; stroke-width: 2; stroke-dasharray: 6 6; }
+.pf-ter { fill: #cfe0c3; stroke: #4f7a43; stroke-width: 2.5; stroke-linejoin: round; transition: d .4s; }
+.pf-murs rect { fill: #a69c8a; stroke: #6f6556; stroke-width: 1.5; }
+.pf-cote text { font: 600 13px var(--f-text); fill: var(--muted); }
+
+.saisons h2 { max-width: 18ch; }
+.sa-l { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+.sa-l li { border-top: 3px solid var(--brand); padding-top: 16px; }
+.sa-l span { font-family: var(--f-display); font-size: 30px; color: var(--accent); }
+.sa-l strong { display: block; margin-top: 6px; font-size: 18px; }
+.sa-l p { color: var(--muted); margin-top: 4px; font-size: 15.5px; }
+
+.carte--topo .carte-vue { border-radius: 14px; }
+
+@media (max-width: 900px) { .pente { grid-template-columns: minmax(0, 1fr); } .sa-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
