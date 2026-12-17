@@ -94,3 +94,6 @@
 .s-card b{font-family:var(--f-display);font-size:2.2rem;letter-spacing:-.02em;line-height:1.05}
 .s-card span{margin-bottom:8px;color:var(--ink-2)}
 @media (max-width:960px){.s-tour-grid{grid-template-columns:1fr}.s-map{min-height:420px}}
+
+/* contraste : jours de passage */
+.s-col b{color:color-mix(in srgb,var(--c) 62%,#1a1a1a)}

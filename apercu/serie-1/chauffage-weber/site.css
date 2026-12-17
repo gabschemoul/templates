@@ -100,4 +100,6 @@ h2 { font-size: clamp(32px, 4vw, 56px); }
 .site-h { background: var(--brand); }
 .bande-w { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
 .lien { text-decoration-color: var(--brand); }
+.logo-s { color: var(--brand-ink); }
+.card-n { color: #a92f52; }
 .ph:is(.wh, .bande-w, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

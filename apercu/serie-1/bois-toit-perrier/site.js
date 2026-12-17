@@ -51,16 +51,25 @@
     // couverture : deux pans
     const pan = (s) => add(new T.BoxGeometry(Lx + 1.2, .08, rLen + .2), M.toit, 0, top + hFait / 2 + .12, s * demi / 2, 5, s > 0 ? 1 : 0, [s * 40 * Math.PI / 180, 0, 0]);
     pan(1); pan(-1);
+    // pignons fermés en mélèze sous les deux pans
+    const yb = hFait * (1 - (Lz / 2) / demi), sh = new T.Shape();
+    sh.moveTo(-Lz / 2, 0); sh.lineTo(Lz / 2, 0); sh.lineTo(Lz / 2, yb); sh.lineTo(0, hFait - .05); sh.lineTo(-Lz / 2, yb); sh.closePath();
+    const pg = new T.ExtrudeGeometry(sh, { depth: .05, bevelEnabled: false });
+    [-1, 1].forEach((sx) => add(pg, M.meleze, sx * (Lx / 2 + .05) - .025, top - .05, 0, 5, sx > 0 ? .5 : 1.5, [0, Math.PI / 2, 0]));
     const byStep = [0, 1, 2, 3, 4, 5].map((s) => pieces.filter((p) => p.step === s));
     byStep.forEach((arr) => { const mx = Math.max(...arr.map((p) => p.k)) || 1; arr.forEach((p) => (p.n = p.k / mx)); });
     const size = () => { const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
     size(); addEventListener('resize', size);
     let target = 0, prog = 0;
-    const onScroll = () => { const r = scene0.getBoundingClientRect(); const total = scene0.offsetHeight - innerHeight; target = Math.max(0, Math.min(1, -r.top / Math.max(1, total))); };
+    const last = scene0.querySelector('.st:last-child');
+    // la maison doit être finie quand la dernière carte arrive au milieu de l’écran, puis rester finie jusqu’à la sortie de la scène
+    const onScroll = () => { const r = scene0.getBoundingClientRect(); const fin = last ? last.offsetTop + last.offsetParent.offsetTop - innerHeight * .45 : scene0.offsetHeight - innerHeight; target = Math.max(0, Math.min(1, -r.top / Math.max(1, fin))); };
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
     const ease = (t) => 1 - Math.pow(1 - t, 3);
-    const frame = () => {
-      prog += (target - prog) * (reduce ? 1 : .08);
+    let t0 = performance.now();
+    const frame = (now = performance.now()) => {
+      const dt = Math.min(.5, (now - t0) / 1000); t0 = now;
+      prog += (target - prog) * (reduce ? 1 : 1 - Math.pow(.92, dt * 60)); if (target === 1 && 1 - prog < .002) prog = 1;
       const p = prog * 6.4; // 0..6,4
       pieces.forEach((it) => {
         const local = Math.max(0, Math.min(1, (p - it.step - it.n * .7) / .3));

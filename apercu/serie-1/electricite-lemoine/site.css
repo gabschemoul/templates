@@ -136,4 +136,5 @@ h2 { font-size: clamp(30px, 3.6vw, 52px); }
 .etapes li::before { border-color: #a33a2a; color: #a33a2a; }
 .carte--cadran-radio .c-com:hover path, .carte--cadran-radio .c-com.is-on path { fill: #6cff8e; }
 .call-bar { background: #1f9e4a; color: #fff; }
+.cta p { color: var(--brand-muted); }
 .ph:is(.poste, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

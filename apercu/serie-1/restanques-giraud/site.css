@@ -120,4 +120,5 @@ h2 { font-size: clamp(32px, 3.8vw, 54px); }
 .duo { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
 .tf li { background: var(--surface); }
 .carte--restanque .c-com path { fill: #f3ead6; }
+h1 em, .svc-prix strong { color: #3d4a1c; }
 .ph:is(.rh, .duo, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

@@ -115,4 +115,8 @@ h2 { font-size: clamp(26px, 3.2vw, 46px); }
 .tarif-g th, .tarif-g td { border-color: var(--line); }
 .svc-prix strong { color: var(--brand); } :is(.ph-b, .calc, .ph.band, .band) .svc-prix strong { color: #ffde59; }
 .etapes li::before { border-color: var(--brand); color: var(--brand); }
+.h-tel { color: #ffde59; }
+.card-n, .carte-fiche .cf-lien { color: var(--brand); }
+.calc-r div { background: var(--surface); color: var(--surface-ink); }
+.calc-r dd { color: var(--brand); }
 .ph:is(.ph-b, .calc, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

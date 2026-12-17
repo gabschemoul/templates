@@ -247,3 +247,5 @@ p { text-wrap: pretty; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
 .gl-atelier { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); border: 3px solid var(--surface); }
+/* bouton contour dans un bloc coloré : jamais le fond plein hérité du bouton principal */
+.cta .btn.btn-o, .band .btn.btn-o { background: transparent; }

@@ -107,4 +107,5 @@ h2 { font-size: clamp(32px, 4vw, 58px); }
 .iso { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
 .site-h { border-bottom-color: var(--brand); }
 .carte-fiche { border-top-color: var(--brand); }
+.ph:is(.iso, .ph.band, .band) .svc-prix strong { color: #8e1f12; }
 .ph:is(.iso, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

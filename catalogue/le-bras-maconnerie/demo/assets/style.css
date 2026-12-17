@@ -806,3 +806,10 @@ details.q p{padding:0 0 22px;color:var(--ink-2);max-width:64ch}
 /* Étoiles et coches en SVG (plus de caractères ★ et ✓) */
 .stars svg{width:1em;height:1em;fill:currentColor;vertical-align:-.125em;margin-right:.08em}
 .form-ok-list svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em;margin-right:4px}
+
+/* contraste : petits libellés lisibles dans le panneau sombre */
+.m-panel small{color:color-mix(in srgb,currentColor 45%,#fff)}
+.m-panel .split3 small,.m-panel .check-opt small{color:rgba(255,255,255,.72)}
+
+/* contraste : prix jaunes sur cartes claires */
+.price-card:not(.dk) .p{color:#8a6100}

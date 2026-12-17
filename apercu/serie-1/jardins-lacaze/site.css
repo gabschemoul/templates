@@ -131,4 +131,6 @@ h2 { font-size: clamp(32px, 4vw, 58px); }
 h1 em { color: #f4f8ea; }
 .mosa { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
 .card a { box-shadow: 0 0 0 1px var(--line); }
+.logo-s { color: var(--brand-ink); }
+h1 em { color: var(--brand-ink); text-decoration: underline wavy #f4f8ea; text-decoration-thickness: 3px; text-underline-offset: 10px; text-decoration-skip-ink: none; }
 .ph:is(.jh, .mosa, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

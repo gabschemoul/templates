@@ -157,4 +157,5 @@ h1 em, h2 em { color: #bfe8d8; }
 .carte--verre .c-labels text.is-on { fill: #fff; stroke: var(--brand); }
 .carte-fiche { border-left-color: var(--brand); }
 .cta { background: var(--brand); }
+.ph:is(.vh, .cadre, .ph.band, .band) .svc-prix strong { color: #bfe8d8; }
 .ph:is(.vh, .cadre, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
