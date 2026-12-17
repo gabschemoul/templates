@@ -12,10 +12,14 @@ export const studio = {
   about: "Studio Namma est un studio indépendant installé à Paris et à Barcelone. Nous faisons de l'identité visuelle, du design, du développement web, du contenu et du référencement.",
 };
 
-// series : 'mesure' (dessiné à la main) ou 'generateur' (produit par le générateur à deux fichiers)
+import { serie1 } from './serie1.mjs';
+
+// series : 'mesure' (dessiné à la main), 'complet' (fabrique : accueil dessiné à la main et site complet) ou 'generateur' (produit par le générateur à deux fichiers)
+// type : 'classique', 'mini-jeu', '3d' ou 'surprise' (filtre du catalogue)
 export const templates = [
+  ...serie1,
   {
-    slug: 'etxeberri-electricite', src: 'etxeberri-electricite', name: 'Etxeberri Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Bayonne', series: 'mesure',
+    slug: 'etxeberri-electricite', src: 'etxeberri-electricite', name: 'Etxeberri Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Bayonne', series: 'mesure', type: 'classique',
     look: "La maison basque, rouge saumon et vert",
     short: "Une ferme labourdine dont les fenêtres s'allument une à une, et le ciel qui passe au crépuscule quand on descend.",
     lead: "Un site pour un électricien de Bayonne qui rallume les vieilles maisons du Pays basque. En ouverture, une ferme labourdine dessinée, avec ses colombages, ses volets verts et ses hortensias : les fenêtres s'allument une à une, et le ciel passe du jour au crépuscule au fil du défilement. Les services sont gravés sur des linteaux, comme les noms au-dessus des portes, et la zone tient dans un fronton de pelote.",
@@ -26,7 +30,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'larrieu-electricite', src: 'larrieu-electricite', name: 'Larrieu Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Bordeaux', series: 'mesure',
+    slug: 'larrieu-electricite', src: 'larrieu-electricite', name: 'Larrieu Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Bordeaux', series: 'mesure', type: 'classique',
     look: "Le mur de chantier, plâtre et gaines orange",
     short: "Le cordeau bleu claque, les marques au feutre s'écrivent sur le mur, puis les gaines orange montent dans les saignées.",
     lead: "Un site pour un électricien de Bordeaux qui trace tout avec ses clients avant de percer. L'ouverture est un mur en plâtre brut : le cordeau bleu se tend et claque, les marques au feutre s'écrivent (VV, DCL, 2 PC à 30, la note pour la cliente), puis les saignées et les gaines orange apparaissent. Le même mur est montré en quatre étapes, et l'équipe signe derrière les murs, comme sur un vrai chantier.",
@@ -37,7 +41,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'maison-brossard', src: 'maison-brossard', name: 'Maison Brossard', job: 'Peintre', jobSlug: 'peintre', city: 'Lyon', series: 'mesure',
+    slug: 'maison-brossard', src: 'maison-brossard', name: 'Maison Brossard', job: 'Peintre', jobSlug: 'peintre', city: 'Lyon', series: 'mesure', type: 'classique',
     look: "Affiche des années 50 et fresque à l'huile",
     short: "Une affiche qui s'imprime couleur par couleur, des enseignes qui se peignent lettre par lettre, et les tarifs sur une fresque murale.",
     lead: "Un site pour un atelier de peintres en lettres de la Croix-Rousse, fondé en 1952. L'ouverture est une affiche lithographiée qui s'imprime encre par encre : un grand pinceau devant le soleil, des rayons qui tournent, et les enseignes des boutiques qui se peignent lettre par lettre. Les services sont un mur d'affichettes, le geste du poncif est expliqué, et les tarifs sont peints sur une fresque à l'huile, avec un peintre sur son tréteau.",
@@ -48,7 +52,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'vanhoutte-electricite', src: 'vanhoutte-electricite', name: 'Vanhoutte Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Lille', series: 'mesure',
+    slug: 'vanhoutte-electricite', src: 'vanhoutte-electricite', name: 'Vanhoutte Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Lille', series: 'mesure', type: 'surprise',
     look: 'Surligneur jaune et stylo rouge',
     short: "Votre diagnostic électrique a relevé des anomalies : le site les reprend une par une, de B1 à B8, avec un prix pour chacune.",
     lead: "Un site pour un électricien lillois qui répond à un besoin précis : les anomalies relevées par le diagnostic avant une vente ou une location. La première page d'un rapport s'affiche, surlignée et annotée au stylo rouge. Chaque point du rapport est ensuite expliqué, avec la phrase qu'on y lit, ce qu'elle veut dire, ce qu'on fait et ce que ça coûte.",
@@ -59,7 +63,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'delattre-plomberie', src: 'delattre-plomberie', name: 'Delattre Plomberie Chauffage', job: 'Plombier', jobSlug: 'plombier', city: 'Lille', series: 'mesure',
+    slug: 'delattre-plomberie', src: 'delattre-plomberie', name: 'Delattre Plomberie Chauffage', job: 'Plombier', jobSlug: 'plombier', city: 'Lille', series: 'mesure', type: 'mini-jeu',
     look: 'Blanc, bleu eau froide, rouge eau chaude',
     short: "L'eau monte dans la page : on tourne la vanne pour la couper, puis on règle six pannes sur un dessin.",
     lead: "Un site pour un plombier chauffagiste, organisé autour d'une question : que se passe-t-il chez vous ? En arrivant, un tuyau fendu remplit le bas de l'écran et un compteur affiche les litres perdus. Le visiteur coupe l'eau en tournant la poignée du robinet d'arrêt, le premier geste du métier.",
@@ -70,7 +74,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'jardins-de-la-maine', src: 'jardins-de-la-maine', name: 'Les Jardins de la Maine', job: 'Paysagiste', jobSlug: 'paysagiste', city: 'Angers', series: 'mesure',
+    slug: 'jardins-de-la-maine', src: 'jardins-de-la-maine', name: 'Les Jardins de la Maine', job: 'Paysagiste', jobSlug: 'paysagiste', city: 'Angers', series: 'mesure', type: '3d',
     look: 'Jardin 3D, accent de saison',
     short: "Un jardin en 3D traverse sa première année au défilement, du terrain nu au givre de janvier.",
     lead: "Un site pour un paysagiste, construit sur une idée : un jardin se juge sur un an. On arrive sur un jardin d'Avrillé trois ans après sa création, puis le temps se rembobine jusqu'au terrain de chantier. Le défilement fait passer le plan, les travaux, la plantation et les quatre saisons.",
@@ -81,7 +85,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'bremond-electricite', src: 'bremond-electricite', name: 'Brémond Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Avignon', series: 'mesure',
+    slug: 'bremond-electricite', src: 'bremond-electricite', name: 'Brémond Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Avignon', series: 'mesure', type: 'classique',
     look: 'Une journée de soleil en 3D',
     short: "Le défilement fait passer une journée de juin sur une maison solaire : l'énergie circule à l'écran.",
     lead: "Un site pour un électricien installateur solaire. Une maison provençale en 3D, et le défilement fait passer une journée de juin, de l'aube à la nuit. Le soleil suit sa vraie course, les câbles s'allument entre panneaux, maison, batterie, voiture et réseau, et un tableau de bord compte tout.",
@@ -92,7 +96,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'bonnafous-serrurerie', src: 'bonnafous-serrurerie', name: 'Serrurerie Bonnafous', job: 'Serrurier', jobSlug: 'serrurier', city: 'Toulouse', series: 'mesure',
+    slug: 'bonnafous-serrurerie', src: 'bonnafous-serrurerie', name: 'Serrurerie Bonnafous', job: 'Serrurier', jobSlug: 'serrurier', city: 'Toulouse', series: 'mesure', type: 'mini-jeu',
     look: 'Acier et laiton, jour et nuit',
     short: "Une serrure en coupe : on glisse la clé, on voit les goupilles, on essaie de crocheter un A2P.",
     lead: "Un site pour un serrurier, qui répond à la méfiance envers le métier par des prix écrits. Les prix sont dans le premier écran et suivent l'heure qu'il est à Toulouse. La page passe en sombre le soir. Une grande serrure en coupe montre ce qui protège vraiment une porte.",
@@ -103,7 +107,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'atelier-outremer', src: 'atelier-outremer', name: 'Atelier Outremer', job: 'Peintre', jobSlug: 'peintre', city: 'Marseille', series: 'mesure',
+    slug: 'atelier-outremer', src: 'atelier-outremer', name: 'Atelier Outremer', job: 'Peintre', jobSlug: 'peintre', city: 'Marseille', series: 'mesure', type: 'mini-jeu',
     look: 'Un nuancier qui repeint la page',
     short: "On rebouche, on prend le rouleau et on repeint une chambre marseillaise, en deux couches.",
     lead: "Un site pour un atelier de peintres décorateurs, où la page est un nuancier. Une chambre de trois-fenêtres marseillais est à repeindre : on rebouche les trous au couteau, on choisit une teinte et on passe le rouleau. Une couche laisse voir le fond, la deuxième donne la couleur.",
@@ -114,7 +118,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'atelier-semnoz', src: 'atelier-semnoz', name: 'Atelier Semnoz', job: 'Menuisier', jobSlug: 'menuisier', city: 'Annecy', series: 'mesure',
+    slug: 'atelier-semnoz', src: 'atelier-semnoz', name: 'Atelier Semnoz', job: 'Menuisier', jobSlug: 'menuisier', city: 'Annecy', series: 'mesure', type: '3d',
     look: 'Planche de dessin, bois en 3D',
     short: "On dessine sa bibliothèque en 3D, cotée comme un plan d'atelier, et le prix se calcule.",
     lead: "Un site pour un atelier de menuiserie et d'ébénisterie, présenté comme une planche de dessin. Le visiteur règle les dimensions, les colonnes, les tablettes, les portes et l'essence : la bibliothèque se reconstruit en 3D, avec ses cotes au crayon, son poids et son prix.",
@@ -125,7 +129,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'lemarchand-couverture', src: 'lemarchand-couverture', name: 'Lemarchand Couverture', job: 'Couvreur', jobSlug: 'couvreur', city: 'Rouen', series: 'mesure',
+    slug: 'lemarchand-couverture', src: 'lemarchand-couverture', name: 'Lemarchand Couverture', job: 'Couvreur', jobSlug: 'couvreur', city: 'Rouen', series: 'mesure', type: '3d',
     look: 'Style suisse, toit en coupe 3D',
     short: "Un pan de toit en 3D avec ses dix couches, qu'on épluche, qu'on incline et qu'on met sous l'orage.",
     lead: "Un site pour un couvreur zingueur, en style suisse : grille visible, numéraux géants, diagonales à la pente du toit. Au centre, un pan de toit normand en coupe, couches en escalier, de l'ardoise aux pannes. On retire les couches une à une pour comprendre à quoi elles servent.",
@@ -136,7 +140,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'le-bihan-carrelage', src: 'le-bihan-carrelage', name: 'Le Bihan Carrelage', job: 'Carreleur', jobSlug: 'carreleur', city: 'Nantes', series: 'mesure',
+    slug: 'le-bihan-carrelage', src: 'le-bihan-carrelage', name: 'Le Bihan Carrelage', job: 'Carreleur', jobSlug: 'carreleur', city: 'Nantes', series: 'mesure', type: 'mini-jeu',
     look: 'Faïence et bleu, calepinage animé',
     short: "On choisit un carreau et un motif, et le sol d'une cuisine se pose sous nos yeux, coupes comprises.",
     lead: "Un site pour un carreleur mosaïste, construit autour du calepinage. Sur le plan d'une cuisine nantaise, le visiteur choisit un carreau, un motif et un joint, et le sol se pose carreau par carreau. Les coupes trop fines apparaissent en rouge, la commande et le prix se calculent.",
@@ -147,7 +151,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'ferrand-renovation', src: 'ferrand-renovation', name: 'Ferrand Rénovation', job: 'Rénovation', jobSlug: 'renovation', city: 'Lyon', series: 'mesure',
+    slug: 'ferrand-renovation', src: 'ferrand-renovation', name: 'Ferrand Rénovation', job: 'Rénovation', jobSlug: 'renovation', city: 'Lyon', series: 'mesure', type: 'classique',
     look: 'Plâtre et chêne',
     short: "Couleurs plâtre et chêne, titres condensés en capitales, grandes photos de chantier.",
     lead: "Un site pour une entreprise de rénovation d'appartements anciens. Les photos de chantier occupent toute la largeur, les titres sont en capitales condensées et la palette reprend le plâtre et le chêne d'un intérieur lyonnais.",
@@ -158,7 +162,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'le-goff-electricite', src: 'le-goff-electricite', name: 'Le Goff Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Rennes', series: 'mesure',
+    slug: 'le-goff-electricite', src: 'le-goff-electricite', name: 'Le Goff Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Rennes', series: 'mesure', type: 'classique',
     look: 'Anthracite et jaune',
     short: "Anthracite et jaune d'appel, rail de tableau électrique, gros numéro de téléphone.",
     lead: "Un site pour un électricien qui fait du dépannage et des travaux. Le numéro de téléphone est écrit en très grand dès l'arrivée, et une page urgence explique quoi faire en attendant l'intervention.",
@@ -169,7 +173,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'maisons-brevan', src: 'maisons-brevan', name: 'Maisons Brévan', job: 'Constructeur', jobSlug: 'constructeur', city: 'Dijon', series: 'mesure',
+    slug: 'maisons-brevan', src: 'maisons-brevan', name: 'Maisons Brévan', job: 'Constructeur', jobSlug: 'constructeur', city: 'Dijon', series: 'mesure', type: '3d',
     look: 'Maquette 3D du chantier',
     short: "Une maison se construit en 3D, semaine par semaine. Tout le site se visite sur le chantier.",
     lead: "Un site pour un constructeur de maisons individuelles, entièrement en 3D. Le visiteur fait défiler 32 semaines de chantier : terrassement, murs posés bloc par bloc, charpente, tuiles, réseaux, enduit, jardin. Les prix sont sur la bâche de la grue, les avis sur la palissade, l'équipe au bureau de chantier.",
@@ -180,7 +184,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'marchetti-electricite', src: 'marchetti-electricite', name: 'Marchetti Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Nice', series: 'mesure',
+    slug: 'marchetti-electricite', src: 'marchetti-electricite', name: 'Marchetti Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Nice', series: 'mesure', type: '3d',
     look: 'Visite 3D vue de l\'intérieur',
     short: "On traverse une maison en 3D en faisant défiler la page, et on suit le courant de la rue à la prise.",
     lead: "Un site pour un électricien, à visiter comme une maison. Le visiteur n'a rien à piloter : il fait défiler la page et il avance, à hauteur d'yeux, de la rue au jardin. À chaque arrêt, un cartel explique une notion d'électricité, puis la prestation et son prix.",
@@ -191,7 +195,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'fabre-electricite', src: 'fabre-electricite', name: 'Fabre Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Montpellier', series: 'mesure',
+    slug: 'fabre-electricite', src: 'fabre-electricite', name: 'Fabre Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Montpellier', series: 'mesure', type: '3d',
     look: 'Villa en 3D, de nuit',
     short: "On allume les appareils d'une villa en 3D jusqu'à faire sauter les plombs.",
     lead: "Un site pour un électricien, entièrement en 3D. On voit l'intérieur d'une villa, toit enlevé. Le visiteur allume les plaques, le four, la climatisation, la borne de recharge, et le compteur monte. Au-delà de 9 kVA, tout disjoncte : il prend la lampe torche et va réarmer le tableau.",
@@ -202,7 +206,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'chassaing-electricite', src: 'chassaing-electricite', name: 'Électricité Chassaing', job: 'Électricien', jobSlug: 'electricien', city: 'Clermont-Ferrand', series: 'mesure',
+    slug: 'chassaing-electricite', src: 'chassaing-electricite', name: 'Électricité Chassaing', job: 'Électricien', jobSlug: 'electricien', city: 'Clermont-Ferrand', series: 'mesure', type: 'classique',
     look: 'Maison en coupe, nuit et jour',
     short: "Une maison en coupe qui vit : le chat se réveille, la voiture se branche, la nuit tombe.",
     lead: "Un site pour un électricien de Clermont-Ferrand. La page d'accueil montre une maison en coupe devant le puy de Dôme : on allume les pièces, on branche la voiture sur la borne, on fait tomber la nuit. Chaque objet de la maison mène à un service.",
@@ -213,7 +217,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'herve-electricite', src: 'herve-electricite', name: 'Hervé Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Tours', series: 'mesure',
+    slug: 'herve-electricite', src: 'herve-electricite', name: 'Hervé Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Tours', series: 'mesure', type: 'mini-jeu',
     look: 'Plâtre et film de radio',
     short: "Une loupe à rayons X montre les circuits cachés derrière les murs de la cuisine.",
     lead: "Un site pour un électricien de Tours, construit sur une idée : voir ce qu'il y a derrière les murs. Le visiteur promène une loupe à rayons X sur une cuisine et découvre les circuits. Plus bas, les photos passent en radio pendant qu'on descend.",
@@ -224,7 +228,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'kessler-electricite', src: 'kessler-electricite', name: 'Kessler Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Strasbourg', series: 'mesure',
+    slug: 'kessler-electricite', src: 'kessler-electricite', name: 'Kessler Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Strasbourg', series: 'mesure', type: 'surprise',
     look: 'Plâtre, encre et jaune courant',
     short: "On branche la prise, et un câble allume la page section par section.",
     lead: "Un site pour un électricien de Strasbourg où la page est un circuit. Tout est éteint au départ. Le visiteur branche la prise, puis un câble descend la page avec une étincelle et allume chaque section à son passage, jusqu'à l'ampoule finale.",
@@ -235,7 +239,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'volta-elec', src: 'volta-elec', name: 'Volta Élec', job: 'Électricien', jobSlug: 'electricien', city: 'Bordeaux', series: 'generateur', design: 'Delta',
+    slug: 'volta-elec', src: 'volta-elec', name: 'Volta Élec', job: 'Électricien', jobSlug: 'electricien', city: 'Bordeaux', series: 'generateur', type: 'classique', design: 'Delta',
     look: 'Fond sombre et orange',
     short: "Un anneau chromé en 3D suit la souris, les communes sortent de terre sur la carte.",
     lead: "Le design Delta pour un électricien. En haut de page, un anneau chromé en 3D porte le symbole du métier et suit la souris. Le visiteur peut couper les circuits d'un tableau électrique pour comprendre une panne.",
@@ -246,8 +250,8 @@ export const templates = [
     ],
   },
   {
-    slug: 'ohm-services', src: 'ohm-services', name: 'Ohm Services', job: 'Électricien', jobSlug: 'electricien', city: 'Lille', series: 'generateur', design: 'Réseau',
-    look: 'Blanc et bleu électrique',
+    slug: 'ohm-services', src: 'ohm-services', name: 'Ohm Services', job: 'Électricien', jobSlug: 'electricien', city: 'Lille', series: 'generateur', type: 'classique', design: 'Réseau',
+    look: 'Blanc cassé, vert disponible et ambre',
     short: "Une console d'intervention avec temps d'arrivée en direct et oscilloscope.",
     lead: "Le design Réseau pour un électricien. L'accueil ressemble à une console d'intervention : on choisit sa commune et le temps d'arrivée s'affiche. Les zones sont dessinées comme un réseau électrique.",
     strengths: [
@@ -257,7 +261,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'cle-sure', src: 'cle-sure', name: 'Clé Sûre', job: 'Serrurier', jobSlug: 'serrurier', city: 'Lyon', series: 'generateur', design: 'Delta',
+    slug: 'cle-sure', src: 'cle-sure', name: 'Clé Sûre', job: 'Serrurier', jobSlug: 'serrurier', city: 'Lyon', series: 'generateur', type: 'mini-jeu', design: 'Delta',
     look: 'Fond sombre et bleu',
     short: "Objet 3D, carte en relief et test de résistance de la porte.",
     lead: "Le design Delta pour un serrurier. Une clé chromée en 3D ouvre la page, puis un module demande au visiteur de décrire sa porte et lui dit combien de temps elle résiste à une effraction.",
@@ -268,7 +272,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'maison-verrou', src: 'maison-verrou', name: 'Maison Verrou', job: 'Serrurier', jobSlug: 'serrurier', city: 'Marseille', series: 'generateur', design: 'Nuit',
+    slug: 'maison-verrou', src: 'maison-verrou', name: 'Maison Verrou', job: 'Serrurier', jobSlug: 'serrurier', city: 'Marseille', series: 'generateur', type: 'classique', design: 'Nuit',
     look: 'Noir chaud et rouge gyrophare',
     short: "Un cylindre de serrure s'ouvre en tête de page, les communes sur un radar de ronde.",
     lead: "Le design Nuit pour un serrurier de garde. Un cylindre de serrure s'ouvre en haut de page, avec un compteur de temps. Les communes desservies apparaissent sur un radar de ronde de nuit.",
@@ -279,7 +283,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'verde-jardins', src: 'verde-jardins', name: 'Verde Jardins', job: 'Paysagiste', jobSlug: 'paysagiste', city: 'Nantes', series: 'generateur', design: 'Delta',
+    slug: 'verde-jardins', src: 'verde-jardins', name: 'Verde Jardins', job: 'Paysagiste', jobSlug: 'paysagiste', city: 'Nantes', series: 'generateur', type: 'classique', design: 'Delta',
     look: 'Fond sombre et vert',
     short: "Objet 3D, carte en relief et calcul du crédit d'impôt sur l'entretien.",
     lead: "Le design Delta pour un paysagiste. Une feuille chromée en 3D ouvre la page. Le module principal calcule ce que coûte vraiment l'entretien du jardin après le crédit d'impôt de 50 %.",
@@ -290,7 +294,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'jardins-de-clara', src: 'jardins-de-clara', name: 'Les Jardins de Clara', job: 'Paysagiste', jobSlug: 'paysagiste', city: 'Angers', series: 'generateur', design: 'Saisons',
+    slug: 'jardins-de-clara', src: 'jardins-de-clara', name: 'Les Jardins de Clara', job: 'Paysagiste', jobSlug: 'paysagiste', city: 'Angers', series: 'generateur', type: 'classique', design: 'Saisons',
     look: 'Crème, vert et brique',
     short: "Un paysage qui change de saison, la carte donne le jour de passage par commune.",
     lead: "Le design Saisons pour un paysagiste. En haut de page, un petit paysage passe du printemps à l'hiver, et la liste des travaux du moment change avec lui. La carte indique le jour de passage dans chaque commune.",
@@ -301,7 +305,7 @@ export const templates = [
     ],
   },
   {
-    slug: 'maconnerie-fourcade', src: 'maconnerie-fourcade', name: 'Maçonnerie Fourcade', job: 'Maçon', jobSlug: 'macon', city: 'Toulouse', series: 'generateur', design: 'Delta',
+    slug: 'maconnerie-fourcade', src: 'maconnerie-fourcade', name: 'Maçonnerie Fourcade', job: 'Maçon', jobSlug: 'macon', city: 'Toulouse', series: 'generateur', type: 'classique', design: 'Delta',
     look: 'Fond sombre et jaune chantier',
     short: "Objet 3D, carte en relief et estimateur de budget de travaux.",
     lead: "Le design Delta pour une entreprise de maçonnerie. Un casque chromé en 3D ouvre la page, puis un estimateur donne un ordre de prix pour une extension, un mur porteur ou une dalle.",
@@ -312,8 +316,8 @@ export const templates = [
     ],
   },
   {
-    slug: 'le-bras-maconnerie', src: 'le-bras-maconnerie', name: 'Le Bras Maçonnerie', job: 'Maçon', jobSlug: 'macon', city: 'Rennes', series: 'generateur', design: 'Plan',
-    look: 'Bleu plan et jaune',
+    slug: 'le-bras-maconnerie', src: 'le-bras-maconnerie', name: 'Le Bras Maçonnerie', job: 'Maçon', jobSlug: 'macon', city: 'Rennes', series: 'generateur', type: 'classique', design: 'Plan',
+    look: 'Plan sur ardoise verte et orange brique',
     short: "Un plan d'architecte se dessine, la carte montre les chantiers par type.",
     lead: "Le design Plan pour une entreprise de maçonnerie. Un plan d'architecte se dessine en haut de page, cote par cote. La carte des chantiers se filtre par type de travaux.",
     strengths: [
@@ -336,6 +340,18 @@ export const jobs = [
   { slug: 'couvreur', name: 'Couvreur', plural: 'Couvreurs' },
   { slug: 'peintre', name: 'Peintre', plural: 'Peintres' },
   { slug: 'carreleur', name: 'Carreleur', plural: 'Carreleurs' },
+  { slug: 'chauffagiste', name: 'Chauffagiste', plural: 'Chauffagistes' },
+  { slug: 'charpentier', name: 'Charpentier', plural: 'Charpentiers' },
+  { slug: 'vitrier', name: 'Vitrier', plural: 'Vitriers' },
+  { slug: 'pisciniste', name: 'Pisciniste', plural: 'Piscinistes' },
+  { slug: 'ramoneur', name: 'Ramoneur', plural: 'Ramoneurs' },
+];
+
+export const types = [
+  { slug: 'classique', name: 'Classique', plural: 'Classiques' },
+  { slug: 'mini-jeu', name: 'Mini-jeu', plural: 'Avec mini-jeu' },
+  { slug: '3d', name: '3D', plural: 'En 3D' },
+  { slug: 'surprise', name: 'Surprise', plural: 'Surprises' },
 ];
 
 // Ce que contient chaque site

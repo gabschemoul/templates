@@ -45,9 +45,9 @@ if (host && SD && D.geo) {
     const mks = {};
     map.on("load", () => {
       map.getStyle().layers.forEach(l => { try {
-        if (l.id === "background") map.setPaintProperty(l.id, "background-color", V("--g-900", "#0a2244"));
-        else if (l.id === "water") map.setPaintProperty(l.id, "fill-color", V("--g-950", "#06172f"));
-        else if (/^landuse|^landcover/.test(l.id) && l.type === "fill") map.setPaintProperty(l.id, "fill-color", V("--g-900", "#0a2244"));
+        if (l.id === "background") map.setPaintProperty(l.id, "background-color", V("--g-900", "#182722"));
+        else if (l.id === "water") map.setPaintProperty(l.id, "fill-color", V("--g-950", "#0f1a16"));
+        else if (/^landuse|^landcover/.test(l.id) && l.type === "fill") map.setPaintProperty(l.id, "fill-color", V("--g-900", "#182722"));
         else if (l.type === "line" && /highway|road|railway/.test(l.id)) map.setPaintProperty(l.id, "line-color", /motorway|major/.test(l.id) ? "rgba(190,215,255,.45)" : "rgba(190,215,255,.18)");
         else if (l.type === "symbol") map.setLayoutProperty(l.id, "visibility", "none");
         if (l.id === "building") map.setPaintProperty(l.id, "fill-color", "rgba(190,215,255,.08)");
@@ -56,7 +56,7 @@ if (host && SD && D.geo) {
       map.addLayer({ id: "z-fill", type: "fill", source: "z", paint: { "fill-color": "#ffffff", "fill-opacity": ["case", ["boolean", ["feature-state", "sel"], false], .12, .03] } });
       map.addLayer({ id: "z-line", type: "line", source: "z", paint: { "line-color": "#ffffff", "line-width": 1.2, "line-opacity": .7, "line-dasharray": [3, 2] } });
       map.addSource("lab", { type: "geojson", data: D.geo.labels });
-      map.addLayer({ id: "lab", type: "symbol", source: "lab", layout: { "text-field": ["upcase", ["get", "name"]], "text-font": ["literal", ["Noto Sans Regular"]], "text-size": ["case", ["==", ["get", "main"], 1], 13, 10], "text-letter-spacing": .12, "text-offset": [0, 1.6] }, paint: { "text-color": "rgba(255,255,255,.75)", "text-halo-color": V("--g-900", "#0a2244"), "text-halo-width": 2 } });
+      map.addLayer({ id: "lab", type: "symbol", source: "lab", layout: { "text-field": ["upcase", ["get", "name"]], "text-font": ["literal", ["Noto Sans Regular"]], "text-size": ["case", ["==", ["get", "main"], 1], 13, 10], "text-letter-spacing": .12, "text-offset": [0, 1.6] }, paint: { "text-color": "rgba(255,255,255,.75)", "text-halo-color": V("--g-900", "#182722"), "text-halo-width": 2 } });
       let selZ = null;
       const select = id => {
         const o = mks[id]; if (!o) return; const c = o.c;

@@ -812,4 +812,4 @@ details.q p{padding:0 0 22px;color:var(--ink-2);max-width:64ch}
 .m-panel .split3 small,.m-panel .check-opt small{color:rgba(255,255,255,.72)}
 
 /* contraste : prix jaunes sur cartes claires */
-.price-card:not(.dk) .p{color:#8a6100}
+.price-card:not(.dk) .p{color:#b8471a}

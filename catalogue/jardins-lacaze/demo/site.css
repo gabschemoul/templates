@@ -1,0 +1,136 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Alegreya";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/alegreya-italic-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("fonts/alegreya-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 110.4716%;
+  descent-override: 37.5125%;
+  line-gap-override: 0%;
+  size-adjust: 91.9693%;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/alegreya-sans-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya Sans Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 103.6746%;
+  descent-override: 34.5582%;
+  line-gap-override: 0%;
+  size-adjust: 86.8101%;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/alegreya-sans-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/alegreya-sans-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Jardins Lacaze, Pau : vert prairie franc, terre brune, rouge géranium, tuyau noir de goutte-à-goutte. */
+:root {
+  --bg: #6fa634; --surface: #f4f8ea; --ink: #1f2a10; --muted: #2f4314; --line: #4f7d22;
+  --accent: #d7263d; --accent-ink: #fff; --terre: #6b4a2b; --neige: #f4f8ea;
+  --f-display: "Alegreya", "Alegreya Fallback", Georgia, serif; --f-text: "Alegreya Sans", "Alegreya Sans Fallback", system-ui, sans-serif;
+  --display-w: 800; --display-ls: -.01em; --display-lh: 1; --radius: 24px; --radius-btn: 999px; --h-height: 72px;
+}
+body { font-size: 18px; }
+h1 { font-size: clamp(42px, 5.6vw, 86px); }
+h1 em, h2 em { color: var(--neige); font-style: italic; }
+h2 { font-size: clamp(32px, 4vw, 58px); }
+.site-h { background: var(--bg); border-bottom: 2px solid var(--ink); }
+.logo-n { font-size: 26px; }
+.h-tel { background: var(--ink); color: var(--neige); padding: 9px 14px; border-radius: 999px; }
+.lien { color: var(--ink); font-weight: 700; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+.jh { width: min(100% - 2 * var(--gut), 1300px); margin: 0 auto; padding: clamp(30px, 5vw, 70px) 0 clamp(30px, 4vw, 60px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 60px); align-items: center; }
+.jh-k { font-weight: 700; margin-bottom: 14px; }
+.jh-p { margin-top: 22px; color: var(--muted); font-size: clamp(18px, 1.4vw, 21px); max-width: 46ch; }
+.goutte { background: var(--terre); border-radius: var(--radius); padding: 16px; color: var(--neige); }
+.gg-grille { position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+.cell { aspect-ratio: 1; border: 0; border-radius: 6px; background: #8a6440; position: relative; cursor: pointer; padding: 0; }
+.cell:hover, .cell:focus-visible { background: #9c7550; outline: none; }
+.cell.voisin { background: #a17a52; box-shadow: inset 0 0 0 2px #e3c9a3; }
+.cell.tuyau::after { content: ""; position: absolute; inset: 38%; background: #111; border-radius: 50%; }
+.cell.tuyau { background: #7a5634; }
+.cell .t { position: absolute; background: #111; }
+.cell.plante::before { content: ""; position: absolute; inset: 18%; border-radius: 50% 50% 46% 46%; background: #4f7d22; box-shadow: inset -4px -4px 0 #3c621a; }
+.cell.plante.ok::before { background: #8ac43f; box-shadow: 0 0 0 3px #bfe4ff, inset -4px -4px 0 #6a9c2e; }
+.cell.robinet { background: #3b6ea5; cursor: default; }
+.cell.robinet::before { content: "R"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 800 18px var(--f-display); }
+.gg-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 12px; align-items: center; }
+.gg-bas strong { font: 800 22px var(--f-display); }
+.gg-bas button { font: 700 15px var(--f-text); background: var(--neige); color: var(--ink); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; margin-left: 6px; }
+.gg-msg { margin-top: 10px; min-height: 2.8em; }
+@media (max-width: 900px) { .jh { grid-template-columns: minmax(0, 1fr); } }
+.sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 30px; margin-bottom: 26px; }
+.sh h2 { margin: 0; } .sh p { color: var(--muted); }
+.card a { border: 0; border-radius: var(--radius); }
+.card a:hover { box-shadow: 0 0 0 4px var(--ink); }
+.card-n { color: var(--accent); font-weight: 700; }
+.mosa { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: auto auto; gap: 18px; }
+.mosa img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; border-radius: var(--radius); }
+.mosa img:first-child { grid-row: span 2; }
+.mosa-t { background: var(--ink); color: var(--neige); border-radius: var(--radius); padding: 26px; font: 700 clamp(20px, 2vw, 28px)/1.25 var(--f-display); }
+@media (max-width: 760px) { .mosa { grid-template-columns: minmax(0, 1fr); } .mosa img:first-child { grid-row: auto; } }
+.real-img img { border-radius: var(--radius); }
+.carte--potager .carte-vue { background: var(--terre); border-radius: var(--radius); padding: 12px; }
+.carte--potager .c-com path { fill: #8a6440; stroke: #e3c9a3; stroke-width: 1.4; stroke-dasharray: 2 4; }
+.carte--potager .c-com:hover path, .carte--potager .c-com.is-on path { fill: #8ac43f; }
+.carte--potager .c-labels text { fill: var(--neige); stroke: var(--terre); font: 700 16px var(--f-display); }
+.carte--potager .c-labels text.is-on { fill: var(--ink); stroke: #8ac43f; }
+.carte--potager .c-atelier circle { fill: #3b6ea5; } .carte--potager .c-atelier .c-atelier-pulse { stroke: #bfe4ff; }
+.carte-fiche, .avis figure { border: 0; border-radius: var(--radius); }
+.faq, .faq-i { border-color: var(--ink); }
+.devis-j .devis { background: var(--surface); border-radius: var(--radius); padding: clamp(18px, 3vw, 34px); }
+.ph h1 { font-size: clamp(38px, 5vw, 72px); }
+.svc-prix strong { color: var(--neige); background: var(--ink); padding: 4px 14px; border-radius: 999px; }
+.etapes li::before { background: var(--ink); color: var(--neige); border-color: var(--ink); }
+.tarif-g th, .tarif-g td { border-color: var(--ink); }
+.cta { background: var(--ink); color: var(--neige); border: 0; border-radius: var(--radius); }
+.cta p { color: var(--neige); opacity: .9; } .cta .btn-o { color: var(--neige); }
+.site-f { background: var(--ink); }
+
+.gg-grille svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gg-grille polyline { fill: none; stroke: #111; stroke-width: .16; stroke-linejoin: round; stroke-linecap: round; vector-effect: none; }
+.cell.tuyau::after { display: none; }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --brand: #6fa634; --brand-ink: #1f2a10; --brand-muted: #2f4314; --brand-line: #4f7d22; --bg: #f7f9f1; --surface: #fff; --ink: #1f2a10; --muted: #4c5a3a; --line: #dce6c9; }
+.jh { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.mosa { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.site-h { background: var(--brand); }
+h1 em { color: #f4f8ea; }
+.mosa { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
+.card a { box-shadow: 0 0 0 1px var(--line); }
+.logo-s { color: var(--brand-ink); }
+h1 em { color: var(--brand-ink); text-decoration: underline wavy #f4f8ea; text-decoration-thickness: 3px; text-underline-offset: 10px; text-decoration-skip-ink: none; }
+.ph:is(.jh, .mosa, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

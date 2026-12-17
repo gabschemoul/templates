@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const D = JSON.parse(($("#site-data") || {}).textContent || "{}");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const css = getComputedStyle(document.documentElement);
-const ACC = css.getPropertyValue("--accent").trim() || "#2563ff", VOLT = "#ffd60a";
+const ACC = css.getPropertyValue("--accent").trim() || "#0d8040", VOLT = "#ffb020";
 const etaOf = km => Math.round(9 + (km || 0) * 1.5);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -31,7 +31,7 @@ if (cv) {
   size(); addEventListener("resize", size); addEventListener("load", size); if (document.fonts) document.fonts.ready.then(size);
   addEventListener("pointermove", e => { mx = e.clientX / innerWidth; my = e.clientY / innerHeight; amp = 1.8; }, { passive: true });
   new IntersectionObserver(en => { vis = en[0].isIntersecting; }).observe(cv);
-  const lines = [[ACC, .55, 1.6, 0], ["#7aa2ff", .35, 2.4, 1.3], [VOLT, .5, 1.1, 2.1]];
+  const lines = [[ACC, .55, 1.6, 0], ["#8fd3a8", .35, 2.4, 1.3], [VOLT, .5, 1.1, 2.1]];
   const draw = t => {
     if (vis) {
       g.clearRect(0, 0, w, h); amp += (1 - amp) * .02;
@@ -139,7 +139,7 @@ if (net && D.geo) {
       map.addLayer({ id: "l-flow", type: "line", source: "lines", layout: { "line-cap": "round" }, paint: { "line-color": ACC, "line-width": 2.4, "line-dasharray": [0, 4, 3] } });
       map.addLayer({ id: "l-sel", type: "line", source: "lines", filter: ["==", ["get", "name"], ""], layout: { "line-cap": "round" }, paint: { "line-color": VOLT, "line-width": 5, "line-blur": 1 } });
       map.addSource("lab", { type: "geojson", data: D.geo.labels });
-      map.addLayer({ id: "lab", type: "symbol", source: "lab", layout: { "text-offset": ["case", ["==", ["get", "main"], 1], ["literal", [0, 1.4]], ["literal", [0, 0]]], "text-field": ["get", "name"], "text-font": ["literal", ["Noto Sans Bold"]], "text-size": ["case", ["==", ["get", "main"], 1], 15, 12] }, paint: { "text-color": "#0a1431", "text-halo-color": "#fff", "text-halo-width": 2 } });
+      map.addLayer({ id: "lab", type: "symbol", source: "lab", layout: { "text-offset": ["case", ["==", ["get", "main"], 1], ["literal", [0, 1.4]], ["literal", [0, 0]]], "text-field": ["get", "name"], "text-font": ["literal", ["Noto Sans Bold"]], "text-size": ["case", ["==", ["get", "main"], 1], 15, 12] }, paint: { "text-color": "#181613", "text-halo-color": "#fff", "text-halo-width": 2 } });
       const pin = document.createElement("div"); pin.className = "zv-pin"; pin.innerHTML = "<i></i><b></b><b></b>";
       new ml.Marker({ element: pin }).setLngLat(C0).addTo(map);
       // le courant circule le long des lignes

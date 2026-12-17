@@ -1,0 +1,81 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/sora-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Sora Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 85.2913%;
+  descent-override: 25.4995%;
+  line-gap-override: 0%;
+  size-adjust: 113.7279%;
+}
+
+/* Bois & Toit Perrier, Chambéry : jaune-vert génépi, bois d’épicéa, vert de forêt très sombre. Accueil tout en 3D. */
+:root {
+  --bg: #c5d23e; --surface: #f8fbe4; --ink: #1d2a12; --muted: #3c4f1f; --line: #9fac26;
+  --accent: #1d2a12; --accent-ink: #e9f27a; --bois: #e0b97f;
+  --f-display: "Sora", "Sora Fallback", system-ui, sans-serif; --f-text: "Sora", "Sora Fallback", system-ui, sans-serif;
+  --display-w: 800; --display-ls: -.04em; --display-lh: .98; --radius: 14px; --radius-btn: 999px; --h-height: 70px;
+}
+body { font-size: 16.5px; }
+h2 { font-size: clamp(30px, 3.8vw, 54px); }
+.site-h { background: var(--bg); border-bottom: 2px solid var(--ink); }
+.logo-n { font-size: 22px; }
+.h-tel { background: var(--ink); color: var(--bg); padding: 9px 14px; border-radius: 999px; }
+.lien { font-weight: 700; color: var(--ink); text-decoration-thickness: 2px; }
+.scene { position: relative; }
+.sc-sticky { position: sticky; top: var(--h-height); height: calc(100vh - var(--h-height)); overflow: hidden; }
+.sc-canvas { width: 100%; height: 100%; display: block; }
+.sc-hud { position: absolute; right: var(--gut); bottom: 22px; display: flex; align-items: center; gap: 10px; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+.sc-bar { display: block; width: 120px; height: 6px; background: #3a4a22; border-radius: 3px; overflow: hidden; }
+.sc-bar b { display: block; height: 100%; width: 0; background: var(--bg); }
+.sc-steps { position: relative; margin-top: calc(-100vh + var(--h-height)); z-index: 2; pointer-events: none; }
+.st { pointer-events: auto; width: min(440px, calc(100% - 2 * var(--gut))); margin: 0 0 70vh var(--gut); background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius); padding: 24px; box-shadow: 8px 8px 0 var(--ink); }
+.st:first-child { margin-top: 8vh; }
+.st:last-child { margin-bottom: 0; }
+.sc-steps { padding-bottom: 70vh; }
+.st-intro { width: min(600px, calc(100% - 2 * var(--gut))); }
+.st-intro h1 { font-size: clamp(34px, 4.2vw, 62px); }
+.st-k { font-weight: 700; font-size: 13.5px; margin-bottom: 12px; }
+.st p { color: var(--muted); margin-top: 12px; }
+.st-b { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px !important; }
+.st-n { display: inline-block; background: var(--ink); color: var(--bg); font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+.st h2 { font-size: clamp(26px, 2.6vw, 38px); margin: 0; }
+@media (max-width: 700px) { .st { margin-bottom: 85vh; box-shadow: 5px 5px 0 var(--ink); } .sc-hud { left: var(--gut); right: auto; bottom: 90px; } }
+.sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 30px; margin-bottom: 26px; }
+.sh h2 { margin: 0; } .sh p { color: var(--muted); }
+.card a { border: 2px solid var(--ink); border-radius: var(--radius); }
+.card a:hover { box-shadow: 6px 6px 0 var(--ink); transform: translate(-3px, -3px); }
+.card-n { font-weight: 800; }
+.real-img img { border-radius: var(--radius); border: 2px solid var(--ink); }
+.carte--genepi .carte-vue { background: var(--ink); border-radius: var(--radius); padding: 12px; }
+.carte--genepi .c-com path { fill: #2d3d1a; stroke: var(--bg); stroke-width: 1.4; }
+.carte--genepi .c-com:hover path, .carte--genepi .c-com.is-on path { fill: var(--bois); }
+.carte--genepi .c-labels text { fill: var(--bg); stroke: var(--ink); font-weight: 700; }
+.carte--genepi .c-labels text.is-on { fill: var(--ink); stroke: var(--bois); }
+.carte--genepi .c-ring { stroke: var(--bg); } .carte--genepi .c-ring-t { fill: var(--bg); }
+.carte--genepi .c-atelier circle { fill: var(--bg); } .carte--genepi .c-atelier .c-atelier-pulse { stroke: var(--bg); }
+.carte-fiche, .avis figure { border: 2px solid var(--ink); border-radius: var(--radius); }
+.faq, .faq-i { border-color: var(--ink); }
+.devis-pe .devis { background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius); padding: clamp(18px, 3vw, 34px); }
+.ph h1 { font-size: clamp(36px, 5vw, 70px); }
+.svc-prix strong { background: var(--ink); color: var(--bg); padding: 4px 12px; border-radius: 999px; }
+.etapes li::before { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tarif-g th, .tarif-g td { border-color: var(--ink); }
+.cta { background: var(--ink); color: var(--bg); border: 0; border-radius: var(--radius); }
+.cta p { color: #e9f27a; } .cta .btn { background: var(--bg); color: var(--ink); border-color: var(--bg); } .cta .btn-o { color: var(--bg); border-color: var(--bg); }
+.site-f { background: var(--ink); color: #e9f27a; }
+.call-bar { background: var(--ink); color: var(--bg); }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --brand: #c5d23e; --brand-ink: #1d2a12; --brand-muted: #3c4f1f; --brand-line: #9fac26; --bg: #f7f8f0; --surface: #fff; --ink: #1d2a12; --muted: #4c5a36; --line: #dde3c4; }
+.scene { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.site-h { background: var(--brand); }
+.scene { box-shadow: none; clip-path: none; }
+.ph:is(.scene, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }

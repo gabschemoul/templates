@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, CONTACT_EMAIL, FORM_ACTION, studio, templates, jobs, contents, steps, faq } from './data.mjs';
+import { SITE, CONTACT_EMAIL, FORM_ACTION, studio, templates, jobs, types, contents, steps, faq } from './data.mjs';
 import { articles } from './blog.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,6 +17,9 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const nb = (s) => String(s).replace(/ ([:;?!»])/g, ' $1').replace(/« /g, '« ');
 const t = (s) => nb(esc(s));
 const pad = (n) => String(n).padStart(2, '0');
+// nom de la série telle qu'affichée
+const serie = (x) => (x.series === 'mesure' ? 'Sur mesure' : x.series === 'complet' ? 'Site complet' : 'Design ' + x.design);
+const typeName = (x) => types.find((y) => y.slug === x.type).name;
 const frDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const jobName = (slug) => jobs.find((j) => j.slug === slug).name;
 
@@ -56,7 +59,7 @@ function copyDemo(tpl) {
   walk(out);
   for (const f of ['robots.txt']) fs.rmSync(path.join(out, f), { force: true });
   const list = pages;
-  const communeRe = /(?:^|\/)(?:electricien|serrurier|paysagiste|macon)-a-[^/]+\/index\.html$|^zones\/[^/]+\.html$/;
+  const communeRe = /(?:^|\/)(?:electricien|serrurier|paysagiste|macon)-a-[^/]+\/index\.html$|^zones\/[^/]+\.html$|^secteur\/[^/]+\/index\.html$/;
   const label = (p) => p.title.split(' | ')[0].split(' : ')[0].trim();
   const communes = list.filter((p) => communeRe.test(p.rel)).map((p) => ({ ...p, name: (p.title.match(/à ([^(:|]+)/) || [, label(p)])[1].trim() }))
     .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
@@ -170,10 +173,10 @@ ${body(root)}
 // ---------- composants ----------
 const label = (s, extra = '') => `<p class="label${extra}">${t(s)}</p>`;
 const secHead = (n, lab, title, lead = '') => `<div class="sec-head rise">${label(`${pad(n)} · ${lab}`)}<h2 class="title">${t(title)}</h2>${lead ? `<p class="lead">${t(lead)}</p>` : ''}</div>`;
-const tags = (x, info) => `<div class="tags"><span class="tag">${x.series === 'mesure' ? 'Sur mesure' : 'Design ' + x.design}</span><span class="tag">${info[x.slug].total} page${info[x.slug].total > 1 ? 's' : ''}</span></div>`;
+const tags = (x, info) => `<div class="tags"><span class="tag">${t(serie(x))}</span>${x.type !== 'classique' ? `<span class="tag tag-${x.type}">${t(typeName(x))}</span>` : ''}<span class="tag">${info[x.slug].total} page${info[x.slug].total > 1 ? 's' : ''}</span></div>`;
 
 function card(x, root, info, h = 'h3') {
-  return `<a class="tcard rise" href="${root}catalogue/${x.slug}/" data-job="${x.jobSlug}">
+  return `<a class="tcard rise" href="${root}catalogue/${x.slug}/" data-job="${x.jobSlug}" data-type="${x.type}" data-city="${esc(x.city)}">
   <span class="shot"><img src="${root}assets/img/${x.slug}-s.webp" srcset="${root}assets/img/${x.slug}-s.webp 720w, ${root}assets/img/${x.slug}-d.webp 1200w" sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 440px" alt="Page d'accueil du template ${esc(x.name)} sur ordinateur" width="1200" height="750" loading="lazy" decoding="async"><img class="phone" src="${root}assets/img/${x.slug}-ms.webp" alt="" width="195" height="422" loading="lazy" decoding="async"></span>
   <span class="label">${t(x.job)} · ${t(x.city)}</span>
   <${h} class="cname">${t(x.name)}</${h}>
@@ -225,18 +228,18 @@ function build() {
       <h1 class="display xl">Sites vitrines pour <span class="hl">artisans</span></h1>
     </div>
     <div class="hero-side rise">
-      <p class="lead">${t(`${templates.length} sites pour électriciens, plombiers, serruriers, peintres, paysagistes, maçons et autres artisans du bâtiment. Des sites sur mesure dessinés un par un, et des sites d'environ 25 pages avec une page par commune desservie.`)}</p>
+      <p class="lead">${t(`${templates.length} sites pour électriciens, plombiers, serruriers, peintres, paysagistes, maçons et autres artisans du bâtiment. Des accueils dessinés un par un, des mini-jeux, de la 3D, et derrière des sites d'environ 25 pages avec une page par commune desservie.`)}</p>
       <div class="actions"><a class="btn" href="${root}catalogue/">Voir les ${templates.length} templates</a><a class="btn btn-o" href="${root}contact/">Nous écrire</a></div>
     </div>
   </div>
   <ul class="mosaic" aria-label="Les templates">
-    ${templates.map((x) => `<li class="rise"><a href="${root}catalogue/${x.slug}/"><img src="${root}assets/img/${x.slug}-s.webp" alt="" width="720" height="450" decoding="async"><span>${t(x.name)}</span></a></li>`).join('')}
+    ${templates.slice(0, 24).map((x) => `<li class="rise"><a href="${root}catalogue/${x.slug}/"><img src="${root}assets/img/${x.slug}-s.webp" alt="" width="720" height="450" decoding="async"><span>${t(x.name)}</span></a></li>`).join('')}
   </ul>
 </section>
 
 <section class="wrap block">
   <div class="facts rise">
-    <div class="fact"><p class="fh">Templates</p><p class="big">${templates.length}</p><p>Deux séries : sur mesure et générateur.</p></div>
+    <div class="fact"><p class="fh">Templates</p><p class="big">${templates.length}</p><p>Trois séries : sites complets, sur mesure et générateur.</p></div>
     <div class="fact"><p class="fh">Métiers</p><p class="big">${jobs.length}</p><p>Du tableau électrique au carrelage.</p></div>
     <div class="fact"><p class="fh">Pages en démo</p><p class="big">${totalPages}</p><p>Toutes consultables, page par page.</p></div>
     <div class="fact"><p class="fh">Pages de communes</p><p class="big">${totalCommunes}</p><p>Une par commune desservie.</p></div>
@@ -294,19 +297,29 @@ ${cta(root)}`,
   ${label(`${templates.length} templates · ${jobs.length} métiers`)}
   <h1 class="display l">Les templates</h1>
   <p class="lead">Cliquez sur un template pour voir ses pages, ses points forts et l'ouvrir en démo, sur ordinateur ou sur téléphone.</p>
-  <div class="filters" role="group" aria-label="Filtrer par métier">
-    <button type="button" data-f="tous" aria-pressed="true">Tous <span>${templates.length}</span></button>
-    ${jobs.map((j) => `<button type="button" data-f="${j.slug}" aria-pressed="false">${j.name} <span>${templates.filter((x) => x.jobSlug === j.slug).length}</span></button>`).join('')}
+  <div class="filtres" data-par="12">
+    <div class="filters" role="group" aria-label="Filtrer par type" data-k="type">
+      <button type="button" data-f="tous" aria-pressed="true">Tous <span>${templates.length}</span></button>
+      ${types.map((y) => `<button type="button" data-f="${y.slug}" aria-pressed="false">${t(y.plural)} <span>${templates.filter((x) => x.type === y.slug).length}</span></button>`).join('')}
+    </div>
+    <div class="filters-row">
+      <label class="fsel"><span>Métier</span><select data-k="job"><option value="tous">Tous les métiers</option>${jobs.map((j) => `<option value="${j.slug}">${t(j.plural)} (${templates.filter((x) => x.jobSlug === j.slug).length})</option>`).join('')}</select></label>
+      <label class="fsel"><span>Ville</span><select data-k="city"><option value="tous">Toutes les villes</option>${[...new Set(templates.map((x) => x.city))].sort((a, b) => a.localeCompare(b, 'fr')).map((c) => `<option value="${esc(c)}">${t(c)} (${templates.filter((x) => x.city === c).length})</option>`).join('')}</select></label>
+      <p class="fcount" aria-live="polite"><span data-n>${templates.length}</span> templates</p>
+    </div>
   </div>
 </section>
 <section class="wrap block tight">
   <div class="cards" id="grille">${templates.map((x) => card(x, root, info, 'h2')).join('')}</div>
+  <p class="vide" hidden>Aucun template ne correspond. <button type="button" class="lien-btn" data-reset>Tout afficher</button></p>
+  <nav class="pager" aria-label="Pages du catalogue" hidden></nav>
 </section>
 <section class="wrap block">
-  ${secHead(1, 'Deux séries', 'Sur mesure ou générateur')}
-  <div class="plain-cards">
+  ${secHead(1, 'Trois séries', 'Site complet, sur mesure ou générateur')}
+  <div class="plain-cards three">
+    <div class="pcard rise"><p class="label">Site complet · ${templates.filter((x) => x.series === 'complet').length} templates</p><h3>Un accueil dessiné, toutes les pages</h3><p>Chaque accueil a son idée, tirée du métier et de la ville : un objet qu'on manipule, un mini-jeu, une scène 3D. Derrière, environ 26 pages : prestations, communes, tarifs, réalisations, avis, questions, contact, carte des communes sur un vrai fond de carte.</p></div>
     <div class="pcard rise"><p class="label">Sur mesure · ${templates.filter((x) => x.series === 'mesure').length} templates</p><h3>Dessinés un par un</h3><p>Chacun a sa palette, ses polices et sa pièce maîtresse : une scène 3D, un plan qu'on annote, une fresque. La plupart tiennent sur une longue page, deux vont jusqu'au site complet avec services, zones, réalisations et devis.</p></div>
-    <div class="pcard rise"><p class="label">Générateur · ${templates.filter((x) => x.series !== 'mesure').length} templates</p><h3>Deux fichiers, un site</h3><p>Un fichier métier (services, tarifs, FAQ, module interactif) et un fichier client (nom, ville, communes, avis) suffisent à produire un site d'environ 25 pages. Quatre designs au choix.</p></div>
+    <div class="pcard rise"><p class="label">Générateur · ${templates.filter((x) => x.series === 'generateur').length} templates</p><h3>Deux fichiers, un site</h3><p>Un fichier métier (services, tarifs, FAQ, module interactif) et un fichier client (nom, ville, communes, avis) suffisent à produire un site d'environ 25 pages. Quatre designs au choix.</p></div>
   </div>
 </section>
 ${cta(root)}`,
@@ -328,7 +341,7 @@ ${cta(root)}`,
       body: (root) => `
 <section class="wrap pagehead">
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="${root || './'}">Accueil</a><a href="${root}catalogue/">Templates</a><span>${t(x.name)}</span></nav>
-  ${label(`${x.job} · ${x.city} · ${x.series === 'mesure' ? 'sur mesure' : 'design ' + x.design}`)}
+  ${label(`${x.job} · ${x.city} · ${serie(x).toLowerCase()}${x.type === 'classique' ? '' : ' · ' + (x.type === '3d' ? '3D' : typeName(x).toLowerCase())}`)}
   <div class="fiche-top">
     <h1 class="display l">${t(x.name)}</h1>
     <div>
@@ -344,7 +357,7 @@ ${cta(root)}`,
   <div class="facts rise">
     <div class="fact"><p class="fh">Métier</p><p class="big">${t(x.job)}</p><p>Adaptable aux métiers proches.</p></div>
     <div class="fact"><p class="fh">Pages</p><p class="big">${i.total}</p><p>${i.total > 1 ? (i.communes.length ? `Dont ${i.communes.length} page${i.communes.length > 1 ? 's' : ''} de commune${i.communes.length > 1 ? 's' : ''}.` : 'Sans page de commune.') : `Une page longue, en ${i.sections.length} sections.`}</p></div>
-    <div class="fact"><p class="fh">Style</p><p class="big">${t(x.series === 'mesure' ? 'Sur mesure' : x.design)}</p><p>${t(x.look)}.</p></div>
+    <div class="fact"><p class="fh">Style</p><p class="big">${t(x.series === 'generateur' ? x.design : x.type === 'classique' ? serie(x) : typeName(x))}</p><p>${t(x.look)}.</p></div>
     <div class="fact"><p class="fh">Ville de la démo</p><p class="big">${t(x.city)}</p><p>Entreprise fictive.</p></div>
   </div>
 </section>

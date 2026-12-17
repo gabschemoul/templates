@@ -32,23 +32,47 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) burger.click(); });
   }
 
-  // Filtres du catalogue (#electricien dans l'adresse présélectionne un métier)
-  const filters = document.querySelector('.filters');
-  if (filters) {
-    const cards = document.querySelectorAll('#grille .tcard');
-    const apply = (f) => {
-      filters.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-      cards.forEach((c) => { c.hidden = f !== 'tous' && c.dataset.job !== f; if (!c.hidden) c.classList.add('in'); });
+  // Catalogue : filtres (type, métier, ville) et pagination. #electricien ou #3d dans l'adresse présélectionne un filtre.
+  const box = document.querySelector('.filtres');
+  if (box) {
+    const grid = document.getElementById('grille');
+    const cards = [...grid.querySelectorAll('.tcard')];
+    const per = +box.dataset.par || 12;
+    const typeBtns = box.querySelectorAll('[data-k="type"] button');
+    const selJob = box.querySelector('select[data-k="job"]'), selCity = box.querySelector('select[data-k="city"]');
+    const pager = document.querySelector('.pager'), vide = document.querySelector('.vide'), count = box.querySelector('[data-n]');
+    const st = { type: 'tous', job: 'tous', city: 'tous', page: 1 };
+    const render = (scroll) => {
+      typeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === st.type)));
+      selJob.value = st.job; selCity.value = st.city;
+      const ok = cards.filter((c) => (st.type === 'tous' || c.dataset.type === st.type) && (st.job === 'tous' || c.dataset.job === st.job) && (st.city === 'tous' || c.dataset.city === st.city));
+      const pages = Math.max(1, Math.ceil(ok.length / per));
+      st.page = Math.min(st.page, pages);
+      const show = new Set(ok.slice((st.page - 1) * per, st.page * per));
+      cards.forEach((c) => { c.hidden = !show.has(c); if (!c.hidden) c.classList.add('in'); });
+      count.textContent = ok.length;
+      vide.hidden = ok.length > 0;
+      pager.hidden = pages < 2;
+      pager.innerHTML = pages < 2 ? '' : `<button type="button" data-p="${st.page - 1}" ${st.page === 1 ? 'disabled' : ''} aria-label="Page précédente">←</button>`
+        + Array.from({ length: pages }, (_, i) => `<button type="button" data-p="${i + 1}" ${i + 1 === st.page ? 'aria-current="page"' : ''}>${i + 1}</button>`).join('')
+        + `<button type="button" data-p="${st.page + 1}" ${st.page === pages ? 'disabled' : ''} aria-label="Page suivante">→</button>`;
+      const h = st.job !== 'tous' ? st.job : st.type !== 'tous' ? st.type : '';
+      const hs = [h, st.page > 1 ? 'page=' + st.page : ''].filter(Boolean).join('&');
+      history.replaceState(null, '', location.pathname + (hs ? '#' + hs : ''));
+      if (scroll) box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     };
-    filters.addEventListener('click', (e) => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      apply(b.dataset.f);
-      history.replaceState(null, '', b.dataset.f === 'tous' ? location.pathname : '#' + b.dataset.f);
-    });
+    box.querySelector('[data-k="type"]').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.type = b.dataset.f; st.page = 1; render(); });
+    selJob.addEventListener('change', () => { st.job = selJob.value; st.page = 1; render(); });
+    selCity.addEventListener('change', () => { st.city = selCity.value; st.page = 1; render(); });
+    pager.addEventListener('click', (e) => { const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; st.page = +b.dataset.p; render(true); });
+    document.querySelector('[data-reset]').addEventListener('click', () => { Object.assign(st, { type: 'tous', job: 'tous', city: 'tous', page: 1 }); render(); });
     const fromHash = () => {
-      const h = location.hash.slice(1);
-      if (h && filters.querySelector(`[data-f="${CSS.escape(h)}"]`)) apply(h);
+      const h = location.hash.slice(1).split('&')[0];
+      const pg = (location.hash.match(/page=(\d+)/) || [])[1];
+      if (h && [...selJob.options].some((o) => o.value === h)) { st.job = h; st.type = 'tous'; }
+      else if (h && [...typeBtns].some((b) => b.dataset.f === h)) { st.type = h; st.job = 'tous'; }
+      st.page = pg ? +pg : 1;
+      render();
     };
     fromHash();
     window.addEventListener('hashchange', fromHash);

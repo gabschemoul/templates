@@ -270,3 +270,21 @@ main > :last-child:not(.statement) { margin-bottom: clamp(88px, 10vw, 140px); }
   .js .rise { opacity: 1; transform: none; }
 }
 .foot li .n { font: 500 12px/1 var(--mono); color: var(--ods); margin-left: 4px; }
+
+/* Catalogue : filtres combinés et pagination */
+.plain-cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.filtres { margin-top: 36px; display: grid; gap: 16px; }
+.filtres .filters { margin-top: 0; }
+.filters-row { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; }
+.fsel { display: grid; gap: 6px; font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.fsel select { min-height: 44px; min-width: 220px; padding: 0 40px 0 14px; border: 2px solid var(--ink); background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; color: var(--ink); font: 500 15px/1 var(--text); appearance: none; border-radius: 0; cursor: pointer; }
+.fcount { margin-left: auto; font: 500 13px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; padding-bottom: 14px; }
+.fcount span { color: var(--blue); }
+.tag-mini-jeu, .tag-3d, .tag-surprise { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.vide { margin-top: 24px; font-size: 18px; }
+.lien-btn { background: none; border: 0; padding: 0; color: var(--blue); font: inherit; text-decoration: underline; cursor: pointer; }
+.pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 56px; }
+.pager button { min-width: 44px; min-height: 44px; padding: 0 12px; background: transparent; border: 2px solid var(--ink); color: var(--ink); font: 500 14px/1 var(--mono); cursor: pointer; }
+.pager button[aria-current="page"] { background: var(--ink); color: var(--bg); }
+.pager button:disabled { opacity: .3; cursor: default; }
+@media (max-width: 900px) { .plain-cards.three { grid-template-columns: minmax(0, 1fr); } .fcount { margin-left: 0; padding-bottom: 0; width: 100%; } .fsel, .fsel select { width: 100%; } .fsel { flex: 1 1 200px; } }

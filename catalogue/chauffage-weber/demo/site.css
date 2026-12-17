@@ -1,0 +1,105 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Epilogue";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/epilogue-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Epilogue Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 71.148%;
+  descent-override: 21.1643%;
+  line-gap-override: 0%;
+  size-adjust: 111.0361%;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 76.1576%;
+  descent-override: 20.4325%;
+  line-gap-override: 0%;
+  size-adjust: 134.5893%;
+}
+
+/* Chauffage Weber, Mulhouse : rose framboise des indiennes imprimées, prune, bleu-vert de l’eau froide. */
+:root {
+  --bg: #d1456a; --surface: #fff3f5; --ink: #2a0f1d; --muted: #4f1830; --line: #a92f52;
+  --accent: #134e5e; --accent-ink: #fff3f5; --froid: #3fa7b5; --chaud: #ffcf3f; --surface-ink: #2a0f1d; --surface-muted: #6b3a50;
+  --f-display: "Epilogue", "Epilogue Fallback", system-ui, sans-serif; --f-text: "Epilogue", "Epilogue Fallback", system-ui, sans-serif; --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --display-w: 800; --display-ls: -.035em; --display-lh: .98; --radius: 10px; --radius-btn: 10px; --h-height: 72px;
+}
+h1 { font-size: clamp(40px, 5.4vw, 82px); }
+h1 em, h2 em { font-style: normal; color: #fff3f5; }
+h2 { font-size: clamp(32px, 4vw, 56px); }
+.site-h { background: var(--bg); border-bottom: 3px solid var(--ink); }
+.logo-n { font-size: 24px; } .logo-s { font-family: var(--f-mono); font-size: 12px; }
+.h-tel { background: var(--ink); color: var(--chaud); padding: 9px 14px; border-radius: 10px; font-family: var(--f-mono); }
+.lien { color: var(--ink); font-weight: 800; text-decoration-color: var(--chaud); text-decoration-thickness: 3px; }
+.wh { width: min(100% - 2 * var(--gut), 1300px); margin: 0 auto; padding: clamp(30px, 5vw, 70px) 0 clamp(30px, 4vw, 60px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 60px); align-items: center; }
+.wh-k { font: 500 13px var(--f-mono); margin-bottom: 14px; }
+.wh-p { margin-top: 22px; color: var(--muted); font-size: clamp(17px, 1.3vw, 19.5px); max-width: 48ch; }
+.courbe { background: var(--ink); color: var(--surface); border-radius: var(--radius); padding: 16px; }
+.cb-g { width: 100%; height: auto; }
+.cb-axes path { fill: none; stroke: #f3c6d2; stroke-width: 1.5; }
+.cb-axes text, .cb-grad text { font: 500 12px var(--f-mono); fill: #f3c6d2; }
+.cb-grad line { stroke: #4b2236; }
+.cb-ideal { fill: none; stroke: #f3c6d2; stroke-width: 2; stroke-dasharray: 4 6; opacity: .5; }
+.cb-ligne { fill: none; stroke: var(--chaud); stroke-width: 4; stroke-linecap: round; }
+.cb-ctl { display: grid; gap: 6px; margin-top: 8px; }
+.cb-ctl label { display: grid; grid-template-columns: 90px minmax(0, 1fr) 50px; align-items: center; gap: 10px; font-weight: 700; }
+.cb-ctl input { accent-color: var(--chaud); }
+.cb-ctl output { font-family: var(--f-mono); text-align: right; }
+.cb-sem { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.cb-sem li { display: grid; gap: 2px; text-align: center; padding: 8px 2px; border-radius: 8px; background: #3a1a2a; font-size: 12.5px; }
+.cb-sem b { font: 500 16px var(--f-mono); }
+.cb-sem li.ok { background: #1d6b5a; } .cb-sem li.froid { background: var(--froid); color: var(--ink); } .cb-sem li.chaud { background: #e8642b; }
+.cb-msg { margin-top: 10px; min-height: 3em; }
+@media (max-width: 900px) { .wh { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .cb-sem { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cb-ctl label { grid-template-columns: 70px minmax(0, 1fr) 40px; } }
+.sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 30px; margin-bottom: 26px; }
+.sh h2 { margin: 0; } .sh p { color: var(--muted); }
+.card a { border: 3px solid var(--ink); border-radius: var(--radius); }
+.card a:hover { background: var(--chaud); }
+.card-n { font-family: var(--f-mono); color: var(--bg); }
+.bande-w p { font: 800 clamp(24px, 2.8vw, 40px)/1.2 var(--f-display); max-width: 30ch; letter-spacing: -.02em; }
+.bande-w strong { color: #fff3f5; }
+.real-img img { border-radius: var(--radius); border: 3px solid var(--ink); }
+.carte--indienne .carte-vue { background: var(--surface); border-radius: var(--radius); border: 3px solid var(--ink); padding: 10px; }
+.carte--indienne .c-com path { fill: #f9d6df; stroke: var(--ink); stroke-width: 1.6; }
+.carte--indienne .c-com:nth-child(3n) path { fill: #ffe7a3; } .carte--indienne .c-com:nth-child(3n+1) path { fill: #c9ecef; }
+.carte--indienne .c-com:hover path, .carte--indienne .c-com.is-on path { fill: var(--bg); }
+.carte--indienne .c-labels text { font-weight: 800; }
+.carte--indienne .c-labels text.is-on { fill: #fff; stroke: var(--bg); }
+.carte-fiche, .avis figure { border: 3px solid var(--ink); border-radius: var(--radius); }
+.faq, .faq-i { border-color: var(--ink); }
+.devis-w .devis { background: var(--surface); border: 3px solid var(--ink); border-radius: var(--radius); padding: clamp(18px, 3vw, 34px); }
+.ph h1 { font-size: clamp(38px, 5vw, 72px); }
+.svc-prix strong { background: var(--ink); color: var(--chaud); padding: 4px 12px; border-radius: 8px; font-family: var(--f-mono); }
+.etapes li::before { background: var(--ink); color: var(--chaud); border-color: var(--ink); }
+.tarif-g th, .tarif-g td { border-color: var(--ink); }
+.cta { background: var(--ink); color: var(--surface); border: 0; border-radius: var(--radius); }
+.cta p { color: var(--surface); opacity: .85; } .cta .btn { background: var(--chaud); color: var(--ink); border-color: var(--chaud); } .cta .btn-o { color: var(--surface); }
+.site-f { background: var(--ink); }
+.call-bar { background: var(--ink); color: var(--chaud); }
+
+/* MÉLANGE : fond clair, couleur en bandes */
+:root { --accent0: var(--accent); --accent-ink0: var(--accent-ink); --brand: #d1456a; --brand-ink: #2a0f1d; --brand-muted: #4f1830; --brand-line: #a92f52; --bg: #fdf6f8; --surface: #fff; --ink: #2a0f1d; --muted: #6b3a50; --line: #2a0f1d; }
+.wh { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.bande-w { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
+.site-h { background: var(--brand); }
+.bande-w { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
+.lien { text-decoration-color: var(--brand); }
+.logo-s { color: var(--brand-ink); }
+.card-n { color: #a92f52; }
+.ph:is(.wh, .bande-w, .ph.band, .band) { --accent: var(--band-accent, var(--accent0)); --accent-ink: var(--band-accent-ink, var(--accent-ink0)); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); color: var(--ink); background: var(--brand); box-shadow: 0 0 0 100vmax var(--brand); clip-path: inset(0 -100vmax); }
