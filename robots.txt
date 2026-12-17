@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /apercu/
 
 Sitemap: https://namma-templates.vercel.app/sitemap.xml

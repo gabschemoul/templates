@@ -1,0 +1,108 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Bodoni Moda";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/bodoni-moda-italic-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("fonts/bodoni-moda-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bodoni Moda Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 108.0875%;
+  descent-override: 38.4311%;
+  line-gap-override: 0%;
+  size-adjust: 104.0824%;
+}
+@font-face {
+  font-family: "Mulish";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/mulish-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Mulish Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 99.7839%;
+  descent-override: 24.8219%;
+  line-gap-override: 0%;
+  size-adjust: 100.7176%;
+}
+
+/* Peinture Marchal, Nancy : aubergine profond, vert céladon et orange des vitraux de l’École de Nancy. */
+:root {
+  --bg: #4b2346; --surface: #f6efe6; --ink: #f6efe6; --muted: #e2cfdc; --line: #6e4168;
+  --accent: #e8893a; --accent-ink: #2b1328; --celadon: #9fbfa6; --surface-ink: #2b1328; --surface-muted: #6b5468;
+  --f-display: "Bodoni Moda", "Bodoni Moda Fallback", Didot, serif; --f-text: "Mulish", "Mulish Fallback", system-ui, sans-serif;
+  --display-w: 600; --display-ls: -.01em; --display-lh: 1.02; --radius: 2px 26px 2px 26px; --radius-btn: 999px; --h-height: 74px;
+}
+h1, h2, .logo-n { font-variation-settings: "opsz" 72; }
+h1 em, h2 em { font-style: italic; color: var(--celadon); }
+h2 { font-size: clamp(32px, 4vw, 58px); }
+.site-h { background: var(--bg); border-bottom: 2px solid var(--accent); }
+.logo-n { font-size: 26px; font-style: italic; }
+.logo-s { color: var(--celadon); }
+.h-tel { color: var(--accent); }
+.lien { color: var(--celadon); font-weight: 700; }
+.mh { width: min(100% - 2 * var(--gut), 1300px); margin: 0 auto; padding: clamp(34px, 5vw, 80px) 0 clamp(30px, 4vw, 60px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 70px); align-items: center; }
+.mh-k { color: var(--accent); font-weight: 700; margin-bottom: 16px; }
+.mh h1 { font-size: clamp(40px, 5vw, 78px); }
+.mh-p { margin-top: 22px; color: var(--muted); font-size: clamp(17px, 1.3vw, 20px); max-width: 50ch; }
+.mh-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.piece { background: var(--surface); border-radius: var(--radius); padding: 14px; }
+.piece svg { width: 100%; height: auto; border-radius: 2px 18px 2px 18px; }
+.mur { fill: var(--mur, #7f9a86); transition: fill .6s; }
+.corniche { fill: #efe7da; stroke: #8c7a66; stroke-width: 2; }
+.lambris { fill: #e9dfcf; } .panneaux rect { fill: none; stroke: #b8a68c; stroke-width: 3; }
+.fenetre path { fill: #d9eef2; stroke: #6b4b2e; stroke-width: 6; }
+.fenetre .vitrail { fill: #e8893a; opacity: .85; }
+.cadre rect { fill: #b08d4f; } .cadre .toile { fill: #4b2346; }
+.sol { fill: #8a5a35; } .lames path { stroke: #6d4527; stroke-width: 2; }
+.nuancier { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.nuancier button { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1.5px #2b1328; cursor: pointer; background: var(--c); }
+.nuancier button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--accent); transform: scale(1.08); }
+.nu-t { color: var(--surface-ink); margin-top: 10px; min-height: 2.8em; font-size: 15.5px; }
+@media (max-width: 900px) { .mh { grid-template-columns: minmax(0, 1fr); } }
+.sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 30px; margin-bottom: 26px; }
+.sh h2 { margin: 0; } .sh p { color: var(--muted); }
+.card a { border: 0; border-radius: var(--radius); }
+.card a:hover { box-shadow: 0 0 0 4px var(--accent); }
+.card-n { color: #9b4a8f; font-weight: 700; }
+.card-t { font-style: italic; }
+.strates { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 40px; align-items: center; }
+.st-txt p { color: var(--muted); margin-top: 10px; }
+.st li { background: var(--c); color: #2b1328; padding: 18px 22px; margin-left: calc(var(--i, 0) * 26px); border-radius: 2px 18px 2px 18px; margin-bottom: 8px; font-weight: 600; }
+.st li:nth-child(2) { --i: 1; } .st li:nth-child(3) { --i: 2; } .st li:nth-child(4) { --i: 3; box-shadow: 0 0 0 3px var(--accent); }
+.st span { font: 600 22px var(--f-display); margin-right: 12px; }
+@media (max-width: 800px) { .strates { grid-template-columns: minmax(0, 1fr); } .st li { margin-left: 0; } }
+.real-img img { border-radius: var(--radius); }
+.carte--vitrail .c-com path { stroke: #2b1328; stroke-width: 4; stroke-linejoin: round; }
+.carte--vitrail .c-com:nth-child(4n+1) path { fill: #9fbfa6; } .carte--vitrail .c-com:nth-child(4n+2) path { fill: #e8893a; }
+.carte--vitrail .c-com:nth-child(4n+3) path { fill: #d9b8d2; } .carte--vitrail .c-com:nth-child(4n) path { fill: #e9d48a; }
+.carte--vitrail .c-com:hover path, .carte--vitrail .c-com.is-on path { fill: #fff; }
+.carte--vitrail .c-labels text { fill: #2b1328; stroke: none; font: 700 italic 17px var(--f-display); }
+.carte--vitrail .c-labels text.is-on { fill: #2b1328; }
+.carte--vitrail .c-atelier circle { fill: #2b1328; } .carte--vitrail .c-atelier .c-atelier-pulse { stroke: #fff; }
+.carte-fiche, .avis figure { border: 0; border-radius: var(--radius); }
+.cf-nom { font-style: italic; }
+.faq, .faq-i { border-color: var(--line); }
+.devis-m .devis { background: var(--surface); color: var(--surface-ink); border-radius: var(--radius); padding: clamp(18px, 3vw, 34px); }
+.devis-m .f-note { color: var(--surface-muted); }
+.ph h1 { font-size: clamp(38px, 5vw, 70px); }
+.svc-prix strong { color: var(--accent); font-family: var(--f-display); font-size: 28px; }
+.etapes li::before { border-color: var(--accent); color: var(--accent); }
+.tarif-g th, .tarif-g td { border-color: var(--line); }
+.cta { background: var(--celadon); color: #2b1328; border: 0; border-radius: var(--radius); }
+.cta p { color: #2b1328; } .cta .btn { background: #2b1328; color: #fff; border-color: #2b1328; } .cta .btn-o { color: #2b1328; border-color: #2b1328; }
+.site-f { background: #2b1328; }

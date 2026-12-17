@@ -1,0 +1,102 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("fonts/unbounded-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Unbounded Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 73.9286%;
+  descent-override: 18.2035%;
+  line-gap-override: 0%;
+  size-adjust: 134.5893%;
+}
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/rubik-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Rubik Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 91.8114%;
+  descent-override: 24.5485%;
+  line-gap-override: 0%;
+  size-adjust: 101.8392%;
+}
+
+/* Piscines Ribeyre, Nîmes : le fond du bassin (carreaux 2 cm, lignes d’eau), bleu de piscine franc, corail. */
+:root {
+  --bg: #0e7c86; --surface: #f3fbfa; --ink: #f3fbfa; --muted: #c8ecea; --line: #2f9aa3;
+  --accent: #ff7a59; --accent-ink: #10343a; --nuit: #10343a; --surface-ink: #10343a; --surface-muted: #4a6b70;
+  --f-display: "Unbounded", "Unbounded Fallback", system-ui, sans-serif; --f-text: "Rubik", "Rubik Fallback", system-ui, sans-serif;
+  --display-w: 700; --display-ls: -.02em; --display-lh: 1.04; --radius: 22px; --radius-btn: 999px; --h-height: 72px;
+}
+h1 { font-size: clamp(36px, 5vw, 76px); }
+h2 { font-size: clamp(26px, 3.2vw, 46px); }
+.site-h { background: var(--bg); border-bottom: 2px solid #7fd3d6; }
+.logo-n { font-size: 20px; }
+.logo-s { color: #a8f0ee; }
+.h-tel { color: var(--accent); }
+.lien { color: #ffd2c4; font-weight: 600; }
+.ph-b { position: relative; min-height: min(86vh, 800px); display: flex; align-items: center; overflow: hidden; }
+.bassin { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eau { fill: #12909b; }
+.joint { stroke: rgba(255, 255, 255, .16); stroke-width: 1; }
+.lignes path { stroke: #ffde59; stroke-width: 6; stroke-dasharray: 14 10; opacity: .45; }
+.vagues path { fill: none; stroke: rgba(255, 255, 255, .35); stroke-width: 3; }
+.js .vagues path { animation: houle 6s ease-in-out infinite alternate; }
+.js .vagues path:nth-child(2) { animation-delay: -2s; } .js .vagues path:nth-child(3) { animation-delay: -4s; }
+@keyframes houle { to { transform: translateX(-60px) translateY(12px); } }
+.pb-txt { position: relative; width: min(100% - 2 * var(--gut), 1200px); margin: 0 auto; padding: 60px 0; }
+.pb-txt > * { max-width: 760px; }
+.pb-k { font-weight: 600; color: #ffde59; margin-bottom: 16px; }
+.pb-txt h1 { text-shadow: 0 2px 0 rgba(16, 52, 58, .25); }
+.pb-p { margin-top: 22px; font-size: clamp(17px, 1.3vw, 20px); max-width: 52ch; }
+.pb-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.ph-b .btn-o { color: #fff; border-color: #fff; }
+.calc-in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 30px; background: var(--surface); color: var(--nuit); border-radius: var(--radius); padding: clamp(22px, 4vw, 50px); }
+.calc-p { color: #4a6b70; margin-bottom: 18px; }
+.calc-in label { display: grid; grid-template-columns: 170px minmax(0, 1fr) 70px; align-items: center; gap: 12px; padding: 10px 0; font-weight: 600; }
+.calc-in input { accent-color: var(--bg); }
+.calc-in output { font-family: var(--f-display); font-size: 15px; text-align: right; }
+.calc-r { display: grid; gap: 12px; align-content: center; }
+.calc-r div { background: var(--bg); color: #fff; border-radius: 16px; padding: 16px 20px; }
+.calc-r dt { font-size: 14px; opacity: .85; }
+.calc-r dd { margin: 0; font: 700 clamp(22px, 2.4vw, 32px) var(--f-display); }
+@media (max-width: 860px) { .calc-in { grid-template-columns: minmax(0, 1fr); } .calc-in label { grid-template-columns: 1fr 70px; } .calc-in label input { grid-column: 1 / -1; grid-row: 2; } }
+.sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 30px; margin-bottom: 26px; }
+.sh h2 { margin: 0; } .sh p { color: var(--muted); }
+.card a { border: 0; border-radius: var(--radius); }
+.card a:hover { box-shadow: 0 0 0 4px #ffde59; }
+.card-n { color: var(--bg); font-weight: 700; }
+.real-img img { border-radius: var(--radius); }
+.carte--bassin .carte-vue { background: #12909b; border-radius: var(--radius); padding: 14px; background-image: linear-gradient(rgba(255, 255, 255, .12) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .12) 1px, transparent 1px); background-size: 24px 24px; }
+.carte--bassin .c-com path { fill: rgba(243, 251, 250, .9); stroke: var(--nuit); stroke-width: 1.4; }
+.carte--bassin .c-com:hover path, .carte--bassin .c-com.is-on path { fill: var(--accent); }
+.carte--bassin .c-labels text { fill: var(--nuit); stroke: #f3fbfa; }
+.carte--bassin .c-labels text.is-on { stroke: var(--accent); }
+.carte--bassin .c-ring { stroke: #ffde59; stroke-width: 2.5; }
+.carte--bassin .c-ring-t { fill: #ffde59; }
+.carte--bassin .c-atelier circle { fill: #ffde59; } .carte--bassin .c-atelier .c-atelier-pulse { stroke: #ffde59; }
+.carte-fiche { border: 0; }
+.carte-fiche .cf-lien { color: var(--bg); }
+.avis figure { border: 0; }
+.faq-i { border-color: var(--line); } .faq { border-color: var(--line); }
+.devis-pr .devis { background: var(--surface); color: var(--nuit); border-radius: var(--radius); padding: clamp(18px, 3vw, 34px); }
+.devis-pr .f-note { color: #4a6b70; }
+.ph h1 { font-size: clamp(32px, 4.4vw, 62px); }
+.svc-prix strong { color: #ffde59; font-family: var(--f-display); }
+.etapes li::before { border-color: #ffde59; color: #ffde59; }
+.tarif-g th, .tarif-g td { border-color: var(--line); }
+.cta { background: var(--nuit); color: #fff; border: 0; }
+.cta p { color: #fff; opacity: .85; } .cta .btn-o { color: #fff; }
+.site-f { background: var(--nuit); }
+.call-bar { color: var(--nuit); }

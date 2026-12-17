@@ -1,0 +1,111 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/schibsted-grotesk-italic-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/schibsted-grotesk-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Schibsted Grotesk Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 93.4593%;
+  descent-override: 24.6733%;
+  line-gap-override: 0%;
+  size-adjust: 104.4907%;
+}
+
+/* Électricité Lebrun, Caen : la trame des immeubles de la Reconstruction, béton et pierre de Caen, orange de disjoncteur. */
+:root {
+  --bg: #e9e4d8; --surface: #f4f0e6; --ink: #1e1e1c; --muted: #5a5750; --line: #c9c1ad;
+  --accent: #e86a1c; --accent-ink: #1e1e1c; --beton: #d8d2c4; --pierre: #efe6d0;
+  --f-display: "Schibsted Grotesk", "Schibsted Grotesk Fallback", system-ui, sans-serif; --f-text: "Schibsted Grotesk", "Schibsted Grotesk Fallback", system-ui, sans-serif;
+  --display-w: 800; --display-ls: -.025em; --display-lh: 1; --radius: 0; --radius-btn: 0; --h-height: 70px;
+}
+h2 { font-size: clamp(32px, 4vw, 56px); }
+.site-h { background: var(--ink); color: var(--pierre); border: 0; }
+.logo-n { font-size: 23px; } .logo-s { color: var(--accent); }
+.h-tel { color: var(--accent); }
+.menu-btn { color: var(--accent); }
+.btn { font-weight: 800; }
+.lien { font-weight: 800; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+.rc { width: min(100% - 2 * var(--gut), 1320px); margin: 0 auto; padding: clamp(34px, 5vw, 80px) 0 clamp(30px, 4vw, 60px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 70px); align-items: center; }
+.rc-k { font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 13px; margin-bottom: 18px; }
+.rc h1 { font-size: clamp(40px, 5vw, 78px); }
+.rc-p { margin-top: 22px; color: var(--muted); font-size: clamp(17px, 1.3vw, 20px); max-width: 50ch; }
+.rc-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.facade { background: var(--pierre); border: 3px solid var(--ink); padding: 0 18px 14px; box-shadow: 14px 14px 0 var(--beton); }
+.f-corniche { height: 22px; margin: 0 -18px 16px; background: var(--beton); border-bottom: 3px solid var(--ink); }
+.f-grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 14px; }
+.f-grille button { aspect-ratio: 3 / 4; border: 3px solid var(--ink); background: linear-gradient(#55585a, #3b3e40); cursor: pointer; position: relative; padding: 0; transition: background .35s; }
+.f-grille button::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px solid var(--ink); }
+.f-grille button.is-on { background: linear-gradient(#ffe29a, #f6b94b); }
+.f-plaque { margin-top: 14px; font-weight: 700; font-size: 14.5px; display: inline-block; background: var(--ink); color: var(--pierre); padding: 6px 10px; }
+@media (max-width: 900px) { .rc { grid-template-columns: minmax(0, 1fr); } }
+.sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 30px; margin-bottom: 26px; border-top: 3px solid var(--ink); padding-top: 18px; }
+.sh h2 { margin: 0; } .sh p { color: var(--muted); }
+.card a { border: 3px solid var(--ink); background: var(--surface); }
+.card a:hover { background: var(--accent); }
+.card a:hover .card-d { color: var(--ink); }
+.card-n { font-weight: 800; }
+.tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 3px solid var(--ink); }
+.tr > div { padding: 26px; border-right: 3px solid var(--ink); background: var(--surface); }
+.tr > div:last-child { border-right: 0; }
+.tr-n { display: inline-grid; place-items: center; width: 40px; height: 40px; background: var(--accent); font-weight: 800; margin-bottom: 14px; }
+.tr p { color: var(--muted); margin-top: 6px; }
+@media (max-width: 860px) { .tr { grid-template-columns: minmax(0, 1fr); } .tr > div { border-right: 0; border-bottom: 3px solid var(--ink); } }
+.real-img img { border: 3px solid var(--ink); }
+.carte--trame .carte-vue { background: var(--surface); border: 3px solid var(--ink); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 40px 40px; }
+.carte--trame .c-com path { fill: var(--pierre); stroke: var(--ink); stroke-width: 2; }
+.carte--trame .c-com:hover path, .carte--trame .c-com.is-on path { fill: var(--accent); }
+.carte--trame .c-labels text { font-weight: 800; text-transform: uppercase; font-size: 13px; letter-spacing: .04em; }
+.carte--trame .c-labels text.is-on { fill: var(--ink); stroke: var(--accent); }
+.carte-fiche { border: 3px solid var(--ink); background: var(--ink); color: var(--pierre); }
+.carte-fiche .cf-info { color: var(--pierre); opacity: .8; } .carte-fiche .cf-lien { color: var(--accent); }
+.avis figure { border: 3px solid var(--ink); }
+.devis-l .devis { border: 3px solid var(--ink); background: var(--surface); padding: clamp(18px, 3vw, 34px); }
+.f input, .f select, .f textarea { border: 2px solid var(--ink); border-radius: 0; }
+.ph h1 { font-size: clamp(38px, 5vw, 70px); }
+.svc-prix strong { background: var(--accent); padding: 4px 12px; }
+.etapes li::before { border-radius: 0; border: 3px solid var(--ink); background: var(--accent); }
+.cta { background: var(--ink); color: var(--pierre); border: 0; }
+.cta p { color: var(--pierre); opacity: .85; } .cta .btn-o { color: var(--pierre); }
+.site-f { background: var(--ink); color: var(--pierre); }
+.call-bar { color: var(--ink); }
+
+/* Fond charbon, orange de disjoncteur (identité forte) */
+:root { --bg: #1e1e1c; --surface: #2a2a27; --ink: #efe6d0; --muted: #bdb6a4; --line: #4a4843; --noir: #1e1e1c; }
+.site-h { border-bottom: 3px solid var(--accent); }
+.rc-k { color: var(--accent); }
+.facade { border-color: var(--ink); box-shadow: 14px 14px 0 var(--accent); }
+.f-corniche { border-color: var(--noir); }
+.f-grille button { border-color: var(--noir); }
+.f-plaque { background: var(--noir); color: var(--pierre); }
+.sh { border-color: var(--ink); }
+.card a { border-color: var(--ink); }
+.card a:hover { color: var(--noir); }
+.card a:hover .card-n, .card a:hover .card-t, .card a:hover .card-p { color: var(--noir); }
+.tr { border-color: var(--ink); } .tr > div { border-color: var(--ink); }
+.tr-n { color: var(--noir); }
+.carte--trame .carte-vue { border-color: var(--ink); background-color: var(--pierre); }
+.carte--trame .c-labels text { fill: var(--noir); stroke: var(--pierre); }
+.carte-fiche { border-color: var(--accent); background: var(--accent); color: var(--noir); }
+.carte-fiche .cf-info { color: var(--noir); } .carte-fiche .cf-lien { color: var(--noir); }
+.avis figure, .devis-l .devis, .real-img img { border-color: var(--ink); }
+.f input, .f select, .f textarea { border-color: var(--line); }
+.cta { background: var(--accent); color: var(--noir); }
+.cta p { color: var(--noir); } .cta .btn { background: var(--noir); color: var(--accent); border-color: var(--noir); } .cta .btn-o { color: var(--noir); border-color: var(--noir); }
+.site-f { background: #121211; }
+.etapes li::before { border-color: var(--ink); color: var(--noir); }
+.svc-prix strong { color: var(--noir); }
+.site-h { background: #121211; color: var(--pierre); }
+.facade { max-width: 470px; justify-self: center; width: 100%; }

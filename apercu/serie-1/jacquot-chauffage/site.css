@@ -1,0 +1,191 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Young Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/young-serif-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Young Serif Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 91.2539%;
+  descent-override: 31.9302%;
+  line-gap-override: 0%;
+  size-adjust: 114.6252%;
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/public-sans-italic-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/public-sans-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Public Sans Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 92.9771%;
+  descent-override: 22.0209%;
+  line-gap-override: 0%;
+  size-adjust: 102.1757%;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 75.7861%;
+  descent-override: 22.29%;
+  line-gap-override: 0%;
+  size-adjust: 134.5893%;
+}
+
+/* Jacquot Chauffage, Besançon : le programmateur de chauffage et l’horlogerie comtoise. Papier crème, vert sapin du Doubs, rouge flamme. */
+:root {
+  --bg: #f2eee4; --surface: #fbf8f1; --ink: #1d1d1b; --muted: #625d53; --line: #d9d0bd;
+  --accent: #d6452b; --accent-ink: #fff; --vert: #1f3b2d; --vert-c: #dfe6dc;
+  --f-display: "Young Serif", "Young Serif Fallback", Georgia, serif; --f-text: "Public Sans", "Public Sans Fallback", system-ui, sans-serif; --f-mono: "JetBrains Mono", ui-monospace, monospace;
+  --display-w: 400; --display-ls: -.015em; --display-lh: 1.04; --radius: 3px; --radius-btn: 999px; --h-height: 76px;
+  --map-fill: #fbf8f1; --map-line: #1d1d1b; --map-on: #d6452b;
+}
+body { font-size: 17.5px; }
+.site-h { background: var(--bg); border-bottom: 0; box-shadow: inset 0 -1px var(--ink), inset 0 -5px var(--bg), inset 0 -6px var(--ink); }
+.logo-n { font-size: 25px; }
+.logo-s { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; }
+.nav a { font-weight: 600; font-size: 14.5px; }
+.h-tel { font-family: var(--f-mono); font-size: 15px; background: var(--vert); color: #fff; padding: 9px 14px; border-radius: 999px; }
+.btn { font-weight: 700; }
+.btn-o { border-width: 1.5px; }
+.lien { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--accent); }
+h2 { font-size: clamp(30px, 3.6vw, 48px); }
+
+/* Accueil */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 5vw, 80px); align-items: center; width: min(100% - 2 * var(--gut), 1280px); margin: 0 auto; padding-block: clamp(36px, 6vw, 90px) clamp(40px, 5vw, 70px); }
+.hero-k { font: 500 13px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--vert); margin-bottom: 18px; }
+.hero h1 { font-size: clamp(44px, 6.4vw, 96px); }
+.hero-p { margin-top: 24px; max-width: 46ch; font-size: clamp(17px, 1.35vw, 20px); color: var(--muted); }
+.hero-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hero-note { margin-top: 22px; font-size: 15px; color: var(--muted); }
+.hero-note strong { color: var(--ink); font-size: 18px; }
+.cadran { position: relative; justify-self: center; width: min(100%, 500px); }
+.cadran svg { width: 100%; aspect-ratio: 1; overflow: visible; }
+.cd-fond { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.cd-plages path { fill: none; stroke-width: 22; }
+.cd-plages .confort { stroke: var(--accent); }
+.cd-plages .reduit { stroke: var(--vert-c); }
+.cd-grad line { stroke: var(--ink); stroke-width: 1.2; }
+.cd-grad line.big { stroke-width: 3; }
+.cd-heures text { font: 500 15px var(--f-mono); fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
+.cd-aiguille line { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.cd-aiguille circle { fill: var(--accent); stroke: var(--ink); stroke-width: 3; }
+.cd-aiguille { transition: transform 1.6s cubic-bezier(.2, .8, .2, 1); }
+.cd-lect { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
+.cd-h { font: 500 14px var(--f-mono); color: var(--muted); }
+.cd-t { font: 400 clamp(38px, 5vw, 56px)/1 var(--f-display); }
+.cd-m { font: 600 12px var(--f-mono); text-transform: uppercase; letter-spacing: .1em; padding: 3px 9px; border-radius: 999px; background: var(--accent); color: #fff; }
+.cd-m.is-reduit { background: var(--vert); }
+
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 40px; align-items: end; margin-bottom: 30px; }
+.sec-head h2 { margin: 0; }
+.sec-head p { color: var(--muted); max-width: 52ch; justify-self: end; }
+@media (max-width: 860px) { .sec-head { grid-template-columns: minmax(0, 1fr); } .sec-head p { justify-self: start; } .hero { grid-template-columns: minmax(0, 1fr); } .cadran { width: min(100%, 420px); } }
+
+.card a { border-radius: var(--radius); border-color: var(--line); background: var(--surface); position: relative; }
+.card-n { font-family: var(--f-mono); color: var(--accent); font-size: 13px; }
+.card a::after { content: ""; position: absolute; right: 18px; top: 18px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); transition: background .2s; }
+.card a:hover::after { background: var(--accent); }
+.card-p { font-family: var(--f-mono); font-size: 15px; font-weight: 500; }
+
+.annee { background: var(--vert); color: #f2eee4; margin-block: var(--sec); padding-block: var(--sec); }
+.annee-in { width: min(100% - 2 * var(--gut), var(--wrap)); margin-inline: auto; }
+.annee-p { max-width: 56ch; opacity: .82; margin-bottom: 40px; }
+.annee-l { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid #f2eee4; }
+.annee-l li { padding: 22px 18px 0 0; position: relative; }
+.annee-l li::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid #f2eee4; }
+.annee-l .mo { display: block; font: 500 13px var(--f-mono); text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+.annee-l strong { display: block; font: 400 23px/1.15 var(--f-display); margin: 6px 0 8px; }
+.annee-l p { font-size: 15.5px; opacity: .85; }
+@media (max-width: 900px) { .annee-l { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 2px solid #f2eee4; } .annee-l li { padding: 0 0 26px 26px; } .annee-l li::before { top: 4px; left: -8px; } }
+
+.atelier { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 70px); align-items: center; }
+.atelier-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.atelier-txt p { margin-top: 14px; color: var(--muted); max-width: 52ch; }
+@media (max-width: 860px) { .atelier { grid-template-columns: minmax(0, 1fr); } }
+
+/* Carte en cadran */
+.carte--cadran .c-com path { fill: var(--surface); stroke: var(--ink); stroke-width: 1; }
+.carte--cadran .c-com:hover path, .carte--cadran .c-com.is-on path { fill: var(--accent); }
+.carte--cadran .c-ring { stroke: var(--vert); stroke-dasharray: 1 7; stroke-width: 2.4; stroke-linecap: round; }
+.carte--cadran .c-ring-t { font: 500 13px var(--f-mono); fill: var(--vert); }
+.carte--cadran .c-labels text { font: 500 14px var(--f-mono); }
+.carte--cadran .c-atelier circle { fill: var(--vert); }
+.carte--cadran .c-atelier .c-atelier-pulse { stroke: var(--vert); }
+.carte-fiche { background: var(--vert); color: #f2eee4; border: 0; }
+.carte-fiche .cf-info { color: #f2eee4; opacity: .8; }
+.carte-fiche .cf-lien { color: #fff; }
+
+.avis figure { background: var(--surface); border-radius: var(--radius); position: relative; }
+.avis figure::before { content: "“"; position: absolute; right: 16px; top: -4px; font: 400 64px/1 var(--f-display); color: var(--accent); }
+.faq-i summary { font-weight: 700; }
+.faq-i summary::after { color: var(--accent); }
+.contact-home .devis { background: var(--surface); padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line); }
+
+/* Pages intérieures */
+.ph h1 { font-size: clamp(38px, 5.4vw, 72px); }
+.crumbs { font-family: var(--f-mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; }
+.svc-prix strong { font-family: var(--f-mono); font-weight: 500; background: var(--accent); color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 17px; }
+.etapes li::before { border-color: var(--accent); color: var(--accent); font-family: var(--f-mono); }
+.zone-faits li { background: var(--surface); }
+.zone-faits strong { font-family: var(--f-mono); font-weight: 500; }
+.tarif-g h3 { font-family: var(--f-display); font-weight: 400; font-size: 26px; }
+.tarif-g td { font-family: var(--f-mono); font-weight: 500; }
+.cta { background: var(--vert); color: #f2eee4; border: 0; }
+.cta p { color: #f2eee4; opacity: .85; }
+.cta .btn-o { color: #f2eee4; }
+.site-f { background: #16291f; color: #f2eee4; }
+.call-bar { background: var(--accent); }
+
+/* Fond vert sapin (identité forte) */
+:root { --bg: #1f3b2d; --surface: #264837; --ink: #f2eee4; --muted: #c4cfc1; --line: #3f604e; --accent: #e2553a; --creme: #f2eee4; --noir: #1d1d1b; --map-fill: #264837; --map-line: #f2eee4; }
+.h-tel { background: var(--accent); }
+.hero-k { color: #9fc3a7; }
+.cd-fond { fill: var(--creme); stroke: var(--noir); }
+.cd-grad line { stroke: var(--noir); }
+.cd-heures text { fill: var(--noir); }
+.cd-aiguille line { stroke: var(--noir); }
+.cd-aiguille circle { stroke: var(--noir); }
+.cd-plages .reduit { stroke: #b9cbb6; }
+.cd-m.is-reduit { background: #4c7a5f; }
+.annee { background: var(--creme); color: var(--noir); }
+.annee-l { border-color: var(--noir); }
+.annee-l li::before { border-color: var(--creme); }
+@media (max-width: 900px) { .annee-l { border-left-color: var(--noir); } }
+.card a::after { border-color: var(--creme); }
+.carte--cadran .c-ring { stroke: #9fc3a7; }
+.carte--cadran .c-ring-t { fill: #9fc3a7; }
+.carte--cadran .c-atelier circle { fill: var(--accent); }
+.carte--cadran .c-atelier .c-atelier-pulse { stroke: var(--accent); }
+.carte-fiche { background: var(--creme); color: var(--noir); }
+.carte-fiche .cf-info { color: var(--noir); opacity: .75; }
+.carte-fiche .cf-lien { color: var(--accent); }
+.cta { background: var(--creme); color: var(--noir); }
+.cta p { color: var(--noir); opacity: .8; }
+.cta .btn-o { color: var(--noir); }
+.contact-home .devis { border-color: var(--line); }
+.site-h { box-shadow: inset 0 -1px var(--creme), inset 0 -5px var(--bg), inset 0 -6px var(--creme); }

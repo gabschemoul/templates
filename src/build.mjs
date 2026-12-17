@@ -519,7 +519,7 @@ ${cta(root)}`,
   // sitemap
   const urls = ['', 'catalogue/', ...templates.map((x) => `catalogue/${x.slug}/`), 'blog/', ...articles.map((a) => `blog/${a.slug}/`), 'faq/', 'contact/', 'mentions-legales/'];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /apercu/\n\nSitemap: ${SITE}/sitemap.xml\n`);
   write('.nojekyll', '');
   console.log(`OK : ${urls.length + 1} pages du site, ${totalPages} pages de démo.`);
 }
