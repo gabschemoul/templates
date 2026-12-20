@@ -194,10 +194,11 @@ export const serie1 = [
     slug: 'bois-toit-perrier', name: 'Bois & Toit Perrier', job: 'Charpentier', jobSlug: 'charpentier', city: 'Chambéry', type: '3d',
     look: 'Bois clair et jaune-vert génépi',
     short: "Une maison en ossature bois se monte en 3D au défilement : dalle, murs, contreventement, charpente, bardage, toit.",
-    lead: "Un site pour un charpentier constructeur de Chambéry. L'accueil est une scène 3D : à mesure qu'on descend, la maison sort de terre en six étapes, jusqu'au toit posé. Chaque étape a sa carte d'explication, avec les délais réels d'un montage en sept jours.",
+    lead: "Un site pour un charpentier constructeur de Chambéry. L'accueil est une scène 3D : à mesure qu'on descend, la maison sort de terre en six étapes, jusqu'au toit posé. Chaque étape a sa carte d'explication, avec les délais réels d'un montage en sept jours. Plus bas, un mur se monte en coupe, couche par couche.",
     strengths: [
       ['Toute la construction en 3D', "Le visiteur voit l'ordre du chantier au lieu de le lire."],
       ['Des chiffres de chantier', "Sept jours de montage, entraxe des montants, charge de neige de la commune."],
+      ['Un mur en coupe', "Une seconde scène monte un mur couche par couche, de l'ossature au bardage, puis l'éclate."],
       ['Un site complet derrière', "Prestations, réalisations, communes du bassin chambérien, tarifs au m²."],
     ],
   }),

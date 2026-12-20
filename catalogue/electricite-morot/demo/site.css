@@ -1,0 +1,102 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Pathway Extreme";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/pathway-extreme-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Pathway Extreme Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 100.4225%;
+  descent-override: 26.8419%;
+  line-gap-override: 0%;
+  size-adjust: 106.5498%;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/golos-text-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Golos Text Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 90.2654%;
+  descent-override: 20.2637%;
+  line-gap-override: 0%;
+  size-adjust: 108.5687%;
+}
+
+/* Électricité Morot, Dijon : relier les circuits sans croiser. Crème, moutarde, tuiles vernissées de Bourgogne. Pathway Extreme et Golos Text. */
+:root {
+  --bg: #faf6ea; --surface: #fffdf6; --ink: #241c08; --muted: #635a42; --line: #e7dcbf;
+  --accent: #2f6b37; --accent-ink: #fff;
+  --brand: #d6a51f; --brand-ink: #241c08; --brand-muted: #4a3a0c; --brand-line: #b8890f;
+  --f-display: "Pathway Extreme", "Pathway Extreme Fallback", system-ui, sans-serif; --f-text: "Golos Text", "Golos Text Fallback", system-ui, sans-serif;
+  --display-w: 800; --display-ls: -.02em; --display-lh: .98; --radius: 6px; --radius-btn: 6px; --h-height: 74px;
+  --t1: #2f6b37; --t2: #d6a51f; --t3: #a5452a; --t4: #1f1f1f;
+}
+body { font-size: 17px; }
+.site-h { background: var(--surface); border-bottom: 1px solid var(--line); }
+.logo-n { font-family: var(--f-display); font-weight: 800; font-size: 25px; }
+.logo-s { color: var(--t3); font-weight: 600; font-size: 12.5px; }
+.h-tel { background: var(--accent); color: #fff; padding: 10px 14px; border-radius: 6px; font-weight: 600; }
+.btn { font-weight: 700; }
+.lien { color: var(--accent); font-weight: 700; text-underline-offset: 4px; }
+.band .lien { color: var(--ink); }
+.card a { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--t1); }
+.cards li:nth-child(4n + 2) .card a, .cards li:nth-child(4n + 2) a { border-top-color: var(--t2); }
+.cards li:nth-child(4n + 3) a { border-top-color: var(--t3); }
+.cards li:nth-child(4n + 4) a { border-top-color: var(--t4); }
+.card-n { color: var(--t3); font-weight: 700; }
+.card-t { font-family: var(--f-display); font-weight: 800; font-size: 22px; }
+.svc-prix strong { font-family: var(--f-display); font-weight: 800; font-size: 30px; color: var(--accent); }
+.ph.band .svc-prix strong { color: var(--ink); }
+.avis figure { background: var(--surface); border: 1px solid var(--line); }
+.cta { background: var(--accent); color: #fff; border: 0; }
+.cta p { color: #e3f1e3; } .cta .btn { background: var(--brand); border-color: var(--brand); color: var(--ink); } .cta .btn.btn-o { color: #fff; border-color: #fff; background: transparent; }
+.site-f { background: #241c08; }
+
+/* Accueil : le jeu de câblage */
+.mh { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); align-items: center; width: min(100% - 2 * var(--gut), 1280px); margin: 0 auto; padding-block: clamp(28px, 4vw, 64px); }
+.mh-k { color: var(--t3); font-weight: 700; font-size: 14px; margin-bottom: 16px; }
+.mh h1 { font-size: clamp(42px, 5.4vw, 82px); }
+.mh-p { margin-top: 22px; max-width: 44ch; color: var(--muted); font-size: clamp(17px, 1.3vw, 19.5px); }
+.mh-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.circ { background: var(--surface); border: 2px solid var(--ink); border-radius: 10px; padding: clamp(12px, 1.6vw, 20px); box-shadow: 8px 8px 0 var(--brand); }
+.ci-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 10px; font-weight: 700; }
+.ci-ok { font-family: var(--f-display); font-size: 20px; color: var(--accent); }
+.ci-grille { position: relative; display: grid; gap: 4px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ci-grille:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.ci-c { aspect-ratio: 1; background: #f3ecd6; border-radius: 6px; position: relative; }
+.ci-c.tab { background: #2b2b2b; }
+.ci-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ci-svg polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.ci-svg .done { opacity: 1; }
+.ci-pt { position: absolute; display: grid; place-items: center; border-radius: 50%; font: 700 clamp(9px, 1vw, 12px)/1 var(--f-text); color: #fff; text-align: center; pointer-events: none; box-shadow: 0 0 0 3px var(--surface); }
+.ci-pt.tab { border-radius: 4px; }
+.ci-bas { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; }
+.ci-b { min-height: 40px; padding: 0 14px; border: 1.5px solid var(--line); background: transparent; border-radius: 6px; font: 600 14px var(--f-text); color: var(--ink); cursor: pointer; }
+.ci-suiv[hidden] { display: none; }
+.ci-res { margin-top: 10px; color: var(--muted); min-height: 2.8em; font-size: 15.5px; }
+.ci-res strong { color: var(--ink); }
+
+/* Tuiles vernissées en frise */
+.tuiles { height: 54px; background:
+  conic-gradient(from 45deg at 50% 50%, var(--t1) 0 25%, var(--t2) 0 50%, var(--t3) 0 75%, var(--t4) 0) 0 0 / 54px 54px; opacity: .92; }
+
+.regles { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
+.regles-in { width: min(100% - 2 * var(--gut), var(--wrap)); margin: 0 auto; }
+.rg-l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 22px; }
+.rg-l li { border-top: 3px solid var(--ink); padding-top: 14px; }
+.rg-l strong { font-family: var(--f-display); font-size: 23px; display: block; }
+.rg-l p { margin-top: 6px; color: var(--brand-muted); }
+
+.carte--tuiles .carte-vue { border: 2px solid var(--ink); border-radius: 10px; }
+
+@media (max-width: 960px) { .mh { grid-template-columns: minmax(0, 1fr); } .rg-l { grid-template-columns: minmax(0, 1fr); } }

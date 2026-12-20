@@ -92,14 +92,8 @@ h2 { font-size: clamp(26px, 3vw, 42px); }
 .ba-res dt { font-size: 13px; color: var(--muted); }
 .ba-res dd { margin: 0; font: 400 clamp(17px, 1.6vw, 22px)/1.2 var(--f-display); color: var(--brand); }
 
-.etapes-b { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
-.et-in { width: min(100% - 2 * var(--gut), var(--wrap)); margin: 0 auto; }
-.et-l { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
-.et-l span { font: 400 26px/1 var(--f-display); color: #ffc4b5; }
-.et-l strong { display: block; margin-top: 10px; }
-.et-l p { margin-top: 6px; color: var(--brand-muted); font-size: 15px; }
 
 .carte--rade .carte-vue { border-radius: 20px; }
 
-@media (max-width: 1000px) { .ah { grid-template-columns: minmax(0, 1fr); } .et-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .ah { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .ba-res { grid-template-columns: minmax(0, 1fr); } }

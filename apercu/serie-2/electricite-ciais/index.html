@@ -55,15 +55,20 @@
   <ul class="cards cards-presta"><li class="card" data-r><a href="prestations/domotique/"><span class="card-n">01</span><span class="card-t">Domotique et scénarios</span><span class="card-d">Volets, lumières et chauffage pilotés ensemble, d'un bouton ou d'un téléphone.</span><span class="card-p">dès 1&nbsp;900&nbsp;€ TTC</span></a></li><li class="card" data-r><a href="prestations/renovation/"><span class="card-n">02</span><span class="card-t">Rénovation électrique</span><span class="card-d">Maison ou appartement, pièce par pièce, Consuel compris.</span><span class="card-p">dès 90&nbsp;€ TTC le m²</span></a></li><li class="card" data-r><a href="prestations/tableau/"><span class="card-n">03</span><span class="card-t">Tableau électrique</span><span class="card-d">Remplacement complet, différentiels 30 mA, repérage.</span><span class="card-p">dès 1&nbsp;150&nbsp;€ TTC</span></a></li><li class="card" data-r><a href="prestations/eclairage/"><span class="card-n">04</span><span class="card-t">Éclairage intérieur et extérieur</span><span class="card-d">Spots, suspensions, appliques, détecteurs.</span><span class="card-p">dès 65&nbsp;€ TTC le point lumineux</span></a></li><li class="card" data-r><a href="prestations/depannage/"><span class="card-n">05</span><span class="card-t">Dépannage électrique</span><span class="card-d">Plus de courant, disjoncteur qui saute, prise qui chauffe.</span><span class="card-p">dès 89&nbsp;€ TTC</span></a></li><li class="card" data-r><a href="prestations/borne/"><span class="card-n">06</span><span class="card-t">Borne de recharge</span><span class="card-d">Wallbox 7&nbsp;kW posée par un installateur IRVE.</span><span class="card-p">dès 1&nbsp;390&nbsp;€ TTC</span></a></li></ul>
 </section>
 
-<section class="scen band" aria-labelledby="t-scen">
-  <div class="scen-in">
-    <h2 id="t-scen">Les scénarios qu'on règle le plus souvent</h2>
-    <ul class="sc-l">
-      <li data-r><strong>Départ</strong><p>Tout s'éteint, les volets descendent, le chauffage passe à 16&nbsp;°C, l'alarme s'arme.</p></li>
-      <li data-r style="--rd:.08s"><strong>Été, plein sud</strong><p>Les volets du sud descendent à moitié dès que le soleil tape, à partir de 11&nbsp;h.</p></li>
-      <li data-r style="--rd:.16s"><strong>Résidence secondaire</strong><p>Le chauffage repart la veille de l'arrivée, depuis le téléphone.</p></li>
-      <li data-r style="--rd:.24s"><strong>Nuit</strong><p>Une veilleuse dans le couloir, le reste éteint, sans faire le tour des pièces.</p></li>
-    </ul>
+<section class="h3d journee3d band" data-h3d aria-label="Une journée dans l'appartement en 3D, heure par heure, au fil du défilement">
+  <div class="h3d-sticky">
+    <canvas class="h3d-cv" aria-hidden="true"></canvas>
+    <div class="h3d-titre"><h2>Une journée, sans y penser</h2><p>Les scénarios qu'on règle le plus souvent, heure par heure. Faites défiler.</p></div>
+    <div class="h3d-hud" aria-hidden="true"><small>Il est</small><strong data-heure>07:00</strong><span class="h3d-bar"><b data-bar></b></span><small class="h3d-etat" data-etat>Chauffage 20&nbsp;°C · alarme désarmée</small></div>
+    <img class="h3d-secours" src="img/eclairage.webp" alt="Éclairage intérieur d'un appartement" width="1280" height="853" loading="lazy">
+  </div>
+  <div class="h3d-etapes">
+    <article class="h3d-e"><span class="n">7&nbsp;h&nbsp;00</span><h3>Le réveil</h3><p>Les volets de la chambre remontent à moitié, la salle de bain est chauffée depuis 6&nbsp;h&nbsp;30, la cuisine s'allume en douceur.</p></article>
+    <article class="h3d-e"><span class="n">8&nbsp;h&nbsp;30</span><h3>Le départ</h3><p>Un bouton près de la porte&nbsp;: tout s'éteint, le chauffage passe à 16&nbsp;°C, l'alarme s'arme.</p></article>
+    <article class="h3d-e"><span class="n">12&nbsp;h&nbsp;30</span><h3>Été, plein sud</h3><p>Le soleil tape sur le séjour&nbsp;: ses volets descendent à moitié, seuls. Ils remontent à 16&nbsp;h.</p></article>
+    <article class="h3d-e"><span class="n">18&nbsp;h&nbsp;00</span><h3>Le retour</h3><p>Le chauffage est reparti une heure avant. Le badge désarme l'alarme et allume l'entrée.</p></article>
+    <article class="h3d-e"><span class="n">21&nbsp;h&nbsp;30</span><h3>La soirée</h3><p>Les volets descendent à la tombée du jour, le séjour passe en lumière tamisée.</p></article>
+    <article class="h3d-e"><span class="n">23&nbsp;h&nbsp;30</span><h3>La nuit</h3><p>Une veilleuse dans le couloir, le reste éteint, sans faire le tour des pièces.</p></article>
   </div>
 </section>
 

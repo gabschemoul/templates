@@ -88,13 +88,7 @@ body { font-size: 17px; }
 .cf-sw button { width: 38px; height: 38px; border-radius: 50%; border: 2px solid rgba(0, 0, 0, .1); background: var(--c); cursor: pointer; padding: 0; }
 .cf-sw button[aria-checked="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-.rdv { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
-.rdv-in { width: min(100% - 2 * var(--gut), var(--wrap)); margin: 0 auto; }
-.rdv-l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 22px; }
-.rdv-l span { font: 600 46px/1 var(--f-display); color: #ffd2bf; }
-.rdv-l strong { display: block; margin-top: 8px; font-size: 19px; }
-.rdv-l p { margin-top: 6px; color: var(--brand-muted); }
 
 .carte--sauge .carte-vue { border-radius: 14px; }
 
-@media (max-width: 1000px) { .bh { grid-template-columns: minmax(0, 1fr); } .rdv-l { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1000px) { .bh { grid-template-columns: minmax(0, 1fr); } }

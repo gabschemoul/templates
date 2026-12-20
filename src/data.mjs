@@ -13,10 +13,12 @@ export const studio = {
 };
 
 import { serie1 } from './serie1.mjs';
+import { serie2 } from './serie2.mjs';
 
 // series : 'mesure' (dessiné à la main), 'complet' (fabrique : accueil dessiné à la main et site complet) ou 'generateur' (produit par le générateur à deux fichiers)
 // type : 'classique', 'mini-jeu', '3d' ou 'surprise' (filtre du catalogue)
 export const templates = [
+  ...serie2,
   ...serie1,
   {
     slug: 'etxeberri-electricite', src: 'etxeberri-electricite', name: 'Etxeberri Électricité', job: 'Électricien', jobSlug: 'electricien', city: 'Bayonne', series: 'mesure', type: 'classique',
@@ -345,6 +347,12 @@ export const jobs = [
   { slug: 'vitrier', name: 'Vitrier', plural: 'Vitriers' },
   { slug: 'pisciniste', name: 'Pisciniste', plural: 'Piscinistes' },
   { slug: 'ramoneur', name: 'Ramoneur', plural: 'Ramoneurs' },
+  { slug: 'plaquiste', name: 'Plaquiste', plural: 'Plaquistes' },
+  { slug: 'facadier', name: 'Façadier', plural: 'Façadiers' },
+  { slug: 'cuisiniste', name: 'Cuisiniste', plural: 'Cuisinistes' },
+  { slug: 'climaticien', name: 'Climaticien', plural: 'Climaticiens' },
+  { slug: 'poelier', name: 'Poêlier', plural: 'Poêliers' },
+  { slug: 'ebeniste', name: 'Ébéniste', plural: 'Ébénistes' },
 ];
 
 export const types = [

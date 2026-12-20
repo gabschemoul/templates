@@ -1,0 +1,91 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Rokkitt";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/rokkitt-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Rokkitt Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 84.31%;
+  descent-override: 33.0223%;
+  line-gap-override: 0%;
+  size-adjust: 96.9043%;
+}
+@font-face {
+  font-family: "Asap";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/asap-italic-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Asap";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/asap-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Asap Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 94.2032%;
+  descent-override: 21.3823%;
+  line-gap-override: 0%;
+  size-adjust: 99.1474%;
+}
+
+/* Charpentes Faure, Gap : le tenon et la mortaise en 3D. Sapin clair, mélèze brun, bleu du ciel haut-alpin. Rokkitt et Asap. */
+:root {
+  --bg: #f6f1e8; --surface: #fffcf6; --ink: #2b1d12; --muted: #6b5a48; --line: #e6dac6;
+  --accent: #2770b0; --accent-ink: #fff;
+  --brand: #6e4426; --brand-ink: #fbf3e8; --brand-muted: #e6cfb4; --brand-line: #8b6040;
+  --f-display: "Rokkitt", "Rokkitt Fallback", Georgia, serif; --f-text: "Asap", "Asap Fallback", system-ui, sans-serif;
+  --display-w: 700; --display-ls: -.01em; --display-lh: .98; --radius: 3px; --radius-btn: 3px; --h-height: 76px;
+}
+body { font-size: 17px; }
+h1 { font-size: clamp(42px, 5.4vw, 80px); }
+.site-h { background: var(--surface); border-bottom: 1px solid var(--line); }
+.logo-n { font-family: var(--f-display); font-weight: 800; font-size: 28px; color: var(--brand); }
+.logo-s { font-size: 12.5px; }
+.h-tel { background: var(--brand); color: #fff; padding: 10px 14px; border-radius: 3px; font-weight: 600; }
+.btn { font-weight: 700; }
+.lien { color: var(--accent); font-weight: 700; text-underline-offset: 4px; }
+.band .lien { color: #bfe0ff; }
+.card a { background: var(--surface); border: 1px solid var(--line); border-bottom: 4px solid var(--brand); }
+.card a:hover { border-bottom-color: var(--accent); }
+.card-n { color: var(--accent); font-weight: 700; }
+.card-t { font-family: var(--f-display); font-size: 25px; }
+.svc-prix strong { font-family: var(--f-display); font-size: 30px; color: var(--brand); }
+.ph.band .svc-prix strong { color: #fff; }
+.avis figure { background: var(--surface); border: 1px solid var(--line); }
+.cta { background: var(--accent); color: #fff; border: 0; }
+.cta p { color: #e1efff; } .cta .btn { background: #fff; color: var(--accent); border-color: #fff; } .cta .btn.btn-o { color: #fff; border-color: #fff; background: transparent; }
+.site-f { background: #2b1d12; }
+
+/* Accueil : l'assemblage */
+.fh { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 60px); align-items: center; width: min(100% - 2 * var(--gut), 1300px); margin: 0 auto; padding-block: clamp(28px, 4vw, 64px); }
+.fh-k { color: var(--accent); font-weight: 700; font-size: 14px; margin-bottom: 16px; }
+.fh-p { margin-top: 22px; max-width: 44ch; color: var(--muted); font-size: clamp(17px, 1.3vw, 19.5px); }
+.fh-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.assemb { background: var(--surface); border: 1px solid var(--line); padding: clamp(10px, 1.4vw, 16px); }
+.as-vue { position: relative; aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 40%, #fff 0, #efe6d6 70%); overflow: hidden; }
+.as-cv { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.as-lab { position: absolute; left: 0; top: 0; transform: translate(-50%, -140%); background: var(--ink); color: #fff; font: 600 12.5px/1 var(--f-text); padding: 6px 8px; border-radius: 3px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.as-lab::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 8px; height: 8px; background: var(--ink); transform: translateX(-50%) rotate(45deg); }
+.as-lab.on { opacity: 1; }
+.as-secours { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+.assemb.sans-3d .as-secours { display: block; } .assemb.sans-3d .as-cv, .assemb.sans-3d .as-lab { display: none; }
+.as-ctl { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin-top: 12px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.as-ctl input { width: 100%; accent-color: var(--brand); height: 30px; }
+.as-cap { margin-top: 8px; color: var(--muted); min-height: 3em; }
+
+
+.carte--meleze .carte-vue { border: 1px solid var(--line); }
+
+@media (max-width: 960px) { .fh { grid-template-columns: minmax(0, 1fr); } }
