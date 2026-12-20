@@ -1,0 +1,100 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Encode Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url("fonts/encode-sans-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Encode Sans Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 127.1952%;
+  descent-override: 27.1679%;
+  line-gap-override: 0%;
+  size-adjust: 80.9779%;
+}
+
+/* Étanchéité Dufossez, Valenciennes : le toit-terrasse sous l'averse. Béton clair, anthracite chaud, jaune de chantier. Encode Sans (étroite pour les titres). */
+:root {
+  --bg: #eff0ec; --surface: #ffffff; --ink: #1d1b18; --muted: #5a5852; --line: #dcdcd4;
+  --accent: #f0b400; --accent-ink: #1d1b18; --eau: #3d8fd1; --ko: #c8321f;
+  --brand: #2d2a26; --brand-ink: #f4f2ec; --brand-muted: #cbc6ba; --brand-line: #4a463f;
+  --f-display: "Encode Sans", "Encode Sans Fallback", system-ui, sans-serif; --f-text: "Encode Sans", "Encode Sans Fallback", system-ui, sans-serif;
+  --display-w: 800; --display-ls: -.01em; --display-lh: .96; --radius: 3px; --radius-btn: 3px; --h-height: 72px;
+}
+body { font-size: 17px; }
+h1, h2, h3, .logo-n { font-stretch: 75%; }
+h1 { font-size: clamp(44px, 6vw, 92px); }
+h2 { font-size: clamp(34px, 4.2vw, 60px); }
+.site-h { background: var(--surface); border-bottom: 4px solid var(--accent); }
+.logo-n { font-weight: 800; font-size: 28px; text-transform: uppercase; letter-spacing: .01em; }
+.logo-s { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+.nav a { font-weight: 600; font-size: 15px; }
+.h-tel { background: var(--ink); color: var(--accent); padding: 10px 14px; font-weight: 700; }
+.btn { font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 15px; }
+.lien { color: var(--ink); font-weight: 700; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.card a { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--ink); }
+.card a:hover { border-top-color: var(--accent); }
+.card-n { color: var(--muted); font-weight: 700; }
+.svc-prix strong { color: var(--ink); font-size: 36px; font-weight: 800; font-stretch: 75%; background: linear-gradient(transparent 62%, var(--accent) 62%); }
+.ph.band .svc-prix strong { color: var(--accent); background: none; }
+.etapes li::before { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.avis figure { background: var(--surface); border: 1px solid var(--line); }
+.cta { background: var(--surface); border: 1px solid var(--line); border-left: 8px solid var(--accent); }
+.site-f { background: #1a1815; color: #ecebe5; }
+
+/* Accueil : texte et toit-terrasse */
+.dh { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(26px, 4vw, 64px); align-items: center; width: min(100% - 2 * var(--gut), 1320px); margin: 0 auto; padding-block: clamp(28px, 5vw, 72px) clamp(48px, 6vw, 88px); }
+.dh-k { color: var(--muted); font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 18px; }
+.dh h1 { max-width: 15ch; }
+.dh-p { margin-top: 24px; max-width: 46ch; font-size: clamp(17px, 1.3vw, 19.5px); color: var(--muted); }
+.dh-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.toit { background: var(--surface); border: 1px solid var(--line); padding: clamp(14px, 2vw, 22px); }
+.toit svg { width: 100%; height: auto; display: block; background: linear-gradient(#cfd8de, #e8ecee 60%); }
+.pluie svg { background: linear-gradient(#9eaab3, #c9d1d6 60%); transition: background .6s; }
+.tt-maison { fill: #b55d3d; } .tt-acro { fill: #8f8a80; }
+.tt-dalle { fill: #a9a59b; } .tt-plafond { fill: #f3efe7; } .tt-iso { fill: #e8cf6a; } .tt-memb { fill: #2a2826; } .tt-grav { fill: #b9b2a4; }
+.tt-rel { fill: #2a2826; transition: y .2s, height .2s; }
+.tt-eau { fill: var(--eau); fill-opacity: .55; }
+.tt-evac rect { fill: #6f6b63; } .tt-feuilles { fill: #8a6a2a; opacity: 0; transition: opacity .3s; } .bouche .tt-feuilles { opacity: 1; }
+.tt-tp { opacity: 0; transition: opacity .3s; } .avec-tp .tt-tp { opacity: 1; } .tt-tp rect { fill: #6f6b63; }
+.tt-jet { fill: none; stroke: var(--eau); stroke-width: 5; stroke-linecap: round; opacity: 0; stroke-dasharray: 6 8; }
+.jet .tt-jet { opacity: 1; animation: jet .5s linear infinite; }
+@keyframes jet { to { stroke-dashoffset: -14; } }
+.tt-inf { fill: none; stroke: var(--ko); stroke-width: 5; stroke-linecap: round; opacity: 0; stroke-dasharray: 400; stroke-dashoffset: 400; }
+.infiltre .tt-inf { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s ease-in; }
+.tt-goutte { fill: var(--ko); opacity: 0; } .infiltre .tt-goutte { animation: goutte 1s 1.4s ease-in infinite; }
+@keyframes goutte { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(50px); } }
+.tt-cote line { stroke: var(--ink); stroke-width: 2; } .tt-cote text { fill: var(--ink); font: 800 15px var(--f-text); }
+.gt { stroke: #eef3f7; stroke-width: 1.6; opacity: 0; } .pluie .gt { opacity: .9; }
+.tt-ctl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; margin-top: 14px; }
+.tt-r { display: grid; gap: 4px; grid-column: 1 / -1; color: var(--muted); font-size: 15px; } .tt-r b { color: var(--ink); }
+.tt-r input { width: 100%; height: 28px; accent-color: var(--ink); }
+.tt-c { display: flex; gap: 8px; align-items: center; font-size: 15px; min-height: 32px; } .tt-c input { width: 20px; height: 20px; accent-color: var(--ink); }
+.tt-go { grid-column: 2; grid-row: 2 / span 2; min-height: 48px; padding: 0 18px; border: 0; background: var(--accent); color: var(--ink); font: 800 15px var(--f-text); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+.tt-verdict { margin-top: 14px; padding: 12px 14px; border-left: 5px solid var(--line); background: var(--bg); min-height: 4.4em; font-size: 15.5px; }
+.toit.ko .tt-verdict { border-left-color: var(--ko); background: #fbece9; } .toit.ok .tt-verdict { border-left-color: #2f7d4f; background: #edf5ef; }
+
+/* Points singuliers : bande anthracite */
+.points { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
+.pt-in { width: min(100% - 2 * var(--gut), var(--wrap)); margin: 0 auto; }
+.pt-p { margin-top: 14px; color: var(--brand-muted); max-width: 60ch; }
+.pt-l { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 30px); margin-top: 30px; }
+.pt-l li { border-top: 4px solid var(--accent); padding-top: 16px; }
+.pt-l b { font: 800 40px/1 var(--f-display); font-stretch: 75%; color: var(--accent); }
+.pt-l strong { display: block; margin-top: 8px; font-size: 20px; }
+.pt-l p { margin-top: 6px; color: var(--brand-muted); font-size: 15.5px; }
+
+/* Mise en eau */
+.essai { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.es-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.es-txt p { margin-top: 14px; color: var(--muted); }
+
+.carte--bitume .carte-vue { border: 1px solid var(--line); }
+
+@media (max-width: 960px) { .dh, .essai { grid-template-columns: minmax(0, 1fr); } .pt-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .tt-ctl { grid-template-columns: minmax(0, 1fr); } .tt-go { grid-column: 1; grid-row: auto; } .pt-l { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .jet .tt-jet, .infiltre .tt-goutte { animation: none; } .infiltre .tt-inf { transition: none; } }

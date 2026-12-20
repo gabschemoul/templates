@@ -1,0 +1,91 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/source-serif-4-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 102.6332%;
+  descent-override: 33.1874%;
+  line-gap-override: 0%;
+  size-adjust: 100.9419%;
+}
+@font-face {
+  font-family: "Radio Canada";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/radio-canada-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Radio Canada Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 90.4038%;
+  descent-override: 24.3947%;
+  line-gap-override: 0%;
+  size-adjust: 104.531%;
+}
+
+/* Bains Castéra, Agen : la salle de bain composée en 3D. Gris menthe pâle, vert zellige, terre cuite. Source Serif 4 et Radio Canada. */
+:root {
+  --bg: #f1f4f2; --surface: #ffffff; --ink: #1c2422; --muted: #56625e; --line: #dbe3df;
+  --accent: #b5532f; --accent-ink: #fff;
+  --brand: #2d5a4f; --brand-ink: #eef6f2; --brand-muted: #bcd8cd; --brand-line: #467366;
+  --f-display: "Source Serif 4", "Source Serif 4 Fallback", Georgia, serif; --f-text: "Radio Canada", "Radio Canada Fallback", system-ui, sans-serif;
+  --display-w: 600; --display-ls: -.02em; --display-lh: 1; --radius: 14px; --radius-btn: 999px; --h-height: 74px;
+}
+body { font-size: 17px; }
+h1 { font-size: clamp(42px, 5.8vw, 88px); }
+h2 { font-size: clamp(32px, 3.8vw, 54px); }
+.site-h { background: var(--surface); border-bottom: 1px solid var(--line); }
+.logo-n { font-family: var(--f-display); font-weight: 700; font-size: 27px; color: var(--brand); }
+.logo-s { color: var(--accent); font-weight: 600; font-size: 12.5px; }
+.nav a { font-weight: 500; font-size: 15.5px; }
+.h-tel { background: var(--brand); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 600; }
+.btn { font-weight: 600; }
+.lien { color: var(--accent); font-weight: 600; text-underline-offset: 5px; }
+.card a { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.card a:hover { border-color: var(--brand); }
+.card-n { color: var(--accent); font-weight: 600; }
+.svc-prix strong { color: var(--brand); font-family: var(--f-display); font-size: 34px; }
+.ph.band .svc-prix strong { color: #ffd0b8; }
+.etapes li::before { background: var(--brand); color: #fff; border-color: var(--brand); }
+.avis figure { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.cta { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
+.site-f { background: #16231f; color: #e8f0ec; }
+
+/* Accueil : texte et salle de bain 3D */
+.bh { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(26px, 4vw, 60px); align-items: center; width: min(100% - 2 * var(--gut), 1320px); margin: 0 auto; padding-block: clamp(28px, 5vw, 72px) clamp(48px, 6vw, 88px); }
+.bh-k { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 18px; }
+.bh h1 { max-width: 12ch; }
+.bh-p { margin-top: 24px; max-width: 46ch; font-size: clamp(17px, 1.3vw, 19.5px); color: var(--muted); }
+.bh-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.sdb { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(12px, 1.8vw, 18px); display: grid; gap: 12px; box-shadow: 0 30px 60px -44px rgba(20, 50, 40, .5); }
+.sb-vue { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: radial-gradient(circle at 50% 30%, #fbfaf7, #e7ece9); }
+.sb-cv { width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+.sb-secours { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+.sdb.sans-3d .sb-secours { display: block; } .sdb.sans-3d .sb-cv { display: none; }
+.sb-ctl { display: grid; gap: 8px; }
+.sb-g { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; align-items: center; }
+.sb-g > span { font-weight: 600; font-size: 14px; color: var(--muted); }
+.sb-g div { display: flex; flex-wrap: wrap; gap: 6px; }
+.sb-g button { min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 500 14px var(--f-text); cursor: pointer; }
+.sb-g button[aria-checked="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.sb-prix { color: var(--muted); }
+.sb-prix strong { color: var(--accent); font-size: 20px; }
+
+/* Ce qu'on ne voit pas */
+.etanche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.et-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+.et-txt p { margin-top: 14px; color: var(--muted); }
+
+.carte--faience .carte-vue { border-radius: 18px; }
+
+@media (max-width: 960px) { .bh, .etanche { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .sb-g { grid-template-columns: minmax(0, 1fr); gap: 4px; } }

@@ -1,0 +1,91 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Urbanist";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/urbanist-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Urbanist Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 95.9254%;
+  descent-override: 25.2435%;
+  line-gap-override: 0%;
+  size-adjust: 99.0353%;
+}
+
+/* Solaire Peyrache, Valence : huit panneaux et des ombres. Gris olive clair, vert olive, abricot de la Drôme. Urbanist. */
+:root {
+  --bg: #f3f5ef; --surface: #ffffff; --ink: #1f2418; --muted: #5b6150; --line: #dfe3d5;
+  --accent: #b44f10; --accent-ink: #fff; --abricot: #f0a35a;
+  --brand: #3b4a2a; --brand-ink: #f6f7ef; --brand-muted: #cdd6bd; --brand-line: #56663f;
+  --f-display: "Urbanist", "Urbanist Fallback", system-ui, sans-serif; --f-text: "Urbanist", "Urbanist Fallback", system-ui, sans-serif;
+  --display-w: 800; --display-ls: -.035em; --display-lh: .98; --radius: 14px; --radius-btn: 12px; --h-height: 74px;
+}
+body { font-size: 17.5px; }
+h1 { font-size: clamp(46px, 6.2vw, 94px); }
+h2 { font-size: clamp(34px, 4vw, 58px); }
+.site-h { background: var(--surface); border-bottom: 1px solid var(--line); }
+.logo-n { font-weight: 800; font-size: 26px; letter-spacing: -.03em; }
+.logo-s { color: var(--accent); font-weight: 700; font-size: 12.5px; }
+.nav a { font-weight: 600; font-size: 15.5px; }
+.h-tel { background: var(--brand); color: #fff; padding: 10px 14px; border-radius: 12px; font-weight: 700; }
+.btn { font-weight: 700; }
+.lien { color: var(--accent); font-weight: 700; text-underline-offset: 5px; }
+.card a { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.card a:hover { border-color: var(--abricot); }
+.card-n { color: var(--accent); font-weight: 700; }
+.svc-prix strong { color: var(--accent); font-size: 34px; font-weight: 800; }
+.ph.band .svc-prix strong { color: var(--abricot); }
+.etapes li::before { background: var(--brand); color: #fff; border-color: var(--brand); }
+.avis figure { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.cta { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
+.site-f { background: #1d2414; color: #eef1e6; }
+
+/* Accueil : texte et toit */
+.yh { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(26px, 4vw, 60px); align-items: center; width: min(100% - 2 * var(--gut), 1320px); margin: 0 auto; padding-block: clamp(28px, 5vw, 72px) clamp(48px, 6vw, 88px); }
+.yh-k { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 18px; }
+.yh h1 { max-width: 11ch; }
+.yh-p { margin-top: 24px; max-width: 46ch; font-size: clamp(17px, 1.3vw, 19.5px); color: var(--muted); }
+.yh-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.ombre { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(14px, 2vw, 22px); display: grid; gap: 12px; box-shadow: 0 30px 60px -44px rgba(40, 50, 20, .5); }
+.om-tete { display: flex; justify-content: space-between; font-weight: 700; color: var(--muted); }
+.om-heure { color: var(--accent); font-variant-numeric: tabular-nums; }
+.ombre svg { width: 100%; height: auto; display: block; border-radius: 14px; }
+.om-soleil { fill: #ffd25c; filter: drop-shadow(0 0 10px rgba(255, 190, 60, .9)); }
+.om-toit { fill: #b85b3c; } .om-facade { fill: #efe6d6; }
+.cs polygon { fill: rgba(255, 255, 255, .14); stroke: rgba(255, 255, 255, .55); stroke-width: 1.5; stroke-dasharray: 5 4; cursor: pointer; transition: fill .2s; }
+.cs:hover polygon, .cs:focus-visible polygon { fill: rgba(255, 255, 255, .3); stroke: #fff; }
+.cs:focus { outline: none; }
+.cs.on polygon { fill: #233447; stroke: #9fb6cc; stroke-dasharray: none; stroke-width: 2; }
+.cs text { fill: #fff; font: 800 15px var(--f-text); pointer-events: none; }
+.cs.note.faible polygon { stroke: #ff9a7a; stroke-width: 3; }
+.om { fill: rgba(20, 20, 30, .38); }
+.ob-ch { fill: #9b8f80; } .ob-ch2 { fill: #7d7266; }
+.ob-an { stroke: #4a4a4a; stroke-width: 3; stroke-linecap: round; }
+.ob-tronc { fill: #7a6248; } .ob-arbre { fill: #5f8a43; } .ob-arbre2 { fill: #6f9a4f; }
+.om-bas { display: flex; flex-wrap: wrap; gap: 10px; }
+.om-bas .btn { min-height: 46px; padding: 0 18px; font-size: 16px; }
+.om-bas .btn:disabled { opacity: .45; cursor: not-allowed; }
+.om-res { min-height: 4.4em; color: var(--muted); }
+.om-res strong { color: var(--ink); }
+
+/* Chiffres : bande olive */
+.kwh { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
+.kw-in { width: min(100% - 2 * var(--gut), var(--wrap)); margin: 0 auto; }
+.kw-p { margin-top: 14px; color: var(--brand-muted); max-width: 60ch; }
+.kw-l { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); margin-top: 30px; }
+.kw-l li { border-top: 2px solid var(--brand-line); padding-top: 16px; }
+.kw-l strong { display: block; font: 800 clamp(54px, 7vw, 96px)/1 var(--f-display); color: var(--abricot); letter-spacing: -.05em; }
+.kw-l span { display: block; margin-top: 8px; color: var(--brand-muted); font-weight: 600; }
+
+/* L'étude */
+.etude { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+.et-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+.et-txt p { margin-top: 14px; color: var(--muted); }
+
+.carte--soleil .carte-vue { border-radius: 18px; }
+
+@media (max-width: 960px) { .yh, .etude { grid-template-columns: minmax(0, 1fr); } .kw-l { grid-template-columns: minmax(0, 1fr); } }
