@@ -67,7 +67,7 @@
     pager.addEventListener('click', (e) => { const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; st.page = +b.dataset.p; render(true); });
     document.querySelector('[data-reset]').addEventListener('click', () => { Object.assign(st, { type: 'tous', job: 'tous', city: 'tous', page: 1 }); render(); });
     const fromHash = () => {
-      const h = location.hash.slice(1).split('&')[0];
+      const h = ({ 'mini-jeu': 'interactif', surprise: 'immersif' })[location.hash.slice(1).split('&')[0]] || location.hash.slice(1).split('&')[0];
       const pg = (location.hash.match(/page=(\d+)/) || [])[1];
       if (h && [...selJob.options].some((o) => o.value === h)) { st.job = h; st.type = 'tous'; }
       else if (h && [...typeBtns].some((b) => b.dataset.f === h)) { st.type = h; st.job = 'tous'; }

@@ -235,7 +235,7 @@ function build() {
       <h1 class="display xl">Sites vitrines pour <span class="hl">artisans</span></h1>
     </div>
     <div class="hero-side rise">
-      <p class="lead">${t(`${templates.length} sites pour électriciens, plombiers, serruriers, peintres, paysagistes, maçons et autres artisans du bâtiment. Des accueils dessinés un par un, des mini-jeux, de la 3D, et derrière des sites d'environ 25 pages avec une page par commune desservie.`)}</p>
+      <p class="lead">${t(`${templates.length} sites pour électriciens, plombiers, serruriers, peintres, paysagistes, maçons et autres artisans du bâtiment. Des accueils dessinés un par un, des outils interactifs, de la 3D, et derrière des sites d'environ 25 pages avec une page par commune desservie.`)}</p>
       <div class="actions"><a class="btn" href="${root}catalogue/">Voir les ${templates.length} templates</a><a class="btn btn-o" href="${root}contact/">Nous écrire</a></div>
     </div>
   </div>
@@ -306,6 +306,7 @@ ${cta(root)}`,
       <button type="button" data-f="tous" aria-pressed="true">Tous <span>${templates.length}</span></button>
       ${types.map((y) => `<button type="button" data-f="${y.slug}" aria-pressed="false">${t(y.plural)} <span>${templates.filter((x) => x.type === y.slug).length}</span></button>`).join('')}
     </div>
+    <p class="ftypes-leg">${types.filter((y) => y.desc).map((y) => `<b>${t(y.name)}</b> : ${t(y.desc)}`).join(' · ')}</p>
     <div class="filters-row">
       <label class="fsel"><span>Métier</span><select data-k="job"><option value="tous">Tous les métiers</option>${familles.map((f) => `<optgroup label="${esc(f.name)}"><option value="${f.slug}">${t(f.name)}, toute la famille (${nFam(f)})</option>${f.jobs.map((j) => `<option value="${j}">${t(jobOf[j].plural)} (${nJob(j)})</option>`).join('')}</optgroup>`).join('')}</select></label>
       <label class="fsel"><span>Ville</span><select data-k="city"><option value="tous">Toutes les villes</option>${[...new Set(templates.map((x) => x.city))].sort((a, b) => a.localeCompare(b, 'fr')).map((c) => `<option value="${esc(c)}">${t(c)} (${templates.filter((x) => x.city === c).length})</option>`).join('')}</select></label>
@@ -321,7 +322,7 @@ ${cta(root)}`,
 <section class="wrap block">
   ${secHead(1, 'Trois séries', 'Site complet, sur mesure ou générateur')}
   <div class="plain-cards three">
-    <div class="pcard rise"><p class="label">Site complet · ${templates.filter((x) => x.series === 'complet').length} templates</p><h3>Un accueil dessiné, toutes les pages</h3><p>Chaque accueil a son idée, tirée du métier et de la ville : un objet qu'on manipule, un mini-jeu, une scène 3D. Derrière, environ 26 pages : prestations, communes, tarifs, réalisations, avis, questions, contact, carte des communes sur un vrai fond de carte.</p></div>
+    <div class="pcard rise"><p class="label">Site complet · ${templates.filter((x) => x.series === 'complet').length} templates</p><h3>Un accueil dessiné, toutes les pages</h3><p>Chaque accueil a son idée, tirée du métier et de la ville : un objet qu'on manipule, un outil interactif, une scène 3D. Derrière, environ 26 pages : prestations, communes, tarifs, réalisations, avis, questions, contact, carte des communes sur un vrai fond de carte.</p></div>
     <div class="pcard rise"><p class="label">Sur mesure · ${templates.filter((x) => x.series === 'mesure').length} templates</p><h3>Dessinés un par un</h3><p>Chacun a sa palette, ses polices et sa pièce maîtresse : une scène 3D, un plan qu'on annote, une fresque. La plupart tiennent sur une longue page, deux vont jusqu'au site complet avec services, zones, réalisations et devis.</p></div>
     <div class="pcard rise"><p class="label">Générateur · ${templates.filter((x) => x.series === 'generateur').length} templates</p><h3>Deux fichiers, un site</h3><p>Un fichier métier (services, tarifs, FAQ, module interactif) et un fichier client (nom, ville, communes, avis) suffisent à produire un site d'environ 25 pages. Quatre designs au choix.</p></div>
   </div>

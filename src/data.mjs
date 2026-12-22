@@ -17,7 +17,8 @@ import { serie2 } from './serie2.mjs';
 import { serie3 } from './serie3.mjs';
 
 // series : 'mesure' (dessiné à la main), 'complet' (fabrique : accueil dessiné à la main et site complet) ou 'generateur' (produit par le générateur à deux fichiers)
-// type : 'classique', 'mini-jeu', '3d' ou 'surprise' (filtre du catalogue)
+// type : 'classique', 'interactif', '3d' ou 'immersif' (filtre du catalogue). Les séries écrivent encore 'mini-jeu' et 'surprise' : on les renomme à l'export.
+const TYPES_ANCIENS = { 'mini-jeu': 'interactif', surprise: 'immersif' };
 export const templates = [
   ...serie3,
   ...serie2,
@@ -330,7 +331,7 @@ export const templates = [
       ['Une écriture de chantier', "Capitales condensées et étiquettes de plan : le design parle le langage du bâtiment."],
     ],
   },
-];
+].map((x) => ({ ...x, type: TYPES_ANCIENS[x.type] || x.type }));
 
 export const jobs = [
   { slug: 'electricien', name: 'Électricien', plural: 'Électriciens' },
@@ -379,9 +380,9 @@ export const familles = [
 
 export const types = [
   { slug: 'classique', name: 'Classique', plural: 'Classiques' },
-  { slug: 'mini-jeu', name: 'Mini-jeu', plural: 'Avec mini-jeu' },
-  { slug: '3d', name: '3D', plural: 'En 3D' },
-  { slug: 'surprise', name: 'Surprise', plural: 'Surprises' },
+  { slug: 'interactif', name: 'Interactif', plural: 'Interactifs', desc: 'un outil ou un jeu sur l’accueil' },
+  { slug: '3d', name: '3D', plural: '3D', desc: 'une scène en 3D qu’on manipule' },
+  { slug: 'immersif', name: 'Immersif', plural: 'Immersifs', desc: 'toute la page suit une idée' },
 ];
 
 // Ce que contient chaque site
