@@ -1,0 +1,143 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Aleo";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/aleo-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Aleo Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 87.8975%;
+  descent-override: 28.6517%;
+  line-gap-override: 0%;
+  size-adjust: 102.9608%;
+}
+@font-face {
+  font-family: "Kumbh Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/kumbh-sans-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Kumbh Sans Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 94.3939%;
+  descent-override: 24.2994%;
+  line-gap-override: 0%;
+  size-adjust: 104.4907%;
+}
+
+/* Élagage Le Moal, Vannes : héros plein écran, le jeu, puis un tronc qui descend la page avec ses branches à gauche et à droite. Vert très pâle, vert forêt, orange de scie. Aleo et Kumbh Sans. */
+:root {
+  --bg: #f2f5f0; --surface: #ffffff; --ink: #17211b; --muted: #556158; --line: #dce3da;
+  --accent: #b8500f; --accent-ink: #fff; --ok: #2f7d4f; --ko: #c0392b;
+  --brand: #1f3b2d; --brand-ink: #eef4ee; --brand-muted: #b9cdbf; --brand-line: #37574a;
+  --f-display: "Aleo", "Aleo Fallback", Georgia, serif; --f-text: "Kumbh Sans", "Kumbh Sans Fallback", system-ui, sans-serif;
+  --display-w: 700; --display-ls: -.02em; --display-lh: 1; --radius: 10px; --radius-btn: 8px; --h-height: 74px;
+}
+body { font-size: 17px; }
+h1 { font-size: clamp(48px, 7vw, 108px); }
+h2 { font-size: clamp(28px, 3vw, 44px); }
+.site-h { background: var(--surface); border-bottom: 1px solid var(--line); }
+.logo-n { font-family: var(--f-display); font-weight: 700; font-size: 26px; color: var(--brand); }
+.logo-s { color: var(--accent); font-weight: 600; font-size: 12.5px; }
+.h-tel { background: var(--brand); color: #fff; padding: 9px 14px; border-radius: 8px; font-weight: 600; }
+.btn { font-weight: 700; }
+.lien { color: var(--accent); font-weight: 700; text-underline-offset: 4px; }
+.svc-prix strong { color: var(--accent); font-family: var(--f-display); font-size: 36px; }
+.ph.band .svc-prix strong { color: #ffc49e; }
+.etapes li::before { background: var(--brand); color: #fff; border-color: var(--brand); font-family: var(--f-display); }
+.avis figure { background: var(--surface); border: 1px solid var(--line); }
+.cta { background: var(--surface); border: 1px solid var(--line); }
+.site-f { background: #0f1c15; color: #e8f0ea; }
+.p-accueil .site-f { margin-top: 0; }
+
+/* Héros plein écran */
+.hm { --hero-voile: linear-gradient(180deg, rgba(10, 25, 15, .5), rgba(10, 25, 15, .84) 70%); }
+.hm-in { width: min(100% - 2 * var(--gut), var(--wrap)); margin: 0 auto; padding-block: clamp(40px, 8vw, 110px); }
+.hm-k { font-weight: 700; font-size: 15px; letter-spacing: .04em; color: #ffc49e; margin-bottom: 14px; }
+.hm h1 { max-width: 12ch; }
+.hm-p { margin-top: 18px; max-width: 54ch; font-size: clamp(17px, 1.4vw, 20px); color: rgba(255, 255, 255, .9); }
+.hm-b { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; } .hm .btn-o { color: #fff; }
+
+/* Le jeu */
+.jeu { background: var(--brand); color: var(--brand-ink); padding-block: var(--sec); }
+.jeu-in { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(26px, 5vw, 70px); align-items: center; width: min(100% - 2 * var(--gut), var(--wrap)); margin: 0 auto; }
+.jeu-t p { margin-top: 14px; color: var(--brand-muted); }
+.jeu .taille { color: var(--ink); --muted: #556158; }
+
+/* L'arbre : un tronc au centre, des branches de part et d'autre */
+.arbre { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); width: min(100% - 2 * var(--gut), 1240px); margin: 0 auto; padding-block: clamp(60px, 8vw, 110px) 0; }
+.tronc { grid-column: 2; grid-row: 1 / span 6; justify-self: center; width: 70px; border-radius: 30px 30px 0 0; background: linear-gradient(90deg, #4e3524, #7a5639 30%, #8a6446 50%, #6d4b32 70%, #4e3524); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); }
+.tronc::before { content: ""; display: block; height: 100%; background: repeating-linear-gradient(180deg, transparent 0 34px, rgba(0, 0, 0, .16) 34px 37px, transparent 37px 61px); border-radius: inherit; }
+.rameau { position: relative; background: var(--surface); border-radius: 20px; padding: clamp(20px, 2.6vw, 32px); box-shadow: 0 20px 40px -32px rgba(20, 50, 30, .55); margin-bottom: clamp(30px, 4vw, 50px); }
+.ra-g { grid-column: 1; } .ra-d { grid-column: 3; }
+.rameau::before { content: ""; position: absolute; top: 46px; width: 64px; height: 14px; background: #7a5639; border-radius: 7px; }
+.ra-g::before { right: -64px; transform: rotate(-12deg); transform-origin: left; } .ra-d::before { left: -64px; transform: rotate(12deg); transform-origin: right; }
+.rameau::after { content: ""; position: absolute; top: 18px; width: 54px; height: 40px; border-radius: 60% 40% 60% 40%; background: radial-gradient(circle at 40% 40%, #7fb05c, #4f7d3a); opacity: .95; }
+.ra-g::after { right: -40px; } .ra-d::after { left: -40px; }
+.ra-g:nth-of-type(2n) { margin-top: 0; }
+.ra-d { margin-top: clamp(80px, 10vw, 140px); }
+.rameau h2 { margin-bottom: 14px; }
+.rameau p + p { margin-top: 10px; } .rameau > p { color: var(--muted); } .rameau > p:last-child { color: inherit; margin-top: 16px; }
+.rameau figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 16px; }
+.rameau .co-fig { margin: 4px 0 16px; }
+.rameau .re-liste li { grid-template-columns: 110px minmax(0, 1fr); } .rameau .re-liste .re-tx { grid-column: 1 / -1; grid-row: auto; }
+.rameau .pr-acc { margin-top: 18px; }
+
+/* Les racines : carte et devis au pied de l'arbre */
+.racines { position: relative; background: #e3ebe0; padding-block: clamp(56px, 7vw, 100px); }
+.racines::before { content: ""; position: absolute; left: 50%; top: 0; width: 70px; height: 60px; transform: translateX(-50%); background: linear-gradient(90deg, #4e3524, #7a5639 50%, #4e3524); clip-path: polygon(20% 0, 80% 0, 100% 100%, 70% 60%, 50% 100%, 30% 60%, 0 100%); }
+.rc-devis { background: var(--brand); color: var(--brand-ink); --muted: var(--brand-muted); }
+.rc-devis::before { display: none; }
+.rc-in { width: min(100% - 2 * var(--gut), var(--wrap)); margin: 0 auto; }
+.rc-p { color: var(--muted); margin: 10px 0 24px; max-width: 60ch; }
+.rc-g { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(26px, 5vw, 70px); align-items: start; }
+.rc-devis .devis { background: var(--surface); color: var(--ink); padding: clamp(18px, 2.4vw, 28px); border-radius: 18px; --ink: #17211b; --muted: #556158; --line: #dce3da; }
+.carte--golfe .carte-vue { border-radius: 16px; }
+
+/* Le jeu de taille (repris) */
+.taille { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(14px, 2vw, 22px); display: grid; gap: 12px; box-shadow: 0 30px 60px -44px rgba(20, 50, 30, .5); }
+.tl-jauge { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; font-weight: 600; color: var(--muted); font-size: 15px; }
+.tl-barre { position: relative; height: 12px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.tl-barre b { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ok); border-radius: 6px; transition: width .4s, background .3s; }
+.tl-lim { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 3px; background: var(--ink); }
+.trop .tl-barre b { background: var(--ko); }
+.tl-jauge strong { color: var(--ink); font-size: 18px; min-width: 3.4ch; text-align: right; }
+.taille svg { width: 100%; height: auto; display: block; border-radius: 12px; background: linear-gradient(#d8e8f0, #f1f5f0 80%); }
+.el-sol { fill: #7fa05a; } .el-toit { fill: #4c5a66; } .el-mur { fill: #ece3d6; } .el-fen { fill: #9fb7c8; } .el-tronc { fill: #6d4c33; }
+.br { cursor: pointer; }
+.br:focus { outline: none; }
+.br-bois { fill: none; stroke: #6d4c33; stroke-linecap: round; transition: stroke .2s; }
+.br.morte .br-bois, .br-brin { stroke: #a39d94; } .br-brin { stroke-width: 3; stroke-linecap: round; }
+.br-hit { fill: none; stroke: transparent; stroke-width: 28; stroke-linecap: round; pointer-events: stroke; transition: stroke .2s; }
+.br:hover .br-hit, .br:focus-visible .br-hit { stroke: rgba(184, 80, 15, .22); }
+.br:hover .br-bois, .br:focus-visible .br-bois { stroke: var(--accent); }
+.fe { opacity: .96; } .f0 { fill: #4f7d3a; } .f1 { fill: #5f8f45; } .f2 { fill: #71a253; }
+.br.coupe { animation: chute 1s cubic-bezier(.5, 0, .9, .6) forwards; transform-box: fill-box; transform-origin: 0 50%; pointer-events: none; }
+@keyframes chute { 30% { opacity: 1; } to { transform: translateY(240px) rotate(30deg); opacity: 0; } }
+.br.indice .br-hit { stroke: rgba(240, 180, 0, .5); }
+.tl-msg { min-height: 3.6em; font-weight: 600; color: var(--muted); }
+.tl-msg.ok { color: var(--ok); } .tl-msg.ko { color: var(--ko); }
+.tl-bas { display: flex; flex-wrap: wrap; gap: 10px; }
+.tl-bas .btn { min-height: 44px; padding: 0 18px; font-size: 15.5px; }
+
+.co-fig { background: #f3efe6; border-radius: 14px; padding: 14px; }
+.co-fig svg { width: 100%; height: auto; display: block; }
+.co-tronc, .co-branche { fill: #8a6a4c; } .co-ride { fill: none; stroke: #5b412c; stroke-width: 4; stroke-linecap: round; }
+.co-coupe { stroke-width: 4; stroke-dasharray: 7 5; } .co-coupe.ok { stroke: #2f7d4f; } .co-coupe.ko { stroke: #c0392b; }
+.co-t { font: 700 13px var(--f-text); } .co-t.ok { fill: #2f7d4f; } .co-t.ko { fill: #c0392b; }
+
+@media (max-width: 900px) {
+  .jeu-in, .rc-g { grid-template-columns: minmax(0, 1fr); }
+  .arbre { grid-template-columns: 34px minmax(0, 1fr); }
+  .tronc { grid-column: 1; width: 22px; }
+  .ra-g, .ra-d { grid-column: 2; margin-top: 0; }
+  .rameau::before { left: -26px !important; right: auto !important; width: 28px; transform: none; }
+  .rameau::after { display: none; }
+}

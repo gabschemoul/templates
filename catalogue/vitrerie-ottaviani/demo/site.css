@@ -1,0 +1,145 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "DM Serif Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/dm-serif-display-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "DM Serif Display Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 103.5537%;
+  descent-override: 33.485%;
+  line-gap-override: 0%;
+  size-adjust: 100.0447%;
+}
+@font-face {
+  font-family: "Mukta";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/mukta-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Mukta Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 119.9416%;
+  descent-override: 56.4681%;
+  line-gap-override: 0%;
+  size-adjust: 94.2125%;
+}
+@font-face {
+  font-family: "Mukta";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/mukta-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Vitrerie Ottaviani, Cannes : une vitrine qu'on longe : sept vitres en défilement horizontal, puis la carte et le devis. Blanc lumière, bleu de mer, jaune mimosa. DM Serif Display et Mukta. */
+:root {
+  --bg: #f5f7f7; --surface: #ffffff; --ink: #13262b; --muted: #50626a; --line: #dbe3e5;
+  --accent: #1b5e7a; --accent-ink: #fff; --ok: #2f7d4f; --ko: #c0392b; --verre: #a9d8e6;
+  --brand: #f2c230; --brand-ink: #1b1a14; --brand-muted: #4a3f12; --brand-line: #d3a51c;
+  --f-display: "DM Serif Display", "DM Serif Display Fallback", Georgia, serif; --f-text: "Mukta", "Mukta Fallback", system-ui, sans-serif;
+  --display-w: 400; --display-ls: -.01em; --display-lh: 1; --radius: 6px; --radius-btn: 6px; --h-height: 74px;
+}
+body { font-size: 18px; }
+h1 { font-size: clamp(46px, 6vw, 92px); }
+h2 { font-size: clamp(32px, 3.4vw, 50px); }
+.site-h { background: var(--surface); border-bottom: 1px solid var(--line); }
+.logo-n { font-family: var(--f-display); font-size: 27px; }
+.logo-s { color: var(--accent); font-weight: 600; font-size: 12.5px; }
+.h-tel { color: var(--accent); }
+.btn { font-weight: 600; }
+.lien { color: var(--accent); font-weight: 600; text-underline-offset: 4px; }
+.card a { background: var(--surface); border: 1px solid var(--line); }
+.card-n { color: var(--accent); }
+.svc-prix strong { color: var(--accent); font-family: var(--f-display); font-size: 36px; }
+.ph.band .svc-prix strong { color: var(--accent); }
+.etapes li::before { background: var(--brand); color: var(--ink); border-color: var(--brand); }
+.avis figure { background: var(--surface); border: 1px solid var(--line); }
+.cta { background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--brand); }
+.site-f { background: #0e1f24; color: #e6f0f2; }
+.fv-geant .fg-nom { color: var(--brand); }
+
+/* La vitrine : chaque section est une vitre, posée dans un cadre */
+.hz { position: relative; background: #e9f1f3; }
+.hz-vue { overflow: hidden; }
+.hz-piste { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.vitre { position: relative; isolation: isolate; padding: clamp(40px, 6vw, 80px) var(--gut); border-bottom: 14px solid #8a5a35; background: linear-gradient(115deg, rgba(255, 255, 255, .9), rgba(234, 246, 250, .85) 40%, rgba(255, 255, 255, .95) 41%, rgba(240, 248, 251, .9)); }
+.vitre::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .55) 31%, transparent 36%, transparent 60%, rgba(255, 255, 255, .4) 61%, transparent 63%); }
+.vi-k, .vi-n { font: 600 14.5px var(--f-text); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.vi-p { color: var(--muted); margin: 14px 0 24px; max-width: 52ch; }
+.vi-b { display: flex; flex-wrap: wrap; gap: 10px; }
+.vi-suite { display: none; }
+.v-h { background: var(--brand); --muted: #4a3f12; }
+.v-h::after { display: none; }
+.v-h h1 { max-width: 11ch; }
+.vi-lien { margin-top: 18px; }
+.at-g { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.at-l { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.at-l li { display: grid; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--line); } .at-l strong { font: 400 23px/1.1 var(--f-display); } .at-l span { color: var(--muted); font-size: 16px; }
+.at-g figure img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; }
+.v-suquet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center; }
+.v-suquet figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.v-suquet p + p { margin-top: 10px; } .v-suquet p { color: var(--muted); } .v-suquet p:last-child { color: inherit; }
+.v-avis { background: var(--accent); color: #fff; --muted: #cfe6ee; } .v-avis .lien { color: var(--brand); } .v-avis .vi-n { color: var(--brand); }
+.hz-prog { display: none; }
+
+/* Sur grand écran, la piste défile de côté */
+.hz.hz-on .hz-vue { position: sticky; top: var(--h-height); height: calc(100svh - var(--h-height)); }
+.hz.hz-on .hz-piste { display: flex; height: 100%; width: max-content; will-change: transform; }
+.hz.hz-on .vitre { flex: none; width: min(82vw, 1100px); height: 100%; overflow-y: auto; border-bottom: 0; border-right: 16px solid #8a5a35; display: flex; flex-direction: column; justify-content: center; padding: 40px clamp(30px, 4vw, 70px); }
+.hz.hz-on .v-h { width: min(70vw, 900px); }
+.hz.hz-on .v-jeu { width: min(96vw, 1260px); display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); gap: 40px; align-items: center; }
+.hz.hz-on .v-jeu .cote { max-height: 100%; overflow: auto; }
+.hz.hz-on .v-jeu .cote svg { max-height: 44vh; }
+.hz.hz-on .v-suquet { display: grid; width: min(90vw, 1180px); }
+.hz.hz-on .v-presta .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hz.hz-on .v-real { width: min(96vw, 1260px); }
+.hz.hz-on .v-real .real-img img { aspect-ratio: 16 / 10; }
+.hz.hz-on .vi-suite { display: block; margin-top: 40px; font-weight: 600; }
+.hz.hz-on .vi-suite::after { content: " →"; }
+.hz.hz-on .hz-prog { display: flex; align-items: center; gap: 14px; position: absolute; left: var(--gut); right: var(--gut); bottom: 16px; font-size: 14px; font-weight: 600; color: var(--accent); pointer-events: none; }
+.hz-bar { flex: 1; height: 3px; background: rgba(27, 94, 122, .2); } .hz-bar b { display: block; height: 100%; width: 0; background: var(--accent); }
+
+.fin { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 70px); }
+.fin-p { color: var(--muted); margin: 12px 0 22px; } .fin-h2 { font-size: clamp(28px, 2.8vw, 40px); margin-bottom: 18px; }
+.carte--verre .carte-vue { border-radius: 6px; }
+
+/* Le jeu de mesure (repris) */
+.cote { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(14px, 2vw, 22px); display: grid; gap: 10px; box-shadow: 0 30px 60px -44px rgba(15, 50, 65, .5); }
+.ct-tete { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-weight: 600; color: var(--muted); font-size: 15.5px; }
+.cote svg { width: 100%; max-height: 420px; height: auto; display: block; border-radius: 10px; }
+.ct-mur { fill: #efe3cf; } .ct-cadre { fill: #8a5a35; stroke: #6c4425; stroke-width: 3; }
+.ct-feuil { fill: #5e3c22; } .ct-jour { fill: #d7ecf3; }
+.mt { stroke: var(--ko); stroke-width: 2.5; marker-start: none; stroke-dasharray: 2 0; animation: trace .45s ease-out; }
+@keyframes trace { from { opacity: 0; } to { opacity: 1; } }
+.mt-t { fill: var(--ko); font: 700 16px var(--f-text); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.ct-vitre { fill: var(--verre); fill-opacity: .7; stroke: #6fb6cc; stroke-width: 2; }
+.ct-vitre.grand, .ct-vitre.juste { stroke: var(--ko); stroke-width: 3; }
+.ct-vitre.petit { stroke: #e08a00; stroke-width: 3; }
+.ct-vitre.entre { animation: entre .7s cubic-bezier(.2, .8, .2, 1) both; }
+.ct-vitre.grand.entre, .ct-vitre.juste.entre { animation: bute .9s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes entre { from { transform: translateY(-260px); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes bute { 0% { transform: translateY(-260px); } 70% { transform: translateY(var(--y)); } 80% { transform: translateY(calc(var(--y) - 6px)); } 100% { transform: translateY(var(--y)); } }
+.ct-mes { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; align-items: center; }
+.ct-l { font-weight: 600; font-size: 15.5px; } .ct-l small { font-weight: 400; color: var(--muted); }
+.ct-b, .ct-c { display: flex; flex-wrap: wrap; gap: 6px; }
+.ct-b button, .ct-c button { min-height: 40px; padding: 0 13px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 600 15px var(--f-text); cursor: pointer; }
+.ct-b button[aria-pressed="true"] { background: #fdecea; border-color: var(--ko); color: var(--ko); }
+.ct-c button { border-color: var(--accent); color: var(--accent); background: #fff; font-variant-numeric: tabular-nums; }
+.ct-c button:disabled { opacity: .5; cursor: default; }
+.ct-choix { display: grid; gap: 6px; }
+.ct-choix[hidden] { display: none; }
+.ct-msg { min-height: 3.4em; font-weight: 600; color: var(--muted); }
+.ct-msg.ok { color: var(--ok); } .ct-msg.ko { color: var(--ko); }
+.ct-suiv { justify-self: start; min-height: 42px; padding: 0 18px; font-size: 15.5px; }
+.ct-suiv[hidden] { display: none; }
+
+@media (max-width: 999px) { .at-g, .v-suquet, .fin { grid-template-columns: minmax(0, 1fr); } }

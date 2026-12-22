@@ -14,10 +14,12 @@ export const studio = {
 
 import { serie1 } from './serie1.mjs';
 import { serie2 } from './serie2.mjs';
+import { serie3 } from './serie3.mjs';
 
 // series : 'mesure' (dessiné à la main), 'complet' (fabrique : accueil dessiné à la main et site complet) ou 'generateur' (produit par le générateur à deux fichiers)
 // type : 'classique', 'mini-jeu', '3d' ou 'surprise' (filtre du catalogue)
 export const templates = [
+  ...serie3,
   ...serie2,
   ...serie1,
   {
@@ -353,6 +355,16 @@ export const jobs = [
   { slug: 'climaticien', name: 'Climaticien', plural: 'Climaticiens' },
   { slug: 'poelier', name: 'Poêlier', plural: 'Poêliers' },
   { slug: 'ebeniste', name: 'Ébéniste', plural: 'Ébénistes' },
+  { slug: 'tailleur-pierre', name: 'Tailleur de pierre', plural: 'Tailleurs de pierre' },
+  { slug: 'parqueteur', name: 'Parqueteur', plural: 'Parqueteurs' },
+  { slug: 'metallier', name: 'Métallier', plural: 'Métalliers' },
+  { slug: 'etancheur', name: 'Étancheur', plural: 'Étancheurs' },
+  { slug: 'solaire', name: 'Installateur solaire', plural: 'Installateurs solaires' },
+  { slug: 'elagueur', name: 'Élagueur', plural: 'Élagueurs' },
+  { slug: 'isolation', name: 'Isolation', plural: 'Isolation' },
+  { slug: 'storiste', name: 'Storiste', plural: 'Storistes' },
+  { slug: 'portes-garage', name: 'Portes de garage', plural: 'Portes de garage' },
+  { slug: 'foreur', name: 'Foreur', plural: 'Foreurs' },
 ];
 
 export const types = [

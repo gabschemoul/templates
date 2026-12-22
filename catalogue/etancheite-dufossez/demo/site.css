@@ -1,0 +1,108 @@
+/* Polices auto-hébergées (sous-ensemble latin). Généré par tools/fonts.mjs. */
+@font-face {
+  font-family: "Encode Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url("fonts/encode-sans-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Encode Sans Fallback";
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 127.1952%;
+  descent-override: 27.1679%;
+  line-gap-override: 0%;
+  size-adjust: 80.9779%;
+}
+
+/* Étanchéité Dufossez, Valenciennes : écran partagé : le toit-terrasse reste fixe à gauche pendant qu'on lit à droite. Béton clair, anthracite chaud, jaune de chantier. Encode Sans (étroite pour les titres). */
+:root {
+  --bg: #eff0ec; --surface: #ffffff; --ink: #1d1b18; --muted: #5a5852; --line: #dcdcd4;
+  --accent: #f0b400; --accent-ink: #1d1b18; --eau: #3d8fd1; --ko: #c8321f;
+  --brand: #2d2a26; --brand-ink: #f4f2ec; --brand-muted: #cbc6ba; --brand-line: #4a463f;
+  --f-display: "Encode Sans", "Encode Sans Fallback", system-ui, sans-serif; --f-text: "Encode Sans", "Encode Sans Fallback", system-ui, sans-serif;
+  --display-w: 800; --display-ls: -.01em; --display-lh: .96; --radius: 3px; --radius-btn: 3px; --h-height: 72px;
+}
+body { font-size: 17px; }
+h1, h2, h3, .logo-n { font-stretch: 75%; }
+h1 { font-size: clamp(44px, 6vw, 92px); }
+h2 { font-size: clamp(34px, 4.2vw, 60px); }
+.site-h { background: var(--surface); border-bottom: 1px solid var(--line); }
+.logo-n { font-weight: 800; font-size: 25px; letter-spacing: -.01em; }
+.logo-s { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+.h-tel { background: var(--accent); color: var(--ink); padding: 10px 14px; font-weight: 800; }
+.hv-plein .nav { background: var(--brand); } .hv-plein .nav a { color: #fff; } .hv-plein .nav a:hover { color: var(--accent); }
+body.menu-open .site-h { background: var(--brand); color: #fff; } body.menu-open .logo-s { color: var(--accent); }
+.btn { font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+.btn:not(.btn-o) { background: var(--ink); border-color: var(--ink); color: #fff; }
+.lien { color: var(--ink); font-weight: 700; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.svc-prix strong { font-size: 36px; font-weight: 800; font-stretch: 75%; }
+.ph.band .svc-prix strong, .phv-regle .svc-prix strong { color: var(--ink); background: var(--accent); padding: 0 8px; }
+.etapes li::before { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.avis figure { background: var(--surface); border: 1px solid var(--line); }
+.cta { background: var(--surface); border: 1px solid var(--line); border-top: 8px solid var(--accent); }
+.site-f { background: var(--brand); color: var(--brand-ink); }
+.p-accueil .site-f { margin-top: 0; }
+
+/* L'écran partagé */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sp-g { position: sticky; top: var(--h-height); height: calc(100svh - var(--h-height)); display: grid; place-items: center; padding: clamp(16px, 2.4vw, 34px); background: #d7dee2; background-image: linear-gradient(#c8d1d6 1px, transparent 1px), linear-gradient(90deg, #c8d1d6 1px, transparent 1px); background-size: 40px 40px; border-right: 6px solid var(--accent); }
+.toit { width: min(100%, 620px); max-height: 100%; overflow: auto; background: var(--surface); padding: clamp(12px, 1.6vw, 20px); box-shadow: 0 30px 60px -36px rgba(20, 20, 20, .55); }
+.tt-k { font: 800 13px var(--f-text); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 10px; }
+.toit svg { width: 100%; height: auto; display: block; background: linear-gradient(#cfd8de, #e8ecee 60%); }
+.sp-d { min-width: 0; }
+.sp-intro, .sp-s { padding: clamp(40px, 6vw, 90px) clamp(20px, 4vw, 70px); border-bottom: 1px solid var(--line); }
+.sp-intro { background: var(--accent); padding-top: clamp(50px, 7vw, 110px); }
+.sp-k { font: 800 14px var(--f-text); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px; }
+.sp-intro h1 { font-size: clamp(42px, 4.8vw, 78px); }
+.sp-intro .sp-p { color: #3b3528; } .sp-intro .btn:not(.btn-o) { background: var(--ink); }
+.sp-p { margin: 14px 0 24px; color: var(--muted); max-width: 56ch; }
+.sp-b { display: flex; flex-wrap: wrap; gap: 10px; }
+.sp-s h2 { font-size: clamp(32px, 3.4vw, 52px); }
+.sp-lien { margin-top: 20px; }
+.points { background: var(--brand); color: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); }
+.pt-l { display: grid; gap: 4px; }
+.pt-l li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 2px 14px; padding: 14px; border-left: 4px solid transparent; cursor: default; transition: background .25s, border-color .25s; }
+.pt-l li:hover, .pt-l li:focus-within { background: rgba(255, 255, 255, .06); border-left-color: var(--accent); }
+.pt-l b { grid-row: span 2; font: 800 40px/1 var(--f-display); font-stretch: 75%; color: var(--accent); }
+.pt-l strong { font-size: 20px; } .pt-l p { color: var(--brand-muted); font-size: 15.5px; }
+.sp-d .pr-tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.essai figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 24px; }
+.essai p + p { margin-top: 12px; } .essai p { color: var(--muted); } .essai p:last-child { color: inherit; }
+.sp-d .avis-list { columns: 2 260px; }
+.sp-d .re-liste li { grid-template-columns: 130px minmax(0, 1fr); } .sp-d .re-liste .re-tx { grid-column: 1 / -1; grid-row: auto; }
+.toit.hl-rel .tt-rel, .toit.hl-evac .tt-evac rect, .toit.hl-tp .tt-acro { fill: var(--ko); }
+.carte--bitume .carte-vue { border-radius: 3px; }
+
+/* Le toit (repris) */
+.toit svg { width: 100%; height: auto; display: block; background: linear-gradient(#cfd8de, #e8ecee 60%); }
+.pluie svg { background: linear-gradient(#9eaab3, #c9d1d6 60%); transition: background .6s; }
+.tt-maison { fill: #b55d3d; } .tt-acro { fill: #8f8a80; }
+.tt-dalle { fill: #a9a59b; } .tt-plafond { fill: #f3efe7; } .tt-iso { fill: #e8cf6a; } .tt-memb { fill: #2a2826; } .tt-grav { fill: #b9b2a4; }
+.tt-rel { fill: #2a2826; transition: y .2s, height .2s; }
+.tt-eau { fill: var(--eau); fill-opacity: .55; }
+.tt-evac rect { fill: #6f6b63; } .tt-feuilles { fill: #8a6a2a; opacity: 0; transition: opacity .3s; } .bouche .tt-feuilles { opacity: 1; }
+.tt-tp { opacity: 0; transition: opacity .3s; } .avec-tp .tt-tp { opacity: 1; } .tt-tp rect { fill: #6f6b63; }
+.tt-jet { fill: none; stroke: var(--eau); stroke-width: 5; stroke-linecap: round; opacity: 0; stroke-dasharray: 6 8; }
+.jet .tt-jet { opacity: 1; animation: jet .5s linear infinite; }
+@keyframes jet { to { stroke-dashoffset: -14; } }
+.tt-inf { fill: none; stroke: var(--ko); stroke-width: 5; stroke-linecap: round; opacity: 0; stroke-dasharray: 400; stroke-dashoffset: 400; }
+.infiltre .tt-inf { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s ease-in; }
+.tt-goutte { fill: var(--ko); opacity: 0; } .infiltre .tt-goutte { animation: goutte 1s 1.4s ease-in infinite; }
+@keyframes goutte { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(50px); } }
+.tt-cote line { stroke: var(--ink); stroke-width: 2; } .tt-cote text { fill: var(--ink); font: 800 15px var(--f-text); }
+.gt { stroke: #eef3f7; stroke-width: 1.6; opacity: 0; } .pluie .gt { opacity: .9; }
+.tt-ctl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; margin-top: 14px; }
+.tt-r { display: grid; gap: 4px; grid-column: 1 / -1; color: var(--muted); font-size: 15px; } .tt-r b { color: var(--ink); }
+.tt-r input { width: 100%; height: 28px; accent-color: var(--ink); }
+.tt-c { display: flex; gap: 8px; align-items: center; font-size: 15px; min-height: 32px; } .tt-c input { width: 20px; height: 20px; accent-color: var(--ink); }
+.tt-go { grid-column: 2; grid-row: 2 / span 2; min-height: 48px; padding: 0 18px; border: 0; background: var(--accent); color: var(--ink); font: 800 15px var(--f-text); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+.tt-verdict { margin-top: 14px; padding: 12px 14px; border-left: 5px solid var(--line); background: var(--bg); min-height: 4.4em; font-size: 15.5px; }
+.toit.ko .tt-verdict { border-left-color: var(--ko); background: #fbece9; } .toit.ok .tt-verdict { border-left-color: #2f7d4f; background: #edf5ef; }
+
+
+@media (max-width: 960px) { .split { grid-template-columns: minmax(0, 1fr); } .sp-g { position: static; height: auto; border-right: 0; border-bottom: 6px solid var(--accent); } .sp-intro { order: -1; } .sp-d { display: contents; } }
+@media (max-width: 560px) { .sp-d .pr-tuiles { grid-template-columns: minmax(0, 1fr); } }
+.band .btn:not(.btn-o) { background: var(--accent); border-color: var(--accent); color: #1d1b18; }
