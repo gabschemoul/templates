@@ -8,7 +8,7 @@
 <meta name="description" content="Atelier de serrurerie à Compiègne. Verrières d'intérieur, portes coulissantes, vérandas et serres en acier, verre clair, cannelé, dépoli, martelé ou armé.…">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Plein jour">
 <meta property="og:title" content="Plein jour : verrières en acier et vérandas à Compiègne"><meta property="og:description" content="Atelier de serrurerie à Compiègne. Verrières d'intérieur, portes coulissantes, vérandas et serres en acier, verre clair, cannelé, dépoli, martelé ou armé.…"><meta property="og:image" content="https://www.plein-jour-compiegne.fr/img/og.webp">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1b171c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/funnel-display-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/nu.css">
@@ -37,30 +37,107 @@
   </div>
 </section>
 
-<section class="devis-v" data-devis aria-labelledby="t-d">
+<section class="jour" data-jour aria-label="Une journée de lumière">
+  <div class="jo-s">
+    <p class="jo-h" data-heure aria-hidden="true">8&nbsp;h&nbsp;10</p>
+    <div class="jo-t">
+      <p data-mom><b>8&nbsp;h, le soleil entre dans le séjour.</b> La cuisine est juste derrière. On y allume le plafonnier pour trouver le café.</p>
+      <p data-mom><b>Midi, avec une verrière.</b> Il traverse. On prépare à manger sans allumer, et on surveille les devoirs du coin de l'œil.</p>
+      <p data-mom><b>17&nbsp;h, il arrive au fond du couloir.</b> Il n'y était jamais allé. Vous verrez que c'est là qu'il y a le plus de poussière.</p>
+      <p data-mom><b>21&nbsp;h, c'est la lampe du salon qui prend le relais.</b> Une verrière marche dans les deux sens.</p>
+    </div>
+    <video class="ombre" muted loop playsinline preload="none" poster="med/fenetre.jpg" data-video data-ombre aria-hidden="true" tabindex="-1"><source src="med/fenetre.mp4" type="video/mp4"></video>
+    <i class="lampe" data-lampe aria-hidden="true"></i>
+  </div>
+</section>
+
+<section class="nua" data-nua>
+  <h2>Cinq verres, la même danseuse</h2>
+  <canvas data-cv4 aria-hidden="true"></canvas>
+  <ol class="nua-l">
+    <li><h3>Clair</h3><p>Laisse passer 90&nbsp;% de la lumière, et tous les regards.</p><p class="nu-p">compris</p></li>
+    <li><h3>Cannelé</h3><p>84&nbsp;%. Les gens deviennent des rayures. Le préféré des salles de bain.</p><p class="nu-p">+ 12&nbsp;%</p></li>
+    <li><h3>Dépoli</h3><p>78&nbsp;%. Une lumière sans ombre, très douce le matin.</p><p class="nu-p">+ 6&nbsp;%</p></li>
+    <li><h3>Martelé</h3><p>80&nbsp;%. Il cache bien les traces de doigts, donc bien les enfants.</p><p class="nu-p">+ 10&nbsp;%</p></li>
+    <li><h3>Armé</h3><p>82&nbsp;%. Un grillage est pris dedans. S'il casse, il reste debout.</p><p class="nu-p">+ 15&nbsp;%</p></li>
+  </ol>
+</section>
+
+<section class="dev" data-devis aria-labelledby="t-d">
+  <canvas data-cv2 aria-hidden="true"></canvas>
   <form class="dv" onsubmit="return false">
-    <h2 id="t-d" class="sr">Estimer votre verrière</h2>
-    <p class="dv-t">Une verrière de <label><span class="sr">Largeur</span><output data-ol>2,40&nbsp;m</output></label> sur <label><span class="sr">Hauteur</span><output data-oh>1,20&nbsp;m</output></label>, en verre <select data-verre aria-label="Verre"><option value="1">cannelé</option><option value="0">clair</option><option value="2">dépoli</option><option value="3">martelé</option><option value="4">armé</option></select>, <select data-porte aria-label="Porte"><option value="0">sans porte</option><option value="1">avec une porte</option></select>.</p>
-    <div class="dv-r"><label>Largeur<input type="range" min="100" max="400" step="10" value="240" data-l></label><label>Hauteur<input type="range" min="90" max="220" step="5" value="120" data-hh></label></div>
+    <h2 id="t-d" class="dv-t">Une verrière de <output data-ol>2,40&nbsp;m</output> sur <output data-oh>1,20&nbsp;m</output>, en verre <select data-verre aria-label="Verre"><option value="1">cannelé</option><option value="0">clair</option><option value="2">dépoli</option><option value="3">martelé</option><option value="4">armé</option></select> et <select data-porte aria-label="Porte"><option value="0">sans porte</option><option value="1">avec une porte</option></select></h2>
+    <div class="dv-r"><label>Largeur<input type="range" min="100" max="400" step="10" value="240" data-l></label><label>Hauteur<input type="range" min="90" max="220" step="5" value="120" data-hh></label>
+      <fieldset class="dv-c"><legend>Acier</legend><button type="button" data-acier="0" aria-pressed="true" style="--c:#1b171c"><span>noir</span></button><button type="button" data-acier="1" aria-pressed="false" style="--c:#1d4a3a"><span>vert bouteille</span></button><button type="button" data-acier="2" aria-pressed="false" style="--c:#8f2f1f"><span>minium</span></button><button type="button" data-acier="3" aria-pressed="false" style="--c:#efe6d6"><span>ivoire</span></button></fieldset></div>
+    <div class="dv-p"><p class="dv-n"><strong data-prix aria-live="polite">3&nbsp;710&nbsp;€</strong><span>TTC, posée. À dix pour cent près, on vient mesurer avant de s'engager.</span></p><p data-detail></p><p><a href="contact/">Envoyer ces mesures à Agathe</a></p></div>
   </form>
-  <div class="dv-g"><p class="dv-p"><strong data-prix aria-live="polite">3&nbsp;710&nbsp;€</strong><span>Environ, TTC, posée. On vient mesurer avant de s'engager.</span></p><canvas data-cv2 aria-hidden="true"></canvas></div>
 </section>
 
-<section class="soude">
-  <img src="img/soudeur.webp" alt="Un soudeur masqué au travail dans la lumière d'un atelier" width="2200" height="1467" loading="lazy" data-glisse>
-  <p>Vingt soudures par verrière. Si vous en trouvez une, on revient la poncer.</p>
+<section class="forge">
+  <img src="img/atelier.webp" alt="Un soudeur masqué, gants rouges, devant les grandes fenêtres de l'atelier" width="2400" height="1350" loading="lazy" data-glisse>
+  <h2>Vingt soudures par verrière. Si vous en trouvez une, on revient la poncer.</h2>
+  <ol>
+    <li><b>1<sup>re</sup> semaine</b>Agathe vient mesurer, avec un sac de verres. Vous les tenez devant la fenêtre.</li>
+    <li><b>2<sup>e</sup></b>Pascal coupe et soude, à plat, sur un marbre de six mètres.</li>
+    <li><b>3<sup>e</sup></b>L'acier part au four, 200 degrés, la peinture fond et ne s'écaille plus.</li>
+    <li><b>4<sup>e</sup></b>Le verre arrive de Thourotte, dix kilomètres.</li>
+    <li><b>5<sup>e</sup></b>On pose en un jour. Yanis passe l'aspirateur.</li>
+  </ol>
 </section>
 
-<section class="serres">
-  <img src="img/serre.webp" alt="Verrière d'une grande serre ancienne au-dessus des arbres" width="1500" height="2000" loading="lazy">
-  <div><p class="se-t">On répare aussi les vieilles serres. Celles-là ont tenu cent ans sans nous, on essaie de faire aussi bien.</p><img src="img/vert.webp" alt="Une porte de serre en fer entourée de plantes tropicales" width="1300" height="1950" loading="lazy"><p><a href="prestations/serre/">Serres et marquises</a></p></div>
+<section class="vit">
+  <h2>Posé chez vous</h2>
+  <ul class="vi">
+    <li class="v1"><figure><img src="img/serre.webp" alt="Grande serre ancienne, palmiers sous la verrière" width="1800" height="2401" loading="lazy"></figure><p><b>Le jardin d'hiver, Pierrefonds</b>Une serre de 1896 mangée par le lierre. Deux cent dix verres remplacés, le palmier n'a pas bougé. 38&nbsp;400&nbsp;€</p></li>
+    <li class="v2"><figure><img src="img/bureau.webp" alt="Cloison d'acier et de verre, une pièce éclairée derrière" width="1800" height="1200" loading="lazy"></figure><p><b>Le bureau sans fenêtre, Compiègne</b>Il en a une maintenant, celle du voisin de couloir. 6&nbsp;200&nbsp;€</p></li>
+    <li class="v3"><figure><img src="img/orangerie.webp" alt="Porte vitrée d'une orangerie et grandes feuilles, au soleil couchant" width="1300" height="1950" loading="lazy"></figure><p><b>L'orangerie, Choisy-au-Bac</b>La porte ferme pour la première fois depuis les années soixante. 3&nbsp;650&nbsp;€</p></li>
+    <li class="v4"><figure><img src="img/carreaux.webp" alt="Fenêtre à petits carreaux, buée dorée" width="1300" height="1950" loading="lazy"></figure><p><b>Les petits carreaux, Rethondes</b>Six vitres, dont quatre d'origine. On a gardé les bulles. 740&nbsp;€</p></li>
+  </ul>
+  <p class="vi-a"><a href="realisations/">Les chantiers racontés en entier</a></p>
 </section>
 
-<section class="dit"><blockquote><p>La lumière arrive jusqu'à l'évier. On voit surtout la poussière, mais quel bonheur.</p></blockquote><p>Bénédicte V., Compiègne. <a href="avis/">Les soixante autres avis</a></p></section>
+<section class="nous">
+  <video class="nous-v" muted loop playsinline preload="none" poster="med/dore.jpg" data-video aria-hidden="true" tabindex="-1"><source src="med/dore.mp4" type="video/mp4"></video>
+  <p class="nous-t"><b>Agathe</b> mesure et dessine. <b>Pascal</b> soude, ponce, repasse la main dessus et reponce. <b>Yanis</b> porte des vitres de soixante kilos en parlant d'autre chose.</p>
+  <p class="nous-a"><a href="entreprise/">L'atelier est au bord de l'Oise, dans un ancien hangar à bateaux.</a></p>
+</section>
 
-<section class="fin" data-fin>
+<section class="dit">
+  <video class="ombre" muted loop playsinline preload="none" poster="med/fenetre.jpg" data-video aria-hidden="true" tabindex="-1"><source src="med/fenetre.mp4" type="video/mp4"></video>
+  <blockquote class="dit-1"><p>La lumière arrive jusqu'à l'évier. On voit surtout la poussière, mais quel bonheur.</p><footer>Bénédicte V., Compiègne</footer></blockquote>
+  <div class="dit-g">
+    <blockquote><p>La porte s'arrête où on la laisse. Je l'ouvre et je la ferme pour rien.</p><footer>Marc L., Margny-lès-Compiègne</footer></blockquote>
+    <blockquote><p>Ils ont numéroté deux cent dix carreaux. Ils n'en ont cassé qu'un, et ils nous ont appelés pour le dire.</p><footer>François et Odile, Pierrefonds</footer></blockquote>
+    <p class="dit-n"><b>4,8</b><a href="avis/">61 avis Google</a></p>
+  </div>
+</section>
+
+<section class="prix">
+  <img src="img/persienne.webp" alt="Lumière dorée à travers des persiennes, dans l'angle d'une pièce" width="1800" height="2401" loading="lazy" data-glisse>
+  <div>
+    <h2>Combien ça coûte</h2>
+    <ul>
+      <li><a href="prestations/verriere/"><span>Verrière d'intérieur</span><b>dès 1&nbsp;150&nbsp;€ le m²</b></a></li>
+      <li><a href="prestations/porte/"><span>Porte coulissante</span><b>dès 1&nbsp;480&nbsp;€</b></a></li>
+      <li><a href="prestations/veranda/"><span>Véranda en acier</span><b>dès 1&nbsp;900&nbsp;€ le m²</b></a></li>
+      <li><a href="prestations/serre/"><span>Vieille serre, marquise</span><b>dès 320&nbsp;€ le m²</b></a></li>
+      <li><a href="prestations/garde-corps/"><span>Garde-corps</span><b>dès 290&nbsp;€ le mètre</b></a></li>
+      <li><a href="prestations/soudure/"><span>Une soudure</span><b>dès 120&nbsp;€</b></a></li>
+    </ul>
+    <p>Pose et TVA comprises. <a href="tarifs/">Le détail des prix</a></p>
+  </div>
+</section>
+
+<section class="fin" data-fin id="contact">
+  <div class="fin-f"><h2>On vient mesurer, avec le sac de verres.</h2><form class="devis f-phrase" action="merci/" method="get" novalidate data-form>
+  <p class="fp">Bonjour, je m'appelle <label><span class="sr">Nom</span><input name="nom" autocomplete="name" required placeholder="votre nom" size="12"></label>, on peut me joindre au <label><span class="sr">Téléphone</span><input name="tel" type="tel" autocomplete="tel" required placeholder="06 ..." size="11"></label>. J'habite <label><span class="sr">Commune</span><input name="commune" list="dl-communes" autocomplete="address-level2" placeholder="la commune" size="12"></label> et j'aurais besoin de vous pour <label><span class="sr">Demande</span><select name="sujet"><option>Verrière d'intérieur</option><option>Porte coulissante ou battante</option><option>Véranda en acier</option><option>Vieilles serres et marquises</option><option>Garde-corps et rampes</option><option>Une soudure, une réparation</option><option>Autre demande</option></select></label>.</p>
+  <label class="f"><span>Un détail à ajouter&nbsp;? (facultatif)</span><textarea name="message" rows="3" placeholder="Garde-corps, escalier, verrière ou portail, dimensions approximatives, intérieur ou extérieur, finition souhaitée (brut, peint, thermolaqué)…"></textarea></label>
+  <datalist id="dl-communes"><option value="Compiègne"><option value="Margny-lès-Compiègne"><option value="Venette"><option value="Lacroix-Saint-Ouen"><option value="Choisy-au-Bac"><option value="Clairoix"><option value="Jaux"><option value="Pierrefonds"><option value="Thourotte"><option value="Rethondes"></datalist>
+  <p class="f-err" role="alert" hidden>Indiquez au moins votre nom et un numéro de téléphone.</p>
+  <div class="f-end"><button class="btn" type="submit">Envoyer la demande</button><p class="f-note">Réponse dans la journée ouvrée. Vos coordonnées servent uniquement à vous répondre.</p></div>
+</form></div>
   <a class="fin-t" href="tel:+33353014822"><canvas data-cv3 aria-hidden="true"></canvas><span class="n" data-num><span>03 53 01</span> <span>48 22</span></span></a>
-  <footer><p>Plein jour, 9 rue du Port-à-Bateaux, 60200 Compiègne<br>Le samedi sur rendez-vous, on sort tous les verres.</p><p><a href="contact/">Écrire</a><a href="prestations/">Ce qu'on fabrique</a><a href="secteur/">Secteur</a><a href="questions/">Questions</a><a href="mentions-legales/">Mentions légales</a><a href="confidentialite/">Confidentialité</a></p></footer>
+  <footer><p>Plein jour, 9 rue du Port-à-Bateaux, 60200 Compiègne<br>Le samedi sur rendez-vous, on sort tous les verres.</p><p>On pose à <a href="secteur/compiegne/">Compiègne</a>, <a href="secteur/margny-les-compiegne/">Margny</a>, <a href="secteur/choisy-au-bac/">Choisy-au-Bac</a>, <a href="secteur/pierrefonds/">Pierrefonds</a>, <a href="secteur/rethondes/">Rethondes</a> et <a href="secteur/">seize kilomètres autour</a></p><p class="fin-l"><a href="questions/">Questions</a><a href="mentions-legales/">Mentions légales</a><a href="confidentialite/">Confidentialité</a></p></footer>
 </section>
 
 </main>

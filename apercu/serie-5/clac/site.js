@@ -2,9 +2,12 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], H = document.documentElement, doux = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), part = (p, a, b) => borne((p - a) / (b - a)), lisse = (x) => x * x * (3 - 2 * x);
-  let lenis = null; if (window.Lenis && !doux) lenis = new Lenis({ lerp: .11, wheelMultiplier: .9 });
-  let hy = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - hy) > 6) { H.classList.toggle('h-cache', y > hy && y > innerHeight * .8 && !document.body.classList.contains('menu-open')); hy = y; } }, { passive: true });
+  let lenis = null; if (window.Lenis && !doux && matchMedia('(pointer: fine)').matches) lenis = new Lenis({ lerp: .11, wheelMultiplier: .9 });
+  let hy = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - hy) > 6) { H.classList.toggle('h-cache', y > hy && y > innerHeight * .8 && !document.body.classList.contains('menu-open')); H.classList.toggle('h-pose', y > (innerHeight * (document.querySelector('[data-chambre]') ? 4.2 : .7))); hy = y; } }, { passive: true });
+  const vo = new IntersectionObserver((E) => E.forEach((e) => { const v = e.target; if (e.isIntersecting && !doux) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '15%' }); $$('[data-video]').forEach((v) => vo.observe(v));
   const ch = $('[data-chambre]');
+  // pages intérieures : la photo de l'entrée s'allume, et on peut l'éteindre
+  $$('[data-allume]').forEach((b) => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.closest('.ph').classList.toggle('eteint', !on); }));
   if (!ch) { if (lenis) requestAnimationFrame(function f(t) { lenis.raf(t); requestAnimationFrame(f); }); return; }
 
   // le bruit : deux chocs secs et la boîte derrière la cloison qui résonne
@@ -45,6 +48,32 @@
   const pa = $('[data-partir]'), et = $('[data-eteindre]');
   et.addEventListener('click', () => { const on = et.getAttribute('aria-pressed') !== 'true'; et.setAttribute('aria-pressed', on); fen.v = on ? 1 : 0; pa.classList.toggle('nuit', !on); clac(); reveille(); });
 
+  // ---------- la maison : cinq étages, un seul d'allumé ----------
+  const ma = $('[data-maison]'), etages = $$('[data-etage]'); let etage = -1;
+  const maison = () => { const r = ma.getBoundingClientRect(), i = r.top > innerHeight * .5 ? -1 : Math.min(4, Math.floor(borne(-r.top / (r.height - innerHeight)) * 5)); if (i !== etage) { etage = i; etages.forEach((e, k) => e.classList.toggle('on', k === i)); } };
+  etages.forEach((e, k) => $('button', e).addEventListener('click', () => { const y = ma.getBoundingClientRect().top + scrollY + (ma.offsetHeight - innerHeight) * (k + .5) / 5; clac(.6); if (lenis) lenis.scrollTo(y, { duration: .8 }); else scrollTo({ top: y, behavior: doux ? 'auto' : 'smooth' }); }));
+
+  // ---------- le tableau : la marche à suivre quand ça saute ----------
+  const ta = $('[data-tableau]'), dj = $$('[data-dj]'), pas = $$('[data-pas]'); let etatT = '';
+  const tableau = () => {
+    const r = ta.getBoundingClientRect(), k = borne(-r.top / (r.height - innerHeight)), e = k < .12 ? 0 : k < .27 ? 1 : k < .39 ? 2 : k < .66 ? 3 : k < .77 ? 4 : 5, n = e === 3 ? Math.floor(part(k, .40, .64) * 11.99) : 0, cle = e + '/' + n; if (cle === etatT) return; etatT = cle;
+    pas.forEach((x, i) => x.classList.toggle('on', i === e)); dj.forEach((d, i) => { const on = e === 0 || (e === 2 && i === 0) || (e === 3 && i <= n) || (e === 5 && i < 12); d.classList.toggle('on', on); d.classList.toggle('lui', e >= 4 && i === 12); });
+  };
+
+  // ---------- ce qui pend au plafond : un peu d'air quand on défile ----------
+  const pe = $('[data-pend]'), pends = $$('li', pe).map((el, i) => ({ el, a: 0, v: 0, k: 26 + i * 7 })); let sy = scrollY;
+  const pendule = (dt) => { const f = borne((scrollY - sy) / Math.max(dt, .008) / 2600, -1, 1); sy = scrollY; pends.forEach((q, i) => { q.v += (-q.k * q.a - 1.5 * q.v + f * (i % 2 ? 34 : -30)) * dt; q.a = borne(q.a + q.v * dt, -5, 5); q.el.style.transform = Math.abs(q.a) < .004 ? '' : `rotate(${q.a.toFixed(3)}deg)`; }); };
+
+  // ---------- combien : une vraie lampe par lampe demandée ----------
+  const co = $('[data-combien]'), boite = $('[data-lampes]'), PRIX = { lampe: 65, prise: 65, variateur: 95 }, fr = (n) => n.toLocaleString('fr-FR').replace(/[\s\u202f]/g, '\u00a0');
+  for (let i = 0; i < 9; i++) { const im = new Image(420, 873); im.src = 'med/lampe.webp'; im.alt = ''; im.style.setProperty('--h', ['8', '-13', '2', '-20', '12', '-7', '-24', '5', '-15'][i] + '%'); im.style.setProperty('--i', i); boite.append(im); }
+  const calcule = () => {
+    let t = 0, n = 0; $$('.pas', co).forEach((p) => { const v = +p.dataset.v, k = p.dataset.n; t += v * PRIX[k]; n += v; $('output', p).textContent = v; $(`[data-mot=${k}]`, co).textContent = k + (v > 1 ? 's' : ''); $$('button', p).forEach((b, i) => { b.disabled = i ? v >= 9 : v <= 0; }); if (k === 'lampe') { [...boite.children].forEach((im, i) => im.classList.toggle('on', i < v)); boite.style.setProperty('--n', Math.max(1, v)); co.style.setProperty('--lum', (v / 9).toFixed(2)); } });
+    const rem = n >= 6 ? Math.round(t * .1) : 0, tb = +$('[data-tab]').value; t += -rem + (tb === 1 ? 1150 : 0); $('[data-total]').textContent = fr(t) + '\u00a0€';
+    $('[data-dit]').textContent = !t ? 'Zéro. On aime bien votre maison.' : [rem ? `Tout le même jour, donc dix pour cent de moins (${fr(rem)}\u00a0€).` : 'Prix posé, TTC.', tb === 1 ? 'Un tableau neuf avec ses étiquettes est compté, 1\u00a0150\u00a0€.' : tb === 0 ? 'On jette un œil au tableau en passant, c’est offert.' : 'Le tableau est neuf, on n’y touche pas.'].join(' ');
+  };
+  co.addEventListener('click', (e) => { const b = e.target.closest('.pas button'); if (!b) return; const p = b.parentElement, s = b === p.firstElementChild ? -1 : 1; p.dataset.v = borne(+p.dataset.v + s, 0, 9); if (p.dataset.n === 'lampe') clac(.6); calcule(); }); $('[data-tab]').addEventListener('input', calcule); calcule();
+
   const vu = (e) => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
   let der = 0, court = false; const reveille = () => { if (!court) { court = true; der = performance.now(); requestAnimationFrame(tour); } };
   const tour = (t) => {
@@ -55,6 +84,7 @@
       tiroirs.forEach((e, i) => e.classList.toggle('on', i === phase && (phase !== 0 || allume))); murs.forEach((e, i) => e.classList.toggle('on', i === phase));
       if (L) { if (phase >= 0 && ecrite !== phase) { voile = Math.max(0, voile - dt * 6); if (!voile) ecrit(phase); } else voile = borne(voile + dt * (phase < 0 ? -6 : 3)); cadre(); L.rend({ uL: l, uB: b, uV: voile, uK: courant, uEncre: [.98, .87, .68] }); }
     } else H.style.setProperty('--jour', 1);
+    if (vu(ma)) maison(); if (vu(ta)) tableau(); if (vu(pe)) pendule(dt); else sy = scrollY;
     if (G && vu(gl)) { globesVa(); cadreG(); G.rend({ uI: fils.map((f) => f.va(dt)) }); }
     if (M && vu(pa)) { if (M.w / M.h > 1.02) { const e = M.h * 1.36 / M.s[1]; M.c = [1 - M.w / e / M.s[0] / 2, .47, e]; } else { const e = M.w * 1.05 / M.s[0]; M.c = [.52, .36, e]; } M.rend({ uL: fen.va(dt) }); }
     requestAnimationFrame(tour);
