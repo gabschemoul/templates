@@ -367,6 +367,16 @@ export const jobs = [
   { slug: 'foreur', name: 'Foreur', plural: 'Foreurs' },
 ];
 
+// Les métiers rangés en six familles : la page d'accueil, le pied de page et le filtre du catalogue les présentent ainsi.
+export const familles = [
+  { slug: 'eau-chauffage', name: 'Eau et chauffage', jobs: ['plombier', 'chauffagiste', 'climaticien', 'poelier', 'ramoneur'] },
+  { slug: 'electricite-energie', name: 'Électricité et énergie', jobs: ['electricien', 'solaire', 'isolation'] },
+  { slug: 'gros-oeuvre', name: 'Gros œuvre et toiture', jobs: ['macon', 'constructeur', 'charpentier', 'couvreur', 'etancheur', 'facadier', 'tailleur-pierre'] },
+  { slug: 'interieur', name: 'Intérieur et finitions', jobs: ['renovation', 'plaquiste', 'peintre', 'carreleur', 'parqueteur', 'cuisiniste'] },
+  { slug: 'menuiserie', name: 'Bois, métal et fermetures', jobs: ['menuisier', 'ebeniste', 'metallier', 'vitrier', 'serrurier', 'storiste', 'portes-garage'] },
+  { slug: 'exterieur', name: 'Jardin et extérieur', jobs: ['paysagiste', 'elagueur', 'pisciniste', 'foreur'] },
+];
+
 export const types = [
   { slug: 'classique', name: 'Classique', plural: 'Classiques' },
   { slug: 'mini-jeu', name: 'Mini-jeu', plural: 'Avec mini-jeu' },

@@ -121,12 +121,19 @@ a.row:hover .k { color: var(--blue); }
 .pills .tag { font-size: 12px; padding: 8px 13px; }
 
 /* Liste géante */
-.biglist li { border-top: 2px solid var(--ink); }
-.biglist li:last-child { border-bottom: 2px solid var(--ink); }
-.biglist a { display: flex; align-items: flex-start; gap: 10px; font: 400 clamp(44px, 8vw, 112px)/1.2 var(--display); text-transform: uppercase; text-decoration: none; padding: 16px 0 6px; transition: color .15s, padding .25s; }
-.biglist a.hl { color: var(--blue); }
-.biglist a:hover { color: var(--blue); padding-left: 16px; }
-.biglist sup { font: 500 14px/1 var(--mono); margin-top: .5em; }
+/* Les métiers en six familles */
+.fam { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--side); }
+.fam > li { border-top: 2px solid var(--ink); padding: 14px 0 28px; }
+.fam-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-decoration: none; }
+.fam-n { font: 400 clamp(30px, 2.8vw, 42px)/1.05 var(--display); text-transform: uppercase; transition: color .15s; }
+.fam-h:hover .fam-n { color: var(--blue); }
+.fam-c { flex: none; font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--soft); }
+.fam-j { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.fam-j a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--hair); border-radius: 999px; text-decoration: none; font-size: 15px; transition: border-color .15s, color .15s; }
+.fam-j a:hover { border-color: var(--blue); color: var(--blue); }
+.fam-j span { font: 500 11.5px/1 var(--mono); color: var(--soft); }
+@media (max-width: 1000px) { .fam { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .fam { grid-template-columns: minmax(0, 1fr); } .fam > li { padding-bottom: 18px; } .fam-j { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--side)); padding-right: var(--side); } .fam-j::-webkit-scrollbar { display: none; } .fam-j li { flex: none; } }
 
 /* Étapes */
 .points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; }

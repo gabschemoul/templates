@@ -32,7 +32,7 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) burger.click(); });
   }
 
-  // Catalogue : filtres (type, métier, ville) et pagination. #electricien ou #3d dans l'adresse présélectionne un filtre.
+  // Catalogue : filtres (type, métier ou famille, ville) et pagination. #electricien, #eau-chauffage ou #3d dans l'adresse présélectionne un filtre.
   const box = document.querySelector('.filtres');
   if (box) {
     const grid = document.getElementById('grille');
@@ -45,7 +45,7 @@
     const render = (scroll) => {
       typeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === st.type)));
       selJob.value = st.job; selCity.value = st.city;
-      const ok = cards.filter((c) => (st.type === 'tous' || c.dataset.type === st.type) && (st.job === 'tous' || c.dataset.job === st.job) && (st.city === 'tous' || c.dataset.city === st.city));
+      const ok = cards.filter((c) => (st.type === 'tous' || c.dataset.type === st.type) && (st.job === 'tous' || c.dataset.job === st.job || c.dataset.fam === st.job) && (st.city === 'tous' || c.dataset.city === st.city));
       const pages = Math.max(1, Math.ceil(ok.length / per));
       st.page = Math.min(st.page, pages);
       const show = new Set(ok.slice((st.page - 1) * per, st.page * per));

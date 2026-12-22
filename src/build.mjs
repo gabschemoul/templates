@@ -4,7 +4,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, CONTACT_EMAIL, FORM_ACTION, studio, templates, jobs, types, contents, steps, faq } from './data.mjs';
+import { SITE, CONTACT_EMAIL, FORM_ACTION, studio, templates, jobs, types, contents, steps, faq, familles } from './data.mjs';
+// chaque métier appartient à une famille : sinon il disparaîtrait de l'accueil et du filtre
+const sansFamille = jobs.filter((j) => !familles.some((f) => f.jobs.includes(j.slug)));
+if (sansFamille.length) throw new Error('Métier sans famille : ' + sansFamille.map((j) => j.slug).join(', '));
+const jobOf = Object.fromEntries(jobs.map((j) => [j.slug, j]));
+const famOf = (slug) => familles.find((f) => f.jobs.includes(slug));
+const nJob = (slug) => templates.filter((x) => x.jobSlug === slug).length;
+const nFam = (f) => templates.filter((x) => f.jobs.includes(x.jobSlug)).length;
 import { articles } from './blog.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -149,8 +156,8 @@ ${body(root)}
       <p>${t(studio.about)}</p>
     </div>
     <div>
-      <p class="label on-dark">Templates par métier</p>
-      <ul>${jobs.map((j) => `<li><a href="${root}catalogue/#${j.slug}">${t(j.plural)} <span class="n">${templates.filter((x) => x.jobSlug === j.slug).length}</span></a></li>`).join('')}</ul>
+      <p class="label on-dark">Templates par famille</p>
+      <ul>${familles.map((f) => `<li><a href="${root}catalogue/#${f.slug}">${t(f.name)} <span class="n">${nFam(f)}</span></a></li>`).join('')}</ul>
     </div>
     <div>
       <p class="label on-dark">Le site</p>
@@ -176,7 +183,7 @@ const secHead = (n, lab, title, lead = '') => `<div class="sec-head rise">${labe
 const tags = (x, info) => `<div class="tags"><span class="tag">${t(serie(x))}</span>${x.type !== 'classique' ? `<span class="tag tag-${x.type}">${t(typeName(x))}</span>` : ''}<span class="tag">${info[x.slug].total} page${info[x.slug].total > 1 ? 's' : ''}</span></div>`;
 
 function card(x, root, info, h = 'h3') {
-  return `<a class="tcard rise" href="${root}catalogue/${x.slug}/" data-job="${x.jobSlug}" data-type="${x.type}" data-city="${esc(x.city)}">
+  return `<a class="tcard rise" href="${root}catalogue/${x.slug}/" data-job="${x.jobSlug}" data-fam="${famOf(x.jobSlug).slug}" data-type="${x.type}" data-city="${esc(x.city)}">
   <span class="shot"><img src="${root}assets/img/${x.slug}-s.webp" srcset="${root}assets/img/${x.slug}-s.webp 720w, ${root}assets/img/${x.slug}-d.webp 1200w" sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 440px" alt="Page d'accueil du template ${esc(x.name)} sur ordinateur" width="1200" height="750" loading="lazy" decoding="async"><img class="phone" src="${root}assets/img/${x.slug}-ms.webp" alt="" width="195" height="422" loading="lazy" decoding="async"></span>
   <span class="label">${t(x.job)} · ${t(x.city)}</span>
   <${h} class="cname">${t(x.name)}</${h}>
@@ -258,11 +265,8 @@ function build() {
 </section>
 
 <section class="wrap block">
-  ${secHead(3, 'Les métiers', `${jobs.length} métiers, et d'autres à venir`)}
-  <ul class="biglist">${jobs.map((j, i) => {
-    const n = templates.filter((x) => x.jobSlug === j.slug).length;
-    return `<li class="rise"><a href="${root}catalogue/#${j.slug}"${i === 0 ? ' class="hl"' : ''}>${t(j.plural)}<sup>${n}</sup></a></li>`;
-  }).join('')}</ul>
+  ${secHead(3, 'Les métiers', `${jobs.length} métiers en six familles`)}
+  <ul class="fam">${familles.map((f) => `<li class="rise"><a class="fam-h" href="${root}catalogue/#${f.slug}"><span class="fam-n">${t(f.name)}</span><span class="fam-c">${nFam(f)} templates</span></a><ul class="fam-j">${f.jobs.map((j) => `<li><a href="${root}catalogue/#${j}">${t(jobOf[j].plural)}<span>${nJob(j)}</span></a></li>`).join('')}</ul></li>`).join('')}</ul>
   <p class="note rise">Votre métier n'y est pas ? Un template se transpose : un chauffagiste peut partir du plombier, un plâtrier du peintre.</p>
 </section>
 
@@ -303,7 +307,7 @@ ${cta(root)}`,
       ${types.map((y) => `<button type="button" data-f="${y.slug}" aria-pressed="false">${t(y.plural)} <span>${templates.filter((x) => x.type === y.slug).length}</span></button>`).join('')}
     </div>
     <div class="filters-row">
-      <label class="fsel"><span>Métier</span><select data-k="job"><option value="tous">Tous les métiers</option>${jobs.map((j) => `<option value="${j.slug}">${t(j.plural)} (${templates.filter((x) => x.jobSlug === j.slug).length})</option>`).join('')}</select></label>
+      <label class="fsel"><span>Métier</span><select data-k="job"><option value="tous">Tous les métiers</option>${familles.map((f) => `<optgroup label="${esc(f.name)}"><option value="${f.slug}">${t(f.name)}, toute la famille (${nFam(f)})</option>${f.jobs.map((j) => `<option value="${j}">${t(jobOf[j].plural)} (${nJob(j)})</option>`).join('')}</optgroup>`).join('')}</select></label>
       <label class="fsel"><span>Ville</span><select data-k="city"><option value="tous">Toutes les villes</option>${[...new Set(templates.map((x) => x.city))].sort((a, b) => a.localeCompare(b, 'fr')).map((c) => `<option value="${esc(c)}">${t(c)} (${templates.filter((x) => x.city === c).length})</option>`).join('')}</select></label>
       <p class="fcount" aria-live="polite"><span data-n>${templates.length}</span> templates</p>
     </div>
