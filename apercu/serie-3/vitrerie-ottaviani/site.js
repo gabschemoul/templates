@@ -60,3 +60,39 @@
   suiv.addEventListener('click', () => { if (i < F.length - 1) i++; else { i = 0; score = 0; scEl.textContent = '0 vitre posée'; } charge(); });
   charge();
 })();
+
+// La vitrine horizontale : le défilement vertical fait avancer la piste de côté, sur grand écran seulement.
+(() => {
+  const sec = document.querySelector('[data-hz]'); if (!sec) return;
+  const vue = sec.querySelector('.hz-vue'), piste = sec.querySelector('.hz-piste'), bar = sec.querySelector('[data-hzbar]'), num = sec.querySelector('[data-hzn]');
+  const vitres = [...piste.children];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const grand = matchMedia('(min-width: 1000px) and (min-height: 640px)');
+  let actif = false, course = 0;
+  const mesure = () => {
+    actif = grand.matches && !reduce;
+    sec.classList.toggle('hz-on', actif);
+    if (!actif) { sec.style.height = ''; piste.style.transform = ''; return; }
+    course = Math.max(0, piste.scrollWidth - vue.clientWidth);
+    sec.style.height = (course + vue.clientHeight) + 'px';
+    maj();
+  };
+  const maj = () => {
+    if (!actif) return;
+    const r = sec.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, sec.offsetHeight - vue.clientHeight)));
+    piste.style.transform = `translate3d(${-p * course}px, 0, 0)`;
+    bar.style.width = (p * 100) + '%';
+    const x = p * course + vue.clientWidth / 2; let k = 0; vitres.forEach((v, i) => { if (v.offsetLeft <= x) k = i; });
+    num.textContent = `Vitre ${k + 1} sur ${vitres.length}`;
+  };
+  // au clavier, la vitre qui reçoit le focus vient à l'écran
+  piste.addEventListener('focusin', (e) => {
+    if (!actif) return;
+    const v = e.target.closest('.vitre'); if (!v) return;
+    const top = sec.getBoundingClientRect().top + scrollY + (course ? Math.min(1, v.offsetLeft / course) : 0) * (sec.offsetHeight - vue.clientHeight);
+    scrollTo({ top, behavior: 'auto' });
+  });
+  addEventListener('scroll', maj, { passive: true });
+  addEventListener('resize', mesure); grand.addEventListener('change', mesure); addEventListener('load', mesure);
+  mesure();
+})();

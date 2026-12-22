@@ -20,83 +20,100 @@
 
 <script src="site.js" defer></script>
 </head>
-<body class="p-accueil">
+<body class="p-accueil hv-dock fv-colonnes">
 <a class="skip" href="#contenu">Aller au contenu</a>
-<header class="site-h" id="haut">
-  <div class="site-h-in">
-    <a class="logo" href="./" aria-label="Électricité Soubiron, accueil"><span class="logo-n">Électricité Soubiron</span><span class="logo-s">Électricien à Tarbes</span></a>
-    <nav class="nav" id="nav" aria-label="Menu principal"><a href="prestations/">Prestations</a><a href="secteur/">Secteur</a><a href="tarifs/">Tarifs</a><a href="realisations/">Réalisations</a><a href="avis/">Avis</a><a href="entreprise/">L'entreprise</a><a class="nav-contact" href="contact/">Contact</a></nav>
-    <a class="h-tel" href="tel:+33536496308">05&nbsp;36&nbsp;49&nbsp;63&nbsp;08</a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span><span class="menu-l">Menu</span></button>
-  </div>
-</header>
+<header class="site-h hv-dock" id="haut"><div class="site-h-in"><a class="logo" href="./" aria-label="Électricité Soubiron, accueil"><span class="logo-n">Électricité Soubiron</span><span class="logo-s">Électricien à Tarbes</span></a><a class="h-tel" href="tel:+33536496308">05&nbsp;36&nbsp;49&nbsp;63&nbsp;08</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-ico" aria-hidden="true"><i></i><i></i></span><span class="menu-l">Menu</span></button><nav class="nav" id="nav" aria-label="Menu principal"><a href="prestations/">Prestations</a><a href="secteur/">Secteur</a><a href="tarifs/">Tarifs</a><a href="realisations/">Réalisations</a><a href="avis/">Avis</a><a href="entreprise/">L'entreprise</a><a class="nav-contact" href="contact/">Contact</a></nav></div></header>
 <main id="contenu">
-<section class="sh">
-  <div class="sh-txt">
-    <p class="sh-k">Électriciens à Tarbes · depuis 2005</p>
-    <h1>Votre installation, pièce par pièce.</h1>
-    <p class="sh-p">La plupart des maisons qu'on visite datent des années 60. Deux prises par pièce, pas de terre dans les chambres, des fusibles en porcelaine. Voici le plan d'une de ces maisons, avant et après notre passage. Touchez une pièce.</p>
-    <p class="sh-b"><a class="btn" href="contact/">Demander une visite</a><a class="btn btn-o" href="tel:+33536496308">05&nbsp;36&nbsp;49&nbsp;63&nbsp;08</a></p>
-  </div>
-  <figure class="plan" data-plan>
-    <div class="pl-tete">
-      <p class="pl-compte"><span data-n>11</span> points à corriger</p>
-      <div class="pl-vue" role="radiogroup" aria-label="État de l'installation"><button type="button" role="radio" aria-checked="true" data-v="avant">Avant</button><button type="button" role="radio" aria-checked="false" data-v="apres">Après</button></div>
-    </div>
-    <svg viewBox="0 0 520 380" role="group" aria-label="Plan de la maison, chaque pièce est un bouton"></svg>
-    <figcaption class="pl-fiche" aria-live="polite"><strong data-pn>Séjour</strong><ul data-pl></ul></figcaption>
-  </figure>
-</section>
+<div class="coffret">
+  <p class="cf-entete"><span>Électricité Soubiron</span><span>Tableau de l'accueil · 05&nbsp;36&nbsp;49&nbsp;63&nbsp;08</span></p>
 
-<section class="volumes band" aria-labelledby="t-vol">
-  <div class="vo-in">
-    <div class="vo-txt">
-      <h2 id="t-vol">Où mettre la prise de la salle de bain&nbsp;?</h2>
-      <p class="vo-p">Autour de la baignoire, la norme découpe l'espace en volumes. Dans le volume 0, l'eau&nbsp;; dans le 1, au-dessus&nbsp;; dans le 2, soixante centimètres autour. Une prise ordinaire n'a sa place qu'au-delà. Déplacez-la.</p>
-      <label class="vo-r"><span>Distance au bord de la baignoire&nbsp;: <b data-d>30&nbsp;cm</b></span><input type="range" min="0" max="160" step="5" value="30" data-dist></label>
-      <p class="vo-verdict" data-vv aria-live="polite"><strong>Interdit</strong>&nbsp;: volume 2, trop près de l'eau.</p>
-    </div>
-    <figure class="vo-fig" aria-hidden="true">
-      <svg viewBox="0 0 520 320">
-        <rect class="vo-mur" x="0" y="0" width="520" height="290"/>
-        <rect class="vo-z2" x="227" y="0" width="66" height="290"/>
-        <rect class="vo-z1" x="40" y="43" width="187" height="187"/>
-        <rect class="vo-hors" x="293" y="0" width="227" height="290"/>
-        <rect class="vo-bain" x="40" y="230" width="187" height="60" rx="6"/>
-        <rect class="vo-eau" x="48" y="238" width="171" height="22" rx="3"/>
-        <path class="vo-douche" d="M70 60 h30 v14 M100 74 v20"/>
-        <rect class="vo-sol" x="0" y="290" width="520" height="30"/>
-        <text class="vo-l" x="133" y="264" text-anchor="middle">0</text><text class="vo-l" x="133" y="140" text-anchor="middle">Volume 1</text><text class="vo-l" x="260" y="30" text-anchor="middle">2</text><text class="vo-l" x="406" y="30" text-anchor="middle">Hors volume</text>
-        <g class="vo-prise"><rect x="-14" y="-14" width="28" height="28" rx="6"/><circle cx="-5" cy="0" r="2.6"/><circle cx="5" cy="0" r="2.6"/></g>
-        <line class="vo-cote" x1="227" y1="200" x2="227" y2="200"/>
-      </svg>
+  <div class="rail">
+    <section class="mod m5 m-tete" aria-labelledby="t-h1">
+      <p class="eti"><span>Q1</span>Votre installation</p>
+      <h1 id="t-h1">Votre installation, pièce par pièce.</h1>
+      <p class="mt-p">La plupart des maisons qu'on visite datent des années 60. Deux prises par pièce, pas de terre dans les chambres, des fusibles en porcelaine. Voici le plan d'une de ces maisons, avant et après notre passage.</p>
+      <p class="mt-b"><a class="btn" href="#devis">Demander une visite</a><a class="btn btn-o" href="tel:+33536496308">05&nbsp;36&nbsp;49&nbsp;63&nbsp;08</a></p>
+    </section>
+    <figure class="mod m7 plan" data-plan>
+      <p class="eti"><span>Q2</span>Le plan, touchez une pièce</p>
+      <div class="pl-tete">
+        <p class="pl-compte"><span data-n>11</span> points à corriger</p>
+        <div class="pl-vue" role="radiogroup" aria-label="État de l'installation"><button type="button" role="radio" aria-checked="true" data-v="avant">Avant</button><button type="button" role="radio" aria-checked="false" data-v="apres">Après</button></div>
+      </div>
+      <svg viewBox="0 0 520 380" role="group" aria-label="Plan de la maison, chaque pièce est un bouton"></svg>
+      <figcaption class="pl-fiche" aria-live="polite"><strong data-pn>Séjour</strong><ul data-pl></ul></figcaption>
     </figure>
   </div>
-</section>
 
-<section class="sec">
-  <div class="sec-head"><h2>Ce qu'on fait</h2><p>Six prestations, prix de départ affichés. Visite et devis gratuits à moins de 20&nbsp;km de Tarbes.</p></div>
-  <ul class="cards cards-presta"><li class="card" data-r><a href="prestations/mise-aux-normes/"><span class="card-n">01</span><span class="card-t">Mise en sécurité</span><span class="card-d">Terre, différentiels, prises de salle de bain&nbsp;: les points dangereux sans tout refaire.</span><span class="card-p">dès 650&nbsp;€ TTC</span></a></li><li class="card" data-r><a href="prestations/renovation/"><span class="card-n">02</span><span class="card-t">Rénovation électrique</span><span class="card-d">Maison ou appartement, pièce par pièce, Consuel compris.</span><span class="card-p">dès 90&nbsp;€ TTC le m²</span></a></li><li class="card" data-r><a href="prestations/tableau/"><span class="card-n">03</span><span class="card-t">Tableau électrique</span><span class="card-d">Remplacement complet, différentiels 30 mA, repérage.</span><span class="card-p">dès 1&nbsp;150&nbsp;€ TTC</span></a></li><li class="card" data-r><a href="prestations/depannage/"><span class="card-n">04</span><span class="card-t">Dépannage électrique</span><span class="card-d">Plus de courant, disjoncteur qui saute, prise qui chauffe.</span><span class="card-p">dès 89&nbsp;€ TTC</span></a></li><li class="card" data-r><a href="prestations/parafoudre/"><span class="card-n">05</span><span class="card-t">Parafoudre et protection</span><span class="card-d">Parafoudre au tableau, contrôle de la terre, liaisons équipotentielles.</span><span class="card-p">dès 290&nbsp;€ TTC posé</span></a></li><li class="card" data-r><a href="prestations/chauffage-electrique/"><span class="card-n">06</span><span class="card-t">Radiateurs électriques</span><span class="card-d">Radiateurs à inertie, programmation par pièce, fil pilote.</span><span class="card-p">dès 590&nbsp;€ TTC le radiateur posé</span></a></li></ul>
-</section>
-
-<section class="sec orages">
-  <figure class="or-img" data-r><img src="img/tableau.webp" alt="Tableau électrique neuf avec disjoncteurs repérés" width="1280" height="853" loading="lazy"></figure>
-  <div class="or-txt" data-r>
-    <h2>Les orages de la Bigorre</h2>
-    <p>L'été, les orages montent des Pyrénées en fin d'après-midi. Un coup de foudre tombé à plusieurs centaines de mètres suffit à envoyer une surtension sur la ligne&nbsp;: la box, le portail, la chaudière y passent.</p>
-    <p>Un parafoudre au tableau coûte moins cher qu'un seul de ces appareils. On le pose dès qu'on touche au tableau, et on mesure la prise de terre en même temps, sans laquelle il ne sert à rien.</p>
-    <p><a class="lien" href="prestations/parafoudre/">Le parafoudre, prix et pose</a></p>
+  <div class="rail">
+    <section class="mod m6 volumes" aria-labelledby="t-vol">
+      <p class="eti"><span>Q3</span>Salle de bain</p>
+      <h2 id="t-vol">Où mettre la prise de la salle de bain&nbsp;?</h2>
+      <p class="vo-p">Autour de la baignoire, la norme découpe l'espace en volumes. Dans le volume 0, l'eau&nbsp;; dans le 1, au-dessus&nbsp;; dans le 2, soixante centimètres autour. Une prise ordinaire n'a sa place qu'au-delà. Déplacez-la.</p>
+      <figure class="vo-fig" aria-hidden="true">
+        <svg viewBox="0 0 520 320">
+          <rect class="vo-mur" x="0" y="0" width="520" height="290"/>
+          <rect class="vo-z2" x="227" y="0" width="66" height="290"/>
+          <rect class="vo-z1" x="40" y="43" width="187" height="187"/>
+          <rect class="vo-hors" x="293" y="0" width="227" height="290"/>
+          <rect class="vo-bain" x="40" y="230" width="187" height="60" rx="6"/>
+          <rect class="vo-eau" x="48" y="238" width="171" height="22" rx="3"/>
+          <path class="vo-douche" d="M70 60 h30 v14 M100 74 v20"/>
+          <rect class="vo-sol" x="0" y="290" width="520" height="30"/>
+          <text class="vo-l" x="133" y="264" text-anchor="middle">0</text><text class="vo-l" x="133" y="140" text-anchor="middle">Volume 1</text><text class="vo-l" x="260" y="30" text-anchor="middle">2</text><text class="vo-l" x="406" y="30" text-anchor="middle">Hors volume</text>
+          <g class="vo-prise"><rect x="-14" y="-14" width="28" height="28" rx="6"/><circle cx="-5" cy="0" r="2.6"/><circle cx="5" cy="0" r="2.6"/></g>
+          <line class="vo-cote" x1="227" y1="200" x2="227" y2="200"/>
+        </svg>
+      </figure>
+      <label class="vo-r"><span>Distance au bord de la baignoire&nbsp;: <b data-d>30&nbsp;cm</b></span><input type="range" min="0" max="160" step="5" value="30" data-dist></label>
+      <p class="vo-verdict" data-vv aria-live="polite"><strong>Interdit</strong>&nbsp;: volume 2, trop près de l'eau.</p>
+    </section>
+    <section class="mod m3 orages" aria-labelledby="t-or">
+      <p class="eti"><span>Q4</span>Parafoudre</p>
+      <svg class="eclair" viewBox="0 0 60 90" aria-hidden="true"><path d="M36 2 L8 50 H28 L20 88 L54 34 H32 Z"/></svg>
+      <h2 id="t-or">Les orages de la Bigorre</h2>
+      <p>L'été, les orages montent des Pyrénées en fin d'après-midi. Une surtension sur la ligne suffit&nbsp;: la box, le portail, la chaudière y passent.</p>
+      <p>Un parafoudre au tableau coûte moins cher qu'un seul de ces appareils. On mesure la prise de terre en même temps.</p>
+      <p><a class="lien" href="prestations/parafoudre/">Le parafoudre, prix et pose</a></p>
+    </section>
+    <section class="mod m3 m-chiffres" aria-label="En chiffres">
+      <p class="eti"><span>Q5</span>En chiffres</p>
+      <dl>
+        <div><dt>11</dt><dd>points relevés dans une maison des années 60</dd></div>
+        <div><dt>20&nbsp;km</dt><dd>autour de Tarbes, visite et devis gratuits</dd></div>
+        <div><dt>4,9</dt><dd>sur 5, 141 avis</dd></div>
+      </dl>
+    </section>
   </div>
-</section>
 
-<section class="sec">
-  <div class="sec-head"><h2>Derniers chantiers</h2><p><a class="lien" href="realisations/">Toutes les réalisations</a></p></div>
-  <ul class="reals"><li class="real" data-r><figure class="real-img"><img src="img/normes.webp" alt="Maison de 1962 mise en sécurité" width="1280" height="853" loading="lazy" decoding="async"></figure><div class="real-t"><h3>Maison de 1962 mise en sécurité</h3><p class="real-meta">Tarbes, rue Brauhauban, 2025 · 2&nbsp;jours · 3&nbsp;980&nbsp;€ TTC</p><p>Terre dans toutes les pièces, tableau neuf avec trois interrupteurs différentiels 30 mA, parafoudre, salle de bain reprise. Consuel obtenu.</p></div></li><li class="real" data-r><figure class="real-img"><img src="img/gaines.webp" alt="Rénovation complète d'un appartement" width="1280" height="853" loading="lazy" decoding="async"></figure><div class="real-t"><h3>Rénovation complète d'un appartement</h3><p class="real-meta">Lourdes, 2025 · 9&nbsp;jours · 8&nbsp;700&nbsp;€ TTC</p><p>62&nbsp;m², tout repris&nbsp;: saignées, gaines, prises selon la norme, tableau, éclairage en LED. Logement relouable dans la foulée.</p></div></li><li class="real" data-r><figure class="real-img"><img src="img/installation.webp" alt="Six radiateurs à inertie" width="1280" height="853" loading="lazy" decoding="async"></figure><div class="real-t"><h3>Six radiateurs à inertie</h3><p class="real-meta">Juillan, 2026 · 1&nbsp;jour · 3&nbsp;900&nbsp;€ TTC</p><p>Convecteurs de 1984 déposés, radiateurs à inertie programmés par pièce, fil pilote vers un programmateur au tableau.</p></div></li></ul>
-</section>
+  <div class="rail">
+    <section class="mod m8" aria-labelledby="t-presta">
+      <p class="eti"><span>Q6</span>Prestations</p>
+      <h2 id="t-presta">Ce qu'on fait</h2>
+      <div class="pr-tab-w"><table class="pr-tab"><thead><tr><th scope="col">Prestation</th><th scope="col">Délai</th><th scope="col">Prix</th></tr></thead><tbody><tr><th scope="row"><a href="prestations/mise-aux-normes/">Mise en sécurité</a><small>Terre, différentiels, prises de salle de bain&nbsp;: les points dangereux sans tout refaire.</small></th><td>1 à 2&nbsp;jours</td><td>dès 650&nbsp;€ TTC</td></tr><tr><th scope="row"><a href="prestations/renovation/">Rénovation électrique</a><small>Maison ou appartement, pièce par pièce, Consuel compris.</small></th><td>1 à 3&nbsp;semaines</td><td>dès 90&nbsp;€ TTC le m²</td></tr><tr><th scope="row"><a href="prestations/tableau/">Tableau électrique</a><small>Remplacement complet, différentiels 30 mA, repérage.</small></th><td>1&nbsp;jour</td><td>dès 1&nbsp;150&nbsp;€ TTC</td></tr><tr><th scope="row"><a href="prestations/depannage/">Dépannage électrique</a><small>Plus de courant, disjoncteur qui saute, prise qui chauffe.</small></th><td>dans la journée</td><td>dès 89&nbsp;€ TTC</td></tr><tr><th scope="row"><a href="prestations/parafoudre/">Parafoudre et protection</a><small>Parafoudre au tableau, contrôle de la terre, liaisons équipotentielles.</small></th><td>2 à 3&nbsp;h</td><td>dès 290&nbsp;€ TTC posé</td></tr><tr><th scope="row"><a href="prestations/chauffage-electrique/">Radiateurs électriques</a><small>Radiateurs à inertie, programmation par pièce, fil pilote.</small></th><td>1&nbsp;jour</td><td>dès 590&nbsp;€ TTC le radiateur posé</td></tr></tbody></table></div>
+    </section>
+    <section class="mod m4 m-avis" aria-labelledby="t-avis">
+      <p class="eti"><span>Q7</span>Avis</p>
+      <h2 id="t-avis">Ils nous ont fait venir</h2>
+      <div class="av-grand" data-defile><div class="av-grand-l" tabindex="0" aria-label="Avis clients, faites défiler"><figure class="av-g"><blockquote><p>Florian a commencé par nous montrer ce qui était dangereux et ce qui pouvait attendre. On a tout fait en deux fois, sans se ruiner.</p></blockquote><figcaption><span class="avis-nom">Gisèle et Robert P.</span><span class="avis-meta">Tarbes, septembre 2025, mise en sécurité</span></figcaption></figure><figure class="av-g"><blockquote><p>Appartement entièrement refait pour la location, attestation Consuel fournie. Délais tenus au jour près.</p></blockquote><figcaption><span class="avis-nom">Antoine L.</span><span class="avis-meta">Lourdes, novembre 2025</span></figcaption></figure><figure class="av-g"><blockquote><p>Après un orage, plus de portail ni de box. Parafoudre posé le surlendemain, plus de souci depuis.</p></blockquote><figcaption><span class="avis-nom">Mme Duffau</span><span class="avis-meta">Séméac, juillet 2025, parafoudre</span></figcaption></figure><figure class="av-g"><blockquote><p>Tableau changé proprement, tout est repéré. Un peu de poussière au moment des saignées, vite nettoyée.</p></blockquote><figcaption><span class="avis-nom">Kevin et Laura B.</span><span class="avis-meta">Aureilhan, février 2026</span><span class="avis-note">4 sur 5</span></figcaption></figure></div><p class="df-b"><button type="button" data-prev aria-label="Avis précédent">←</button><button type="button" data-next aria-label="Avis suivant">→</button></p></div>
+      <p><a class="lien" href="avis/">Lire les 141 avis</a></p>
+    </section>
+  </div>
 
-<section class="sec">
-  <div class="sec-head"><h2>De Tarbes à Lourdes</h2><p>Neuf communes autour de la rue Larrey.</p></div>
-  <div class="carte carte--schema carte--t-craie" data-carte data-mode="gl">
+  <div class="rail">
+    <section class="mod m12" aria-labelledby="t-real">
+      <p class="eti"><span>Q8</span>Chantiers</p>
+      <h2 id="t-real">Derniers chantiers</h2>
+      <div class="re-defile" data-defile><ul class="re-defile-l" tabindex="0" aria-label="Réalisations, faites défiler"><li><figure class="real-img"><img src="img/normes.webp" alt="Maison de 1962 mise en sécurité" width="1280" height="853" loading="lazy" decoding="async"></figure><div class="real-t"><h3>Maison de 1962 mise en sécurité</h3><p class="real-meta">Tarbes, rue Brauhauban, 2025 · 2&nbsp;jours · 3&nbsp;980&nbsp;€ TTC</p><p>Terre dans toutes les pièces, tableau neuf avec trois interrupteurs différentiels 30 mA, parafoudre, salle de bain reprise. Consuel obtenu.</p></div></li><li><figure class="real-img"><img src="img/gaines.webp" alt="Rénovation complète d'un appartement" width="1280" height="853" loading="lazy" decoding="async"></figure><div class="real-t"><h3>Rénovation complète d'un appartement</h3><p class="real-meta">Lourdes, 2025 · 9&nbsp;jours · 8&nbsp;700&nbsp;€ TTC</p><p>62&nbsp;m², tout repris&nbsp;: saignées, gaines, prises selon la norme, tableau, éclairage en LED. Logement relouable dans la foulée.</p></div></li><li><figure class="real-img"><img src="img/installation.webp" alt="Six radiateurs à inertie" width="1280" height="853" loading="lazy" decoding="async"></figure><div class="real-t"><h3>Six radiateurs à inertie</h3><p class="real-meta">Juillan, 2026 · 1&nbsp;jour · 3&nbsp;900&nbsp;€ TTC</p><p>Convecteurs de 1984 déposés, radiateurs à inertie programmés par pièce, fil pilote vers un programmateur au tableau.</p></div></li></ul><p class="df-b"><button type="button" data-prev aria-label="Réalisation précédente">←</button><button type="button" data-next aria-label="Réalisation suivante">→</button></p></div>
+      <p><a class="lien" href="realisations/">Toutes les réalisations</a></p>
+    </section>
+  </div>
+
+  <div class="rail">
+    <section class="mod m8" aria-labelledby="t-carte">
+      <p class="eti"><span>Q9</span>Secteur</p>
+      <h2 id="t-carte">De Tarbes à Lourdes</h2>
+      <div class="carte carte--schema carte--t-craie" data-carte data-mode="gl">
   <div class="carte-vue">
     <svg class="carte-svg" viewBox="0 0 1000 900" role="group" aria-label="Carte des 9 communes desservies">
       
@@ -114,23 +131,29 @@
   <form class="carte-cherche" role="search" onsubmit="return false"><label><span>Votre commune</span><input type="search" list="dl-carte-electricite-soubiron" placeholder="Tapez le nom de votre commune" autocomplete="off"></label><datalist id="dl-carte-electricite-soubiron"><option value="Tarbes"><option value="Aureilhan"><option value="Séméac"><option value="Bordères-sur-l'Échez"><option value="Ibos"><option value="Odos"><option value="Juillan"><option value="Soues"><option value="Lourdes"></datalist><p class="cc-res" aria-live="polite"></p></form>
   <ul class="carte-liste" aria-label="Communes desservies"><li><a class="cl-i" href="secteur/tarbes/" data-slug="tarbes"><span>Tarbes</span><small>atelier</small></a></li><li><a class="cl-i" href="secteur/aureilhan/" data-slug="aureilhan"><span>Aureilhan</span><small>5&nbsp;km · 13&nbsp;min</small></a></li><li><a class="cl-i" href="secteur/semeac/" data-slug="semeac"><span>Séméac</span><small>5&nbsp;km · 14&nbsp;min</small></a></li><li><a class="cl-i" href="secteur/borderes-sur-l-echez/" data-slug="borderes-sur-l-echez"><span>Bordères-sur-l'Échez</span><small>5&nbsp;km · 13&nbsp;min</small></a></li><li><a class="cl-i" href="secteur/odos/" data-slug="odos"><span>Odos</span><small>6&nbsp;km · 15&nbsp;min</small></a></li><li><a class="cl-i" href="secteur/soues/" data-slug="soues"><span>Soues</span><small>6&nbsp;km · 14&nbsp;min</small></a></li><li><a class="cl-i" href="secteur/ibos/" data-slug="ibos"><span>Ibos</span><small>7&nbsp;km · 16&nbsp;min</small></a></li><li><a class="cl-i" href="secteur/juillan/" data-slug="juillan"><span>Juillan</span><small>7&nbsp;km · 17&nbsp;min</small></a></li><li><a class="cl-i" href="secteur/lourdes/" data-slug="lourdes"><span>Lourdes</span><small>24&nbsp;km · 41&nbsp;min</small></a></li></ul>
   <p class="carte-leg">Cercles à 5 et 15&nbsp;km de l'atelier de la rue Larrey.</p>
-  <script type="application/json" class="carte-data">{"atelier":[0.0653,43.2387],"glStyle":"positron","focus":"","communes":[{"slug":"tarbes","nom":"Tarbes","cp":"65000","km":0,"min":8,"c":[0.0653,43.2387],"href":"secteur/tarbes/"},{"slug":"aureilhan","nom":"Aureilhan","cp":"65800","km":5,"min":13,"c":[0.1065,43.2488],"href":"secteur/aureilhan/"},{"slug":"semeac","nom":"Séméac","cp":"65600","km":5,"min":14,"c":[0.1108,43.2248],"href":"secteur/semeac/"},{"slug":"borderes-sur-l-echez","nom":"Bordères-sur-l'Échez","cp":"65320","km":5,"min":13,"c":[0.0391,43.2651],"href":"secteur/borderes-sur-l-echez/"},{"slug":"ibos","nom":"Ibos","cp":"65420","km":7,"min":16,"c":[-0.0013,43.2464],"href":"secteur/ibos/"},{"slug":"odos","nom":"Odos","cp":"65310","km":6,"min":15,"c":[0.0531,43.1949],"href":"secteur/odos/"},{"slug":"juillan","nom":"Juillan","cp":"65290","km":7,"min":17,"c":[0.0231,43.1991],"href":"secteur/juillan/"},{"slug":"soues","nom":"Soues","cp":"65430","km":6,"min":14,"c":[0.0991,43.2067],"href":"secteur/soues/"},{"slug":"lourdes","nom":"Lourdes","cp":"65100","km":24,"min":41,"c":[-0.0806,43.109],"href":"secteur/lourdes/"}],"hull":[[-0.04704,43.22391],[-0.0159,43.21757],[-0.00382,43.22098],[0.00552,43.22128],[0.01042,43.22031],[0.01419,43.21565],[0.015029515195260877,43.21545904814697],[0.00602,43.19777],[0.00199,43.19738],[-0.00047,43.19081],[0.00389,43.18279],[0.01017,43.18771],[0.0207,43.18612],[0.03524,43.18732],[0.04145,43.19243],[0.0359,43.18785],[0.04613,43.18815],[0.05145,43.18317],[0.05831,43.17079],[0.06662,43.17096],[0.0668,43.17288],[0.07098,43.17447],[0.06559,43.19447],[0.06979,43.19584],[0.06449,43.20428],[0.06627,43.20723],[0.06092,43.21399],[0.06391,43.21511],[0.06345858323329137,43.21758728713438],[0.07139,43.21722],[0.08485,43.2187],[0.08602,43.21588],[0.08872,43.22006],[0.09055916968336165,43.21588649956468],[0.09039,43.21169],[0.09233,43.20959],[0.08918,43.20849],[0.08947,43.20553],[0.08326,43.20469],[0.08402,43.20146],[0.09371,43.19662],[0.10813,43.19403],[0.10637,43.19849],[0.10816,43.1989],[0.10798,43.20121],[0.11141,43.20177],[0.1111,43.20437],[0.11442,43.20485],[0.11059,43.20803],[0.11485,43.20892],[0.11427649253731242,43.21157],[0.11438,43.21157],[0.12239,43.21522],[0.12319,43.21342],[0.12682,43.21458],[0.13135,43.21299],[0.12654,43.21678],[0.12371,43.2315],[0.11933,43.23819],[0.11716,43.24524],[0.13083,43.24813],[0.12871,43.24945],[0.12954,43.25203],[0.12515,43.26181],[0.12014,43.25942],[0.08431,43.26485],[0.08025,43.26494],[0.07793,43.28213],[0.07642,43.28367],[0.07043,43.28352],[0.06904,43.27626],[0.03666,43.27424],[0.00003,43.28208],[-0.0021,43.26859],[-0.00107,43.27816],[-0.01444,43.28146],[-0.023,43.28152],[-0.02774,43.27619],[-0.01765,43.27465],[-0.01704,43.271],[-0.02572,43.26136],[-0.02448,43.25411],[-0.03458,43.24641],[-0.04565,43.23335],[-0.045,43.22781],[-0.04704,43.22391]],"rings":[5,15],"routes":false,"atelierNom":"atelier","geo":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"slug":"tarbes","nom":"Tarbes"},"geometry":{"type":"Polygon","coordinates":[[[0.08025,43.26494],[0.08431,43.26485],[0.08224,43.2627],[0.08207,43.24503],[0.08736,43.24698],[0.08678,43.23767],[0.09027,43.23284],[0.09307,43.21948],[0.0907,43.21938],[0.09106,43.21475],[0.08872,43.22006],[0.08602,43.21588],[0.08485,43.2187],[0.07139,43.21722],[0.0634,43.21759],[0.06309,43.21961],[0.05502,43.21641],[0.05127,43.21745],[0.04675,43.21246],[0.03748,43.21887],[0.0384,43.22727],[0.04119,43.22996],[0.03987,43.23772],[0.04431,43.24108],[0.04237,43.24672],[0.06548,43.24913],[0.06478,43.25177],[0.07139,43.25284],[0.07219,43.26386],[0.08025,43.26494]]]}},{"type":"Feature","properties":{"slug":"aureilhan","nom":"Aureilhan"},"geometry":{"type":"Polygon","coordinates":[[[0.12515,43.26181],[0.12954,43.25203],[0.12871,43.24945],[0.13083,43.24813],[0.11716,43.24524],[0.11933,43.23819],[0.09027,43.23284],[0.08678,43.23767],[0.08736,43.24698],[0.08207,43.24503],[0.08224,43.2627],[0.08431,43.26485],[0.12014,43.25942],[0.12515,43.26181]]]}},{"type":"Feature","properties":{"slug":"semeac","nom":"Séméac"},"geometry":{"type":"Polygon","coordinates":[[[0.11933,43.23819],[0.12371,43.2315],[0.12654,43.21678],[0.13135,43.21299],[0.12682,43.21458],[0.12319,43.21342],[0.12239,43.21522],[0.11438,43.21157],[0.10809,43.21157],[0.09572,43.21946],[0.09307,43.21948],[0.09027,43.23284],[0.11933,43.23819]]]}},{"type":"Feature","properties":{"slug":"borderes-sur-l-echez","nom":"Bordères-sur-l'Échez"},"geometry":{"type":"Polygon","coordinates":[[[0.07793,43.28213],[0.08025,43.26494],[0.07219,43.26386],[0.07139,43.25284],[0.06478,43.25177],[0.06548,43.24913],[0.04748,43.24655],[0.03087,43.24856],[0.03138,43.25521],[-0.0021,43.26859],[0.00003,43.28208],[0.03666,43.27424],[0.06904,43.27626],[0.07043,43.28352],[0.07642,43.28367],[0.07793,43.28213]]]}},{"type":"Feature","properties":{"slug":"ibos","nom":"Ibos"},"geometry":{"type":"Polygon","coordinates":[[[-0.01444,43.28146],[-0.00107,43.27816],[-0.0021,43.26859],[0.03138,43.25521],[0.03087,43.24856],[0.04237,43.24672],[0.04431,43.24108],[0.03987,43.23772],[0.04119,43.22996],[0.0384,43.22727],[0.03748,43.21887],[0.04436,43.21527],[0.03885,43.21136],[0.03415,43.21111],[0.01419,43.21565],[0.01042,43.22031],[0.00552,43.22128],[-0.00382,43.22098],[-0.0159,43.21757],[-0.04704,43.22391],[-0.045,43.22781],[-0.04565,43.23335],[-0.03458,43.24641],[-0.02448,43.25411],[-0.02572,43.26136],[-0.01704,43.271],[-0.01765,43.27465],[-0.02774,43.27619],[-0.023,43.28152],[-0.01444,43.28146]]]}},{"type":"Feature","properties":{"slug":"odos","nom":"Odos"},"geometry":{"type":"Polygon","coordinates":[[[0.0359,43.18785],[0.04145,43.19243],[0.03533,43.19483],[0.03896,43.19797],[0.03833,43.20107],[0.04705,43.21299],[0.05127,43.21745],[0.05502,43.21641],[0.06309,43.21961],[0.06391,43.21511],[0.06092,43.21399],[0.06627,43.20723],[0.06449,43.20428],[0.06979,43.19584],[0.06559,43.19447],[0.07098,43.17447],[0.0668,43.17288],[0.06662,43.17096],[0.05831,43.17079],[0.05145,43.18317],[0.04613,43.18815],[0.0359,43.18785]]]}},{"type":"Feature","properties":{"slug":"juillan","nom":"Juillan"},"geometry":{"type":"Polygon","coordinates":[[[-0.00047,43.19081],[0.00199,43.19738],[0.00602,43.19777],[0.01503,43.21546],[0.03415,43.21111],[0.03885,43.21136],[0.04436,43.21527],[0.04675,43.21246],[0.03833,43.20107],[0.03896,43.19797],[0.03523,43.19461],[0.04145,43.19243],[0.03524,43.18732],[0.0207,43.18612],[0.01017,43.18771],[0.00389,43.18279],[-0.00047,43.19081]]]}},{"type":"Feature","properties":{"slug":"soues","nom":"Soues"},"geometry":{"type":"Polygon","coordinates":[[[0.10813,43.19403],[0.09371,43.19662],[0.08402,43.20146],[0.08326,43.20469],[0.08947,43.20553],[0.08918,43.20849],[0.09233,43.20959],[0.09039,43.21169],[0.0907,43.21938],[0.09572,43.21946],[0.10809,43.21157],[0.11427,43.2116],[0.11485,43.20892],[0.11059,43.20803],[0.11442,43.20485],[0.1111,43.20437],[0.11141,43.20177],[0.10798,43.20121],[0.10816,43.1989],[0.10637,43.19849],[0.10813,43.19403]]]}},{"type":"Feature","properties":{"slug":"lourdes","nom":"Lourdes"},"geometry":{"type":"Polygon","coordinates":[[[-0.06783,43.08645],[-0.07,43.09045],[-0.07777,43.09441],[-0.09069,43.08804],[-0.1094,43.08446],[-0.1211,43.08898],[-0.12234,43.09588],[-0.12833,43.09881],[-0.12439,43.10144],[-0.11541,43.10322],[-0.09473,43.0993],[-0.09695,43.1058],[-0.10297,43.11171],[-0.10113,43.11217],[-0.09587,43.11281],[-0.07681,43.10761],[-0.07,43.1095],[-0.06177,43.11627],[-0.05529,43.11194],[-0.04465,43.1126],[-0.03879,43.1188],[-0.03769,43.12492],[-0.03897,43.12732],[-0.02684,43.12783],[-0.02179,43.11331],[-0.01622,43.10589],[-0.0177,43.09751],[-0.01435,43.09535],[-0.01616,43.09003],[-0.01969,43.09007],[-0.01954,43.0883],[-0.02436,43.0841],[-0.0315,43.06797],[-0.03454,43.06847],[-0.03561,43.06613],[-0.04267,43.0695],[-0.04035,43.07355],[-0.04371,43.08135],[-0.04936,43.08036],[-0.04982,43.08234],[-0.05985,43.08229],[-0.06783,43.08645]]]}}]}}</script>
+  <script type="application/json" class="carte-data">{"atelier":[0.0653,43.2387],"glStyle":"positron","focus":"","communes":[{"slug":"tarbes","nom":"Tarbes","cp":"65000","km":0,"min":8,"c":[0.0653,43.2387],"href":"secteur/tarbes/"},{"slug":"aureilhan","nom":"Aureilhan","cp":"65800","km":5,"min":13,"c":[0.1065,43.2488],"href":"secteur/aureilhan/"},{"slug":"semeac","nom":"Séméac","cp":"65600","km":5,"min":14,"c":[0.1108,43.2248],"href":"secteur/semeac/"},{"slug":"borderes-sur-l-echez","nom":"Bordères-sur-l'Échez","cp":"65320","km":5,"min":13,"c":[0.0391,43.2651],"href":"secteur/borderes-sur-l-echez/"},{"slug":"ibos","nom":"Ibos","cp":"65420","km":7,"min":16,"c":[-0.0013,43.2464],"href":"secteur/ibos/"},{"slug":"odos","nom":"Odos","cp":"65310","km":6,"min":15,"c":[0.0531,43.1949],"href":"secteur/odos/"},{"slug":"juillan","nom":"Juillan","cp":"65290","km":7,"min":17,"c":[0.0231,43.1991],"href":"secteur/juillan/"},{"slug":"soues","nom":"Soues","cp":"65430","km":6,"min":14,"c":[0.0991,43.2067],"href":"secteur/soues/"},{"slug":"lourdes","nom":"Lourdes","cp":"65100","km":24,"min":41,"c":[-0.0806,43.109],"href":"secteur/lourdes/"}],"hull":[[-0.04704,43.22391],[-0.0159,43.21757],[-0.00382,43.22098],[0.00552,43.22128],[0.01042,43.22031],[0.01419,43.21565],[0.015029515195260877,43.21545904814697],[0.00602,43.19777],[0.00199,43.19738],[-0.00047,43.19081],[0.00389,43.18279],[0.01017,43.18771],[0.0207,43.18612],[0.03524,43.18732],[0.04145,43.19243],[0.0359,43.18785],[0.04613,43.18815],[0.05145,43.18317],[0.05831,43.17079],[0.06662,43.17096],[0.0668,43.17288],[0.07098,43.17447],[0.06559,43.19447],[0.06979,43.19584],[0.06449,43.20428],[0.06627,43.20723],[0.06092,43.21399],[0.06391,43.21511],[0.06345858323329137,43.21758728713438],[0.07139,43.21722],[0.08485,43.2187],[0.08602,43.21588],[0.08872,43.22006],[0.09055916968336165,43.21588649956468],[0.09039,43.21169],[0.09233,43.20959],[0.08918,43.20849],[0.08947,43.20553],[0.08326,43.20469],[0.08402,43.20146],[0.09371,43.19662],[0.10813,43.19403],[0.10637,43.19849],[0.10816,43.1989],[0.10798,43.20121],[0.11141,43.20177],[0.1111,43.20437],[0.11442,43.20485],[0.11059,43.20803],[0.11485,43.20892],[0.11427649253731242,43.21157],[0.11438,43.21157],[0.12239,43.21522],[0.12319,43.21342],[0.12682,43.21458],[0.13135,43.21299],[0.12654,43.21678],[0.12371,43.2315],[0.11933,43.23819],[0.11716,43.24524],[0.13083,43.24813],[0.12871,43.24945],[0.12954,43.25203],[0.12515,43.26181],[0.12014,43.25942],[0.08431,43.26485],[0.08025,43.26494],[0.07793,43.28213],[0.07642,43.28367],[0.07043,43.28352],[0.06904,43.27626],[0.03666,43.27424],[0.00003,43.28208],[-0.0021,43.26859],[-0.00107,43.27816],[-0.01444,43.28146],[-0.023,43.28152],[-0.02774,43.27619],[-0.01765,43.27465],[-0.01704,43.271],[-0.02572,43.26136],[-0.02448,43.25411],[-0.03458,43.24641],[-0.04565,43.23335],[-0.045,43.22781],[-0.04704,43.22391]],"rings":[5,15],"routes":false,"atelierNom":"atelier","geo":{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"slug":"tarbes","nom":"Tarbes"},"geometry":{"type":"Polygon","coordinates":[[[0.08025,43.26494],[0.08431,43.26485],[0.08224,43.2627],[0.08207,43.24503],[0.08736,43.24698],[0.08678,43.23767],[0.09027,43.23284],[0.09307,43.21948],[0.0907,43.21938],[0.09106,43.21475],[0.08872,43.22006],[0.08602,43.21588],[0.08485,43.2187],[0.07139,43.21722],[0.0634,43.21759],[0.06309,43.21961],[0.05502,43.21641],[0.05127,43.21745],[0.04675,43.21246],[0.03748,43.21887],[0.0384,43.22727],[0.04119,43.22996],[0.03987,43.23772],[0.04431,43.24108],[0.04237,43.24672],[0.06548,43.24913],[0.06478,43.25177],[0.07139,43.25284],[0.07219,43.26386],[0.08025,43.26494]]]}},{"type":"Feature","properties":{"slug":"aureilhan","nom":"Aureilhan"},"geometry":{"type":"Polygon","coordinates":[[[0.12515,43.26181],[0.12954,43.25203],[0.12871,43.24945],[0.13083,43.24813],[0.11716,43.24524],[0.11933,43.23819],[0.09027,43.23284],[0.08678,43.23767],[0.08736,43.24698],[0.08207,43.24503],[0.08224,43.2627],[0.08431,43.26485],[0.12014,43.25942],[0.12515,43.26181]]]}},{"type":"Feature","properties":{"slug":"semeac","nom":"Séméac"},"geometry":{"type":"Polygon","coordinates":[[[0.11933,43.23819],[0.12371,43.2315],[0.12654,43.21678],[0.13135,43.21299],[0.12682,43.21458],[0.12319,43.21342],[0.12239,43.21522],[0.11438,43.21157],[0.10809,43.21157],[0.09572,43.21946],[0.09307,43.21948],[0.09027,43.23284],[0.11933,43.23819]]]}},{"type":"Feature","properties":{"slug":"borderes-sur-l-echez","nom":"Bordères-sur-l'Échez"},"geometry":{"type":"Polygon","coordinates":[[[0.07793,43.28213],[0.08025,43.26494],[0.07219,43.26386],[0.07139,43.25284],[0.06478,43.25177],[0.06548,43.24913],[0.04748,43.24655],[0.03087,43.24856],[0.03138,43.25521],[-0.0021,43.26859],[0.00003,43.28208],[0.03666,43.27424],[0.06904,43.27626],[0.07043,43.28352],[0.07642,43.28367],[0.07793,43.28213]]]}},{"type":"Feature","properties":{"slug":"ibos","nom":"Ibos"},"geometry":{"type":"Polygon","coordinates":[[[-0.01444,43.28146],[-0.00107,43.27816],[-0.0021,43.26859],[0.03138,43.25521],[0.03087,43.24856],[0.04237,43.24672],[0.04431,43.24108],[0.03987,43.23772],[0.04119,43.22996],[0.0384,43.22727],[0.03748,43.21887],[0.04436,43.21527],[0.03885,43.21136],[0.03415,43.21111],[0.01419,43.21565],[0.01042,43.22031],[0.00552,43.22128],[-0.00382,43.22098],[-0.0159,43.21757],[-0.04704,43.22391],[-0.045,43.22781],[-0.04565,43.23335],[-0.03458,43.24641],[-0.02448,43.25411],[-0.02572,43.26136],[-0.01704,43.271],[-0.01765,43.27465],[-0.02774,43.27619],[-0.023,43.28152],[-0.01444,43.28146]]]}},{"type":"Feature","properties":{"slug":"odos","nom":"Odos"},"geometry":{"type":"Polygon","coordinates":[[[0.0359,43.18785],[0.04145,43.19243],[0.03533,43.19483],[0.03896,43.19797],[0.03833,43.20107],[0.04705,43.21299],[0.05127,43.21745],[0.05502,43.21641],[0.06309,43.21961],[0.06391,43.21511],[0.06092,43.21399],[0.06627,43.20723],[0.06449,43.20428],[0.06979,43.19584],[0.06559,43.19447],[0.07098,43.17447],[0.0668,43.17288],[0.06662,43.17096],[0.05831,43.17079],[0.05145,43.18317],[0.04613,43.18815],[0.0359,43.18785]]]}},{"type":"Feature","properties":{"slug":"juillan","nom":"Juillan"},"geometry":{"type":"Polygon","coordinates":[[[-0.00047,43.19081],[0.00199,43.19738],[0.00602,43.19777],[0.01503,43.21546],[0.03415,43.21111],[0.03885,43.21136],[0.04436,43.21527],[0.04675,43.21246],[0.03833,43.20107],[0.03896,43.19797],[0.03523,43.19461],[0.04145,43.19243],[0.03524,43.18732],[0.0207,43.18612],[0.01017,43.18771],[0.00389,43.18279],[-0.00047,43.19081]]]}},{"type":"Feature","properties":{"slug":"soues","nom":"Soues"},"geometry":{"type":"Polygon","coordinates":[[[0.10813,43.19403],[0.09371,43.19662],[0.08402,43.20146],[0.08326,43.20469],[0.08947,43.20553],[0.08918,43.20849],[0.09233,43.20959],[0.09039,43.21169],[0.0907,43.21938],[0.09572,43.21946],[0.10809,43.21157],[0.11427,43.2116],[0.11485,43.20892],[0.11059,43.20803],[0.11442,43.20485],[0.1111,43.20437],[0.11141,43.20177],[0.10798,43.20121],[0.10816,43.1989],[0.10637,43.19849],[0.10813,43.19403]]]}},{"type":"Feature","properties":{"slug":"lourdes","nom":"Lourdes"},"geometry":{"type":"Polygon","coordinates":[[[-0.06783,43.08645],[-0.07,43.09045],[-0.07777,43.09441],[-0.09069,43.08804],[-0.1094,43.08446],[-0.1211,43.08898],[-0.12234,43.09588],[-0.12833,43.09881],[-0.12439,43.10144],[-0.11541,43.10322],[-0.09473,43.0993],[-0.09695,43.1058],[-0.10297,43.11171],[-0.10113,43.11217],[-0.09587,43.11281],[-0.07681,43.10761],[-0.07,43.1095],[-0.06177,43.11627],[-0.05529,43.11194],[-0.04465,43.1126],[-0.03879,43.1188],[-0.03769,43.12492],[-0.03897,43.12732],[-0.02684,43.12783],[-0.02179,43.11331],[-0.01622,43.10589],[-0.0177,43.09751],[-0.01435,43.09535],[-0.01616,43.09003],[-0.01969,43.09007],[-0.01954,43.0883],[-0.02436,43.0841],[-0.0315,43.06797],[-0.03454,43.06847],[-0.03561,43.06613],[-0.04267,43.0695],[-0.04035,43.07355],[-0.04371,43.08135],[-0.04936,43.08036],[-0.04982,43.08234],[-0.05985,43.08229],[-0.06783,43.08645]]]}}]},"infoBase":"L'atelier est ici. Intervention en moins de 48 h."}</script>
 </div>
-</section>
+    </section>
+    <section class="mod m4 m-tel" aria-label="Nous joindre">
+      <p class="eti"><span>Q10</span>Ligne directe</p>
+      <p class="mt-qui">Mélanie décroche</p>
+      <a class="mt-num" href="tel:+33536496308">05&nbsp;36&nbsp;49&nbsp;63&nbsp;08</a>
+      <dl class="horaires"><div><dt>Lundi au vendredi</dt><dd>8&nbsp;h à 18&nbsp;h&nbsp;30</dd></div><div><dt>Samedi matin</dt><dd>dépannages seulement</dd></div></dl>
+      <p class="mt-adr">22 rue Larrey<br>65000 Tarbes</p>
+    </section>
+  </div>
 
-<section class="sec">
-  <div class="sec-head"><h2>4,9 sur 5, 141 avis</h2><p><a class="lien" href="avis/">Lire les avis</a></p></div>
-  <ul class="avis-list"><li class="avis" data-r><figure><blockquote><p>Florian a commencé par nous montrer ce qui était dangereux et ce qui pouvait attendre. On a tout fait en deux fois, sans se ruiner.</p></blockquote><figcaption><span class="avis-nom">Gisèle et Robert P.</span><span class="avis-meta">Tarbes, septembre 2025, mise en sécurité</span></figcaption></figure></li><li class="avis" data-r><figure><blockquote><p>Appartement entièrement refait pour la location, attestation Consuel fournie. Délais tenus au jour près.</p></blockquote><figcaption><span class="avis-nom">Antoine L.</span><span class="avis-meta">Lourdes, novembre 2025</span></figcaption></figure></li><li class="avis" data-r><figure><blockquote><p>Après un orage, plus de portail ni de box. Parafoudre posé le surlendemain, plus de souci depuis.</p></blockquote><figcaption><span class="avis-nom">Mme Duffau</span><span class="avis-meta">Séméac, juillet 2025, parafoudre</span></figcaption></figure></li></ul>
-</section>
-
-<section class="sec">
-  <h2>Questions fréquentes</h2>
-  <div class="faq"><details class="faq-i" data-r><summary><span>Faut-il tout refaire pour être aux normes&nbsp;?</span></summary><div class="faq-r"><p>Non. Une mise en sécurité traite d'abord les points dangereux&nbsp;: terre, différentiels 30 mA, salle de bain, matériel cassé. La rénovation complète peut venir plus tard, pièce par pièce.</p></div></details><details class="faq-i" data-r><summary><span>Combien de prises par pièce&nbsp;?</span></summary><div class="faq-r"><p>Pour une installation neuve ou rénovée&nbsp;: trois dans une chambre, cinq au moins dans le séjour, six dans la cuisine dont quatre au-dessus du plan de travail. On s'adapte quand la pièce est petite.</p></div></details><details class="faq-i" data-r><summary><span>Un parafoudre est-il obligatoire&nbsp;?</span></summary><div class="faq-r"><p>Il l'est dans certaines communes très exposées aux orages, et il est conseillé presque partout en Bigorre. Il coûte moins cher qu'une box, un portail et une chaudière.</p></div></details><details class="faq-i" data-r><summary><span>Que contient le Consuel&nbsp;?</span></summary><div class="faq-r"><p>C'est l'attestation de conformité d'une installation neuve ou entièrement rénovée. On prépare le dossier, on assiste à la visite si elle a lieu.</p></div></details></div>
-</section>
-
-<section class="sec" id="devis">
-  <div class="sec-head"><h2>Une visite, plan en main</h2><p>Appelez Mélanie au <a href="tel:+33536496308">05&nbsp;36&nbsp;49&nbsp;63&nbsp;08</a>, ou décrivez votre logement&nbsp;: on vous rappelle dans la journée.</p></div>
-  <form class="devis" action="merci/" method="get" novalidate data-form>
+  <div class="rail">
+    <section class="mod m6" aria-labelledby="t-faq">
+      <p class="eti"><span>Q11</span>Questions</p>
+      <h2 id="t-faq">Questions fréquentes</h2>
+      <div class="faq"><details class="faq-i" data-r><summary><span>Faut-il tout refaire pour être aux normes&nbsp;?</span></summary><div class="faq-r"><p>Non. Une mise en sécurité traite d'abord les points dangereux&nbsp;: terre, différentiels 30 mA, salle de bain, matériel cassé. La rénovation complète peut venir plus tard, pièce par pièce.</p></div></details><details class="faq-i" data-r><summary><span>Combien de prises par pièce&nbsp;?</span></summary><div class="faq-r"><p>Pour une installation neuve ou rénovée&nbsp;: trois dans une chambre, cinq au moins dans le séjour, six dans la cuisine dont quatre au-dessus du plan de travail. On s'adapte quand la pièce est petite.</p></div></details><details class="faq-i" data-r><summary><span>Un parafoudre est-il obligatoire&nbsp;?</span></summary><div class="faq-r"><p>Il l'est dans certaines communes très exposées aux orages, et il est conseillé presque partout en Bigorre. Il coûte moins cher qu'une box, un portail et une chaudière.</p></div></details><details class="faq-i" data-r><summary><span>Que contient le Consuel&nbsp;?</span></summary><div class="faq-r"><p>C'est l'attestation de conformité d'une installation neuve ou entièrement rénovée. On prépare le dossier, on assiste à la visite si elle a lieu.</p></div></details></div>
+    </section>
+    <section class="mod m6" id="devis" aria-labelledby="t-devis">
+      <p class="eti"><span>Q12</span>Demande</p>
+      <h2 id="t-devis">Une visite, plan en main</h2>
+      <p class="mt-p">Décrivez votre logement&nbsp;: on vous rappelle dans la journée.</p>
+      <form class="devis" action="merci/" method="get" novalidate data-form>
   <div class="f-row"><label class="f"><span>Nom</span><input name="nom" autocomplete="name" required></label><label class="f"><span>Téléphone</span><input name="tel" type="tel" autocomplete="tel" required></label></div>
   <div class="f-row"><label class="f"><span>Commune</span><input name="commune" list="dl-communes" autocomplete="address-level2"></label><label class="f"><span>Demande</span><select name="sujet"><option>Mise en sécurité</option><option>Rénovation électrique</option><option>Tableau électrique</option><option>Dépannage électrique</option><option>Parafoudre et protection</option><option>Radiateurs électriques</option><option>Autre demande</option></select></label></div>
   <label class="f"><span>Votre message</span><textarea name="message" rows="4" placeholder="Ce qui se passe (disjoncteur qui saute, plus de courant, travaux prévus), âge de la maison…"></textarea></label>
@@ -138,7 +161,9 @@
   <p class="f-err" role="alert" hidden>Indiquez au moins votre nom et un numéro de téléphone.</p>
   <div class="f-end"><button class="btn" type="submit">Envoyer la demande</button><p class="f-note">Réponse dans la journée ouvrée. Vos coordonnées servent uniquement à vous répondre.</p></div>
 </form>
-</section>
+    </section>
+  </div>
+</div>
 
 </main>
 <footer class="site-f">

@@ -48,3 +48,13 @@
   regle(); dessineEau();
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); setTimeout(averse, 700); } }, { threshold: .4 }).observe(svg);
 })();
+
+// Les points singuliers éclairent la pièce correspondante du toit, à gauche
+(() => {
+  const fig = document.querySelector('[data-toit]'); if (!fig) return;
+  document.querySelectorAll('[data-hl]').forEach((li) => {
+    li.tabIndex = 0;
+    const on = () => fig.classList.add('hl-' + li.dataset.hl), off = () => fig.classList.remove('hl-' + li.dataset.hl);
+    li.addEventListener('mouseenter', on); li.addEventListener('mouseleave', off); li.addEventListener('focus', on); li.addEventListener('blur', off);
+  });
+})();

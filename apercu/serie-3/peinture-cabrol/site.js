@@ -2,7 +2,7 @@
 (() => {
   const fig = document.querySelector('[data-mur]'); if (!fig) return;
   const cv = fig.querySelector('.mr-cv'), c = cv.getContext('2d');
-  const W = 560, H = 380, d = Math.min(2, devicePixelRatio || 1);
+  const W = 560, H = 380, d = Math.min(3, Math.max(2, Math.ceil((cv.clientWidth || W) / W)));
   cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let s = 3; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);

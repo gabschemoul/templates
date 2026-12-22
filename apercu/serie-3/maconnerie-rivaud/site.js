@@ -1,3 +1,5 @@
+// La date du jour en tête du journal
+(() => { const d = document.querySelector('[data-date]'); if (d) d.textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); })();
 // Maçonnerie Rivaud : un arc en pierre monté sur cintre, voussoir par voussoir, puis la clé et le décintrage. Sans la clé, il tombe.
 (() => {
   const fig = document.querySelector('[data-arc]'); if (!fig) return;

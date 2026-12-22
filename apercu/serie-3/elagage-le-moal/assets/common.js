@@ -15,6 +15,10 @@ document.documentElement.classList.add('js');
     matchMedia('(min-width: 1061px)').addEventListener('change', (e) => { if (e.matches) set(false); });
   }
 
+  // En-tête flottant : devient plein quand on quitte le haut de la page
+  const hf = document.querySelector('.hv-flottant.site-h');
+  if (hf) { const maj = () => hf.classList.toggle('h-plein', scrollY > 40); addEventListener('scroll', maj, { passive: true }); maj(); }
+
   // Apparitions au défilement (échelonnées par groupe)
   const items = document.querySelectorAll('[data-r]');
   if ('IntersectionObserver' in window && !reduce) {
@@ -50,7 +54,7 @@ document.documentElement.classList.add('js');
     const byS = Object.fromEntries(D.communes.map((c) => [c.slug, c]));
     const base = D.communes[0];
     const nom = box.querySelector('.cf-nom'), info = box.querySelector('.cf-info'), lien = box.querySelector('.cf-lien');
-    const txt = (c) => (c.km === 0 ? "L'atelier est ici, intervention rapide en journée." : `${c.km} km depuis l'atelier, environ ${c.min} min de route.`);
+    const txt = (c) => (c.km === 0 ? (D.infoBase || "L'atelier est ici.") : `${c.km} km depuis l'atelier, environ ${c.min} min de route.`);
     let cur = D.focus || '';
     let gl = null;
     const show = (slug, sticky) => {
@@ -178,5 +182,44 @@ document.documentElement.classList.add('js');
       const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
       if (webgl) new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '400px' }).observe(box);
     }
+  });
+})();
+
+// Variantes de blocs : onglets, défilés, formulaire par étapes, vidéo de fond.
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Onglets (prestations)
+  document.querySelectorAll('[data-onglets]').forEach((box) => {
+    const tabs = [...box.querySelectorAll('[role="tab"]')];
+    const go = (t, focus) => { tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); if (focus) t.focus(); };
+    tabs.forEach((t, i) => { t.addEventListener('click', () => go(t)); t.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go(tabs[(i + d + tabs.length) % tabs.length], true); } }); });
+  });
+  // Défilés horizontaux avec boutons précédent / suivant
+  document.querySelectorAll('[data-defile]').forEach((box) => {
+    const l = box.querySelector('.av-grand-l, .re-defile-l'); if (!l) return;
+    const pas = () => (l.firstElementChild ? l.firstElementChild.getBoundingClientRect().width + 20 : l.clientWidth);
+    box.querySelector('[data-prev]')?.addEventListener('click', () => l.scrollBy({ left: -pas(), behavior: reduce ? 'auto' : 'smooth' }));
+    box.querySelector('[data-next]')?.addEventListener('click', () => l.scrollBy({ left: pas(), behavior: reduce ? 'auto' : 'smooth' }));
+    l.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); l.scrollBy({ left: pas() }); } if (e.key === 'ArrowLeft') { e.preventDefault(); l.scrollBy({ left: -pas() }); } });
+  });
+  // Formulaire par étapes
+  document.querySelectorAll('[data-etapes]').forEach((f) => {
+    const E = [...f.querySelectorAll('.fe')], S = [...f.querySelectorAll('.fe-suivi li')];
+    let i = 0;
+    const go = (k) => { i = Math.max(0, Math.min(E.length - 1, k)); E.forEach((e, j) => e.classList.toggle('on', j === i)); S.forEach((s, j) => s.classList.toggle('on', j <= i)); f.classList.toggle('fin', i === E.length - 1); const x = E[i].querySelector('input, select, textarea'); if (x) x.focus({ preventScroll: true }); };
+    f.querySelectorAll('[data-suite]').forEach((b) => b.addEventListener('click', () => go(i + 1)));
+    f.querySelectorAll('[data-retour]').forEach((b) => b.addEventListener('click', () => go(i - 1)));
+    f.addEventListener('submit', (e) => { const bad = [...f.querySelectorAll('[required]')].filter((x) => !x.value.trim()); if (bad.length) { const k = E.findIndex((s) => s.contains(bad[0])); if (k >= 0 && k !== i) { go(k); } } }, true);
+    E.forEach((e) => e.classList.remove('on')); go(0);
+  });
+  // Vidéos de fond : pause au clic, rien si mouvement réduit, arrêt hors écran
+  document.querySelectorAll('.hero-v').forEach((h) => {
+    const v = h.querySelector('video'); if (!v) return;
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
+    const b = h.querySelector('.hv-pause');
+    const set = (play) => { if (play) v.play().catch(() => {}); else v.pause(); if (b) { b.textContent = play ? 'Pause' : 'Lecture'; b.setAttribute('aria-pressed', String(!play)); } };
+    let voulu = true;
+    if (b) b.addEventListener('click', () => { voulu = v.paused; set(voulu); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => set(e.isIntersecting && voulu)).observe(h);
   });
 })();

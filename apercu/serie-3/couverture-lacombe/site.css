@@ -32,7 +32,7 @@
   size-adjust: 89.4146%;
 }
 
-/* Couverture Lacombe, Montauban : poser un pan de tuiles canal. Rose brique pâle, rouge tuile, vert sapin. Calistoga et Afacad. */
+/* Couverture Lacombe, Montauban : le jeu d'abord, en plein écran, puis des rangées qui commencent par un bord de tuiles canal. Rose brique pâle, rouge tuile, vert sapin. Calistoga et Afacad. */
 :root {
   --bg: #f8efe7; --surface: #ffffff; --ink: #2a1a14; --muted: #6a544a; --line: #ecdcd0;
   --accent: #1f4d45; --accent-ink: #fff; --tuile: #b9502f; --ko: #c0392b; --ok: #2f7d4f;
@@ -41,32 +41,62 @@
   --display-w: 400; --display-ls: -.01em; --display-lh: 1; --radius: 12px; --radius-btn: 999px; --h-height: 74px;
 }
 body { font-size: 18px; }
-h1 { font-size: clamp(46px, 6.4vw, 96px); }
-h2 { font-size: clamp(34px, 4vw, 56px); }
-.site-h { background: var(--surface); border-bottom: 1px solid var(--line); }
-.logo-n { font-family: var(--f-display); font-size: 27px; color: var(--brand); }
-.logo-s { color: var(--muted); font-weight: 600; font-size: 13px; }
-.nav a { font-weight: 600; font-size: 16px; }
-.h-tel { background: var(--brand); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; }
+h1 { font-size: clamp(44px, 6vw, 92px); }
+h2 { font-size: clamp(32px, 3.8vw, 56px); }
+.site-h { background: var(--bg); border-bottom: 0; }
+.logo-n { font-family: var(--f-display); font-size: 26px; color: var(--brand); }
+.logo-s { color: var(--accent); font-weight: 600; font-size: 12.5px; }
+.h-tel { background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; }
+.hv-plein .nav { background: var(--brand); } .hv-plein .nav a { color: #fff3ec; } .hv-plein .nav a:hover { color: #f2c9b8; }
+body.menu-open .site-h { background: var(--brand); } body.menu-open .logo-n, body.menu-open .menu-btn { color: #fff3ec; }
 .btn { font-weight: 700; }
-.lien { color: var(--brand); font-weight: 700; text-underline-offset: 5px; }
-.card a { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
-.card a:hover { border-color: var(--tuile); }
-.card-n { color: var(--tuile); font-weight: 700; }
-.svc-prix strong { color: var(--brand); font-family: var(--f-display); font-size: 34px; }
-.ph.band .svc-prix strong { color: #ffd9c9; }
-.etapes li::before { background: var(--brand); color: #fff; border-color: var(--brand); }
-.avis figure { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
-.cta { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
-.site-f { background: #2a1610; color: #f6e9e2; }
+.lien { color: var(--accent); font-weight: 700; text-underline-offset: 4px; }
+.card a { background: var(--surface); border: 0; border-radius: 18px; box-shadow: 0 16px 30px -24px rgba(90, 40, 20, .5); }
+.card-n { color: var(--tuile); }
+.svc-prix strong { color: var(--brand); font-family: var(--f-display); font-size: 36px; }
+.ph.band .svc-prix strong { color: #ffd9c8; }
+.etapes li::before { background: var(--brand); color: #fff; border-color: var(--brand); font-family: var(--f-display); }
+.avis figure { background: var(--surface); border: 0; border-radius: 18px; }
+.cta { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
+.site-f { background: #2a1410; color: #f6e8e0; }
+.fv-geant .fg-nom { color: #f2c9b8; }
+.p-accueil .site-f { margin-top: 0; }
 
-/* Accueil : texte et jeu */
-.lh { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(26px, 4vw, 60px); align-items: center; width: min(100% - 2 * var(--gut), 1320px); margin: 0 auto; padding-block: clamp(28px, 5vw, 72px) clamp(48px, 6vw, 88px); }
-.lh-k { color: var(--tuile); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 18px; }
-.lh h1 { max-width: 10ch; }
-.lh-p { margin-top: 24px; max-width: 46ch; font-size: clamp(17.5px, 1.3vw, 20px); color: var(--muted); }
-.lh-b { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.pan { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(14px, 2vw, 22px); display: grid; gap: 12px; box-shadow: 0 30px 60px -44px rgba(90, 40, 20, .55); }
+/* L'écran de jeu */
+.ecran { display: grid; justify-items: center; gap: clamp(14px, 2vw, 22px); padding: clamp(18px, 3vw, 36px) var(--gut) clamp(40px, 5vw, 64px); background: linear-gradient(#f9e2cf, var(--bg) 60%); }
+.ec-tete { text-align: center; max-width: 860px; }
+.ec-k { color: var(--accent); font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.ec-p { margin: 12px auto 0; max-width: 64ch; color: var(--muted); }
+.ecran .pan { width: min(100%, 1060px); display: grid; gap: 12px; }
+.ecran .ps-tete { justify-content: center; gap: 8px 30px; }
+.ecran .ps-chrono { font-size: clamp(36px, 4vw, 54px); }
+.ecran .ps-toit { box-shadow: 0 34px 60px -30px rgba(90, 40, 20, .6); border-radius: 16px; }
+.ecran .ps-grille { grid-auto-rows: clamp(54px, 9.6vh, 92px); }
+.ps-dock { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; padding: 10px 14px; background: #fff; border-radius: 999px; box-shadow: 0 14px 30px -22px rgba(90, 40, 20, .6); width: fit-content; max-width: 100%; justify-self: center; }
+.ps-dock .ps-msg { min-height: 0; max-width: 46ch; font-size: 15.5px; }
+.ec-bas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+/* Les rangées, chacune coiffée d'un bord de tuiles canal */
+.rang { position: relative; padding: clamp(64px, 8vw, 110px) 0 clamp(50px, 7vw, 90px); background: var(--fond); color: var(--ink); --fond: var(--bg); }
+.rang::before { content: ""; position: absolute; left: 0; right: 0; top: -22px; height: 23px; background: radial-gradient(circle at 26px 26px, var(--fond) 23px, transparent 24px) 0 0 / 52px 26px repeat-x; }
+.r-rose { --fond: #f8efe7; } .r-creme { --fond: #fffaf5; }
+.r-brique { --fond: var(--brand); color: var(--brand-ink); --ink: var(--brand-ink); --muted: var(--brand-muted); --line: var(--brand-line); }
+.r-sapin { --fond: var(--accent); color: #fff; --ink: #fff; --muted: #cfe3dd; --line: #3c6b62; }
+.r-brique .lien, .r-sapin .lien { color: #ffd9c8; }
+.rang-in { width: min(100% - 2 * var(--gut), var(--wrap)); margin: 0 auto; }
+.rang h2 { margin-bottom: 14px; }
+.rang-p { color: var(--muted); max-width: 60ch; margin-bottom: 26px; }
+.rang-lien { margin-top: 20px; }
+.vi-g, .fin-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 70px); align-items: center; }
+.vi-g figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 120px 120px 18px 18px; }
+.vi-l { display: grid; gap: 12px; } .vi-l li { padding-left: 18px; border-left: 3px solid #f2c9b8; }
+.r-sapin .real-meta, .r-sapin .real-t p { color: #cfe3dd; }
+.fin-g { align-items: start; }
+.fin-form { padding: clamp(18px, 2.4vw, 28px); background: #fff3ec; color: var(--ink); border-radius: 22px; --ink: #2a1a14; --muted: #6a544a; }
+.h2-faq { font-size: clamp(28px, 2.8vw, 40px); }
+.carte--canal .carte-vue { border-radius: 18px; }
+
+/* Le pan de toit (repris) */
 .ps-tete { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; }
 .ps-chrono { font: 400 34px/1 var(--f-display); color: var(--brand); min-width: 4.4ch; font-variant-numeric: tabular-nums; }
 .ps-compte, .ps-err { font-weight: 600; color: var(--muted); }
@@ -102,16 +132,5 @@ h2 { font-size: clamp(34px, 4vw, 56px); }
 .ps-raz { justify-self: start; min-height: 42px; padding: 0 18px; font-size: 15px; }
 
 /* Vieilles tuiles : bande rouge tuile */
-.ville { padding-block: var(--sec); margin-block: calc(var(--sec) / 2); }
-.vi-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(26px, 5vw, 72px); align-items: center; width: min(100% - 2 * var(--gut), var(--wrap)); margin: 0 auto; }
-.vi-p { margin-top: 14px; color: var(--brand-muted); }
-.vi-l { margin-top: 22px; display: grid; gap: 12px; }
-.vi-l li { padding-left: 18px; border-left: 3px solid #f2c9b8; color: var(--brand-muted); }
-.vi-l strong { color: var(--brand-ink); }
-.vi-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
 
-.carte--canal .carte-vue { border-radius: 16px; }
-
-@media (max-width: 960px) { .lh, .vi-in { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 480px) { .ps-grille { grid-auto-rows: 46px; } }
-@media (prefers-reduced-motion: reduce) { .cell.pose::before, .cell.non::before, .orage .ps-pluie, .orage .cell.c.pose::after { animation: none; } }
+@media (max-width: 860px) { .vi-g, .fin-g { grid-template-columns: minmax(0, 1fr); } .ps-dock { border-radius: 22px; } }
