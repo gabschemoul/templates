@@ -10,41 +10,44 @@
 <meta name="theme-color" content="#0d110f">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/bellefair-n400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?my00it0z">
+<link rel="stylesheet" href="../site.css?my02k881">
 <script>document.documentElement.classList.add('js')</script>
 
 </head>
 <body data-rac="../">
 
+<script>try{if(sessionStorage.getItem('mode')==='jour')document.documentElement.classList.add('jour')}catch(e){}</script>
 <a class="saut" href="#contenu">Aller au contenu</a>
 <header class="tete">
   <a class="marque" href="../">L'Œil nu</a>
-  <div class="tete-d">
-    <button class="lampe" type="button" aria-pressed="false"><span class="lampe-p" aria-hidden="true"></span><span class="lampe-t">Lampe rouge</span></button>
-    <a class="tete-r" href="../reserver/">Réserver</a>
-    <button class="ouvre" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  </div>
+  <nav class="nav" aria-label="Navigation principale">
+    <div class="nav-c"><a href="../chambres/">Chambres</a><div class="pan"><div class="pan-i"><a href="../chambres/vega/"><span class="pan-p"><img src="../img/m-vega.webp" width="420" height="328" alt="" class="m-n " loading="lazy" decoding="async"><img src="../img/m-vega-j.webp" width="420" height="328" alt="" class="m-j " loading="lazy" decoding="async"></span><b>Véga</b><small>46 m², dès 420 €</small></a><a href="../chambres/arcturus/"><span class="pan-p"><img src="../img/m-arcturus.webp" width="420" height="280" alt="" class="m-n " loading="lazy" decoding="async"><img src="../img/m-arcturus-j.webp" width="420" height="280" alt="" class="m-j " loading="lazy" decoding="async"></span><b>Arcturus</b><small>28 m², dès 290 €</small></a><a href="../chambres/capella/"><span class="pan-p"><img src="../img/m-capella.webp" width="420" height="280" alt="" class="m-n " loading="lazy" decoding="async"><img src="../img/m-capella-j.webp" width="420" height="280" alt="" class="m-j " loading="lazy" decoding="async"></span><b>Capella</b><small>34 m², dès 340 €</small></a><a href="../chambres/altair/"><span class="pan-p"><img src="../img/m-altair.webp" width="420" height="315" alt="" class="m-n " loading="lazy" decoding="async"><img src="../img/m-altair-j.webp" width="420" height="315" alt="" class="m-j " loading="lazy" decoding="async"></span><b>Altaïr</b><small>24 m², dès 310 €</small></a><a href="../chambres/mizar-et-alcor/"><span class="pan-p"><img src="../img/m-mizar-et-alcor.webp" width="420" height="318" alt="" class="m-n " loading="lazy" decoding="async"><img src="../img/m-mizar-et-alcor-j.webp" width="420" height="318" alt="" class="m-j " loading="lazy" decoding="async"></span><b>Mizar et Alcor</b><small>41 m², dès 390 €</small></a><a href="../chambres/deneb/"><span class="pan-p"><img src="../img/m-deneb.webp" width="420" height="411" alt="" class="m-n " loading="lazy" decoding="async"><img src="../img/m-deneb-j.webp" width="420" height="411" alt="" class="m-j " loading="lazy" decoding="async"></span><b>Deneb</b><small>52 m², dès 460 €</small></a></div></div></div>
+    <a href="../table/">La table</a><a href="../ciel/">Le ciel</a><a href="../plateau/">Le plateau</a><a href="../sejours/">Séjours</a><a href="../maison/">La maison</a><a href="../infos/">Venir</a>
+  </nav>
+  <div class="tete-d"><button class="nj" type="button" aria-pressed="false"><span class="nj-d" aria-hidden="true"><i></i></span><span class="nj-t"><span class="m-n">Voir de jour</span><span class="m-j">Voir de nuit</span></span></button><a class="tete-r" href="../reserver/">Réserver</a><button class="ouvre" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div>
 </header>
 <div class="menu" id="menu" hidden>
-  <nav aria-label="Navigation principale"><a href="../chambres/">Les six chambres</a><a href="../table/">La table</a><a href="../ciel/">Le ciel, mois par mois</a><a href="../plateau/">Le plateau, le jour</a><a href="../infos/">Venir et questions</a><a href="../reserver/">Réserver</a></nav>
-  <ul class="menu-ch" aria-label="Chambres"><li><a href="../chambres/vega/"><i style="--t:#cfe0ff"></i>Véga<span>46 m²</span></a></li><li><a href="../chambres/arcturus/"><i style="--t:#ffc58c"></i>Arcturus<span>28 m²</span></a></li><li><a href="../chambres/capella/"><i style="--t:#fff0c4"></i>Capella<span>34 m²</span></a></li><li><a href="../chambres/altair/"><i style="--t:#eef2ff"></i>Altaïr<span>24 m²</span></a></li><li><a href="../chambres/mizar-et-alcor/"><i style="--t:#f2f5ff"></i>Mizar et Alcor<span>41 m²</span></a></li><li><a href="../chambres/deneb/"><i style="--t:#f4f7ff"></i>Deneb<span>52 m²</span></a></li></ul>
+  <nav aria-label="Menu"><a href="../chambres/">Chambres</a><a href="../table/">La table</a><a href="../ciel/">Le ciel</a><a href="../plateau/">Le plateau</a><a href="../sejours/">Séjours</a><a href="../maison/">La maison</a><a href="../infos/">Venir</a><a href="../reserver/">Réserver</a></nav>
+  <ul class="menu-ch" aria-label="Chambres"><li><a href="../chambres/vega/"><i style="--st:#cfe0ff"></i>Véga<span>46 m²</span></a></li><li><a href="../chambres/arcturus/"><i style="--st:#ffc58c"></i>Arcturus<span>28 m²</span></a></li><li><a href="../chambres/capella/"><i style="--st:#fff0c4"></i>Capella<span>34 m²</span></a></li><li><a href="../chambres/altair/"><i style="--st:#eef2ff"></i>Altaïr<span>24 m²</span></a></li><li><a href="../chambres/mizar-et-alcor/"><i style="--st:#f2f5ff"></i>Mizar et Alcor<span>41 m²</span></a></li><li><a href="../chambres/deneb/"><i style="--st:#f4f7ff"></i>Deneb<span>52 m²</span></a></li></ul>
   <p class="menu-b"><a href="tel:+33465713410">04 65 71 34 10</a><span>Buron de Malafosse, 48260 Nasbinals</span></p>
 </div>
-<main id="contenu"><section class="haut"><h1>Mentions légales</h1></section><section class="texte"><h2>Un site de démonstration</h2><p>L'Œil nu n'existe pas. L'hôtel, son équipe, ses prix, son adresse, son numéro de téléphone et les messages du livre d'observation ont été imaginés pour présenter ce modèle de site. Les communes, les lacs et les routes cités sont réels.</p><h2>Éditeur</h2><p>Site de démonstration créé par Studio Namma Templates. Pour un véritable hôtel, cette page donne la raison sociale, l'adresse, le numéro SIRET, le numéro de TVA et le nom du directeur de la publication.</p><h2>Hébergeur</h2><p>Vercel Inc., 440 N Barranca Avenue, Covina, CA 91723, États-Unis.</p><h2>Données du ciel</h2><p>Les étoiles viennent du catalogue Hipparcos, les tracés des constellations et de la Voie lactée du projet d3-celestial d'Olaf Frohn (licence BSD). Le soleil, la lune et les planètes sont calculés sur votre appareil, à une fraction de degré près.</p><h2>Photographies</h2><p>Banque d'images Pexels, utilisées selon sa licence. Le ciel de la photo du buron a été remplacé par le ciel calculé.</p></section></main>
+<main id="contenu"><section class="haut"><h1>Mentions légales</h1></section><section class="texte"><h2>Un site de démonstration</h2><p>L'Œil nu n'existe pas. L'hôtel, son équipe, son histoire, ses prix, ses disponibilités, son adresse, son numéro de téléphone et les messages du livre d'observation ont été imaginés pour présenter ce modèle de site. Les communes, les lacs et les routes cités sont réels.</p><h2>Éditeur</h2><p>Site de démonstration créé par Studio Namma Templates. Pour un hôtel en activité, cette page donne la raison sociale, l'adresse, le numéro SIRET, le numéro de TVA et le nom du directeur de la publication.</p><h2>Hébergeur</h2><p>Vercel Inc., 440 N Barranca Avenue, Covina, CA 91723, États-Unis.</p><h2>Données du ciel</h2><p>Les étoiles viennent du catalogue Hipparcos, les tracés des constellations et de la Voie lactée du projet d3-celestial d'Olaf Frohn (licence BSD). Le soleil, la lune et les planètes sont calculés sur votre appareil, à une fraction de degré près.</p><h2>Photographies</h2><p>Banque d'images Pexels, utilisées selon sa licence. Le ciel de la photo du buron a été remplacé par le ciel calculé, et sa version de jour a été recomposée à partir de deux photos.</p></section></main>
+<script type="application/json" id="donnees">{"chambres":[{"slug":"vega","nom":"Véga","prix":420,"max":2,"chien":1},{"slug":"arcturus","nom":"Arcturus","prix":290,"max":2},{"slug":"capella","nom":"Capella","prix":340,"max":2},{"slug":"altair","nom":"Altaïr","prix":310,"max":2},{"slug":"mizar-et-alcor","nom":"Mizar et Alcor","prix":390,"max":4},{"slug":"deneb","nom":"Deneb","prix":460,"max":3,"chien":1}],"sejours":[{"slug":"sans-lune","nom":"Sans lune","nuits":2,"repas":["Un dîner, carte du ciel",110],"lune":0},{"slug":"pleine-lune","nom":"Pleine lune","nuits":1,"lune":1},{"slug":"transhumance","nom":"La montée aux estives","a":"2027-05-21","b":"2027-05-24","nuits":3,"repas":["Un dîner et le déjeuner du samedi",210]},{"slug":"perseides","nom":"La semaine des Perséides","a":"2027-08-10","b":"2027-08-13","nuits":3,"repas":["Deux dîners et la soupe de 1 h",190]}]}</script>
 <footer class="pied">
   <div class="pied-h">
     <p class="pied-m">L'Œil nu</p>
-    <p>Buron de Malafosse<br>48260 Nasbinals, Lozère<br>1 340 m</p>
-    <p><a href="tel:+33465713410">04 65 71 34 10</a><br><a href="mailto:bonjour@loeilnu.example">bonjour@loeilnu.example</a><br>De 9 h à 22 h, puis on est dehors</p>
-    <p>Ouvert toute l'année,<br>sauf du 15 novembre au 14 décembre</p>
+    <div><h2>Chambres</h2><a href="../chambres/vega/">Véga</a><a href="../chambres/arcturus/">Arcturus</a><a href="../chambres/capella/">Capella</a><a href="../chambres/altair/">Altaïr</a><a href="../chambres/mizar-et-alcor/">Mizar et Alcor</a><a href="../chambres/deneb/">Deneb</a></div>
+    <div><h2>L'hôtel</h2><a href="../table/">La table</a><a href="../ciel/">Le ciel</a><a href="../plateau/">Le plateau</a><a href="../sejours/">Séjours</a><a href="../maison/">La maison</a><a href="../infos/">Venir</a><a href="../reserver/">Réserver</a></div>
+    <div><h2>Nous joindre</h2><a href="tel:+33465713410">04 65 71 34 10</a><a href="mailto:bonjour@loeilnu.example">bonjour@loeilnu.example</a><p>De 9 h à 22 h, puis on est dehors.</p><p>Buron de Malafosse<br>48260 Nasbinals, Lozère</p><p>Ouvert toute l'année, sauf du 15 novembre au 14 décembre.</p></div>
   </div>
-  <div class="pied-b"><nav aria-label="Pied de page"><a href="../chambres/">Les six chambres</a><a href="../table/">La table</a><a href="../ciel/">Le ciel, mois par mois</a><a href="../plateau/">Le plateau, le jour</a><a href="../infos/">Venir et questions</a><a href="../reserver/">Réserver</a></nav><p><a href="../mentions-legales/">Mentions légales</a><a href="../confidentialite/">Confidentialité</a></p></div>
+  <div class="pied-b"><p>44,66 nord, 3,04 est, à 1 340 m</p><p><a href="../mentions-legales/">Mentions légales</a><a href="../confidentialite/">Confidentialité</a></p></div>
 </footer>
 <script src="../js/gsap.js" defer></script>
 <script src="../js/ScrollTrigger.js" defer></script>
 <script src="../js/lenis.js" defer></script>
-<script src="../astro.js?my00it0z" defer></script>
-<script src="../ciel.js?my00it0z" defer></script>
-<script src="../site.js?my00it0z" defer></script>
+<script src="../astro.js?my02k881" defer></script>
+<script src="../ciel.js?my02k881" defer></script>
+<script src="../dispo.js?my02k881" defer></script>
+<script src="../site.js?my02k881" defer></script>
 </body>
 </html>
