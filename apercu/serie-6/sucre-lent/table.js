@@ -36,16 +36,17 @@
     }
     heures() {
       if (!this.n) { const x = prochain(this.p); this.hs.innerHTML = `<p class="rt-t">À quelle heure&nbsp;?</p><p class="rt-v">${nb(`Choisissez un jour. ${x ? `La prochaine table pour ${this.p} est ${quand(x.n)} à ${heure(x.L[0].h)}.` : ''}`)}</p>`; return; }
-      let ok = false; const S = services(this.n); this.hs.innerHTML = `<p class="rt-t">${quand(this.n).replace(/^./, (c) => c.toUpperCase())}</p>` + S.map((s) => `<div class="rt-sv"><p>${s.nom}</p><div>${creneaux(this.n, s.k, this.p).map((c) => { const a = c.ok && this.h === c.h; if (a) { ok = true; this.k = s.k; } return `<button type="button" data-h="${c.h}" data-k="${s.k}"${c.ok ? '' : ' disabled'} aria-pressed="${a}">${heure(c.h)}</button>`; }).join('')}</div></div>`).join(''); if (!ok) this.h = null;
+      let ok = false; const S = services(this.n), seul = this.o.seul && this.o.seul(); // seul : un lieu avec une seule heure de départ
+      this.hs.innerHTML = `<p class="rt-t">${quand(this.n).replace(/^./, (c) => c.toUpperCase())}</p>` + S.map((s) => `<div class="rt-sv"><p>${s.nom}</p><div>${creneaux(this.n, s.k, this.p).map((c) => ({ ...c, ok: c.ok && (!seul || seul === c.h) })).map((c) => { const a = c.ok && this.h === c.h; if (a) { ok = true; this.k = s.k; } return `<button type="button" data-h="${c.h}" data-k="${s.k}"${c.ok ? '' : ' disabled'} aria-pressed="${a}">${heure(c.h)}</button>`; }).join('')}</div></div>`).join(''); if (!ok) this.h = null;
     }
     get prete() { return !!(this.n && this.h); }
     get url() { return `?d=${iso(this.n)}&h=${this.h}&p=${this.p}`; }
     get phrase() { return nb(`${dire(this.n, 1)} à ${heure(this.h)}, pour ${this.p} personne${this.p > 1 ? 's' : ''}`); }
   }
   // page de réservation : formulaire, récapitulatif, confirmation
-  const page = (f, fini) => {
+  const page = (f, fini, o = {}) => {
     const q = new URLSearchParams(location.search), $ = (s) => f.querySelector(s), rec = $('[data-recap]'), ret = $('[data-retour]'), env = $('[type=submit]');
-    const r = new Resa($('[data-resa]'), { p: +q.get('p') || 2, n: lit(q.get('d')), h: q.get('h'), sur: (x) => { rec.textContent = x.prete ? x.phrase.replace(/^./, (c) => c.toUpperCase()) + '.' : 'Choisissez un jour et une heure.'; env.classList.toggle('attend', !x.prete); if (ret.textContent) ret.textContent = ''; } });
+    const r = new Resa($('[data-resa]'), { p: +q.get('p') || 2, n: lit(q.get('d')), h: q.get('h'), ...o, sur: (x) => { rec.textContent = x.prete ? x.phrase.replace(/^./, (c) => c.toUpperCase()) + '.' : 'Choisissez un jour et une heure.'; env.classList.toggle('attend', !x.prete); if (ret.textContent) ret.textContent = ''; } });
     if (q.get('occ')) { const c = f.querySelector(`[name=occ][value="${CSS.escape(q.get('occ'))}"]`); if (c) c.checked = true; }
     f.addEventListener('submit', (e) => { e.preventDefault(); const v = (n) => f.elements[n].value.trim(), er = []; f.querySelectorAll('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); const mal = (n, t) => { er.push(t); f.elements[n].setAttribute('aria-invalid', 'true'); };
       if (!r.prete) er.push(r.n ? 'une heure' : 'un jour et une heure'); if (v('nom').length < 2) mal('nom', 'votre nom'); if (v('tel').replace(/\D/g, '').length < 10) mal('tel', 'un numéro de téléphone complet'); if (!/^\S+@\S+\.\S{2,}$/.test(v('mel'))) mal('mel', 'une adresse e-mail valable');

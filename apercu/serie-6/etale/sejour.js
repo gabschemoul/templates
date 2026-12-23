@@ -18,7 +18,7 @@
   const fl = '<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h22m-5-5 5 5-5 5"/></svg>';
 
   class Cal {
-    constructor(el, o = {}) { Object.assign(this, { el, a: null, b: null, ch: -1, sur() {} }, o); const d = jour(this.a || auj); this.m = d.getUTCFullYear() * 12 + d.getUTCMonth(); el.classList.add('cal'); el.addEventListener('click', (e) => this.clic(e)); el.addEventListener('mouseover', (e) => { const c = e.target.closest('[data-n]'); if (this.a && !this.b) this.peint(c ? +c.dataset.n : null); }); el.addEventListener('mouseleave', () => { if (this.a && !this.b) this.peint(); }); el.addEventListener('keydown', (e) => this.touche(e)); this.rendu(); this.dit(); new ResizeObserver(() => { if (this.combien() !== this.nb) this.rendu(); }).observe(el); }
+    constructor(el, o = {}) { Object.assign(this, { el, a: null, b: null, ch: -1, sur() {} }, o); let d0 = this.a || auj; while (!this.a && ferme(d0) && d0 < FIN) d0++; const d = jour(d0); this.m = d.getUTCFullYear() * 12 + d.getUTCMonth(); el.classList.add('cal'); el.addEventListener('click', (e) => this.clic(e)); el.addEventListener('mouseover', (e) => { const c = e.target.closest('[data-n]'); if (this.a && !this.b) this.peint(c ? +c.dataset.n : null); }); el.addEventListener('mouseleave', () => { if (this.a && !this.b) this.peint(); }); el.addEventListener('keydown', (e) => this.touche(e)); this.rendu(); this.dit(); new ResizeObserver(() => { if (this.combien() !== this.nb) this.rendu(); }).observe(el); }
     combien() { return this.el.clientWidth > 600 ? 2 : 1; }
     nuit(n) { return this.ch >= 0 ? libre(this.ch, n) : CH.some((c, i) => libre(i, n)); }
     ok(a, b) { return this.ch >= 0 ? plage(this.ch, a, b) : libres(a, b).length > 0; }

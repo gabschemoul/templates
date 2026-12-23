@@ -18,7 +18,7 @@
   const fl = '<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h22m-5-5 5 5-5 5"/></svg>';
 
   class Cal {
-    constructor(el, o = {}) { Object.assign(this, { el, a: null, b: null, ch: -1, sur() {} }, o); const d = jour(this.a || auj); this.m = d.getUTCFullYear() * 12 + d.getUTCMonth(); el.classList.add('cal'); el.addEventListener('click', (e) => this.clic(e)); el.addEventListener('mouseover', (e) => { const c = e.target.closest('[data-n]'); if (this.a && !this.b) this.peint(c ? +c.dataset.n : null); }); el.addEventListener('mouseleave', () => { if (this.a && !this.b) this.peint(); }); el.addEventListener('keydown', (e) => this.touche(e)); this.rendu(); new ResizeObserver(() => { if (this.combien() !== this.nb) this.rendu(); }).observe(el); }
+    constructor(el, o = {}) { Object.assign(this, { el, a: null, b: null, ch: -1, sur() {} }, o); let d0 = this.a || auj; while (!this.a && ferme(d0) && d0 < FIN) d0++; const d = jour(d0); this.m = d.getUTCFullYear() * 12 + d.getUTCMonth(); el.classList.add('cal'); el.addEventListener('click', (e) => this.clic(e)); el.addEventListener('mouseover', (e) => { const c = e.target.closest('[data-n]'); if (this.a && !this.b) this.peint(c ? +c.dataset.n : null); }); el.addEventListener('mouseleave', () => { if (this.a && !this.b) this.peint(); }); el.addEventListener('keydown', (e) => this.touche(e)); this.rendu(); this.dit(); new ResizeObserver(() => { if (this.combien() !== this.nb) this.rendu(); }).observe(el); }
     combien() { return this.el.clientWidth > 600 ? 2 : 1; }
     nuit(n) { return this.ch >= 0 ? libre(this.ch, n) : CH.some((c, i) => libre(i, n)); }
     ok(a, b) { return this.ch >= 0 ? plage(this.ch, a, b) : libres(a, b).length > 0; }
@@ -35,8 +35,9 @@
       const v = e.target.closest('[data-v]'); if (v) { const s = +v.dataset.v; this.m += s; this.rendu(s); const x = this.el.querySelector(`[data-v="${s}"]`); x && !x.disabled && x.focus(); return; } const c = e.target.closest('[data-n]'); if (!c || c.disabled) return; const n = +c.dataset.n; this.foc = n; let mot = '';
       if (!this.a || this.b || n <= this.a) { if (this.nuit(n)) { this.a = n; this.b = null; } else mot = 'Cette nuit est complète. Essayez un autre soir.'; }
       else if (this.ok(this.a, n)) this.b = n; else { const min = this.ch >= 0 ? mini(this.ch) : 1; if (n - this.a < min) mot = `${CH[this.ch].nom} se réserve pour ${min} nuits au minimum.`; else if (this.nuit(n)) { this.a = n; this.b = null; mot = `Une nuit est prise entre les deux. On repart du ${dire(n)}.`; } else mot = 'Une nuit est prise entre ces deux dates.'; }
-      this.peint(); this.sur(this, nb(mot));
+      this.peint(); this.sur(this, nb(mot)); this.dit();
     }
+    dit() { g.dispatchEvent(new CustomEvent('sejour', { detail: { a: this.a, b: this.b } })); }
     touche(e) { const k = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], c = e.target.closest('[data-n]'); if (!k || !c) return; e.preventDefault(); let n = +c.dataset.n + k; while (ferme(n)) n += Math.sign(k); if (n < auj || n > FIN) return; const d = jour(n), M = d.getUTCFullYear() * 12 + d.getUTCMonth(); if (M < this.m || M >= this.m + this.nb) { this.m = M < this.m ? M : M - this.nb + 1; this.foc = n; this.rendu(); } const x = this.el.querySelector(`[data-n="${n}"]`); if (x) { x.tabIndex = 0; x.focus(); } }
     pose(a, b) { this.a = a; this.b = b; if (a) { const d = jour(a); this.m = d.getUTCFullYear() * 12 + d.getUTCMonth(); } this.rendu(); }
   }
