@@ -12,7 +12,8 @@
         const l = document.createElement('div'), c = src.cloneNode(true); l.className = 'lm';
         [c, ...c.querySelectorAll('*')].forEach((x) => { x.removeAttribute('id'); x.classList && x.classList.contains('nom') && x.tagName === 'H1' && 0; if (x.tagName === 'IMG') { x.alt = ''; x.loading = 'eager'; x.removeAttribute('fetchpriority'); } });
         c.querySelectorAll('h1').forEach((h) => { const p = document.createElement('p'); p.className = h.className; p.textContent = h.textContent; h.replaceWith(p); });
-        l.append(c); if (i || o.bord) { const f = document.createElement('i'); f.className = 'fil'; l.append(f); } this.el.append(l); this.L.push(l);
+        l.append(c); if (o.miroir) { const s = c.matches('img') ? c : c.querySelector('picture') || c.querySelector('img'), k = s.cloneNode(true), m = k.matches('img') ? k : k.querySelector('img'); m.style.transform = `translateX(${i % 2 ? -100 : 100}%) scaleX(-1)`; s.after(k); } // la photo continue sur le côté qui se découvre
+        if (i || o.bord) { const f = document.createElement('i'); f.className = 'fil'; l.append(f); } this.el.append(l); this.L.push(l);
       }
       box.append(this.el); this.taille();
     }

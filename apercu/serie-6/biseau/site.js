@@ -4,7 +4,7 @@
   const calme = matchMedia('(prefers-reduced-motion:reduce)').matches, doigt = matchMedia('(hover:none)').matches, G = window.gsap, S = window.ScrollTrigger, bouge = !calme && G && S, petit = () => innerWidth <= 820;
   if (bouge) { H.classList.add('anim'); G.registerPlugin(S, window.SplitText); }
   let lenis = null; if (bouge && !doigt && window.Lenis) { lenis = new Lenis({ lerp: .1, anchors: true }); lenis.on('scroll', S.update); G.ticker.add((t) => lenis.raf(t * 1000)); G.ticker.lagSmoothing(0); }
-  const sens = (i) => (i % 2 ? -1 : 1), tailles = [], boucle = [];
+  const sens = (i) => (i % 2 ? 1 : -1), tailles = [], boucle = [];
 
   // la teinte de la planche et l'entête suivent la partie lue
   const Z = $$('[data-c]'), tete = $('.tete'); let zo = null, ha = null;
@@ -30,7 +30,7 @@
 
   // l'ouverture : la photo et le nom sont tranchés ensemble, puis les lames s'écartent sur le film
   const ou = $('[data-ouverture]'); if (ou) {
-    const box = $('[data-planche]', ou), src = $('.ouv-p', ou), n = petit() ? 4 : 6, L = new Lames(box, src, n), P = [0, .52, -.42, .72, -.5, .34], c = Array(n).fill(calme ? 1 : 0), t = $('.ouv-t', ou), s = $('.ouv-s', ou), sp = s && $$('.ouv-g span, p:last-child', s), v = $('.ouv-v', ou), q = Array(n).fill(0); let p = 0, vus = true;
+    const box = $('[data-planche]', ou), src = $('.ouv-p', ou), n = petit() ? 4 : 6, L = new Lames(box, src, n, { miroir: true }), P = [0, .52, -.42, .72, -.5, .34], c = Array(n).fill(calme ? 1 : 0), t = $('.ouv-t', ou), s = $('.ouv-s', ou), sp = s && $$('.ouv-g span, p:last-child', s), v = $('.ouv-v', ou), q = Array(n).fill(0); let p = 0, vus = true;
     tailles.push(() => { L.taille(); dessine(); });
     const dessine = () => { const u = Math.min(L.w, 1500) / 1440, gap = petit() ? 3 : 5 * u, r = petit() ? 11 : 22 * u; let x = 0; const tx = c.reduce((a, b, i) => a + (i ? b : 0), 0) * gap / 2; for (let i = 0; i < n; i++) { if (i) x += c[i] * gap; const e = liss(0, 1, (p - .03 - (n - 1 - i) * .05) / .5); L.pose(i, P[i] * r * c[i] + q[i] + sens(i) * e * L.h * 1.3, x - tx); L.L[i].style.visibility = e > .995 ? 'hidden' : ''; } L.el.style.setProperty('--fil', (.55 * Math.max(...c)).toFixed(2)); };
     dessine(); L.prete().then(() => { src.style.opacity = 0;
@@ -76,7 +76,7 @@
 
   // huit places, huit lames : la salle se recompose au défilement
   const hu = $('[data-huit]'); if (hu && bouge) {
-    const box = $('.ct8-i', hu), img = $('img', box), L = new Lames(box, img, 8), tx = $$('.ct8-t>*', hu).slice(1); let p = 0, pret = false; L.prete().then(() => { pret = true; dessine(); }); img.loading = 'eager';
+    const box = $('.ct8-i', hu), img = $('img', box), L = new Lames(box, img, 8, { miroir: true }), tx = $$('.ct8-t>*', hu).slice(1); let p = 0, pret = false; L.prete().then(() => { pret = true; dessine(); }); img.loading = 'eager';
     const dessine = () => { for (let i = 0; i < 8; i++) { const e = 1 - Math.pow(1 - borne((p - i * .045) / .5), 3); L.pose(i, sens(i) * (1 - e) * L.h * 1.15, 0); } if (pret) img.style.opacity = p > .83 ? 1 : 0; L.el.style.setProperty('--fil', (.5 * (1 - liss(.7, .95, p))).toFixed(2)); tx.forEach((x, i) => { const a = liss(.62 + i * .05, .84 + i * .05, p); x.style.opacity = a; x.style.transform = `translateY(${((1 - a) * 26).toFixed(1)}px)`; }); };
     tailles.push(() => { L.taille(); dessine(); }); dessine(); S.create({ trigger: hu, start: 'top 75%', end: 'bottom 160%', onUpdate: (z) => { p = z.progress; dessine(); }, onRefresh: (z) => { p = z.progress; dessine(); } });
   }
