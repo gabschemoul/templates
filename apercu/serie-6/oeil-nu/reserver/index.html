@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" class="int">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réserver une nuit | L'Œil nu, Aubrac</title>
+<meta name="description" content="Choisissez votre date, votre chambre et le dîner. Les nuits de pleine lune sont à 20 % de moins. Annulation gratuite jusqu'à sept jours avant l'arrivée.">
+<meta property="og:title" content="Réserver une nuit | L'Œil nu, Aubrac"><meta property="og:description" content="Choisissez votre date, votre chambre et le dîner. Les nuits de pleine lune sont à 20 % de moins. Annulation gratuite jusqu'à sept jours avant l'arrivée."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#0d110f">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/bellefair-n400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css?my00it0z">
+<script>document.documentElement.classList.add('js')</script>
+
+</head>
+<body data-rac="../">
+
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="marque" href="../">L'Œil nu</a>
+  <div class="tete-d">
+    <button class="lampe" type="button" aria-pressed="false"><span class="lampe-p" aria-hidden="true"></span><span class="lampe-t">Lampe rouge</span></button>
+    <a class="tete-r" href="../reserver/">Réserver</a>
+    <button class="ouvre" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Navigation principale"><a href="../chambres/">Les six chambres</a><a href="../table/">La table</a><a href="../ciel/">Le ciel, mois par mois</a><a href="../plateau/">Le plateau, le jour</a><a href="../infos/">Venir et questions</a><a href="../reserver/">Réserver</a></nav>
+  <ul class="menu-ch" aria-label="Chambres"><li><a href="../chambres/vega/"><i style="--t:#cfe0ff"></i>Véga<span>46 m²</span></a></li><li><a href="../chambres/arcturus/"><i style="--t:#ffc58c"></i>Arcturus<span>28 m²</span></a></li><li><a href="../chambres/capella/"><i style="--t:#fff0c4"></i>Capella<span>34 m²</span></a></li><li><a href="../chambres/altair/"><i style="--t:#eef2ff"></i>Altaïr<span>24 m²</span></a></li><li><a href="../chambres/mizar-et-alcor/"><i style="--t:#f2f5ff"></i>Mizar et Alcor<span>41 m²</span></a></li><li><a href="../chambres/deneb/"><i style="--t:#f4f7ff"></i>Deneb<span>52 m²</span></a></li></ul>
+  <p class="menu-b"><a href="tel:+33465713410">04 65 71 34 10</a><span>Buron de Malafosse, 48260 Nasbinals</span></p>
+</div>
+<main id="contenu"><section class="haut"><h1>Réserver</h1><p class="grand" data-res-nuit>Choisissez une date, on vous dit tout de suite à quoi ressemblera la nuit.</p></section>
+<form class="resa" data-resa novalidate>
+  <div class="champs">
+    <label>Arrivée<input type="date" name="date" required></label>
+    <label>Nuits<select name="nuits"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+    <label>Personnes<select name="pers"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <fieldset><legend>Chambre</legend><label class="opt" style="--t:#cfe0ff"><input type="radio" name="chambre" value="vega" data-prix="420" data-nom="Véga" checked><i></i><b>Véga</b><span>46 m², 420 €</span></label><label class="opt" style="--t:#ffc58c"><input type="radio" name="chambre" value="arcturus" data-prix="290" data-nom="Arcturus"><i></i><b>Arcturus</b><span>28 m², 290 €</span></label><label class="opt" style="--t:#fff0c4"><input type="radio" name="chambre" value="capella" data-prix="340" data-nom="Capella"><i></i><b>Capella</b><span>34 m², 340 €</span></label><label class="opt" style="--t:#eef2ff"><input type="radio" name="chambre" value="altair" data-prix="310" data-nom="Altaïr"><i></i><b>Altaïr</b><span>24 m², 310 €</span></label><label class="opt" style="--t:#f2f5ff"><input type="radio" name="chambre" value="mizar-et-alcor" data-prix="390" data-nom="Mizar et Alcor"><i></i><b>Mizar et Alcor</b><span>41 m², 390 €</span></label><label class="opt" style="--t:#f4f7ff"><input type="radio" name="chambre" value="deneb" data-prix="460" data-nom="Deneb"><i></i><b>Deneb</b><span>52 m², 460 €</span></label></fieldset>
+    <label class="coche"><input type="checkbox" name="diner" checked><i></i>Dîner chaque soir, 58 € par personne</label>
+    <label class="coche"><input type="checkbox" name="sonnette" checked><i></i>Sonner dans la chambre si le ciel s'ouvre dans la nuit</label>
+    <label>Votre nom<input type="text" name="nom" autocomplete="name" required></label>
+    <label>Téléphone<input type="tel" name="tel" autocomplete="tel" required></label>
+    <label class="large">Un mot pour nous<textarea name="mot" rows="3"></textarea></label>
+  </div>
+  <aside class="note" aria-live="polite"><h2>Votre séjour</h2><dl data-note></dl><p class="total" data-total></p><button class="bouton" type="submit">Envoyer la demande</button><p class="petit">Réponse dans la journée. Rien à payer maintenant : 30 % à la confirmation, le reste sur place. Annulation gratuite jusqu'à sept jours avant.</p><p class="retour" data-retour role="status"></p></aside>
+</form></main>
+<footer class="pied">
+  <div class="pied-h">
+    <p class="pied-m">L'Œil nu</p>
+    <p>Buron de Malafosse<br>48260 Nasbinals, Lozère<br>1 340 m</p>
+    <p><a href="tel:+33465713410">04 65 71 34 10</a><br><a href="mailto:bonjour@loeilnu.example">bonjour@loeilnu.example</a><br>De 9 h à 22 h, puis on est dehors</p>
+    <p>Ouvert toute l'année,<br>sauf du 15 novembre au 14 décembre</p>
+  </div>
+  <div class="pied-b"><nav aria-label="Pied de page"><a href="../chambres/">Les six chambres</a><a href="../table/">La table</a><a href="../ciel/">Le ciel, mois par mois</a><a href="../plateau/">Le plateau, le jour</a><a href="../infos/">Venir et questions</a><a href="../reserver/">Réserver</a></nav><p><a href="../mentions-legales/">Mentions légales</a><a href="../confidentialite/">Confidentialité</a></p></div>
+</footer>
+<script src="../js/gsap.js" defer></script>
+<script src="../js/ScrollTrigger.js" defer></script>
+<script src="../js/lenis.js" defer></script>
+<script src="../astro.js?my00it0z" defer></script>
+<script src="../ciel.js?my00it0z" defer></script>
+<script src="../site.js?my00it0z" defer></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr" class="acc">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'Œil nu, hôtel sous le ciel de l'Aubrac</title>
+<meta name="description" content="Six chambres dans un buron de pierre à 1 340 m, à onze kilomètres du premier lampadaire. Choisissez votre nuit d'après le vrai ciel. Dès 290 €.">
+<meta property="og:title" content="L'Œil nu, hôtel sous le ciel de l'Aubrac"><meta property="og:description" content="Six chambres dans un buron de pierre à 1 340 m, à onze kilomètres du premier lampadaire. Choisissez votre nuit d'après le vrai ciel. Dès 290 €."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#0d110f">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/bellefair-n400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./site.css?my00it0z">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Hotel","name":"L'Œil nu","description":"Hôtel de six chambres dans un buron de pierre sur l'Aubrac","telephone":"+33465713410","priceRange":"290 € à 460 €","numberOfRooms":6,"checkinTime":"16:00","checkoutTime":"12:00","petsAllowed":true,"address":{"@type":"PostalAddress","streetAddress":"Buron de Malafosse","postalCode":"48260","addressLocality":"Nasbinals","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":44.66,"longitude":3.04}}]}</script>
+</head>
+<body data-rac="./">
+
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="marque" href="./" aria-current="page">L'Œil nu</a>
+  <div class="tete-d">
+    <button class="lampe" type="button" aria-pressed="false"><span class="lampe-p" aria-hidden="true"></span><span class="lampe-t">Lampe rouge</span></button>
+    <a class="tete-r" href="./reserver/">Réserver</a>
+    <button class="ouvre" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Navigation principale"><a href="./chambres/">Les six chambres</a><a href="./table/">La table</a><a href="./ciel/">Le ciel, mois par mois</a><a href="./plateau/">Le plateau, le jour</a><a href="./infos/">Venir et questions</a><a href="./reserver/">Réserver</a></nav>
+  <ul class="menu-ch" aria-label="Chambres"><li><a href="./chambres/vega/"><i style="--t:#cfe0ff"></i>Véga<span>46 m²</span></a></li><li><a href="./chambres/arcturus/"><i style="--t:#ffc58c"></i>Arcturus<span>28 m²</span></a></li><li><a href="./chambres/capella/"><i style="--t:#fff0c4"></i>Capella<span>34 m²</span></a></li><li><a href="./chambres/altair/"><i style="--t:#eef2ff"></i>Altaïr<span>24 m²</span></a></li><li><a href="./chambres/mizar-et-alcor/"><i style="--t:#f2f5ff"></i>Mizar et Alcor<span>41 m²</span></a></li><li><a href="./chambres/deneb/"><i style="--t:#f4f7ff"></i>Deneb<span>52 m²</span></a></li></ul>
+  <p class="menu-b"><a href="tel:+33465713410">04 65 71 34 10</a><span>Buron de Malafosse, 48260 Nasbinals</span></p>
+</div>
+<main id="contenu">
+<canvas id="ciel" aria-hidden="true"></canvas>
+<div class="nuit" data-nuit>
+  <div class="scene">
+    <div class="hero">
+      <h1><span>Levez</span> <span>la tête.</span></h1>
+      <div class="hero-b">
+        <p>Six chambres dans un buron de pierre, à 1 340 m sur l'Aubrac. Le premier lampadaire est à onze kilomètres.</p>
+        <p class="direct" data-direct>Le ciel de cette page est le vrai, calculé pour ce soir.</p>
+      </div>
+    </div>
+    <div class="phrases">
+      <p>À 22 h, toutes nos lampes passent au rouge.</p>
+      <p>Vos yeux mettent vingt minutes à s'habituer au noir.</p>
+      <p>Ensuite, vous n'avez plus besoin de rien.</p>
+    </div>
+    <div class="noms" data-noms aria-hidden="true"></div>
+    <div class="sol" data-sol><img src="./img/buron.webp" srcset="./img/buron-s.webp 900w, ./img/buron.webp 2400w" sizes="(max-width:700px) 190vw, 118vw" width="2400" height="939" alt="Le buron de nuit, une fenêtre allumée au milieu des estives" fetchpriority="high" decoding="async"></div>
+    <section class="choix" data-choix aria-labelledby="ch-t">
+      <h2 id="ch-t" class="sr">Choisissez votre nuit</h2>
+      <p class="ch-date" data-date aria-live="polite">Choisissez votre nuit</p>
+      <p class="ch-mot" data-mot></p>
+      <dl class="ch-l">
+        <div><dt>Nuit noire</dt><dd data-noire>de 23 h à 5 h</dd></div>
+        <div><dt>Lune</dt><dd data-lune>selon la date</dd></div>
+        <div><dt>À l'œil nu</dt><dd data-nb>jusqu'à 2 400 étoiles</dd></div>
+        <div><dt>Au plus haut à minuit</dt><dd data-zen>selon la saison</dd></div>
+      </dl>
+      <div class="ruban"><canvas data-ruban aria-hidden="true"></canvas><input type="range" min="0" max="364" value="0" data-jour aria-label="Choisir une date dans l'année qui vient"><p class="ruban-l">Une barre par nuit. Plus elle est haute, plus la nuit est noire. Les creux, c'est la lune.</p></div>
+      <div class="ch-a"><button type="button" class="tourne" data-tourne>Laisser tourner la nuit</button><a class="ch-r" data-lien href="./reserver/">Réserver cette nuit</a></div>
+    </section>
+  </div>
+</div>
+
+<section class="rouge-s" aria-labelledby="ro">
+  <div class="rouge-i"><img src="./img/rouge.webp" srcset="./img/rouge-s.webp 900w, ./img/rouge.webp 1500w" sizes="(max-width:800px) 100vw, 60vw" width="1500" height="2250" alt="Une cabane éclairée en rouge sous la Voie lactée" loading="lazy" decoding="async"></div>
+  <div class="rouge-t">
+    <h2 id="ro">Ici, on éclaire en rouge</h2>
+    <p>L'œil a besoin de vingt minutes pour voir les étoiles faibles. Une lampe blanche le remet à zéro en une seconde. Le rouge, lui, ne le dérange pas : les marins et les astronomes s'en servent depuis toujours.</p>
+    <p>Alors à 22 h, on change les ampoules de la maison d'un seul interrupteur. Celui-ci fait la même chose avec le site.</p>
+    <button class="gros-inter" type="button" data-lampe aria-pressed="false"><span aria-hidden="true"></span><b>Allumer la lampe rouge</b></button>
+  </div>
+</section>
+
+<section class="chambres" data-chambres aria-labelledby="chs">
+  <h2 id="chs" class="sr">Les six chambres</h2>
+  <div class="ch-scene">
+    <div class="ch-intro"><p class="ch-in">Six chambres,<br>six étoiles.</p><p>Chacune porte le nom d'une étoile qu'on voit depuis son lit. Pas de catégorie, pas de vue supérieure : toutes ont le même ciel.</p></div>
+    <article class="oeil" style="--x:74%;--y:24%;--t:#cfe0ff;--p:50% 62%" data-oeil><div class="oeil-i"><img src="./img/vega.webp" srcset="./img/vega-s.webp 900w, ./img/vega.webp 2200w" sizes="100vw" width="2200" height="3300" alt="La chambre Véga" loading="lazy" decoding="async"></div><div class="oeil-t"><h3><a href="./chambres/vega/">Véga</a></h3><p class="oeil-u">La salle où les vachers affinaient la fourme. La voûte garde 16 degrés en août.</p><p class="oeil-f"><span>46 m²</span><span>Porte sur le pré, au sud</span><span>dès 420 €</span></p></div></article><article class="oeil" style="--x:26%;--y:34%;--t:#ffc58c;--p:30% 60%" data-oeil><div class="oeil-i"><img src="./img/arcturus.webp" srcset="./img/arcturus-s.webp 900w, ./img/arcturus.webp 2200w" sizes="100vw" width="2200" height="1466" alt="La chambre Arcturus" loading="lazy" decoding="async"></div><div class="oeil-t"><h3><a href="./chambres/arcturus/">Arcturus</a></h3><p class="oeil-u">Murs à la chaux, lampes basses. C'est la première chambre à recevoir le soleil.</p><p class="oeil-f"><span>28 m²</span><span>Deux fenêtres à l'est</span><span>dès 290 €</span></p></div></article><article class="oeil" style="--x:60%;--y:18%;--t:#fff0c4;--p:55% 60%" data-oeil><div class="oeil-i"><img src="./img/capella.webp" srcset="./img/capella-s.webp 900w, ./img/capella.webp 2200w" sizes="100vw" width="2200" height="1466" alt="La chambre Capella" loading="lazy" decoding="async"></div><div class="oeil-t"><h3><a href="./chambres/capella/">Capella</a></h3><p class="oeil-u">Tout en bois, du sol au faîtage. On y stockait le foin de l'hiver, l'odeur revient les jours de pluie.</p><p class="oeil-f"><span>34 m²</span><span>Fenêtre au nord, vers Cassiopée</span><span>dès 340 €</span></p></div></article><article class="oeil" style="--x:38%;--y:22%;--t:#eef2ff;--p:50% 60%" data-oeil><div class="oeil-i"><img src="./img/altair-nuit.webp" srcset="./img/altair-nuit-s.webp 900w, ./img/altair-nuit.webp 2000w" sizes="100vw" width="2000" height="1500" alt="La chambre Altaïr, un lit sous une lucarne ouverte" loading="lazy" decoding="async"></div><div class="oeil-t"><h3><a href="./chambres/altair/">Altaïr</a></h3><p class="oeil-u">Une lucarne d'un mètre vingt au-dessus de l'oreiller. Elle s'ouvre en grand.</p><p class="oeil-f"><span>24 m²</span><span>Lucarne au-dessus de l'oreiller</span><span>dès 310 €</span></p></div></article><article class="oeil" style="--x:68%;--y:36%;--t:#f2f5ff;--p:60% 60%" data-oeil><div class="oeil-i"><img src="./img/mizar.webp" srcset="./img/mizar-s.webp 900w, ./img/mizar.webp 2200w" sizes="100vw" width="2200" height="1666" alt="La chambre Mizar et Alcor" loading="lazy" decoding="async"></div><div class="oeil-t"><h3><a href="./chambres/mizar-et-alcor/">Mizar et Alcor</a></h3><p class="oeil-u">Deux chambres qui communiquent, pour une famille ou pour deux amis qui ronflent.</p><p class="oeil-f"><span>41 m²</span><span>Au sud et à l'ouest</span><span>dès 390 €</span></p></div></article><article class="oeil" style="--x:50%;--y:30%;--t:#f4f7ff;--p:50% 60%" data-oeil><div class="oeil-i"><img src="./img/deneb.webp" srcset="./img/deneb-s.webp 900w, ./img/deneb.webp 2000w" sizes="100vw" width="2000" height="3555" alt="La chambre Deneb" loading="lazy" decoding="async"></div><div class="oeil-t"><h3><a href="./chambres/deneb/">Deneb</a></h3><p class="oeil-u">La plus loin de tout. Une grange à elle seule, à quatre-vingts mètres dans le pré.</p><p class="oeil-f"><span>52 m²</span><span>Rien d'autre que le plateau</span><span>dès 460 €</span></p></div></article>
+  </div>
+</section>
+
+<section class="lit" aria-labelledby="li">
+  <div class="lit-t">
+    <h2 id="li">Ce que vous verrez de votre lit</h2>
+    <p>La lucarne d'Altaïr donne sur le vrai ciel, celui de la date que vous avez choisie plus haut. Changez de nuit, il change.</p>
+    <p class="lit-d" data-lit>Ce soir, à 22 h 30.</p>
+    <a class="lien" href="./chambres/altair/">Voir la chambre Altaïr</a>
+  </div>
+  <div class="lit-i" data-lucarne><img src="./img/lucarne.webp" srcset="./img/lucarne-s.webp 900w, ./img/lucarne.webp 1600w" sizes="(max-width:800px) 100vw, 55vw" width="1600" height="2133" alt="Un lit défait sous une lucarne, les étoiles passent dans l'ouverture" loading="lazy" decoding="async"></div>
+</section>
+
+<section class="table-s" aria-labelledby="ta">
+  <div class="table-i"><img src="./img/table.webp" srcset="./img/table-s.webp 900w, ./img/table.webp 2200w" sizes="100vw" width="2200" height="1466" alt="Dressage de trois assiettes dans la pénombre de la cuisine" loading="lazy" decoding="async"></div>
+  <div class="table-t">
+    <h2 id="ta">On dîne avant la nuit</h2>
+    <ol class="carte"><li><p>Bouillon de foin, tome fraîche, pain de seigle grillé</p><small>Le foin vient du pré devant la salle.</small></li><li><p>Truite du Bès, beurre à la gentiane</p><small>La gentiane est amère. C'est voulu.</small></li><li><p>Pièce de bœuf Aubrac cuite douze heures, jus court, aligot</p><small>L'aligot est filé devant vous, deux personnes ne suffisent pas toujours.</small></li><li><p>Fouace perdue, crème crue, thé d'Aubrac</p><small>Le thé d'Aubrac est un calament. Il sent la menthe et il aide à dormir.</small></li></ol>
+    <p class="table-p"><b>58 €</b> par personne, un seul menu, à 19 h 30. Dominique Cayla cuisine et change deux plats chaque semaine. <a class="lien" href="./table/">Voir la table</a></p>
+  </div>
+</section>
+
+<section class="heures" data-heures aria-labelledby="he">
+  <h2 id="he">Une nuit chez nous</h2>
+  <ol><li><time>17 h 30</time><div><h3>On éteint le village</h3><p>Le plus proche est à onze kilomètres. À cette heure-là, on voit ses lumières s'allumer une par une.</p></div></li><li><time>19 h 30</time><div><h3>Dîner</h3><p>Un seul service, un seul menu, tout le monde à la même heure. La nuit n'attend pas les retardataires.</p></div></li><li><time>22 h</time><div><h3>Les lampes passent au rouge</h3><p>Dans les couloirs, dans l'escalier, sur le chemin. L'œil s'habitue au noir en vingt minutes, et une seule lampe blanche remet tout à zéro.</p></div></li><li><time>22 h 30</time><div><h3>Sortie avec Maud</h3><p>Cent mètres dans le pré, trente chaises longues, des couvertures. Maud Fabrègue pointe le télescope de 400 mm et répond à tout, même à « c'est quoi, avant ? ».</p></div></li><li><time>2 h 40</time><div><h3>La sonnette du ciel</h3><p>Le ciel était bouché au coucher et il s'ouvre ? On sonne dans votre chambre, une fois, doucement. Vous cochez la case à l'arrivée, ou pas.</p></div></li><li><time>6 h 40</time><div><h3>Première lueur</h3><p>Les vaches se lèvent avant vous. En mai, il gèle encore.</p></div></li><li><time>8 h</time><div><h3>Pain, beurre, café</h3><p>Et jusqu'à 11 h, parce que vous vous êtes couchés tard.</p></div></li></ol>
+</section>
+
+<section class="aube" data-aube aria-labelledby="au">
+  <div class="aube-s"><div class="aube-i"><img src="./img/aube.webp" srcset="./img/aube-s.webp 900w, ./img/aube.webp 2400w" sizes="100vw" width="2400" height="1598" alt="Lever du soleil sur les estives, brume dans les vallées" loading="lazy" decoding="async"></div><h2 id="au"><span>Et le jour,</span> <span>il y a le plateau.</span></h2></div>
+</section>
+
+<section class="jour" aria-label="Le plateau, le jour">
+  <div class="jour-g">
+    <figure class="j1"><img src="./img/vaches.webp" srcset="./img/vaches-s.webp 900w, ./img/vaches.webp 1500w" sizes="(max-width:800px) 100vw, 45vw" width="1500" height="1000" alt="Vaches brunes et blanches dans une pente d'herbe" loading="lazy" decoding="async"><figcaption>Les voisines, de mai à octobre.</figcaption></figure>
+    <div class="j2"><p class="grand">On marche une heure sans croiser une clôture, puis on tombe sur un lac.</p><p>Le lac de Saint-Andéol est à 6 km, la cascade du Déroc à 9. Le chemin de Saint-Jacques passe à Nasbinals. Fin mai, les troupeaux montent aux estives et tout le plateau les suit à pied.</p><a class="lien" href="./plateau/">Voir le plateau</a></div>
+    <figure class="j3"><img src="./img/givre.webp" srcset="./img/givre-s.webp 900w, ./img/givre.webp 1600w" sizes="(max-width:800px) 100vw, 40vw" width="1600" height="1066" alt="Pré couvert de givre au lever du jour" loading="lazy" decoding="async"><figcaption>Un matin de mai. Oui, de mai.</figcaption></figure>
+    <figure class="j4"><img src="./img/cafe.webp" srcset="./img/cafe-s.webp 900w, ./img/cafe.webp 1100w" sizes="(max-width:800px) 70vw, 28vw" width="1100" height="733" alt="Café et fouace sur une table de bois noir" loading="lazy" decoding="async"><figcaption>Petit-déjeuner jusqu'à 11 h.</figcaption></figure>
+  </div>
+</section>
+
+<section class="livre" aria-labelledby="lv">
+  <h2 id="lv">Le livre d'observation</h2>
+  <p class="livre-c">Il est posé dans l'entrée avec un crayon. On y note la nuit, pas la literie.</p>
+  <div class="livre-l"><blockquote><p>Compté 61 perséides sans sortir du lit. À la soixante-deuxième, je dormais.</p><footer>Hélène et Sacha<span>Altaïr, 14 août 2026</span></footer></blockquote><blockquote><p>Couvert. Couvert. Couvert. On a joué à la belote avec les gens de Véga et c'était très bien aussi.</p><footer>Famille Aubertin<span>Capella, 3 novembre 2026</span></footer></blockquote><blockquote><p>Moins 14 dehors. J'ai vu les lunes de Jupiter aux jumelles et je n'ai pas senti mes doigts avant 10 h.</p><footer>Paul R.<span>Deneb, 11 février 2026</span></footer></blockquote><blockquote><p>Lou, 7 ans, voit les deux étoiles. Moi, une et demie.</p><footer>Un père<span>Mizar et Alcor, 20 mai 2026</span></footer></blockquote><blockquote><p>La sonnette a sonné à 3 h 10. J'ai râlé dans l'escalier. Je n'ai plus râlé dehors.</p><footer>Mme Tessier<span>Véga, 28 septembre 2026</span></footer></blockquote></div>
+</section>
+
+<section class="fin" aria-labelledby="fi">
+  <div class="fin-i"><img src="./img/feu.webp" srcset="./img/feu-s.webp 900w, ./img/feu.webp 2200w" sizes="100vw" width="2200" height="1467" alt="Une cliente lit au coin du feu, un verre à la main" loading="lazy" decoding="async"></div>
+  <div class="fin-t"><h2 id="fi">Les nuits de pleine lune sont moins chères</h2><p>On voit moins d'étoiles, donc on enlève 20 %. En échange, vous marchez sans lampe et votre ombre vous suit. La chambre commence à 290 €, petit-déjeuner compris.</p><p class="fin-a"><a class="bouton" href="./reserver/">Choisir vos dates</a><a class="lien" href="tel:+33465713410">04 65 71 34 10</a></p></div>
+</section></main>
+<footer class="pied">
+  <div class="pied-h">
+    <p class="pied-m">L'Œil nu</p>
+    <p>Buron de Malafosse<br>48260 Nasbinals, Lozère<br>1 340 m</p>
+    <p><a href="tel:+33465713410">04 65 71 34 10</a><br><a href="mailto:bonjour@loeilnu.example">bonjour@loeilnu.example</a><br>De 9 h à 22 h, puis on est dehors</p>
+    <p>Ouvert toute l'année,<br>sauf du 15 novembre au 14 décembre</p>
+  </div>
+  <div class="pied-b"><nav aria-label="Pied de page"><a href="./chambres/">Les six chambres</a><a href="./table/">La table</a><a href="./ciel/">Le ciel, mois par mois</a><a href="./plateau/">Le plateau, le jour</a><a href="./infos/">Venir et questions</a><a href="./reserver/">Réserver</a></nav><p><a href="./mentions-legales/">Mentions légales</a><a href="./confidentialite/">Confidentialité</a></p></div>
+</footer>
+<script src="./js/gsap.js" defer></script>
+<script src="./js/ScrollTrigger.js" defer></script>
+<script src="./js/lenis.js" defer></script>
+<script src="./astro.js?my00it0z" defer></script>
+<script src="./ciel.js?my00it0z" defer></script>
+<script src="./site.js?my00it0z" defer></script>
+</body>
+</html>
