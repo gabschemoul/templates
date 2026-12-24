@@ -15,6 +15,7 @@ export const studio = {
 import { serie1 } from './serie1.mjs';
 import { serie2 } from './serie2.mjs';
 import { serie3 } from './serie3.mjs';
+import { serie5 } from './serie5.mjs';
 import { serie6 } from './serie6.mjs';
 
 // series : 'mesure' (dessiné à la main), 'complet' (fabrique : accueil dessiné à la main et site complet) ou 'generateur' (produit par le générateur à deux fichiers)
@@ -22,6 +23,7 @@ import { serie6 } from './serie6.mjs';
 const TYPES_ANCIENS = { 'mini-jeu': 'interactif', surprise: 'immersif' };
 export const templates = [
   ...serie6,
+  ...serie5,
   ...serie3,
   ...serie2,
   ...serie1,
@@ -414,7 +416,7 @@ export const faq = [
     ["C'est quoi, un template ?", "Un site complet déjà construit pour un métier, avec ses pages, sa mise en page et ses textes de départ. On l'adapte à votre entreprise au lieu de partir d'une page blanche."],
     ["Les entreprises des démos existent ?", "Non. Les noms, adresses, numéros et avis des démos sont inventés pour montrer le rendu. Sur votre site, ils sont remplacés par les vôtres."],
     ["Mon métier n'est pas dans la liste. C'est possible quand même ?", "Oui. Les textes changent, la structure reste : un chauffagiste peut partir du template de plombier, un plâtrier de celui du peintre, un charpentier de celui du couvreur."],
-    ["Combien de pages compte un site ?", "Ça dépend de la série. Les sites sur mesure tiennent sur une longue page ou vont jusqu'au site complet, comme ceux des hôtels et des restaurants, avec dix à dix-huit pages. Ceux du générateur comptent environ 25 pages, selon les communes desservies, puisque chacune a sa page."],
+    ["Combien de pages compte un site ?", "Ça dépend de la série. Les sites sur mesure tiennent sur une longue page ou vont jusqu'au site complet, avec dix à trente pages. Ceux du générateur comptent environ 25 pages, selon les communes desservies, puisque chacune a sa page."],
   ]},
   { theme: 'Google et visibilité', items: [
     ["Le site est fait pour être trouvé sur Google ?", "Chaque page a son titre, sa description et ses données structurées (LocalBusiness, FAQ, fil d'Ariane). Les pages de communes répondent aux recherches du type « électricien à Pessac ». Le reste dépend aussi de votre fiche Google et de vos avis."],
