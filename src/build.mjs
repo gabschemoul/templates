@@ -224,18 +224,18 @@ function build() {
   // Accueil
   page({
     rel: '', section: '',
-    title: 'Templates de sites vitrines pour artisans | Studio Namma',
-    desc: `${templates.length} sites vitrines complets pour électriciens, serruriers, paysagistes, maçons et entreprises de rénovation, avec une page par commune et un formulaire de devis. Par Studio Namma.`,
+    title: 'Templates de sites pour artisans, hôtels et restaurants | Studio Namma',
+    desc: `${templates.length} sites complets pour artisans, hôtels et restaurants, avec devis ou réservation, tarifs et pages utiles. À parcourir en démo. Par Studio Namma.`,
     ld: [org, { '@type': 'WebSite', '@id': SITE + '/#site', name: 'Studio Namma Templates', url: SITE + '/', inLanguage: 'fr-FR', publisher: { '@id': SITE + '/#studio' } }],
     body: (root) => `
 <section class="hero wrap">
   <div class="hero-top">
     <div class="rise">
-      ${label('Studio Namma · Templates pour artisans')}
-      <h1 class="display xl">Sites vitrines pour <span class="hl">artisans</span></h1>
+      ${label('Studio Namma · Templates de sites')}
+      <h1 class="display xl">Sites pour <span class="hl">artisans</span>, hôtels et restaurants</h1>
     </div>
     <div class="hero-side rise">
-      <p class="lead">${t(`${templates.length} sites pour électriciens, plombiers, serruriers, peintres, paysagistes, maçons et autres artisans du bâtiment. Des accueils dessinés un par un, des outils interactifs, de la 3D, et derrière des sites d'environ 25 pages avec une page par commune desservie.`)}</p>
+      <p class="lead">${t(`${templates.length} sites pour les artisans du bâtiment, les hôtels et les restaurants. Des accueils dessinés un par un, des outils interactifs, de la 3D, et derrière des sites complets : une page par commune pour l'artisan, une page par chambre pour l'hôtel, la carte et la réservation pour le restaurant.`)}</p>
       <div class="actions"><a class="btn" href="${root}catalogue/">Voir les ${templates.length} templates</a><a class="btn btn-o" href="${root}contact/">Nous écrire</a></div>
     </div>
   </div>
@@ -247,7 +247,7 @@ function build() {
 <section class="wrap block">
   <div class="facts rise">
     <div class="fact"><p class="fh">Templates</p><p class="big">${templates.length}</p><p>Trois séries : sites complets, sur mesure et générateur.</p></div>
-    <div class="fact"><p class="fh">Métiers</p><p class="big">${jobs.length}</p><p>Du tableau électrique au carrelage.</p></div>
+    <div class="fact"><p class="fh">Métiers</p><p class="big">${jobs.length}</p><p>Du tableau électrique à la table du soir.</p></div>
     <div class="fact"><p class="fh">Pages en démo</p><p class="big">${totalPages}</p><p>Toutes consultables, page par page.</p></div>
     <div class="fact"><p class="fh">Pages de communes</p><p class="big">${totalCommunes}</p><p>Une par commune desservie.</p></div>
   </div>
@@ -265,7 +265,7 @@ function build() {
 </section>
 
 <section class="wrap block">
-  ${secHead(3, 'Les métiers', `${jobs.length} métiers en six familles`)}
+  ${secHead(3, 'Les métiers', `${jobs.length} métiers en ${['', 'une', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix'][familles.length]} familles`)}
   <ul class="fam">${familles.map((f) => `<li class="rise"><a class="fam-h" href="${root}catalogue/#${f.slug}"><span class="fam-n">${t(f.name)}</span><span class="fam-c">${nFam(f)} templates</span></a><ul class="fam-j">${f.jobs.map((j) => `<li><a href="${root}catalogue/#${j}">${t(jobOf[j].plural)}<span>${nJob(j)}</span></a></li>`).join('')}</ul></li>`).join('')}</ul>
   <p class="note rise">Votre métier n'y est pas ? Un template se transpose : un chauffagiste peut partir du plombier, un plâtrier du peintre.</p>
 </section>
@@ -292,9 +292,9 @@ ${cta(root)}`,
   // Catalogue
   page({
     rel: 'catalogue/', section: 'catalogue/',
-    title: `Les ${templates.length} templates de sites pour artisans | Studio Namma`,
-    desc: `Électricien, plombier, serrurier, peintre, paysagiste, maçon : ${templates.length} templates de sites vitrines à parcourir en démo, avec leurs pages et leurs points forts.`,
-    ld: [org, crumbs([['Accueil', ''], ['Templates', 'catalogue/']]), { '@type': 'CollectionPage', name: 'Templates de sites pour artisans', url: SITE + '/catalogue/', mainEntity: { '@type': 'ItemList', itemListElement: templates.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/catalogue/${x.slug}/`, name: x.name })) } }],
+    title: `Les ${templates.length} templates de sites pour artisans, hôtels et restaurants | Studio Namma`,
+    desc: `Électricien, plombier, peintre, paysagiste, hôtel, restaurant : ${templates.length} templates de sites à parcourir en démo, avec leurs pages et leurs points forts.`,
+    ld: [org, crumbs([['Accueil', ''], ['Templates', 'catalogue/']]), { '@type': 'CollectionPage', name: 'Templates de sites pour artisans, hôtels et restaurants', url: SITE + '/catalogue/', mainEntity: { '@type': 'ItemList', itemListElement: templates.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/catalogue/${x.slug}/`, name: x.name })) } }],
     body: (root) => `
 <section class="wrap pagehead">
   <nav class="crumbs" aria-label="Fil d'Ariane"><a href="${root || './'}">Accueil</a><span>Templates</span></nav>
@@ -323,7 +323,7 @@ ${cta(root)}`,
   ${secHead(1, 'Trois séries', 'Site complet, sur mesure ou générateur')}
   <div class="plain-cards three">
     <div class="pcard rise"><p class="label">Site complet · ${templates.filter((x) => x.series === 'complet').length} templates</p><h3>Un accueil dessiné, toutes les pages</h3><p>Chaque accueil a son idée, tirée du métier et de la ville : un objet qu'on manipule, un outil interactif, une scène 3D. Derrière, environ 26 pages : prestations, communes, tarifs, réalisations, avis, questions, contact, carte des communes sur un vrai fond de carte.</p></div>
-    <div class="pcard rise"><p class="label">Sur mesure · ${templates.filter((x) => x.series === 'mesure').length} templates</p><h3>Dessinés un par un</h3><p>Chacun a sa palette, ses polices et sa pièce maîtresse : une scène 3D, un plan qu'on annote, une fresque. La plupart tiennent sur une longue page, deux vont jusqu'au site complet avec services, zones, réalisations et devis.</p></div>
+    <div class="pcard rise"><p class="label">Sur mesure · ${templates.filter((x) => x.series === 'mesure').length} templates</p><h3>Dessinés un par un</h3><p>Chacun a sa palette, ses polices et sa pièce maîtresse : une scène 3D, un plan qu'on annote, une fresque. Les uns tiennent sur une longue page, les autres vont jusqu'au site complet : une page par chambre pour les hôtels, la carte et la réservation pour les restaurants.</p></div>
     <div class="pcard rise"><p class="label">Générateur · ${templates.filter((x) => x.series === 'generateur').length} templates</p><h3>Deux fichiers, un site</h3><p>Un fichier métier (services, tarifs, FAQ, module interactif) et un fichier client (nom, ville, communes, avis) suffisent à produire un site d'environ 25 pages. Quatre designs au choix.</p></div>
   </div>
 </section>
@@ -360,8 +360,8 @@ ${cta(root)}`,
 </section>
 <section class="wrap block">
   <div class="facts rise">
-    <div class="fact"><p class="fh">Métier</p><p class="big">${t(x.job)}</p><p>Adaptable aux métiers proches.</p></div>
-    <div class="fact"><p class="fh">Pages</p><p class="big">${i.total}</p><p>${i.total > 1 ? (i.communes.length ? `Dont ${i.communes.length} page${i.communes.length > 1 ? 's' : ''} de commune${i.communes.length > 1 ? 's' : ''}.` : 'Sans page de commune.') : `Une page longue, en ${i.sections.length} sections.`}</p></div>
+    <div class="fact"><p class="fh">Métier</p><p class="big">${t(x.job)}</p><p>${['hotel', 'restaurant'].includes(x.jobSlug) ? 'Adaptable à votre établissement.' : 'Adaptable aux métiers proches.'}</p></div>
+    <div class="fact"><p class="fh">Pages</p><p class="big">${i.total}</p><p>${i.total > 1 ? (i.communes.length ? `Dont ${i.communes.length} page${i.communes.length > 1 ? 's' : ''} de commune${i.communes.length > 1 ? 's' : ''}.` : x.jobSlug === 'hotel' ? 'Dont une page par chambre.' : x.jobSlug === 'restaurant' ? 'Carte et réservation comprises.' : 'Sans page de commune.') : `Une page longue, en ${i.sections.length} sections.`}</p></div>
     <div class="fact"><p class="fh">Style</p><p class="big">${t(x.series === 'generateur' ? x.design : x.type === 'classique' ? serie(x) : typeName(x))}</p><p>${t(x.look)}.</p></div>
     <div class="fact"><p class="fh">Ville de la démo</p><p class="big">${t(x.city)}</p><p>Entreprise fictive.</p></div>
   </div>
@@ -461,7 +461,7 @@ ${cta(root)}`,
   // Contact
   page({
     rel: 'contact/', section: 'contact/',
-    title: 'Nous écrire pour un site d\'artisan | Studio Namma',
+    title: 'Nous écrire pour votre site | Studio Namma',
     desc: "Dites-nous votre métier, votre ville et le template qui vous plaît. Nous répondons avec ce qu'il faut adapter et un devis détaillé.",
     ld: [org, crumbs([['Accueil', ''], ['Contact', 'contact/']]), { '@type': 'ContactPage', name: 'Contact', url: SITE + '/contact/' }],
     body: (root) => `
@@ -474,7 +474,7 @@ ${cta(root)}`,
   <form class="form rise" id="form" ${FORM_ACTION ? `action="${esc(FORM_ACTION)}" method="post"` : ''} data-email="${esc(CONTACT_EMAIL)}" novalidate>
     <div class="field"><label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" required></div>
     <div class="field"><label for="entreprise">Entreprise</label><input id="entreprise" name="entreprise" autocomplete="organization"></div>
-    <div class="field half"><label for="metier">Métier</label><input id="metier" name="metier" required placeholder="Électricien, plombier..."></div>
+    <div class="field half"><label for="metier">Métier</label><input id="metier" name="metier" required placeholder="Électricien, hôtel, restaurant..."></div>
     <div class="field half"><label for="ville">Ville</label><input id="ville" name="ville" autocomplete="address-level2" required></div>
     <div class="field half"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
     <div class="field half"><label for="tel">Téléphone</label><input id="tel" name="telephone" type="tel" autocomplete="tel"></div>

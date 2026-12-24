@@ -15,11 +15,13 @@ export const studio = {
 import { serie1 } from './serie1.mjs';
 import { serie2 } from './serie2.mjs';
 import { serie3 } from './serie3.mjs';
+import { serie6 } from './serie6.mjs';
 
 // series : 'mesure' (dessiné à la main), 'complet' (fabrique : accueil dessiné à la main et site complet) ou 'generateur' (produit par le générateur à deux fichiers)
 // type : 'classique', 'interactif', '3d' ou 'immersif' (filtre du catalogue). Les séries écrivent encore 'mini-jeu' et 'surprise' : on les renomme à l'export.
 const TYPES_ANCIENS = { 'mini-jeu': 'interactif', surprise: 'immersif' };
 export const templates = [
+  ...serie6,
   ...serie3,
   ...serie2,
   ...serie1,
@@ -366,9 +368,11 @@ export const jobs = [
   { slug: 'storiste', name: 'Storiste', plural: 'Storistes' },
   { slug: 'portes-garage', name: 'Portes de garage', plural: 'Portes de garage' },
   { slug: 'foreur', name: 'Foreur', plural: 'Foreurs' },
+  { slug: 'hotel', name: 'Hôtel', plural: 'Hôtels' },
+  { slug: 'restaurant', name: 'Restaurant', plural: 'Restaurants' },
 ];
 
-// Les métiers rangés en six familles : la page d'accueil, le pied de page et le filtre du catalogue les présentent ainsi.
+// Les métiers rangés en familles : la page d'accueil, le pied de page et le filtre du catalogue les présentent ainsi.
 export const familles = [
   { slug: 'eau-chauffage', name: 'Eau et chauffage', jobs: ['plombier', 'chauffagiste', 'climaticien', 'poelier', 'ramoneur'] },
   { slug: 'electricite-energie', name: 'Électricité et énergie', jobs: ['electricien', 'solaire', 'isolation'] },
@@ -376,6 +380,7 @@ export const familles = [
   { slug: 'interieur', name: 'Intérieur et finitions', jobs: ['renovation', 'plaquiste', 'peintre', 'carreleur', 'parqueteur', 'cuisiniste'] },
   { slug: 'menuiserie', name: 'Bois, métal et fermetures', jobs: ['menuisier', 'ebeniste', 'metallier', 'vitrier', 'serrurier', 'storiste', 'portes-garage'] },
   { slug: 'exterieur', name: 'Jardin et extérieur', jobs: ['paysagiste', 'elagueur', 'pisciniste', 'foreur'] },
+  { slug: 'hotels-restaurants', name: 'Hôtels et restaurants', jobs: ['hotel', 'restaurant'] },
 ];
 
 export const types = [
@@ -389,10 +394,10 @@ export const types = [
 export const contents = [
   ['Accueil', "Ce que fait l'entreprise, où, depuis quand, le numéro de téléphone et le bouton de devis dès le premier écran."],
   ['Services', "Une page par prestation, avec ses prix de départ et ses questions fréquentes."],
-  ['Communes', "Une page par commune desservie, pour être trouvé quand on cherche un artisan dans sa ville."],
+  ['Communes', "Pour les artisans, une page par commune desservie, trouvée quand on cherche quelqu'un dans sa ville."],
   ['Tarifs', "Les prix de départ et ce qui fait varier un devis, sans renvoyer à un appel."],
   ['Avis', "Les avis clients, à remplacer par les vrais avis Google de l'entreprise."],
-  ['Devis et contact', "Un formulaire court, le téléphone, WhatsApp, les horaires et l'adresse."],
+  ['Devis, réservation, contact', "Un formulaire court ou un calendrier de réservation, le téléphone, WhatsApp, les horaires et l'adresse."],
   ['Pages légales', "Mentions légales, confidentialité et cookies, avec votre SIRET et votre assurance."],
   ['Données pour Google', "Titres, descriptions, données structurées LocalBusiness et FAQ, plan du site."],
 ];
@@ -409,7 +414,7 @@ export const faq = [
     ["C'est quoi, un template ?", "Un site complet déjà construit pour un métier, avec ses pages, sa mise en page et ses textes de départ. On l'adapte à votre entreprise au lieu de partir d'une page blanche."],
     ["Les entreprises des démos existent ?", "Non. Les noms, adresses, numéros et avis des démos sont inventés pour montrer le rendu. Sur votre site, ils sont remplacés par les vôtres."],
     ["Mon métier n'est pas dans la liste. C'est possible quand même ?", "Oui. Les textes changent, la structure reste : un chauffagiste peut partir du template de plombier, un plâtrier de celui du peintre, un charpentier de celui du couvreur."],
-    ["Combien de pages compte un site ?", "Ça dépend de la série. Les sites sur mesure tiennent le plus souvent sur une longue page qui contient tout ce qu'un client cherche, et deux vont jusqu'au site complet en plusieurs pages. Ceux du générateur comptent environ 25 pages, selon les communes desservies, puisque chacune a sa page."],
+    ["Combien de pages compte un site ?", "Ça dépend de la série. Les sites sur mesure tiennent sur une longue page ou vont jusqu'au site complet, comme ceux des hôtels et des restaurants, avec dix à dix-huit pages. Ceux du générateur comptent environ 25 pages, selon les communes desservies, puisque chacune a sa page."],
   ]},
   { theme: 'Google et visibilité', items: [
     ["Le site est fait pour être trouvé sur Google ?", "Chaque page a son titre, sa description et ses données structurées (LocalBusiness, FAQ, fil d'Ariane). Les pages de communes répondent aux recherches du type « électricien à Pessac ». Le reste dépend aussi de votre fiche Google et de vos avis."],

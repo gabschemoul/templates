@@ -65,6 +65,7 @@ ul, ol { padding: 0; list-style: none; }
 
 /* Accueil */
 .hero { padding-top: clamp(40px, 7vw, 96px); }
+.hero .display.xl { font-size: clamp(46px, 7.4vw, 122px); }
 .hero-top { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px 56px; align-items: end; }
 .mosaic { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 6vw, 72px); }
 .mosaic a { position: relative; display: block; text-decoration: none; background: var(--paper); overflow: hidden; }

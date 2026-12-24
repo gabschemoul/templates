@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://namma-templates.vercel.app/</loc></url>
   <url><loc>https://namma-templates.vercel.app/catalogue/</loc></url>
+  <url><loc>https://namma-templates.vercel.app/catalogue/biseau/</loc></url>
+  <url><loc>https://namma-templates.vercel.app/catalogue/la-sieste/</loc></url>
+  <url><loc>https://namma-templates.vercel.app/catalogue/cardere/</loc></url>
+  <url><loc>https://namma-templates.vercel.app/catalogue/oeil-nu/</loc></url>
+  <url><loc>https://namma-templates.vercel.app/catalogue/les-glaces/</loc></url>
+  <url><loc>https://namma-templates.vercel.app/catalogue/tire-braise/</loc></url>
   <url><loc>https://namma-templates.vercel.app/catalogue/pierre-aubrun/</loc></url>
   <url><loc>https://namma-templates.vercel.app/catalogue/parquets-delorme/</loc></url>
   <url><loc>https://namma-templates.vercel.app/catalogue/metallerie-lambotte/</loc></url>
